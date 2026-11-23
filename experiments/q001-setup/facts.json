@@ -1,0 +1,225 @@
+{
+  "status": "completed",
+  "volume": "kytos-quantum",
+  "mount_path": "/quantum-vol",
+  "steps": [
+    {
+      "step": "kaggle_auth",
+      "status": "ok"
+    }
+  ],
+  "inventory": [
+    {
+      "path": "google-verifiable-quantum-circuit-compilation.zip",
+      "size_bytes": 128325812,
+      "size_mb": 122.38
+    },
+    {
+      "path": "verifiable_circuit_compilation.pdf",
+      "size_bytes": 1092999,
+      "size_mb": 1.04
+    },
+    {
+      "path": "kickmix/LICENSE.txt",
+      "size_bytes": 11358,
+      "size_mb": 0.01
+    },
+    {
+      "path": "kickmix/kickmix.so",
+      "size_bytes": 3220392,
+      "size_mb": 3.07
+    },
+    {
+      "path": "sample_submission/dqi.kmb",
+      "size_bytes": 886118180,
+      "size_mb": 845.07
+    },
+    {
+      "path": "sample_submission/invsqrt.kmb",
+      "size_bytes": 579721,
+      "size_mb": 0.55
+    },
+    {
+      "path": "verifiers/LICENSE.txt",
+      "size_bytes": 11358,
+      "size_mb": 0.01
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_0.kmb",
+      "size_bytes": 1671932,
+      "size_mb": 1.59
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_1.kmb",
+      "size_bytes": 1662896,
+      "size_mb": 1.59
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_2.kmb",
+      "size_bytes": 1665821,
+      "size_mb": 1.59
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_3.kmb",
+      "size_bytes": 1666802,
+      "size_mb": 1.59
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_4.kmb",
+      "size_bytes": 1954082,
+      "size_mb": 1.86
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_5.kmb",
+      "size_bytes": 1948583,
+      "size_mb": 1.86
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_6.kmb",
+      "size_bytes": 1947980,
+      "size_mb": 1.86
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_7.kmb",
+      "size_bytes": 1968527,
+      "size_mb": 1.88
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_8.kmb",
+      "size_bytes": 1957124,
+      "size_mb": 1.87
+    },
+    {
+      "path": "sample_submission/dfthcsos/angle_k_9.kmb",
+      "size_bytes": 1953830,
+      "size_mb": 1.86
+    },
+    {
+      "path": "sample_submission/dfthcsos/submission.npz",
+      "size_bytes": 4537436,
+      "size_mb": 4.33
+    },
+    {
+      "path": "verifiers/dfthcsos/FeMoCo76o113e.fcidump",
+      "size_bytes": 128128348,
+      "size_mb": 122.19
+    },
+    {
+      "path": "verifiers/dfthcsos/FeMoCo76o113e.fixed_shifts.npz",
+      "size_bytes": 61028,
+      "size_mb": 0.06
+    },
+    {
+      "path": "verifiers/dfthcsos/SCORING_README.md",
+      "size_bytes": 22477,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/dfthcsos/__init__.py",
+      "size_bytes": 326,
+      "size_mb": 0.0
+    },
+    {
+      "path": "verifiers/dfthcsos/verify.py",
+      "size_bytes": 31752,
+      "size_mb": 0.03
+    },
+    {
+      "path": "verifiers/dqi/__init__.py",
+      "size_bytes": 87,
+      "size_mb": 0.0
+    },
+    {
+      "path": "verifiers/dqi/dqi_reference_circuit.py",
+      "size_bytes": 30450,
+      "size_mb": 0.03
+    },
+    {
+      "path": "verifiers/dqi/verify_submission_dqi.py",
+      "size_bytes": 20959,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/invsqrt/__init__.py",
+      "size_bytes": 84,
+      "size_mb": 0.0
+    },
+    {
+      "path": "verifiers/invsqrt/nr_reference_circuit.py",
+      "size_bytes": 18862,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/invsqrt/verify_submission_invsqrt.py",
+      "size_bytes": 17210,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/dfthcsos/example_submission/angle_k_reference_circuit.py",
+      "size_bytes": 10258,
+      "size_mb": 0.01
+    },
+    {
+      "path": "verifiers/dfthcsos/scoreinfra/__init__.py",
+      "size_bytes": 280,
+      "size_mb": 0.0
+    },
+    {
+      "path": "verifiers/dfthcsos/scoreinfra/circuits.py",
+      "size_bytes": 24418,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/dfthcsos/scoreinfra/costs_prepare.py",
+      "size_bytes": 8335,
+      "size_mb": 0.01
+    },
+    {
+      "path": "verifiers/dfthcsos/scoreinfra/dfthc_math.py",
+      "size_bytes": 17608,
+      "size_mb": 0.02
+    },
+    {
+      "path": "verifiers/dfthcsos/scoreinfra/reference.py",
+      "size_bytes": 13180,
+      "size_mb": 0.01
+    }
+  ],
+  "paths": {
+    "invsqrt": "/quantum-vol/comp/sample_submission/invsqrt.kmb",
+    "dqi": "/quantum-vol/comp/sample_submission/dqi.kmb",
+    "dfthcsos": "/quantum-vol/comp/sample_submission/dfthcsos"
+  },
+  "py_scripts": [
+    "verifiers/dfthcsos/__init__.py",
+    "verifiers/dfthcsos/verify.py",
+    "verifiers/dqi/__init__.py",
+    "verifiers/dqi/dqi_reference_circuit.py",
+    "verifiers/dqi/verify_submission_dqi.py",
+    "verifiers/invsqrt/__init__.py",
+    "verifiers/invsqrt/nr_reference_circuit.py",
+    "verifiers/invsqrt/verify_submission_invsqrt.py",
+    "verifiers/dfthcsos/example_submission/angle_k_reference_circuit.py",
+    "verifiers/dfthcsos/scoreinfra/__init__.py",
+    "verifiers/dfthcsos/scoreinfra/circuits.py",
+    "verifiers/dfthcsos/scoreinfra/costs_prepare.py",
+    "verifiers/dfthcsos/scoreinfra/dfthc_math.py",
+    "verifiers/dfthcsos/scoreinfra/reference.py"
+  ],
+  "smoke_test": {
+    "status": "ok",
+    "cmd": [
+      "python3",
+      "/quantum-vol/comp/verifiers/invsqrt/verify_submission_invsqrt.py",
+      "--max-x",
+      "65536",
+      "/quantum-vol/comp/sample_submission/invsqrt.kmb"
+    ],
+    "returncode": 0,
+    "duration_sec": 3.14,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"score\": 2072622.8942662303,\n  \"toffoli_equivalent\": 7971.626516408578,\n  \"toffoli_count\": 7735.0,\n  \"max_toffoli_count\": 7735,\n  \"t_count\": 1.0,\n  \"rotation_count\": 37.0,\n  \"rotation_eps\": 1.2950094564544019e-11,\n  \"num_qubits\": 260,\n  \"reaction_depth\": 4005,\n  \"num_ops\": 62160,\n  \"verified_shots\": 4194304,\n  \"worst_error_over_tolerance\": 0.4448771492040583,\n  \"worst_x\": 11766,\n  \"circuit_sha256\": \"e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1\"\n}\n",
+    "stderr": ""
+  },
+  "baseline_costs": {},
+  "elapsed_sec": 15.52
+}

@@ -1,0 +1,193 @@
+{
+  "benchmark": "invsqrt",
+  "baseline_score": 2072622.8942662303,
+  "best_score": 2072622.8942662303,
+  "champion_path": "/quantum-vol/comp/sample_submission/invsqrt.kmb",
+  "history": [
+    {
+      "iteration": 1,
+      "id": "cand_invsqrt_1795400022_001",
+      "champion": false,
+      "score": 2072622.8942662303,
+      "smoke_data": {
+        "status": "PASS",
+        "score": 2072622.8942662303,
+        "toffoli_equivalent": 7971.626516408578,
+        "toffoli_count": 7735.0,
+        "max_toffoli_count": 7735,
+        "t_count": 1.0,
+        "rotation_count": 37.0,
+        "rotation_eps": 1.2950094564544019e-11,
+        "num_qubits": 260,
+        "reaction_depth": 4005,
+        "num_ops": 62160,
+        "verified_shots": 4194304,
+        "worst_error_over_tolerance": 0.4448771492040583,
+        "worst_x": 11766,
+        "circuit_sha256": "e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1"
+      }
+    },
+    {
+      "iteration": 2,
+      "id": "cand_invsqrt_1795400029_002",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.23
+    },
+    {
+      "iteration": 3,
+      "id": "cand_invsqrt_1795400032_003",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.23
+    },
+    {
+      "iteration": 4,
+      "id": "cand_invsqrt_1795400045_004",
+      "champion": false,
+      "score": 2072622.8942662303,
+      "smoke_data": {
+        "status": "PASS",
+        "score": 2072622.8942662303,
+        "toffoli_equivalent": 7971.626516408578,
+        "toffoli_count": 7735.0,
+        "max_toffoli_count": 7735,
+        "t_count": 1.0,
+        "rotation_count": 37.0,
+        "rotation_eps": 1.2950094564544019e-11,
+        "num_qubits": 260,
+        "reaction_depth": 4005,
+        "num_ops": 62160,
+        "verified_shots": 4194304,
+        "worst_error_over_tolerance": 0.4448771492040583,
+        "worst_x": 11766,
+        "circuit_sha256": "e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1"
+      }
+    },
+    {
+      "iteration": 5,
+      "id": "cand_invsqrt_1795400053_005",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.24
+    },
+    {
+      "iteration": 6,
+      "id": "cand_invsqrt_1795400055_006",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.23
+    },
+    {
+      "iteration": 7,
+      "id": "cand_invsqrt_1795400070_007",
+      "champion": false,
+      "score": 2072622.8942662303,
+      "smoke_data": {
+        "status": "PASS",
+        "score": 2072622.8942662303,
+        "toffoli_equivalent": 7971.626516408578,
+        "toffoli_count": 7735.0,
+        "max_toffoli_count": 7735,
+        "t_count": 1.0,
+        "rotation_count": 37.0,
+        "rotation_eps": 1.2950094564544019e-11,
+        "num_qubits": 260,
+        "reaction_depth": 4005,
+        "num_ops": 62160,
+        "verified_shots": 4194304,
+        "worst_error_over_tolerance": 0.4448771492040583,
+        "worst_x": 11766,
+        "circuit_sha256": "e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1"
+      }
+    },
+    {
+      "iteration": 8,
+      "id": "cand_invsqrt_1795400078_008",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.24
+    },
+    {
+      "iteration": 9,
+      "id": "cand_invsqrt_1795400080_009",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.27
+    },
+    {
+      "iteration": 10,
+      "id": "cand_invsqrt_1795400095_010",
+      "champion": false,
+      "score": 2072622.8942662303,
+      "smoke_data": {
+        "status": "PASS",
+        "score": 2072622.8942662303,
+        "toffoli_equivalent": 7971.626516408578,
+        "toffoli_count": 7735.0,
+        "max_toffoli_count": 7735,
+        "t_count": 1.0,
+        "rotation_count": 37.0,
+        "rotation_eps": 1.2950094564544019e-11,
+        "num_qubits": 260,
+        "reaction_depth": 4005,
+        "num_ops": 62160,
+        "verified_shots": 4194304,
+        "worst_error_over_tolerance": 0.4448771492040583,
+        "worst_x": 11766,
+        "circuit_sha256": "e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1"
+      }
+    },
+    {
+      "iteration": 11,
+      "id": "cand_invsqrt_1795400104_011",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.25
+    },
+    {
+      "iteration": 12,
+      "id": "cand_invsqrt_1795400106_012",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.29
+    },
+    {
+      "iteration": 13,
+      "id": "cand_invsqrt_1795400121_013",
+      "champion": false,
+      "score": 2072622.8942662303,
+      "smoke_data": {
+        "status": "PASS",
+        "score": 2072622.8942662303,
+        "toffoli_equivalent": 7971.626516408578,
+        "toffoli_count": 7735.0,
+        "max_toffoli_count": 7735,
+        "t_count": 1.0,
+        "rotation_count": 37.0,
+        "rotation_eps": 1.2950094564544019e-11,
+        "num_qubits": 260,
+        "reaction_depth": 4005,
+        "num_ops": 62160,
+        "verified_shots": 4194304,
+        "worst_error_over_tolerance": 0.4448771492040583,
+        "worst_x": 11766,
+        "circuit_sha256": "e2bf8eb64350a4460a271fc7f1d591ef125b1e276377e9a0f64b96ab3ca321e1"
+      }
+    },
+    {
+      "iteration": 14,
+      "id": "cand_invsqrt_1795400129_014",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.22
+    },
+    {
+      "iteration": 15,
+      "id": "cand_invsqrt_1795400131_015",
+      "gate1_smoke": "REJECTED",
+      "smoke_data": {},
+      "time_sec": 0.24
+    }
+  ]
+}
