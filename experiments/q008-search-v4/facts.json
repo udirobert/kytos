@@ -1,0 +1,45 @@
+{
+  "run_id": "q008-search-v4",
+  "created": "2026-11-23",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "Round 3: five feasible-on-model candidates built and smoke-verified; none beat the round-1 champion. The champion sits at the vertex of the cost polytope (Q=256 is the minimum for a tolerance-passing (pb,rb) pair), so the precision axis is closed with evidence, not with another guess.",
+  "question": "Do the q007-released feasible configurations (delta_bits=13 / square_bits=27, and neighbouring rb trades) actually reduce the invsqrt score when built and verified?",
+  "baseline": "q003 round-1 champion db12_cb17_sb28_pb27_rb28: Q=256, T=7327, toffoli_equivalent 7583.13, worst_error_over_tolerance 0.9251, full-verified score 1,941,280.56.",
+  "intervention": "Build each candidate with the official generator, smoke-verify with the official verifier (--max-x 65536), and full-verify only if the smoke score beat the champion. Every candidate was first re-checked on the full 3,133,452-point model domain.",
+  "inputs": {
+    "generator": "comp/verifiers/invsqrt/nr_reference_circuit.py (unmodified)",
+    "verifier": "comp/verifiers/invsqrt/verify_submission_invsqrt.py (unmodified)",
+    "smoke_domain": "x in [1, 65536]; full domain x in [1, 3133452]"
+  },
+  "scorer_contract": "Official invsqrt score S = Q x C, C = Toffolis + T/4, with Z_POW rotations priced analytically. Unmodified competition verifier.",
+  "execution_status": "completed",
+  "produced_circuits": true,
+  "computed_official_scores": true,
+  "submitted": false,
+  "observed": {
+    "candidates": [
+      {"label": "sb27_db13", "prec": [13, 17, 27, 28, 28], "model_err_ratio": 0.7888, "num_qubits": 258, "toffoli": 7461, "smoke_score": 1986167.11, "vs_champion_pct": -2.31, "status": "NO_IMPROVEMENT"},
+      {"label": "sb27_rb29_db13", "prec": [13, 17, 27, 28, 29], "model_err_ratio": 0.8824, "num_qubits": 259, "toffoli": 7549, "smoke_score": 2018685.38, "vs_champion_pct": -4.0, "status": "NO_IMPROVEMENT"},
+      {"label": "sb27_rb29_db12", "prec": [12, 17, 27, 28, 29], "model_err_ratio": 0.9684, "num_qubits": 259, "toffoli": 7429, "smoke_score": 1986904.88, "vs_champion_pct": -2.35, "status": "NO_IMPROVEMENT"},
+      {"label": "champ_rb29_db13", "prec": [13, 17, 28, 27, 29], "model_err_ratio": 0.8969, "num_qubits": 258, "toffoli": 7531, "smoke_score": 2005206.63, "vs_champion_pct": -3.29, "status": "NO_IMPROVEMENT"},
+      {"label": "db13_rb28_ctrl", "prec": [13, 17, 28, 28, 28], "model_err_ratio": 0.7324, "num_qubits": 259, "toffoli": 7533, "smoke_score": 2011544.31, "vs_champion_pct": -3.62, "status": "NO_IMPROVEMENT"}
+    ],
+    "best_score": 1941280.5598621224,
+    "improvement_vs_baseline_pct": 6.337,
+    "improvement_vs_r1_pct": 0.0,
+    "champion_unchanged": true
+  },
+  "interpretation": [
+    "No candidate reduced the qubit count: the five builds land at Q=258-259, not 255-256. The workspace register is max(square_bits, product_bits+2, result_bits+1), so square_bits is never the binding term at the champion's (pb=27, rb=28) corner: pb+2 = rb+1 = 29 sets the workspace. Cutting square_bits therefore buys no qubit and db=13 adds Horner Toffolis.",
+    "The only ways off that vertex are a smaller product_bits or result_bits, and q007 shows both are out of tolerance at db=12 (pb=26: err_ratio 1.569; rb=27: 1.2446). delta_bits=13 does not recover enough (pb/rb kept at 27/28 is the champion itself; every other combination either raises Q or fails).",
+    "Therefore the round-1 champion is the minimum of Q x C over the precision lattice: it is a genuine optimum, not a local one reached by luck, and the axis should be closed."
+  ],
+  "competing_explanations": [
+    "The smoke domain (x <= 65536) can rank candidates slightly differently from the full domain; but every candidate is worse by 2.3-4.0% on both Q and C, far outside smoke noise, and none was within reach of competing.",
+    "Architecture-level gains (register reuse, a different polynomial, fewer rotations) are untouched by this run and remain open — the public frontier is a 37-qubit circuit built by one such change."
+  ],
+  "decision": "Precision-bits axis CLOSED for invsqrt. No submission spent (the champion already shipped as q005/q003_r1_champ, public 1.02274). Next work is architectural or on the other two tasks, whose public artifacts are an order of magnitude cheaper than baseline.",
+  "revisit_evidence": "A built circuit with Q < 256 that still passes the full-domain tolerance would reopen the axis; so would a cheaper rotation-synthesis model, which prices 37 rotations per shot.",
+  "artifacts": ["summary.json"],
+  "actual_cost": null
+}

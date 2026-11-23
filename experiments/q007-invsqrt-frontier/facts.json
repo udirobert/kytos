@@ -1,0 +1,61 @@
+{
+  "run_id": "q007-invsqrt-frontier",
+  "created": "2026-11-23",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "All 8 round-2 candidates were genuinely infeasible, not a harness fault: full-domain model err_ratio 1.057-2.374 vs tolerance. The model agrees exactly with the verifier at the champion (0.9251). 9/96 swept configs feasible; delta_bits=13 unlocks square_bits=27 (err_ratio 0.789), an axis round 1 never tried.",
+  "question": "Were the eight q004 candidates rejected by a harness fault, or are they out of the verifier's accuracy tolerance? Is any cheaper precision configuration left on the reference invsqrt architecture?",
+  "baseline": "q001 reference circuit (Q=260, C=7971.63, S=2,072,622.89) and q003 round-1 champion db12_cb17_sb28_pb27_rb28 (Q=256, T=7327, C=7583.13, woe 0.9251, S=1,941,280.56).",
+  "intervention": "Evaluate nr.relative_error over the FULL verifier domain x in [1, 3,133,452] (3,133,452 points, no sampling) for the 8 round-2 candidates, both known-good configs, and a 96-point sweep of sb in {26,27,28} x pb in {25..28} x rb in {26..29} x db in {12,13}.",
+  "inputs": {
+    "circuit_generator": "comp/verifiers/invsqrt/nr_reference_circuit.py (competition bundle, unmodified)",
+    "domain": "x in [1, 3*(2**10-2)**2] = [1, 3133452]",
+    "tolerance": "2**-24 relative, per x (verifier: |error(x)| <= 2^-24 * beta / sqrt(x) in turns)"
+  },
+  "scorer_contract": "Official invsqrt verifier semantics only (tolerance model); no circuit was built or verified in this run.",
+  "execution_status": "completed",
+  "produced_circuits": false,
+  "computed_official_scores": false,
+  "submitted": false,
+  "observed": {
+    "round2_readjudicated": [
+      {"label": "champ_rb27", "db": 12, "sb": 28, "pb": 27, "rb": 27, "err_ratio": 1.2446, "frac_domain_over_tol": 0.00012},
+      {"label": "sb27_pb27_rb29", "db": 12, "sb": 27, "pb": 27, "rb": 29, "err_ratio": 1.1231, "frac_domain_over_tol": 0.00003},
+      {"label": "sb27_rb28", "db": 12, "sb": 27, "pb": 28, "rb": 28, "err_ratio": 1.057, "frac_domain_over_tol": 0.00001},
+      {"label": "db11_champ", "db": 11, "sb": 28, "pb": 27, "rb": 28, "err_ratio": 2.3738, "frac_domain_over_tol": 0.01959},
+      {"label": "pb26", "db": 12, "sb": 28, "pb": 26, "rb": 28, "err_ratio": 1.569, "frac_domain_over_tol": 0.00651},
+      {"label": "sb27_pb27_rb27_db12", "db": 12, "sb": 27, "pb": 27, "rb": 27, "err_ratio": 1.2446, "frac_domain_over_tol": 0.00006},
+      {"label": "sb27_pb26_rb29", "db": 12, "sb": 27, "pb": 26, "rb": 29, "err_ratio": 1.7977, "frac_domain_over_tol": 0.03402},
+      {"label": "sb27_pb27_rb29_db14", "db": 14, "sb": 27, "pb": 27, "rb": 29, "err_ratio": 1.1322, "frac_domain_over_tol": 0.00005},
+      {"label": "r1_champion", "db": 12, "sb": 28, "pb": 27, "rb": 28, "err_ratio": 0.9251, "frac_domain_over_tol": 0.0},
+      {"label": "paper_reference", "db": 14, "sb": 28, "pb": 28, "rb": 29, "err_ratio": 0.4769, "frac_domain_over_tol": 0.0}
+    ],
+    "round2_all_rejected": true,
+    "frontier_feasible": 9,
+    "frontier_swept": 96,
+    "feasible_configs": [
+      {"label": "sb28_pb28_rb29_db13", "err_ratio": 0.6018},
+      {"label": "sb28_pb28_rb28_db13", "err_ratio": 0.7324},
+      {"label": "sb27_pb28_rb28_db13", "err_ratio": 0.7888},
+      {"label": "sb28_pb27_rb29_db12", "err_ratio": 0.8385},
+      {"label": "sb28_pb27_rb28_db13", "err_ratio": 0.8469},
+      {"label": "sb27_pb28_rb29_db13", "err_ratio": 0.8824},
+      {"label": "sb28_pb27_rb29_db13", "err_ratio": 0.8969},
+      {"label": "sb28_pb27_rb28_db12", "err_ratio": 0.9251},
+      {"label": "sb27_pb28_rb29_db12", "err_ratio": 0.9684}
+    ]
+  },
+  "interpretation": [
+    "Round 2 did not break: every one of its eight candidates exceeds 2^-24 somewhere in the domain, so no circuit would have passed. q004's summary.json recorded only the status string, which is why it read as a harness fault.",
+    "The fixed-point model is exact where it matters: champion modelled 0.9251 and the verifier measured worst_error_over_tolerance 0.9251; the reference circuit models 0.4769 against the paper's 2.84e-8/5.96e-8 = 0.4765. The model is not optimistic; round 1's 'model says 0.826 but verification failed' was a SAMPLING artefact (5,500 points missed the worst x).",
+    "The champion sits at 92.5% of the tolerance budget, so the margin is 7.5% of relative error. Every single-bit reduction in sb/pb/rb at db=12 is out of tolerance.",
+    "delta_bits is a precision knob the round-1 lattice under-used: db=13 with sb=27 is feasible at 0.7888, which round 1 never tested (it tested sb=27 at db=12 and db=14 only). delta_bits costs Toffolis; square_bits costs a qubit."
+  ],
+  "competing_explanations": [
+    "Feasible-on-model is not feasible-on-verifier for every circuit/machine detail; the model-region entries at 0.96-0.97 are one rounding slip from failing and must be treated as risky.",
+    "Whether the delta_bits-for-square_bits trade is score-positive depends on the real built cost (Q=255 vs 256 and the added Horner Toffolis); q008 measures it."
+  ],
+  "decision": "Precision-bits tuning on the reference architecture is closed as a primary axis. q008 builds and verifies the five feasible candidates that differ from the champion, including the db=13/sb=27 trade. Strategy itself is re-based on architecture (see docs/kaggle-verifiable-quantum-circuit-compilation.md, 'Round 3').",
+  "revisit_evidence": "A cheaper feasible config with measured Q<256 net of added Toffolis would reopen the axis; a full-domain (not sampled) pre-filter is mandatory for any future candidate.",
+  "artifacts": ["err_diag.json"],
+  "actual_cost": null
+}

@@ -93,6 +93,71 @@ Supporting references:
   close the axis; file submission means Modal does the compute — spend it on
   verified candidates only.
 
+## Round 3 — the plateau is architectural, not a precision tune (2026-11-23)
+
+**Our position.** `q003_r1_champ` (ref `58787769`, submitted 2026-11-23 16:49 UTC,
+COMPLETE) scored **public 1.02274**. Leaderboard top is **34.1528**; the visible
+top 200 all sit in a 33.17–34.15 band, and dozens of teams are on *exactly*
+**33.17067**.
+
+**The metric is a geomean of three per-task improvement ratios**, verified against
+our own submission: `(2072622.89 / 1941280.56) ** (1/3) = 1.0221` reproduces the
+1.02274 we got with the baseline dqi and dfthcsos files. Consequences:
+
+- A win on one task cannot move the board: perfect invsqrt alone caps at ~1.07.
+- 33.17067 needs a ratio product of `33.17067 ** 3 = 36,494`, i.e. roughly
+  **33× per task**. The two tasks we never touched are where the entire gap is.
+
+**What the plateau actually is.** It is a *public, collaborative artifact stack*,
+each file pinned by sha256 and reused by everyone:
+
+| Task | Public artifact | Cost | Our submitted file |
+|---|---|---|---|
+| invsqrt | `bb676b95` (varianceofx's edit of rithvikredrouthu's `d2148a7c`) | **37 qubits** | 256 qubits, 7,327 Toffolis |
+| dqi | `4b572141` (tonylica), 10 gate rewrites | **900 qubits, 316,124 Toffolis/shot** | baseline: 1,893 qubits, 5,725,110/shot |
+| dfthcsos | maoxin123 3,357-T loaders + prvsiyan-refit table | 3,357 T/pass | baseline loaders |
+
+The documented 33.17 build (`goodpjw2008/qcc-dqi-zero-test-cuts-lb-33-17067`,
+v12) wins **+0.0004 over its own previous version** by removing nine Toffolis per
+shot, from rewriting zero-test gates whose control is implied by the others.
+That is the resolution the field is competing at. For dqi alone, the public
+artifact measures ~**80× better than baseline** (Q 1893→900 ⇒ Q² 4.42×, T
+5,725,110→316,124 ⇒ 18.1×) — the whole plateau is bought there and in chemistry,
+not in invsqrt precision bits.
+
+**So our q002–q004 axis is dead, and the diagnostic says so numerically.** Round
+2 spent 8 candidates on register-bits tuning; all 8 were rejected by the
+fixed-point model before a circuit was built (`MODEL_FAIL`). `q007` re-adjudicated
+them over the full 3,133,452-point domain: every one exceeds tolerance
+(err_ratio 1.057–2.374). The model is *exact*, not optimistic — the champion
+models 0.9251 and the verifier measured `worst_error_over_tolerance` 0.9251, the
+reference models 0.4769 against the paper's 0.4765. The champion sits at 92.5% of
+its error budget; every one-bit cut of sb/pb/rb at `delta_bits=12` is out.
+
+`q008` then built and smoke-verified the five configurations that the sweep said
+were feasible — including `delta_bits=13` with `square_bits=27`, a knob neither
+earlier round had in its lattice. **All five are worse (2.3–4.0%), and the
+reason is structural:** the workspace register is
+`max(square_bits, product_bits+2, result_bits+1)`, so at the champion's corner
+(pb=27, rb=28) the workspace is pinned at 29 by pb+2 = rb+1, and cutting
+`square_bits` buys no qubit. The five builds land at Q=258–259, never 255. The
+champion is the **minimum of Q×C over the precision lattice** — a real optimum,
+not luck. Axis closed.
+
+**Revised plan (replaces "search the precision space").**
+
+1. Reproduce the public artifacts and **verify them with the unmodified official
+   verifiers ourselves** — the plateau notebook invites exactly that, and it is
+   our measurement muscle, not copying.
+2. Once verified locally, our own search goes on top: gate-implied-control
+   rewrites (the current frontier), then cost-model structure.
+3. Integrity gate: `alexchilton/33-17-lb-which-circuits-survive-private-salt`
+   exists because the private re-verification re-draws the salt — a public score
+   can be a lucky draw. Anything we ship must be verified under multiple seeds,
+   not one.
+4. Do not rebuild a from-scratch decoder again. Three days of round 1–2 produced
+   −7% on one task against a field that is 33× ahead on three.
+
 ## Research findings (Tavily sweep, 2026-11-22)
 
 **Companion paper (arXiv 2610.23832, Khattar et al.):**

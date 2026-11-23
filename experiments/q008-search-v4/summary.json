@@ -1,0 +1,51 @@
+{
+  "round": 3,
+  "baseline_score": 2072622.8942662303,
+  "r1_champion_score": 1941280.5598621224,
+  "best_score": 1941280.5598621224,
+  "improvement_vs_baseline_pct": 6.337,
+  "improvement_vs_r1_pct": 0.0,
+  "champion": null,
+  "history": [
+    {
+      "i": 1,
+      "label": "sb27_db13",
+      "status": "NO_IMPROVEMENT",
+      "smoke_score": 1986167.1140403221,
+      "num_qubits": 258,
+      "toffoli_count": 7461.0
+    },
+    {
+      "i": 2,
+      "label": "sb27_rb29_db13",
+      "status": "NO_IMPROVEMENT",
+      "smoke_score": 2018685.3839459307,
+      "num_qubits": 259,
+      "toffoli_count": 7549.0
+    },
+    {
+      "i": 3,
+      "label": "sb27_rb29_db12",
+      "status": "NO_IMPROVEMENT",
+      "smoke_score": 1986904.8847422707,
+      "num_qubits": 259,
+      "toffoli_count": 7429.0
+    },
+    {
+      "i": 4,
+      "label": "champ_rb29_db13",
+      "status": "NO_IMPROVEMENT",
+      "smoke_score": 2005206.6272049118,
+      "num_qubits": 258,
+      "toffoli_count": 7531.0
+    },
+    {
+      "i": 5,
+      "label": "db13_rb28_ctrl",
+      "status": "NO_IMPROVEMENT",
+      "smoke_score": 2011544.3128069323,
+      "num_qubits": 259,
+      "toffoli_count": 7533.0
+    }
+  ]
+}
