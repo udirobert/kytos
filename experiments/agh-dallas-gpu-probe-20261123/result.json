@@ -1,0 +1,16 @@
+[
+  {
+    "attempt": "transformers",
+    "served": null,
+    "responses": {
+      "base": {
+        "tag": "base",
+        "text": "<|tool_call>call:get_status{service:<|\"|>api<|\"|>}<tool_call|><eos>",
+        "has_tool_name": true
+      },
+      "lora": {
+        "error": "Target module Gemma4ClippableLinear(\n  (linear): Linear(in_features=768, out_features=768, bias=False)\n) is not supported. Currently, only the following modules are supported: `torch.nn.Linear`, `torch.nn.Embedding`, `torch.nn.Conv1d`, `torch.nn.Conv2d`, `torch.nn.Conv3d`, `transformers.pytorch_utils.Conv1D`, `torch.nn.MultiheadAttention.`."
+      }
+    }
+  }
+]

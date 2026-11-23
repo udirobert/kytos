@@ -1,0 +1,33 @@
+{
+  "run_id": "agh-dallas-gpu-probe-20261123",
+  "created": "2026-11-23",
+  "track": "shared compute (AGH grant, Dallas) — availability probe for kytos + basanos",
+  "headline": "The idle grant RTX 6000 computes E4B fine in plain FP16 (valid tool call in ~12s) but cannot serve it with vLLM 0.19.1: the model forces TRITON_ATTN, whose kernel needs 98,304 B shared memory per block against Turing's 49,152 B. XFORMERS does not exist in V1, FLEX_ATTENTION cannot kv-share, FLASH_ATTN needs SM 8.0+.",
+  "question": "Does a different vLLM attention backend rescue the 96 KiB-vs-64 KiB serving failure on this card, and is the card useful for either workstream?",
+  "hardware": {
+    "instance": "RTX6000-mwtqf2t0 @ 68.209.107.73 (Dallas)",
+    "gpu": "Quadro RTX 6000, SM 7.5 (Turing), 23040 MiB",
+    "shared_memory_per_block": 49152,
+    "shared_memory_per_multiprocessor": 65536,
+    "rate_usd_per_hour": 0.966,
+    "grant": "AGH $50, deadline ~2026-11-23"
+  },
+  "execution_status": "completed",
+  "observed": {
+    "xformers_backend": "absent from vLLM 0.19.1 V1 (no xformers_attn.py); the earlier session's VLLM_ATTENTION_BACKEND env var was logged as an unknown variable and ignored",
+    "flex_attention": "NotImplementedError: FlexAttention does not support kv sharing yet",
+    "flash_attn": "FA2 only supported on compute capability >= 8",
+    "triton_attn_forced": "Gemma4 heterogeneous head dims (head_dim 256, global_head_dim 512) force TRITON_ATTN; kernel requires 98304 B/block vs 49152 available",
+    "transformers_fp16_generate": "PASS - '<|tool_call>call:get_status{service:<|\\\"|>api<|\\\"|>}<tool_call|><eos>' in ~12 s, no NaN",
+    "peft_adapter_attach": "failed: Gemma4ClippableLinear not supported by peft's module dispatcher (tooling gap, not hardware)"
+  },
+  "interpretation": [
+    "Serving failure is a stack limit with three independent legs, not a hardware arithmetic limit; no config flag fixes it on vLLM 0.19.1.",
+    "A scored basanos run on this card needs a vLLM build that both supports Gemma4 and has a Turing-capable attention path. Keep scored runs on the H100.",
+    "No kytos workload needs this card: VQCC is CPU/kickmix, engine-v2 L2 is GBM/CPU, and Modal bills per second with no idle cost."
+  ],
+  "decision": "Recommend termination; the user owns the dashboard action. Instance left running and billing until they act.",
+  "artifacts": ["probe.jsonl", "result.json"],
+  "driver": "tools/agh_dallas_probe.py",
+  "actual_cost": null
+}
