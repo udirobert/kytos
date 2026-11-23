@@ -1,0 +1,52 @@
+{
+  "round": 2,
+  "baseline_score": 2072622.8942662303,
+  "r1_champion_score": 1941280.5598621224,
+  "best_score": 1941280.5598621224,
+  "improvement_vs_baseline_pct": 6.337,
+  "improvement_vs_r1_pct": 0.0,
+  "champion_prec": null,
+  "champion_path": null,
+  "history": [
+    {
+      "i": 1,
+      "label": "champ_rb27",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 2,
+      "label": "sb27_pb27_rb29",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 3,
+      "label": "sb27_rb28",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 4,
+      "label": "db11_champ",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 5,
+      "label": "pb26",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 6,
+      "label": "sb27_pb27_rb27_db12",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 7,
+      "label": "sb27_pb26_rb29",
+      "status": "MODEL_FAIL"
+    },
+    {
+      "i": 8,
+      "label": "sb27_pb27_rb29_db14",
+      "status": "MODEL_FAIL"
+    }
+  ]
+}
