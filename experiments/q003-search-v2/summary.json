@@ -1,0 +1,226 @@
+{
+  "baseline_score": 2072622.8942662303,
+  "best_score": 1941280.5598621224,
+  "improvement_pct": 6.337,
+  "champion_prec": "db12_cb17_sb28_pb27_rb28",
+  "champion_path": "/quantum-vol/candidates/CHAMPION_db12_cb17_sb28_pb27_rb28_np10.kmb",
+  "total_candidates": 20,
+  "history": [
+    {
+      "i": 1,
+      "prec": "db12_cb17_sb27_pb27_rb28",
+      "status": "FULL_FAIL",
+      "smoke_score": 1912456.443377827,
+      "full_data": {
+        "status": "FAIL",
+        "error": "x=3127095: phase error 3.434e-11 turns exceeds tolerance 3.371e-11."
+      }
+    },
+    {
+      "i": 2,
+      "prec": "db14_cb17_sb27_pb27_rb27",
+      "status": "CHAMPION",
+      "score": 1945828.1120155326,
+      "gain_pct": 6.1176,
+      "full_data": {
+        "status": "PASS",
+        "score": 1945828.1120155326,
+        "toffoli_equivalent": 7660.740598486349,
+        "toffoli_count": 7405.0,
+        "max_toffoli_count": 7405,
+        "t_count": 1.0,
+        "rotation_count": 35.0,
+        "rotation_eps": 1.4224840551453926e-13,
+        "num_qubits": 254,
+        "reaction_depth": 3840,
+        "num_ops": 59598,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9529357537487166,
+        "worst_x": 3133367,
+        "circuit_sha256": "ed464cedc1f2bd5aeddeecb37fb05fd5543b3bf9de4827296916f1e32aea2f8e"
+      },
+      "champion_path": "/quantum-vol/candidates/CHAMPION_db14_cb17_sb27_pb27_rb27_np10.kmb"
+    },
+    {
+      "i": 3,
+      "prec": "db13_cb17_sb27_pb27_rb27",
+      "status": "FULL_FAIL",
+      "smoke_score": 1913184.13229526,
+      "full_data": {
+        "status": "FAIL",
+        "error": "x=2684415: phase error 3.899e-11 turns exceeds tolerance 3.638e-11."
+      }
+    },
+    {
+      "i": 4,
+      "prec": "db12_cb17_sb27_pb27_rb27",
+      "status": "SMOKE_FAIL",
+      "smoke": {
+        "status": "FAIL",
+        "error": "x=17467: phase error -4.712e-10 turns exceeds tolerance 4.510e-10."
+      }
+    },
+    {
+      "i": 5,
+      "prec": "db14_cb17_sb27_pb27_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1974034.232175269,
+      "current_best": 1945828.1120155326,
+      "num_qubits": 255,
+      "toffoli_count": 7493.0
+    },
+    {
+      "i": 6,
+      "prec": "db13_cb17_sb27_pb27_rb28",
+      "status": "FULL_FAIL",
+      "smoke_score": 1944964.232175269,
+      "full_data": {
+        "status": "FAIL",
+        "error": "x=917115: phase error 6.227e-11 turns exceeds tolerance 6.224e-11."
+      }
+    },
+    {
+      "i": 7,
+      "prec": "db14_cb17_sb28_pb27_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1995152.9940771353,
+      "current_best": 1945828.1120155326,
+      "num_qubits": 256,
+      "toffoli_count": 7561.0
+    },
+    {
+      "i": 8,
+      "prec": "db13_cb17_sb28_pb27_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1965743.5004426097,
+      "current_best": 1945828.1120155326,
+      "num_qubits": 256,
+      "toffoli_count": 7447.0
+    },
+    {
+      "i": 9,
+      "prec": "db12_cb17_sb28_pb27_rb28",
+      "status": "CHAMPION",
+      "score": 1941280.5598621224,
+      "gain_pct": 6.337,
+      "full_data": {
+        "status": "PASS",
+        "score": 1941280.5598621224,
+        "toffoli_equivalent": 7583.127186961416,
+        "toffoli_count": 7327.0,
+        "max_toffoli_count": 7327,
+        "t_count": 1.0,
+        "rotation_count": 36.0,
+        "rotation_eps": 3.6809236372811597e-13,
+        "num_qubits": 256,
+        "reaction_depth": 3761,
+        "num_ops": 58505,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9251076979764682,
+        "worst_x": 1119994,
+        "circuit_sha256": "53479d65b192b99868275f8f26e166b0a95715eef742b7d493515d8c64ce3057"
+      },
+      "champion_path": "/quantum-vol/candidates/CHAMPION_db12_cb17_sb28_pb27_rb28_np10.kmb"
+    },
+    {
+      "i": 10,
+      "prec": "db13_cb17_sb28_pb27_rb27",
+      "status": "FULL_FAIL",
+      "smoke_score": 1937009.6138207891,
+      "full_data": {
+        "status": "FAIL",
+        "error": "x=139087: phase error -1.828e-10 turns exceeds tolerance 1.598e-10."
+      }
+    },
+    {
+      "i": 11,
+      "prec": "db14_cb17_sb28_pb27_rb27",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1965342.0979105532,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 255,
+      "toffoli_count": 7473.0
+    },
+    {
+      "i": 12,
+      "prec": "db14_cb17_sb27_pb28_rb29",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 2048211.3839459307,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 259,
+      "toffoli_count": 7663.0
+    },
+    {
+      "i": 13,
+      "prec": "db12_cb17_sb27_pb28_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1955519.7358665469,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 258,
+      "toffoli_count": 7341.0
+    },
+    {
+      "i": 14,
+      "prec": "db12_cb17_sb28_pb28_rb29",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 2012946.581626192,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 260,
+      "toffoli_count": 7501.0
+    },
+    {
+      "i": 15,
+      "prec": "db13_cb17_sb28_pb28_rb29",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 2043291.949227684,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 260,
+      "toffoli_count": 7621.0
+    },
+    {
+      "i": 16,
+      "prec": "db12_cb17_sb28_pb28_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 1983538.9568132623,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 259,
+      "toffoli_count": 7413.0
+    },
+    {
+      "i": 17,
+      "prec": "db13_cb17_sb28_pb28_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 2011544.3128069323,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 259,
+      "toffoli_count": 7533.0
+    },
+    {
+      "i": 18,
+      "prec": "db14_cb17_sb28_pb28_rb28",
+      "status": "SMOKE_NO_IMPROVEMENT",
+      "smoke_score": 2040825.6093048705,
+      "current_best": 1941280.5598621224,
+      "num_qubits": 259,
+      "toffoli_count": 7647.0
+    },
+    {
+      "i": 19,
+      "prec": "db14_cb17_sb28_pb28_rb27",
+      "status": "SMOKE_FAIL",
+      "smoke": {
+        "status": "FAIL",
+        "error": "x=729: phase error -2.285e-09 turns exceeds tolerance 2.208e-09."
+      }
+    },
+    {
+      "i": 20,
+      "prec": "db13_cb17_sb28_pb28_rb27",
+      "status": "SMOKE_FAIL",
+      "smoke": {
+        "status": "FAIL",
+        "error": "x=729: phase error -2.285e-09 turns exceeds tolerance 2.208e-09."
+      }
+    }
+  ]
+}
