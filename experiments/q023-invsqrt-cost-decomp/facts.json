@@ -1,0 +1,48 @@
+{
+  "run_id": "q023-invsqrt-cost-decomp",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "CORRECTION: the '5.9% HMR inflation worth +0.63' claimed in q022 does not exist. I compared the verifier's toffoli_EQUIVALENT (1,646.69) against the static Toffoli count (1,553) and read the difference as executed-over-static. The verifier's own toffoli_COUNT is 1,406.31, i.e. 90.55% of static - conditional execution SAVES 9.4%, as it should. The real decomposition of invsqrt's C: 85.4% Toffolis + 14.6% rotation-synthesis T (961.5 T over 55 Z_POW at 17.48 T each, eps 2.8e-7). The synthesis term is shallow: perfect fixed-point accuracy would recover only 83.8 of its 240.4 C-units (+0.58 geomean, and it is unreachable).",
+  "question": "Does the champion's per-shot executed Toffoli count exceed its static count, and if so can that gap be closed for a score gain?",
+  "method": {
+    "primary_source": "experiments/q009-public-artifacts/verify.json summary, recorded from the unmodified official verifier: score 60,927.5774, num_qubits 37, toffoli_count 1,406.3124317944714, toffoli_equivalent 1,646.69128105551.",
+    "decomposition": "C = toffoli_equivalent = toffoli_count + (synthesis T)/4, so synthesis T = 4*(1,646.6913 - 1,406.3124) = 961.52 T, spread over the 55 Z_POW instructions found in the .kmx (q021).",
+    "sensitivity": "the verifier picks eps as the largest synthesis error that fits in 2*pi*min_x(tol(x) - |error(x)|), split over n_rot rotations, and charges 0.56*log2(1/eps)+5.3 T each, so a design with more simulated margin gets a proportionally larger eps."
+  },
+  "observed": {
+    "champion": {"qubits": 37, "C": 1646.6913, "mean_toffoli_per_shot": 1406.3124,
+      "synthesis_T": 961.52, "synthesis_C_equivalent": 240.3788,
+      "synthesis_fraction_of_C": 0.146,
+      "static_toffoli_like": 1553, "executed_over_static": 0.9055,
+      "n_zpow": 55, "T_per_rotation": 17.482, "implied_eps": 2.828e-7,
+      "worst_error_over_tolerance": 0.99947, "leftover_tolerance": 5.3e-4},
+    "synthesis_sensitivity": {
+      "leftover_x2": {"saves_C": 7.7, "geomean": 33.222},
+      "leftover_x10": {"saves_C": 25.6, "geomean": 33.344},
+      "leftover_x1000": {"saves_C": 76.7, "geomean": 33.702},
+      "perfect_accuracy_unreachable": {"saves_C": 83.8, "geomean": 33.753}
+    },
+    "exchange_rates": {
+      "one_rotation": "20.26 T to add = 5.07 C-units, i.e. a rotation is worth 20 Toffolis",
+      "one_toffoli": "0.25 C-units",
+      "top_needs": "to match the leader's +2.96% overall from this task alone, C must fall to 1,599.35, i.e. -47.34 C-units"
+    }
+  },
+  "interpretation": [
+    "The correction matters because it inverts the direction of the lever: conditional execution already works FOR us (9.4% of static gates skipped), not against us. There is no inflation to remove.",
+    "14.6% of invsqrt's C is rotation synthesis, and the only way to shrink it is more simulated accuracy, because eps scales with the leftover tolerance. The exchange rate is logarithmic and cruel: doubling the leftover buys 7.7 C-units, and going from 0.053% leftover to perfect accuracy (1,887x, unreachable) buys 83.8 of the 240.4.",
+    "Buying that accuracy with extra fixed-point bits does not pay: 3.3 extra bits (a 10x error cut, worth 25.6 C) costs on the order of 140-280 extra Toffolis in a 35-bit pipeline, i.e. 35-70 C. The trade loses.",
+    "Re-solving the 55 angles was already done by another team on a comparable circuit (atlas best/ entry: exact phase-margin LP moved the minimum margin 22,067,537 -> 22,102,972 units) for +0.16%, which at this sensitivity is 0.02 T. The errors are structural truncation, not angle choice.",
+    "invsqrt is closed at both ends: Q is 37 (32x beyond the reference family, q022) and C is 1,406.31 Toffolis at 90.6% conditional efficiency plus 240.38 of synthesis whose recovery ceiling is +0.58 and whose realistic recovery is under +0.1."
+  ],
+  "competing_explanations": [
+    "A phase application with no non-Clifford rotations would remove the 240.38 C-units outright and score 52,033 (ratio 39.9, geomean 35.0), but a phase needing 2^-35 turn resolution cannot be applied with Clifford angles alone, so it is a research question rather than an edit.",
+    "The 39-qubit rival has fewer Toffolis (1,339.88 vs 1,406.31) at the same synthesis cost (242.07), so its two extra qubits buy the cheaper arithmetic: 37 * 1,581.95 would be 58,532 (geomean 33.6) if a 37-qubit version existed, but the trade is the design.",
+    "The 1,406.31 mean is a full-domain measurement and is salt-independent to first order (the salt moves HMR outcomes, not the count distribution), so the decomposition is stable."
+  ],
+  "decision": "No build, no submission. Recorded as a correction to q022 and as the closure of invsqrt's cost axis. Portfolio stays 33.17029. The only documented, reachable gain left anywhere on the board is the nine-Toffoli dqi rewrite that the plateau's v12 release already ships (+0.0004, which takes us from 0.00038 outside the tie band to inside it).",
+  "revisit_evidence": "A phase application with no non-Clifford rotations, or a fixed-point pipeline whose simulated error at the worst x falls below 96% of tolerance without extra Toffolis, which would recover the 47.34 C-units needed to match the leader on this task.",
+  "artifacts": [],
+  "tools": [],
+  "actual_cost": null
+}

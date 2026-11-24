@@ -434,6 +434,38 @@ held. Its 15 scratch qubits are live through ~98% of the circuit and `peak_live`
 is exactly 37, so there is no scheduling slack — the 37 is an algorithmic
 achievement, 32× cheaper in qubits *and* 5× cheaper in gates than the reference.
 
+**Correction, and the exact decomposition of invsqrt's C (`q023`).** The claim in
+`q022` that the champion's executed Toffoli count is 5.9% *above* its static count
+was wrong: I compared the verifier's `toffoli_equivalent` (1,646.69) with the
+static count (1,553) and read the difference as execution overhead. The verifier's
+own `toffoli_count` is **1,406.31**, i.e. **90.55%** of static — conditional
+execution *saves* 9.4%, exactly as it should. There is no inflation to remove.
+
+`C = 1,646.69` decomposes as:
+
+| component | C-units | share |
+|---|---|---|
+| mean Toffolis/shot | 1,406.31 | 85.4% |
+| rotation-synthesis T (961.5 T over 55 `Z_POW`, 17.48 T each, ε ≈ 2.8e-7) | 240.38 | 14.6% |
+
+The synthesis term is the only movable part, and it is **shallow**: ε scales with
+the leftover tolerance, and the champion has spent all but 0.053% of it, so
+
+| simulated accuracy margin | synthesis C recovered | geomean |
+|---|---|---|
+| ×2 | 7.7 | 33.22 |
+| ×10 | 25.6 | 33.34 |
+| ×1000 | 76.7 | 33.70 |
+| perfect (unreachable) | **83.8** | 33.75 |
+
+Buying that margin with extra fixed-point bits loses outright — a 10× error cut
+costs ~3.3 bits, ≈140–280 Toffolis in a 35-bit pipeline = 35–70 C, against the
+25.6 it recovers. And the angle-LP route was already run by another team
+(minimum margin 22,067,537 → 22,102,972 units, +0.16%), because the residual
+error is structural truncation, not angle choice. Matching the leader from this
+task alone needs **−47.34 C**, i.e. a margin 71× better than the champion has —
+which is why invsqrt is closed at both ends.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official
