@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "invsqrt": 2072622.8942662303,
+    "dqi": 24439468646478.105,
+    "dfthcsos": 3355599588.3155365
+  },
+  "ref": {
+    "invsqrt": 2076774.233715282,
+    "dqi": 24439463583672.93,
+    "dfthcsos": 3355599588.3155375
+  },
+  "summary": {
+    "invsqrt": {
+      "score": 60927.57739905387,
+      "baseline": 2072622.8942662303,
+      "ratio": 34.01781233957967,
+      "counts": {
+        "num_qubits": 37,
+        "toffoli_count": 1406.3124317944714,
+        "toffoli_equivalent": 1646.69128105551,
+        "reaction_depth": 1520
+      },
+      "sec": 81.7
+    },
+    "dqi": {
+      "score": 305041647011.3978,
+      "baseline": 24439468646478.105,
+      "ratio": 80.11846541585493,
+      "counts": {
+        "num_qubits": 900,
+        "toffoli_count": 316131.2215625,
+        "reaction_depth": 40915,
+        "repetition_factor": 1.1912604648115832
+      },
+      "sec": 111.4
+    },
+    "dfthcsos": {
+      "score": 251089563.87312728,
+      "baseline": 3355599588.3155365,
+      "ratio": 13.36415395588119,
+      "counts": {
+        "num_qubits": 405,
+        "toffoli_count": 13214.0,
+        "reaction_depth": 741,
+        "lambda_eff": 46.91798333475855
+      },
+      "sec": 27.2
+    }
+  },
+  "geomean_all_three": 33.14821582156499,
+  "note": "geomean_all_three is what the leaderboard shows for a submission made of exactly these files; any task left at baseline contributes 1.0.",
+  "raw": {
+    "invsqrt": {
+      "rc": 0,
+      "sec": 81.7,
+      "tail": []
+    },
+    "dqi": {
+      "rc": 0,
+      "sec": 111.4,
+      "tail": []
+    },
+    "dqi_salt": {
+      "rc": 0,
+      "sec": 116.6,
+      "tail": []
+    },
+    "dfthcsos": {
+      "rc": 0,
+      "sec": 27.2,
+      "tail": []
+    }
+  }
+}

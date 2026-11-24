@@ -120,10 +120,29 @@ each file pinned by sha256 and reused by everyone:
 The documented 33.17 build (`goodpjw2008/qcc-dqi-zero-test-cuts-lb-33-17067`,
 v12) wins **+0.0004 over its own previous version** by removing nine Toffolis per
 shot, from rewriting zero-test gates whose control is implied by the others.
-That is the resolution the field is competing at. For dqi alone, the public
-artifact measures ~**80× better than baseline** (Q 1893→900 ⇒ Q² 4.42×, T
-5,725,110→316,124 ⇒ 18.1×) — the whole plateau is bought there and in chemistry,
-not in invsqrt precision bits.
+That is the resolution the field is competing at.
+
+**Reproduced and measured (`q009`, 2026-11-24).** The three artifacts were
+located across 8 public Kaggle datasets by SHA-256 (no filename trusted) and
+scored with the **unmodified official verifiers**:
+
+| Task | Public artifact, measured | Baseline | Ratio |
+|---|---|---|---|
+| invsqrt | **60,927.58** · Q=37, C=1,646.7 | 2,072,622.89 | **34.02×** |
+| dqi | **3.0504e11** · Q=900, T=316,131, R=1.1913 | 2.4439e13 | **80.12×** |
+| dfthcsos | **2.5109e8** · λ_eff 46.918, T_tot 13,214, Q_tot 405 | 3.3556e9 | **13.36×** |
+| **geomean** | | | **33.148** |
+
+The leaderboard plateau is 33.17067; the 0.02 difference is the dqi shot-draw
+lottery, not technique. So the gap between our 1.02274 and the field is exactly
+these three files, and dqi alone is 80× of it.
+
+Two measured caveats. The public invsqrt sits at
+`worst_error_over_tolerance` **0.99947** — 99.95% of its budget, designed to the
+boundary, so it has no headroom for edits. And re-running the same dqi file under
+a second salt (`--salt kytos-probe-1`) drew one failed shot and moved the score
+**+0.46%** (3.0504e11 → 3.0644e11, R 1.1913 → 1.1967): the private score of a
+dqi file is partly a draw, worth ~±0.15% on the geomean.
 
 **So our q002–q004 axis is dead, and the diagnostic says so numerically.** Round
 2 spent 8 candidates on register-bits tuning; all 8 were rejected by the
@@ -146,11 +165,12 @@ not luck. Axis closed.
 
 **Revised plan (replaces "search the precision space").**
 
-1. Reproduce the public artifacts and **verify them with the unmodified official
-   verifiers ourselves** — the plateau notebook invites exactly that, and it is
-   our measurement muscle, not copying.
-2. Once verified locally, our own search goes on top: gate-implied-control
-   rewrites (the current frontier), then cost-model structure.
+1. ~~Reproduce the public artifacts and verify them with the unmodified official
+   verifiers~~ **done — `q009`, geomean 33.148 reproduced.** Attribution matters:
+   these are rithvikredrouthu/varianceofx (invsqrt), tonylica (dqi),
+   maoxin123/prvsiyan (chemistry), Apache-2.0 via syed3000's generator line.
+2. Our own search goes on top of them: gate-implied-control rewrites (the current
+   frontier, +0.0004/version), then cost-model structure.
 3. Integrity gate: `alexchilton/33-17-lb-which-circuits-survive-private-salt`
    exists because the private re-verification re-draws the salt — a public score
    can be a lucky draw. Anything we ship must be verified under multiple seeds,

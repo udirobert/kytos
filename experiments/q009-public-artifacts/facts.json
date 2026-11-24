@@ -1,0 +1,39 @@
+{
+  "run_id": "q009-public-artifacts",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "Reproduced the 33.17 plateau independently: the three public artifacts, scored by the UNMODIFIED official verifiers, give invsqrt 34.02x, dqi 80.12x, dfthcsos 13.36x vs baseline = geomean 33.148 (leaderboard plateau 33.17067). Our submitted entry was 1.02274.",
+  "question": "Is the 33.17 leaderboard plateau reproducible from public artifacts under our own measurement, and what exactly does each artifact buy?",
+  "method": {
+    "locate": "Downloaded 8 public Kaggle datasets on Modal and kept only files whose SHA-256 matched the pinned hashes from the public reproduction notebook goodpjw2008/qcc-dqi-zero-test-cuts-lb-33-17067 (v12). No filename was trusted.",
+    "verify": "Ran the competition's own unmodified verifiers: verifiers/invsqrt/verify_submission_invsqrt.py (full domain, 200,540,928 shots), verifiers/dqi/verify_submission_dqi.py (102,400 shots, default salt then --salt kytos-probe-1), verifiers/dfthcsos/verify.py (15 angle circuits + table).",
+    "baselines": "Our own q001 measurements: invsqrt 2,072,622.8943, dqi 2.4439468646e13, dfthcsos 3.3555995883e9."
+  },
+  "execution_status": "completed",
+  "produced_circuits": false,
+  "computed_official_scores": true,
+  "submitted": false,
+  "observed": {
+    "invsqrt": {"sha256": "bb676b95f94c923cc5482f6cd8d457ab5ff3e8180c8f7cfd2c9678335d0ba56b", "score": 60927.5774, "num_qubits": 37, "toffoli_equivalent": 1646.6913, "toffoli_count": 1406.3124, "worst_error_over_tolerance": 0.99947, "ratio_vs_baseline": 34.0178},
+    "dqi": {"sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52", "score": 305041647011.3978, "num_qubits": 900, "toffoli_count": 316131.2216, "repetition_factor": 1.19126, "value_errors": 0, "ratio_vs_baseline": 80.1185},
+    "dfthcsos": {"score": 251089563.8731, "lambda_eff": 46.91798, "toffoli_count": 13214.0, "num_qubits": 405, "angles_toffoli_per_pass": 3357.0, "angles_qubits": 128, "brot": 7, "ratio_vs_baseline": 13.3642, "table": "table_prvsiyan.npz (70ace3ef), loaders = maoxin123 15x3357T"},
+    "salt_probe": {"salt": "kytos-probe-1", "score": 306442439297.1787, "value_errors": 1, "repetition_factor": 1.19673, "delta_pct": 0.4595},
+    "predicted_leaderboard_geomean": 33.1482,
+    "our_submitted_geomean": 1.02274,
+    "located": "19/20 pinned files; only the alternative chemistry table (maoxin123 508364c7) was not hosted in the eight datasets scanned"
+  },
+  "interpretation": [
+    "The plateau is exactly what it looked like: three public artifacts, reused as-is, scoring geomean 33.148 against our 1.02274. The remaining 0.02 to the leaderboard's 33.17067 is dqi shot-draw lottery, not technique.",
+    "Per-task decomposition is now measured, not inferred: dqi 80.12x (Q 1893->900 and T 5.73M->316k), invsqrt 34.02x (Q 260->37), dfthcsos 13.36x (Ttot 93,237->13,214 with lambda_eff 49.30->46.92). The dqi term alone is 80x."
+  ],
+  "competing_explanations": [
+    "These are other people's circuits, licensed Apache-2.0 through syed3000's generator line (the reproduction notebook credits rithvikredrouthu/varianceofx for invsqrt, tonylica for dqi, maoxin123/prvsiyan for chemistry). Using them is legitimate under the competition rules, which require public notebooks and datasets; it is not our science and must be attributed as theirs.",
+    "invsqrt sits at 99.95% of its error tolerance (worst_error_over_tolerance 0.99947) — the public file is designed to the boundary. Any edit to it has almost no accuracy headroom.",
+    "The dqi score is a lottery of about ±0.46% per salt draw (one extra failed shot), because R(eps) enters linearly; the geomean effect is ~±0.15%."
+  ],
+  "decision": "This is the plateau, reproduced and measured. Submitting it converts our 1.02 into ~33 — an explicit user decision, not taken here. After submitting, our own contribution starts at the gate-rewrite frontier where the field moves +0.0004 per version.",
+  "revisit_evidence": "A verified portfolio above 33.17 requires beating one of these three artifacts; the cheapest is dqi gate rewrites (nine Toffolis/shot = +0.0004), the largest is dfthcsos (Ttot 13,214 still has the 128-qubit ANGLE cap to trade against).",
+  "artifacts": ["locate.json", "verify.json"],
+  "tools": ["tools/modal_quantum_locate.py", "tools/modal_quantum_verify_public.py"],
+  "actual_cost": null
+}

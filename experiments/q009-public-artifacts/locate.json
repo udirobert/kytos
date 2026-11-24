@@ -1,0 +1,154 @@
+{
+  "found": {
+    "table_prvsiyan.npz": {
+      "file": "table_prvsiyan.npz",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_leotang_1631/alt_leotang_1631/dfthcsos/submission.npz",
+      "bytes": 1864916
+    },
+    "dqi.kmb": {
+      "file": "dqi.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_leotang_1631/alt_leotang_1631/dqi.kmb",
+      "bytes": 617641621
+    },
+    "invsqrt_parent.kmb": {
+      "file": "invsqrt_parent.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_leotang_1631/alt_leotang_1631/invsqrt.kmb",
+      "bytes": 523348
+    },
+    "angle_k_0.kmb": {
+      "file": "angle_k_0.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_0.kmb",
+      "bytes": 501906
+    },
+    "angle_k_1.kmb": {
+      "file": "angle_k_1.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_1.kmb",
+      "bytes": 495144
+    },
+    "angle_k_10.kmb": {
+      "file": "angle_k_10.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_10.kmb",
+      "bytes": 275433
+    },
+    "angle_k_11.kmb": {
+      "file": "angle_k_11.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_11.kmb",
+      "bytes": 495152
+    },
+    "angle_k_12.kmb": {
+      "file": "angle_k_12.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_12.kmb",
+      "bytes": 280926
+    },
+    "angle_k_13.kmb": {
+      "file": "angle_k_13.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_13.kmb",
+      "bytes": 267412
+    },
+    "angle_k_14.kmb": {
+      "file": "angle_k_14.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_14.kmb",
+      "bytes": 275201
+    },
+    "angle_k_2.kmb": {
+      "file": "angle_k_2.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_2.kmb",
+      "bytes": 281142
+    },
+    "angle_k_3.kmb": {
+      "file": "angle_k_3.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_3.kmb",
+      "bytes": 278967
+    },
+    "angle_k_4.kmb": {
+      "file": "angle_k_4.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_4.kmb",
+      "bytes": 284075
+    },
+    "angle_k_5.kmb": {
+      "file": "angle_k_5.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_5.kmb",
+      "bytes": 494427
+    },
+    "angle_k_6.kmb": {
+      "file": "angle_k_6.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_6.kmb",
+      "bytes": 280016
+    },
+    "angle_k_7.kmb": {
+      "file": "angle_k_7.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_7.kmb",
+      "bytes": 494173
+    },
+    "angle_k_8.kmb": {
+      "file": "angle_k_8.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_8.kmb",
+      "bytes": 265777
+    },
+    "angle_k_9.kmb": {
+      "file": "angle_k_9.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/dfthcsos/angle_k_9.kmb",
+      "bytes": 279368
+    },
+    "invsqrt.kmb": {
+      "file": "invsqrt.kmb",
+      "origin": "prvsiyan/vqcc-verified-best-of-circuits-1106a:alt_maoxin_v55_2024/alt_maoxin_v55_2024/invsqrt.kmb",
+      "bytes": 523327
+    }
+  },
+  "missing": [
+    "table_maoxin123.npz"
+  ],
+  "attempts": [
+    {
+      "slug": "manwithacat/vqcc-apache-public-circuits",
+      "rc": 1,
+      "new": 0,
+      "sec": 1.0
+    },
+    {
+      "slug": "syed3000/vqcc-own-circuit-portfolio",
+      "rc": 0,
+      "new": 0,
+      "sec": 6.5
+    },
+    {
+      "slug": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "rc": 0,
+      "new": 19,
+      "sec": 23.1
+    },
+    {
+      "slug": "asteriospanoras/qcc-circuit-atlas",
+      "rc": 0,
+      "new": 0,
+      "sec": 17.7
+    },
+    {
+      "slug": "dmitriigluzdov/vqcc-femoco-public-factorization",
+      "rc": 0,
+      "new": 0,
+      "sec": 5.8
+    },
+    {
+      "slug": "sigmaborov/qcc-frozen-public-v70-portfolio",
+      "rc": 0,
+      "new": 0,
+      "sec": 1.4
+    },
+    {
+      "slug": "malachiwmoody/vqcc-lb-24-7928-public-circuits",
+      "rc": 0,
+      "new": 0,
+      "sec": 1.5
+    },
+    {
+      "slug": "samanyu1808/vqcc-credited-public-circuits-syed",
+      "rc": 0,
+      "new": 0,
+      "sec": 5.8
+    }
+  ],
+  "staged_dir": "/quantum-vol/public",
+  "complete": false
+}
