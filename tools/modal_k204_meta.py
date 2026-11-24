@@ -42,6 +42,8 @@ EVIDENCE_ROOT = Path("/kytos-vol/k201-evidence")
 OUT_ROOT = Path("/kytos-vol/k204-meta")
 RUN_ID = "h204-20261121-02"
 
+EXCL_DIR = Path(__file__).resolve().parent.parent / "data" / "exclusions" / "bmb"
+
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
@@ -50,6 +52,7 @@ image = (
         "scipy==1.15.3",
     )
     .add_local_file(str(Path(__file__).resolve()), "/root/modal_k204_meta.py")
+    .add_local_dir(str(EXCL_DIR), "/root/excl")
 )
 
 app = modal.App(APP_NAME, image=image)
@@ -90,7 +93,11 @@ def _excluded(man: dict) -> bool:
     timeout=7200,
     volumes={"/kytos-vol": vol},
 )
-def meta(run_id: str = RUN_ID, exclude_datasets: list | None = None) -> dict:
+def meta(
+    run_id: str = RUN_ID,
+    exclude_datasets: list | None = None,
+    exclude_targets: dict | None = None,
+) -> dict:
     import numpy as np
 
     discovered = _discover()
@@ -106,6 +113,10 @@ def meta(run_id: str = RUN_ID, exclude_datasets: list | None = None) -> dict:
         if by_ds[e["manifest"]["_dataset"]] is not e
     ]
     excl = set(exclude_datasets or [])
+    # Per-store held-out target masking (BioModelBench perturbation suite:
+    # exclusions are per (dataset, context, gene)). Maps store dir name ->
+    # iterable of target genes to drop from that store before pooling.
+    mask_targets: dict[str, set] = {ds: set(t) for ds, t in (exclude_targets or {}).items() if t}
     entries = [
         e
         for e in by_ds.values()
@@ -126,11 +137,17 @@ def meta(run_id: str = RUN_ID, exclude_datasets: list | None = None) -> dict:
     tgt_index: dict[str, int] = {}
     kind_votes: dict[str, Counter] = {}
     genes_ref = None
+    masked_counts: dict[str, int] = {}
     store_map = []  # (run_dir, kind, row_idx array into union, cov mask)
     for e in entries:
         npz = np.load(e["dir"] / "stats.npz")
         tgts = npz["targets"].astype(str)
-        cov = npz["covered"].astype(bool)
+        cov = npz["covered"].astype(bool).copy()
+        ds_name = e["manifest"]["_dataset"]
+        if ds_name in mask_targets:
+            n_masked = int((cov & np.isin(tgts, list(mask_targets[ds_name]))).sum())
+            cov &= ~np.isin(tgts, list(mask_targets[ds_name]))
+            masked_counts[ds_name] = n_masked
         g = npz["genes"].astype(str)
         if genes_ref is None:
             genes_ref = g
@@ -303,6 +320,8 @@ def meta(run_id: str = RUN_ID, exclude_datasets: list | None = None) -> dict:
             for e in entries
         ],
         "excluded_assay": skipped,
+        "masked_targets": {ds: sorted(mask_targets[ds]) for ds in sorted(mask_targets)},
+        "masked_rows": masked_counts,
         "n_targets": int(T),
         "n_covered": int(covered.any(axis=1).sum()),
         "weight_multipliers": "v0 uniform (LOLO-fitted weights are k205+)",
@@ -363,10 +382,70 @@ def audit(run_id: str = RUN_ID) -> dict:
     return rep
 
 
+# ---- BioModelBench masked-L1 orchestration ----
+# One masked consensus per evaluation context. The mask removes each store's
+# rows for that context's held-out perturbation genes only — the same genes
+# remain live in every other context's stores (exclusions are per
+# (dataset, context, gene), never global).
+BMB_CTX_EXCL = {
+    "k562": "state_test_k562.txt",
+    "rpe1": "state_test_rpe1.txt",
+    "jurkat": "state_test_jurkat.txt",
+    "hepg2": "state_test_hepg2.txt",
+    "h1": "vcc2025_validation.txt",
+}
+BMB_EXCL_ROOT = Path("/root/excl")
+
+
+@app.function(
+    cpu=(4.0, 4.0),
+    memory=(49152, 49152),
+    timeout=7200,
+    volumes={"/kytos-vol": vol},
+)
+def bmb_meta(ctx: str, run_id: str) -> dict:
+    """Masked L1 for one BMB context: drops each context-matching store's
+    held-out target rows, then runs the standard meta() pool."""
+    if ctx not in BMB_CTX_EXCL:
+        raise ValueError(f"unknown ctx {ctx}; expected {sorted(BMB_CTX_EXCL)}")
+    genes = {
+        ln.strip()
+        for ln in (BMB_EXCL_ROOT / BMB_CTX_EXCL[ctx]).read_text().splitlines()
+        if ln.strip()
+    }
+    exclude_targets = {}
+    for e in _discover():
+        ds = e["manifest"]["_dataset"]
+        context = str(e["manifest"].get("context", "")).lower()
+        if ctx in context:
+            exclude_targets[ds] = sorted(genes)
+    print(f"bmb ctx={ctx}: masking {len(genes)} genes in {exclude_targets}", flush=True)
+    return meta.local(run_id=run_id, exclude_targets=exclude_targets)
+
+
 @app.local_entrypoint()
-def main(run_id: str = RUN_ID, detach: bool = False, do_audit: bool = False) -> None:
+def main(
+    run_id: str = RUN_ID,
+    detach: bool = False,
+    do_audit: bool = False,
+    bmb: str = "",
+    date: str = "",
+) -> None:
     if do_audit:
         print(json.dumps(audit.remote(run_id), indent=2))
+        return
+    if bmb:
+        ctxs = sorted(BMB_CTX_EXCL) if bmb == "all" else [bmb]
+        calls = []
+        for ctx in ctxs:
+            rid = f"bmb-{ctx}-{date or 'dev'}"
+            if detach:
+                calls.append((rid, bmb_meta.spawn(ctx, rid)))
+            else:
+                print(json.dumps(bmb_meta.remote(ctx, rid), indent=2))
+        # gather inside the entrypoint — spawned calls die with the app
+        for rid, fc in calls:
+            print(json.dumps({"run_id": rid, "result": fc.get()}), flush=True)
         return
     if detach:
         fc = meta.spawn(run_id)

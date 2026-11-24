@@ -17,7 +17,14 @@
 > (`k204-meta/h204-20261121-03`, 25 KD stores, 18,836 covered targets);
 > **k205** landed the L2 DE-set predictor + `lfc_cal`
 > (`k205-deset/h205-20261121-01`, LOSO-trained GBM, AUROC 0.796,
-> operating threshold 0.64 → median 29 in the 22–44 band).
+> operating threshold 0.64 → median 29 in the 22–44 band); **k206** measured
+> the L3 interface on held-out STATE targets in four contexts and overturned
+> §7 of the design: hard DE zeroing loses, the EB `lfc_cal` shrinker is a
+> regression, and `lfc_hat × de_prob` wins in every context (+0.06…+0.12
+> median Pearson, +0.11…+0.15 top-30 DE precision over the shipped slice;
+> out-of-context `de_prob` AUROC 0.61–0.74 vs 0.80 in-distribution). Receipts
+> `experiments/k206-l3-swap/`; next milestone **k206b** (refit the shipped
+> effect + per-context α).
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

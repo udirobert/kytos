@@ -208,6 +208,20 @@ The layer we never built. Two outputs per target×gene:
    median in-band. k205b candidates: regime-matched labels, per-target
    top-K, isotonic calibration.
 
+   **k206 measurement (2026-11-24) — the shrinker as built is a
+   regression.** Scored on held-out STATE targets in four contexts with
+   `de_prob` on the same rows, `lfc_cal` loses to the *unshrunk*
+   `lfc_hat` on every direction metric in every context (+0.040…+0.051
+   median Pearson, +0.05…+0.08 top-30 DE precision given back). λ =
+   per-target gene variance / (that + se²) mostly encodes the scale of
+   the target's own dispersion, not consensus noise. **Retire
+   `lfc_cal`; the calibrated effect is `lfc_hat × de_prob`** (see §7).
+   The same run gives the first out-of-context AUROC for the head:
+   0.613 / 0.669 / 0.738 / 0.726 on k562 / rpe1 / jurkat / hepg2, vs
+   0.796 in-distribution — real but weak, and worst where a same-context
+   label store had to be dropped for compliance.
+   Receipts: `experiments/k206-l3-swap/{RESULTS.md,facts.json}`.
+
 ## 6. L4 — context adaptation (deferred)
 
 Only after L0–L3 post real benchmark numbers. Options in order of
@@ -222,9 +236,38 @@ conditioning. Organizers' slope measurement caps the prize at
 Keep `src/kytos/models/dual_moment.py` — cell generation was
 competitive (organizers priced it at ±0.004) and ours is engineered
 (streamed, library-capped, seeded). Interface change: the generator
-consumes `(lfc_cal, de_prob)` per gene instead of a dense delta —
-non-DE genes get zeroed cleanly instead of carrying residual deltas
-(the implicit-DE-knob failure mode the post-mortem names).
+consumes an effect vector plus a per-gene DE weight instead of a bare
+dense delta.
+
+**Measured 2026-11-24 (k206) — the weight must be multiplicative, not a
+zeroing.** Arms were scored on identical held-out targets in all four
+masked contexts, both sources, one variable at a time
+(`experiments/k206-l3-swap/RESULTS.md`):
+
+| interface | k562 | rpe1 | jurkat | hepg2 |
+|---|---|---|---|---|
+| dense `lfc_cal` (as designed) | 0.100 | 0.059 | 0.156 | 0.142 |
+| dense `lfc_hat` | 0.151 | 0.099 | 0.206 | 0.187 |
+| **`lfc_hat × de_prob`** | **0.215** | **0.120** | **0.244** | **0.222** |
+| hard gate `de_prob ≥ 0.64` | NaN | NaN | NaN | NaN |
+| top-30 by `\|lfc\|·de_prob` | 0.125 | 0.084 | 0.139 | 0.127 |
+
+(median per-target Pearson on held-out targets.) So **"non-DE genes get
+zeroed cleanly" is wrong as written** — zeroing at any tested threshold
+keeps 1–2 genes per target, collapses the correlation, and loses
+top-30 DE precision outright; the top-30 set interface loses 0.03–0.09
+Pearson versus the dense weighted vector. A DE-*set* is not the right
+hand-off between L2 and L3. The interface that ships is
+`effect = lfc_hat × de_prob` (dense, every gene kept, weighted), with a
+per-context amplitude α fit on visible targets (α was 0.02–0.18 in three
+contexts: the pooled consensus *over*-states the measured delta scale by
+5–50×, the opposite of the pre-declared direction).
+
+Note for anyone reusing the harness: cell-eval 0.8.2's
+`discrimination_score_l1` in this delta-space setup is **scale
+dependent** (0.655 → 0.500 for an identical ranking after an α rescale),
+so it cannot compare arms at different amplitudes — use it only
+within a fixed scale.
 
 ## 8. Evaluation harness
 
@@ -246,8 +289,12 @@ non-DE genes get zeroed cleanly instead of carrying residual deltas
   | JACCARD | 0.001 | −0.002–0.067 | ≥0.05 (≈field best) |
 
   Interim sanity target before leaderboard comparisons mean anything:
-  predicted DE-count median near the measured 22–44/target, and
-  reach-curve fidelity above ~25 genes.
+  predicted DE-count median near the measured regime, and reach-curve
+  fidelity above ~25 genes. **The regime is dataset-specific, not the
+  block above** — k206 measured 69 (k562) / 522 (rpe1) / 113 (jurkat) /
+  183 (hepg2) DE genes per target at q<0.05 on held-out STATE genes; the
+  22–44 band is the 400-cell VCC pseudobulk regime. Calibrate counts per
+  context against that context's own measured q<0.05 count.
 - **Anti-overfit rules carry over**: no context-fit constants without a
   held-out receipt; pre-declared component predictions on probes;
   scores are observations, targets are the LOLO harness.
@@ -261,7 +308,8 @@ non-DE genes get zeroed cleanly instead of carrying residual deltas
 | k203 | Phase-1 sc harvest — 14 stores landed as of 2026-11-20 (K562 gwps+ess bulk, RPE1 sc+bulk, nadig24 jurkat/hepg2, 3 scPerturb arms); ~14 spawned; scPertEval blocked (requester-pays) → Zenodo/HF mirrors | each store passes invariant checks |
 | k204 | L1 meta-analysis v0 — `k204-meta/h204-20261121-03`: 25 KD stores, 18,836 covered targets, z-space DL + per-kind FE lfc | LOLO-consistency: held-out line reconstruction |
 | k205 | DE-set predictor v0 — `k205-deset/h205-20261121-01`: LOSO-trained GBM `de_prob` (AUROC 0.796), EB `lfc_cal`; audit curve picks thr 0.64 → median 29 in band (IQR wide — per-target calibration is k205b work) | DE-count median in 22–44 band on held-outs — met on median criterion |
-| k206 | L3 interface swap (delta → calibrated effects) | cell-eval2 score on held-out ≥ k040-equivalent |
+| k206 | L3 interface swap measured — `lfc_hat × de_prob` beats dense `lfc_cal` by +0.06…+0.12 median Pearson and +0.11…+0.15 top-30 DE precision in all four held-out contexts; hard zeroing falsified; `lfc_cal` retired (`experiments/k206-l3-swap/`) | met on the delta-space harness; the level-3 gate ("cell-eval2 score ≥ k040-equivalent") still needs per-cell controls, so it carries into k206b |
+| k206b | refit the L2 weighted effect + per-context α as the shipped store; re-run the k206 harness as acceptance; rebuild bundle evidence off it | k206 harness reproduces ≥ `hat_soft` on all four contexts |
 | k207+ | weight learning, bulk harvest, context layer | per phase gates |
 
 Each lands as an Observatory run — same provenance contract as the
