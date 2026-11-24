@@ -320,7 +320,15 @@ within a fixed scale.
 | k205 | DE-set predictor v0 — `k205-deset/h205-20261121-01`: LOSO-trained GBM `de_prob` (AUROC 0.796), EB `lfc_cal`; audit curve picks thr 0.64 → median 29 in band (IQR wide — per-target calibration is k205b work) | DE-count median in 22–44 band on held-outs — met on median criterion |
 | k206 | L3 interface swap measured — `lfc_hat × de_prob` beats dense `lfc_cal` by +0.06…+0.12 median Pearson and +0.11…+0.15 top-30 DE precision in all four held-out contexts; hard zeroing falsified; `lfc_cal` retired (`experiments/k206-l3-swap/`) | met on the delta-space harness; the level-3 gate ("cell-eval2 score ≥ k040-equivalent") still needs per-cell controls, so it carries into k206b |
 | k206b | **landed 2026-11-24** — `k205-deset/bmb-<ctx>-20261124` carries `lfc_cal = α · lfc_hat · de_prob`, `effect` unscaled, α fitted on visible targets (0.0414 / 1.745 / 0.0205 / 0.0240 k562/rpe1/jurkat/hepg2, cross-context default 0.0327); acceptance reproduces `hat_soft` bit-for-bit and the bundle path moves 0.154/0.098/0.200/0.175 → 0.212/0.118/0.240/0.215. γ sweep: linear weight confirmed. `experiments/k206b-l3-store/` | met — all four contexts pass |
-| k207+ | weight learning, bulk harvest, context layer | per phase gates |
+| k207 | real cell-level score on k562 (held-out cells + controls, pinned cell-eval2 `vcc2026` preset) — the first non-proxy number | six official metrics + a same-protocol run of the previous interface |
+| k208 | Norman combo split, leave-partner-out — is r≈0.93 leakage? | LPO number reported beside the self-seeded one |
+| k209 | control expression into L1 (the DE head's missing feature) | held-out `de_prob` AUROC gain ≥ 0.01 on the four k206 contexts, same folds |
+| k210 | one bulk source end to end (pricing the breadth axis) | stores pass k201 invariants; source visible in L1 as its own kind |
+| k211+ | weight learning, remaining bulk corpus, context layer | per phase gates |
+
+Specs, gates and kill criteria for k207–k210 live in
+[`engine-v2-plan.md`](engine-v2-plan.md) — that file is the active plan; this
+table is the state of record.
 
 Each lands as an Observatory run — same provenance contract as the
 k-series (facts.json + flags + reproduce command).

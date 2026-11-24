@@ -31,7 +31,10 @@
 > `experiments/k206b-l3-store/`. BioModelBench outreach **sent 2026-11-24**
 > to `melissa@altera.al` (verified: GitHub `dryingpaint` = melissa du), asking
 > for an agent-or-baseline token plus the task package; follow-ups 2026-12-01
-> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`.
+> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`. Active
+> plan for the next four runs (k207 real cell-level score → k208 Norman
+> leave-partner-out → k209 control-expression feature → k210 one bulk source):
+> **`docs/engine-v2-plan.md`** — gates, kill criteria and the status board.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`
