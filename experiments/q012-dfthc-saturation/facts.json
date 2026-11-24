@@ -1,0 +1,53 @@
+{
+  "run_id": "q012-dfthc-saturation",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The shipped chemistry artifact sits ON all three constraint boundaries at once: both Frobenius residuals are 0.019999998 vs the 20 mHa bound, and E_gap is 3.914898003 vs the 3.914898 floor. Only Lambda (283 vs 49) has slack. That closes the q011 B-reduction hypothesis before building a refit: there is no accuracy budget left to spend on a coarser factorization.",
+  "question": "Is the q011 cost win at smaller B reachable, i.e. does the shipped factorization leave any slack inside the verifier's accuracy constraints?",
+  "method": {
+    "source": "Full verifier payloads captured in q011 (experiments/q011-dfthc-decomposition/decomp.json), read for metrics.error_1, metrics.error_2, metrics.E_gap, metrics.Lambda.",
+    "constraints_from_spec": "residuals <= 20 mHa (Frobenius), Lambda > 49.0 Ha, E_gap > 3.914898 Ha; failing any one is an outright rejection, not a penalty.",
+    "prediction_being_tested": "q011's B sweep: B=63 predicted -17% cost -> +2.17 geomean, at constant lambda_eff and with the Frobenius bound assumed satisfiable."
+  },
+  "execution_status": "completed",
+  "computed_official_scores": false,
+  "submitted": false,
+  "observed": {
+    "public_artifact": {
+      "error_1_mHa": 0.019999998,
+      "error_2_mHa": 0.019999998,
+      "bound_mHa": 0.02,
+      "frac_of_error_bound": 0.9999999,
+      "E_gap": 3.914898003,
+      "E_gap_floor": 3.914898,
+      "frac_of_gap_floor": 1.0000000008,
+      "Lambda": 283.101,
+      "Lambda_floor": 49.0,
+      "Lambda_slack_x": 5.78,
+      "lambda_eff": 46.91798,
+      "status": "PASS"
+    },
+    "baseline_sample": {
+      "error_1_mHa": 0.0031852,
+      "error_2_mHa": 0.0186396,
+      "E_gap": 3.965477,
+      "Lambda": 308.456,
+      "lambda_eff": 49.30137,
+      "note": "the baseline is NOT at the boundaries - it leaves ~84% of the error_1 budget and uses a larger gap, hence its worse lambda_eff"
+    }
+  },
+  "interpretation": [
+    "Both Frobenius residuals match the 20 mHa bound to nine significant figures and E_gap matches its floor to nine. The artifact was tuned to ride the constraint surface, which is the correct way to minimise lambda_eff = sqrt(Egap(2*Lambda - Egap)): you want Egap as small as allowed and the residual as large as allowed.",
+    "That is exactly why B=127: B sets the expressiveness of the rho expansion, so it is the parameter that buys accuracy. With the residuals already at 0.9999999 of the bound, a coarser expansion has nowhere to go. The q011 B=63 row is a cost landscape that lies outside the feasible set.",
+    "So the chemistry factorization is not a lever for us. lambda_eff is already at its floor-constrained minimum and the accuracy budget is fully spent - the artifact is a boundary-riding optimum, not a conservative design. My q011 reading ('the shipped artifact sits on the wrong side of the curve') was wrong about feasibility and is corrected here."
+  ],
+  "competing_explanations": [
+    "It is conceivable that a different factorization *structure* (not just a smaller B) reaches lower T at the same accuracy - e.g. a different dependency scheme or tree - but that is a new construction, not a parameter sweep, and nothing in q011 supports it.",
+    "E_gap is computed from E_upper - E_SOS with the fixed reference E_upper; sitting 3e-9 above the floor could be luck rather than tuning. Either way the practical conclusion is the same: no slack exists.",
+    "Accuracy is a property of the full (U, W, H2_I, H1_I, Hsym, tree) tuple; a refit could in principle redistribute error between the two residuals, but both are saturated, so any redistribution still fails one of them."
+  ],
+  "decision": "CHEMISTRY FACTORIZATION AXIS CLOSED. No refit at reduced B is attempted - it cannot pass. The remaining chemistry levers are circuit-side and accuracy-neutral: the streaming parameters J (batch_size) and the loader construction, which do not touch the factorization. Next experiment is a J sweep with the reference generator, measuring T_total per J rather than assuming it flat.",
+  "revisit_evidence": "Only if a new factorization structure demonstrably produces lower T or Q at residuals <= 20 mHa AND E_gap > 3.914898. Or if a future check shows the verifier's bounds are on a different quantity than we read.",
+  "artifacts": [],
+  "actual_cost": null
+}

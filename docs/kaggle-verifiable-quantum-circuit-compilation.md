@@ -202,10 +202,22 @@ narrows and the sequence shortens):
 | 95 | 287 | 407 | 12,322 | +0.73 |
 | 127 (shipped) | 287 | 407 | 13,214 | −0.05 |
 
-Unproven and load-bearing: λ_eff is **not** in this model, and a coarser
-factorization changes W, H2_I, Λ and E_SOS together, while the 20 mHa Frobenius
-bound can reject the whole thing. The gate is a real refit at reduced `B` run
-through the official verifier — nothing ships before that passes.
+**But the feasible set is empty there (`q012`).** The verifier's own metrics on
+that artifact, at nine significant figures:
+
+| Constraint | Value | Bound | Used |
+|---|---|---|---|
+| Frobenius residual 1 | 0.019999998 | 0.020 mHa | **99.99999%** |
+| Frobenius residual 2 | 0.019999998 | 0.020 mHa | **99.99999%** |
+| E_gap | 3.914898003 | 3.914898 | **100.0000001%** |
+| Λ | 283.10 | 49.0 | 578% (slack) |
+
+Both residuals and the gap floor are pinned to the last digit — the artifact
+rides the constraint surface, which is exactly right for minimising
+`λ_eff = √(Egap(2Λ−Egap))`. `B` is what buys accuracy, so with zero residual
+slack a coarser expansion has nowhere to go: the whole `B`-sweep is **outside**
+the feasible set. Chemistry *factorization* axis closed; the earlier "wrong side
+of the curve" reading was right about the arithmetic and wrong about feasibility.
 
 **Revised plan (replaces "search the precision space").**
 
