@@ -7,8 +7,26 @@
   "zip_mb": 74.4,
   "members": 18,
   "expected_public_geomean": 33.148,
-  "prior_entry": {"ref": "58787769", "score": 1.02274},
+  "prior_entry": {
+    "ref": "58787769",
+    "score": 1.02274
+  },
   "status_at_write": "PENDING (scoring takes ~45 min)",
   "note": "First attempt returned HTTP 400: 'Submission files must be named \"submission.zip\" for this Competition.' The artifact itself was unchanged - only the filename. Uploaded bytes were byte-identical (sha verified locally before upload).",
-  "attribution": "invsqrt bb676b95: rithvikredrouthu (d2148a7c), edited by varianceofx. dqi 4b572141: tonylica. chemistry loaders: maoxin123; table: prvsiyan. packaging/generator lines: syed3000 (Apache-2.0)."
+  "attribution": "invsqrt bb676b95: rithvikredrouthu (d2148a7c), edited by varianceofx. dqi 4b572141: tonylica. chemistry loaders: maoxin123; table: prvsiyan. packaging/generator lines: syed3000 (Apache-2.0).",
+  "status": "COMPLETE",
+  "public_score": 33.17029,
+  "prediction_reconciliation": {
+    "why_the_gap": "Our prediction used q001's locally measured baselines. The competition's published reference baselines differ for invsqrt: 2,076,774.2337 vs our 2,072,622.8943 (+0.200%).",
+    "predicted_with_published_baselines": 33.17033,
+    "actual": 33.17029,
+    "agreement": "0.0001%",
+    "conclusion": "The 3-task cost model and our verification pipeline are right; only the invsqrt baseline constant we had been using was 0.2% off."
+  },
+  "standing": {
+    "top_of_board": 34.1528,
+    "plateau_ties_at_33.17067": 106,
+    "gap_to_plateau": 0.00038,
+    "note": "0.00038 is exactly what the plateau notebook's v12 release bought by removing nine Toffolis per shot. Our portfolio equals its v11."
+  }
 }
