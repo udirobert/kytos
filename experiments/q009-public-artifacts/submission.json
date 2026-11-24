@@ -1,0 +1,14 @@
+{
+  "submitted": true,
+  "entry_ref": "58802070",
+  "submitted_at_utc": "2026-11-24T00:22:04Z",
+  "file": "submission.zip",
+  "local_sha256": "2a9a628b31fafe0e098fd7177e4388eb2d71315746d2ab3a05295507bbf7bbd0",
+  "zip_mb": 74.4,
+  "members": 18,
+  "expected_public_geomean": 33.148,
+  "prior_entry": {"ref": "58787769", "score": 1.02274},
+  "status_at_write": "PENDING (scoring takes ~45 min)",
+  "note": "First attempt returned HTTP 400: 'Submission files must be named \"submission.zip\" for this Competition.' The artifact itself was unchanged - only the filename. Uploaded bytes were byte-identical (sha verified locally before upload).",
+  "attribution": "invsqrt bb676b95: rithvikredrouthu (d2148a7c), edited by varianceofx. dqi 4b572141: tonylica. chemistry loaders: maoxin123; table: prvsiyan. packaging/generator lines: syed3000 (Apache-2.0)."
+}

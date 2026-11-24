@@ -1,0 +1,42 @@
+{
+  "run_id": "q010-cost-sensitivity",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The board pays for qubits, not gates. At the plateau, one dqi qubit = +0.0246 geomean (703 Toffolis) and one invsqrt qubit = +0.2986 (45 Toffoli-equivalents) - while the field's current frontier, a gate rewrite, is worth +0.000035 each. Nine such rewrites (their whole v12 release) buy +0.0003; a single invsqrt qubit would buy +0.2986.",
+  "question": "Given the measured plateau (q009: invsqrt 34.02x, dqi 80.12x, dfthcsos 13.36x, geomean 33.148), where does the next unit of score actually live - gate count or qubit count?",
+  "method": {
+    "model": "Leaderboard score = geomean of per-task baseline/ours ratios, so dG/G = (1/3) * dR_i/R_i for each task.",
+    "invsqrt": "S = Q x C, C = Toffolis + T/4. Public artifact Q=37, C=1,646.69.",
+    "dqi": "S = R(eps) Q^2 T. Public artifact Q=900, T=316,131.22/shot, R=1.19126.",
+    "dfthcsos": "S = lambda_eff T_tot Q_tot. Public artifact lambda_eff=46.918, T_tot=13,214, Q_tot=405.",
+    "source_numbers": "experiments/q009-public-artifacts/verify.json (our own measurement of the public artifacts)."
+  },
+  "observed": {
+    "geomean_at_plateau": 33.148,
+    "per_unit_value_absolute_geomean": {
+      "dqi_toffoli_per_shot": 3.5e-05,
+      "dqi_qubit": 0.0246,
+      "invsqrt_toffoli_equivalent": 0.0067,
+      "invsqrt_qubit": 0.2986,
+      "dfthcsos_toffoli": 0.00084,
+      "dfthcsos_qubit": 0.0273
+    },
+    "qubit_in_toffoli_equivalents": {"dqi": 703, "invsqrt": 45, "dfthcsos": 33},
+    "field_frontier_gain": {"per_gate_rewrite": 3.5e-05, "documented_v12_release_9_gates": 0.00038},
+    "ratio_of_marginal_values": {"invsqrt_qubit_vs_gate_rewrite": 8532, "dqi_qubit_vs_dqi_toffoli": 703}
+  },
+  "interpretation": [
+    "The competition's published cost functions weight qubits far more than gates, and the geomean compresses each task by 1/3 - but the asymmetry is so large that it dominates: one invsqrt qubit is worth 45 of that circuit's own Toffoli-equivalents, and one dqi qubit is worth 703 Toffolis per shot.",
+    "The community's visible progress (LB 33.17029 -> 33.17067) is spent on the weakest channel on the board. That is not a criticism of their engineering, it is a statement about where a marginal hour buys most.",
+    "For us the cheapest credible contribution is qubit reduction on the artifact with the most headroom, with dfthcsos next (Q_tot 405 includes uncapped modeled workspace) and dqi last (900 qubits, 2 Q^2-weighted but a much bigger circuit to restructure)."
+  ],
+  "competing_explanations": [
+    "Sensitivity is not feasibility: cutting an invsqrt qubit requires the circuit to stay inside 2^-24 tolerance, and the public artifact already sits at worst_error_over_tolerance 0.99947 (q009), so the 37-qubit design is at the edge of its own numerical budget. A qubit cut there is a redesign, not a tweak.",
+    "dfthcsos Q_tot is a modeled workspace, not a physical register, so it may be reducible by choosing a different streaming order without touching the ANGLE circuits at all - the cheapest hypothesis on the board and worth testing first.",
+    "These are local derivatives; a 4x qubit cut on dqi (900 -> 450) would move the geomean by ~1.59x on its own, which linearisation understates if it also relaxes T."
+  ],
+  "decision": "Do not spend our time in the gate-rewrite lane the field is in. First test the dfthcsos workspace/streaming-order hypothesis (cheapest, largest modelled terms), then look at qubit-level restructures. Recorded before any of that work so the prediction is auditable.",
+  "revisit_evidence": "If a qubit cut turns out to cost more than ~700 Toffolis of dqi work or ~45 C-units on invsqrt, the ordering flips. If dfthcsos Q_tot turns out to be irreducible (verifier-fixed workspace), drop it to last.",
+  "artifacts": ["sensitivity.py"],
+  "actual_cost": null
+}

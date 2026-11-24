@@ -163,6 +163,24 @@ reason is structural:** the workspace register is
 champion is the **minimum of Q×C over the precision lattice** — a real optimum,
 not luck. Axis closed.
 
+**Where the next point actually lives (`q010`, before doing any of it).** The
+score is a geomean of ratios, so a unit of each cost term is worth
+`G/3 x dR/R`. At the plateau that is brutally asymmetric:
+
+| Task | −1 Toffoli (or T-equiv) | −1 qubit | a qubit equals |
+|---|---|---|---|
+| invsqrt | +6.7e-3 | **+0.2986** | **45** C-units |
+| dqi | +3.5e-5 | +0.0246 | **703** Toffolis/shot |
+| dfthcsos | +8.4e-4 | +0.0273 | 33 Toffolis |
+
+The field's current frontier — the gate rewrite in v12 — is worth **+3.5e-5**,
+i.e. their entire nine-gate release bought +0.0003, while **one invsqrt qubit
+would buy +0.30, 8,500x more**. Nobody is working where the score is. The caveat
+is feasibility, not value: the public invsqrt is at 0.99947 of its error budget,
+so a qubit there is a redesign; dfthcsos `Q_tot`=405 is a *modelled* workspace
+(uncapped by the 128-qubit rule), which is the cheapest place to test the
+hypothesis first.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official
