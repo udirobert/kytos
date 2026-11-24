@@ -13,8 +13,8 @@
   DerSimonian–Laird across all included stores; LFC pooled
   fixed-effect-IV only within `lfc_kind` groups.
 - **L2 calibration**: GBM DE-set head (k205) producing `de_prob`. The
-  effect shipped is `lfc_hat × de_prob` (dense, weighted, every gene kept)
-  with a per-context amplitude alpha fit on visible targets — **not** the
+  effect shipped is `lfc_hat × de_prob^alpha` (dense, weighted, every gene
+  kept) with a per-context shrinkage exponent alpha ∈ [0.5, 1.0] — **not** the
   EB-shrunk `lfc_cal` the first build used, which k206 measured as a
   regression against the unshrunk consensus in all four contexts
   (`experiments/k206-l3-swap/RESULTS.md`). Hard DE zeroing is also

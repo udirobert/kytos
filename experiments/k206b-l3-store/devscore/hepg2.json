@@ -1,0 +1,6617 @@
+[
+  {
+    "perturbation": "AAAS",
+    "pearson_delta": 0.028733210638165474,
+    "mse": 0.001440651249140501,
+    "mae": 0.02001941204071045,
+    "discrimination_score_l1": 0.6391534391534391
+  },
+  {
+    "perturbation": "AAR2",
+    "pearson_delta": 0.06863216310739517,
+    "mse": 0.0017379927448928356,
+    "mae": 0.021572241559624672,
+    "discrimination_score_l1": 0.5386243386243386
+  },
+  {
+    "perturbation": "AARS",
+    "pearson_delta": 0.1897290050983429,
+    "mse": 0.007900066673755646,
+    "mae": 0.03706912323832512,
+    "discrimination_score_l1": 0.10476190476190472
+  },
+  {
+    "perturbation": "ABCB7",
+    "pearson_delta": 0.19892248511314392,
+    "mse": 0.001728403614833951,
+    "mae": 0.019978849217295647,
+    "discrimination_score_l1": 0.6433862433862434
+  },
+  {
+    "perturbation": "ABHD11",
+    "pearson_delta": 0.026279140263795853,
+    "mse": 0.00194434670265764,
+    "mae": 0.023048160597682,
+    "discrimination_score_l1": 0.43280423280423286
+  },
+  {
+    "perturbation": "ACTR1B",
+    "pearson_delta": 0.10437364131212234,
+    "mse": 0.0013802049215883017,
+    "mae": 0.019120045006275177,
+    "discrimination_score_l1": 0.7037037037037037
+  },
+  {
+    "perturbation": "ACTR6",
+    "pearson_delta": 0.2436678558588028,
+    "mse": 0.001982654444873333,
+    "mae": 0.02275831624865532,
+    "discrimination_score_l1": 0.4465608465608466
+  },
+  {
+    "perturbation": "ACTR8",
+    "pearson_delta": 0.3331490755081177,
+    "mse": 0.00222550006583333,
+    "mae": 0.022680219262838364,
+    "discrimination_score_l1": 0.45185185185185184
+  },
+  {
+    "perturbation": "ADRM1",
+    "pearson_delta": 0.20754963159561157,
+    "mse": 0.001407022587954998,
+    "mae": 0.018739687278866768,
+    "discrimination_score_l1": 0.7259259259259259
+  },
+  {
+    "perturbation": "AFG3L2",
+    "pearson_delta": 0.2429446578025818,
+    "mse": 0.002750508487224579,
+    "mae": 0.025238703936338425,
+    "discrimination_score_l1": 0.31851851851851853
+  },
+  {
+    "perturbation": "AGBL5",
+    "pearson_delta": 0.10202157497406006,
+    "mse": 0.0020504777785390615,
+    "mae": 0.02186906337738037,
+    "discrimination_score_l1": 0.5185185185185186
+  },
+  {
+    "perturbation": "AHCTF1",
+    "pearson_delta": 0.1626138538122177,
+    "mse": 0.0016740732826292515,
+    "mae": 0.020001767203211784,
+    "discrimination_score_l1": 0.6423280423280423
+  },
+  {
+    "perturbation": "AIFM1",
+    "pearson_delta": 0.05676793307065964,
+    "mse": 0.0014704259810969234,
+    "mae": 0.0196726992726326,
+    "discrimination_score_l1": 0.6624338624338624
+  },
+  {
+    "perturbation": "AKIRIN2",
+    "pearson_delta": 0.15160413086414337,
+    "mse": 0.0011315493611618876,
+    "mae": 0.01639126054942608,
+    "discrimination_score_l1": 0.8624338624338624
+  },
+  {
+    "perturbation": "ALG13",
+    "pearson_delta": 0.07453114539384842,
+    "mse": 0.0020657365676015615,
+    "mae": 0.0229916013777256,
+    "discrimination_score_l1": 0.437037037037037
+  },
+  {
+    "perturbation": "ALG2",
+    "pearson_delta": 0.2575609087944031,
+    "mse": 0.0020604499150067568,
+    "mae": 0.021943114697933197,
+    "discrimination_score_l1": 0.5121693121693122
+  },
+  {
+    "perturbation": "ANAPC1",
+    "pearson_delta": 0.05483004450798035,
+    "mse": 0.0009525261702947319,
+    "mae": 0.015761323273181915,
+    "discrimination_score_l1": 0.891005291005291
+  },
+  {
+    "perturbation": "ANAPC10",
+    "pearson_delta": 0.04654541611671448,
+    "mse": 0.0015535601414740086,
+    "mae": 0.020356658846139908,
+    "discrimination_score_l1": 0.6169312169312169
+  },
+  {
+    "perturbation": "ANAPC11",
+    "pearson_delta": 0.23713164031505585,
+    "mse": 0.0008463380509056151,
+    "mae": 0.014699467457830906,
+    "discrimination_score_l1": 0.9365079365079365
+  },
+  {
+    "perturbation": "ANAPC13",
+    "pearson_delta": 0.10491237789392471,
+    "mse": 0.0012042212765663862,
+    "mae": 0.017749065533280373,
+    "discrimination_score_l1": 0.7904761904761904
+  },
+  {
+    "perturbation": "ANAPC5",
+    "pearson_delta": 0.13776934146881104,
+    "mse": 0.0016765986802056432,
+    "mae": 0.020156320184469223,
+    "discrimination_score_l1": 0.6328042328042328
+  },
+  {
+    "perturbation": "ANKLE2",
+    "pearson_delta": 0.040853191167116165,
+    "mse": 0.0006354671786539257,
+    "mae": 0.013059086166322231,
+    "discrimination_score_l1": 0.9693121693121693
+  },
+  {
+    "perturbation": "ANKRD11",
+    "pearson_delta": 0.26487985253334045,
+    "mse": 0.0007003824575804174,
+    "mae": 0.013077422976493835,
+    "discrimination_score_l1": 0.9693121693121693
+  },
+  {
+    "perturbation": "ANKRD39",
+    "pearson_delta": 0.09597629308700562,
+    "mse": 0.0018350676400586963,
+    "mae": 0.021976720541715622,
+    "discrimination_score_l1": 0.5047619047619047
+  },
+  {
+    "perturbation": "ANKS6",
+    "pearson_delta": 0.00040030511445365846,
+    "mse": 0.0008449669112451375,
+    "mae": 0.01523569505661726,
+    "discrimination_score_l1": 0.9164021164021164
+  },
+  {
+    "perturbation": "AP2M1",
+    "pearson_delta": 0.08979228138923645,
+    "mse": 0.0021583533380180597,
+    "mae": 0.02294054999947548,
+    "discrimination_score_l1": 0.44021164021164016
+  },
+  {
+    "perturbation": "ARGLU1",
+    "pearson_delta": 0.20478005707263947,
+    "mse": 0.001726041198708117,
+    "mae": 0.020895686000585556,
+    "discrimination_score_l1": 0.5724867724867725
+  },
+  {
+    "perturbation": "ARL2",
+    "pearson_delta": 0.13568061590194702,
+    "mse": 0.001040315837599337,
+    "mae": 0.016255060210824013,
+    "discrimination_score_l1": 0.8708994708994708
+  },
+  {
+    "perturbation": "ARL4D",
+    "pearson_delta": 0.0007915778551250696,
+    "mse": 0.0013864876236766577,
+    "mae": 0.019318699836730957,
+    "discrimination_score_l1": 0.6910052910052911
+  },
+  {
+    "perturbation": "ARMC7",
+    "pearson_delta": 0.2773941457271576,
+    "mse": 0.0012904650066047907,
+    "mae": 0.017628831788897514,
+    "discrimination_score_l1": 0.7968253968253969
+  },
+  {
+    "perturbation": "ASF1B",
+    "pearson_delta": 0.019422218203544617,
+    "mse": 0.0015615599695593119,
+    "mae": 0.020581642165780067,
+    "discrimination_score_l1": 0.5978835978835979
+  },
+  {
+    "perturbation": "ATF5",
+    "pearson_delta": 0.12997527420520782,
+    "mse": 0.004851534031331539,
+    "mae": 0.03147681802511215,
+    "discrimination_score_l1": 0.17248677248677247
+  },
+  {
+    "perturbation": "ATP11B",
+    "pearson_delta": 0.271222859621048,
+    "mse": 0.0030538388527929783,
+    "mae": 0.025092849507927895,
+    "discrimination_score_l1": 0.32486772486772486
+  },
+  {
+    "perturbation": "ATP2A2",
+    "pearson_delta": 0.1949806660413742,
+    "mse": 0.0010824308265000582,
+    "mae": 0.016253037378191948,
+    "discrimination_score_l1": 0.8698412698412699
+  },
+  {
+    "perturbation": "ATP5ME",
+    "pearson_delta": 0.19377866387367249,
+    "mse": 0.0035695135593414307,
+    "mae": 0.027830079197883606,
+    "discrimination_score_l1": 0.2571428571428571
+  },
+  {
+    "perturbation": "ATP5MF",
+    "pearson_delta": 0.0678129643201828,
+    "mse": 0.002895146608352661,
+    "mae": 0.024347921833395958,
+    "discrimination_score_l1": 0.36296296296296293
+  },
+  {
+    "perturbation": "ATP6V0C",
+    "pearson_delta": 0.269696444272995,
+    "mse": 0.006207630969583988,
+    "mae": 0.035009559243917465,
+    "discrimination_score_l1": 0.12063492063492065
+  },
+  {
+    "perturbation": "ATP6V1A",
+    "pearson_delta": 0.3262389302253723,
+    "mse": 0.007312163710594177,
+    "mae": 0.03742050752043724,
+    "discrimination_score_l1": 0.10052910052910058
+  },
+  {
+    "perturbation": "ATP6V1B2",
+    "pearson_delta": 0.4784509539604187,
+    "mse": 0.008463071659207344,
+    "mae": 0.04086299240589142,
+    "discrimination_score_l1": 0.05502645502645498
+  },
+  {
+    "perturbation": "ATP6V1G1",
+    "pearson_delta": 0.24512481689453125,
+    "mse": 0.0030144499614834785,
+    "mae": 0.024685021489858627,
+    "discrimination_score_l1": 0.34497354497354493
+  },
+  {
+    "perturbation": "ATR",
+    "pearson_delta": 0.3467485308647156,
+    "mse": 0.0025322746951133013,
+    "mae": 0.022675830870866776,
+    "discrimination_score_l1": 0.45185185185185184
+  },
+  {
+    "perturbation": "ATRIP",
+    "pearson_delta": 0.30148565769195557,
+    "mse": 0.0024169969838112593,
+    "mae": 0.023510314524173737,
+    "discrimination_score_l1": 0.4010582010582011
+  },
+  {
+    "perturbation": "AURKA",
+    "pearson_delta": 0.07864896953105927,
+    "mse": 0.0006784758297726512,
+    "mae": 0.013149610720574856,
+    "discrimination_score_l1": 0.9671957671957672
+  },
+  {
+    "perturbation": "AURKAIP1",
+    "pearson_delta": 0.2798427939414978,
+    "mse": 0.0014836612390354276,
+    "mae": 0.018526602536439896,
+    "discrimination_score_l1": 0.744973544973545
+  },
+  {
+    "perturbation": "BAG6",
+    "pearson_delta": 0.07962436228990555,
+    "mse": 0.0025963487569242716,
+    "mae": 0.024892495945096016,
+    "discrimination_score_l1": 0.3407407407407408
+  },
+  {
+    "perturbation": "BANP",
+    "pearson_delta": 0.15105484426021576,
+    "mse": 0.0011290800757706165,
+    "mae": 0.017535921186208725,
+    "discrimination_score_l1": 0.8031746031746032
+  },
+  {
+    "perturbation": "BARD1",
+    "pearson_delta": 0.0008490030886605382,
+    "mse": 0.0012986927758902311,
+    "mae": 0.01844320259988308,
+    "discrimination_score_l1": 0.7492063492063492
+  },
+  {
+    "perturbation": "BCLAF1",
+    "pearson_delta": 0.2606014013290405,
+    "mse": 0.0019102685619145632,
+    "mae": 0.02212396450340748,
+    "discrimination_score_l1": 0.49629629629629635
+  },
+  {
+    "perturbation": "BCR",
+    "pearson_delta": 0.042499639093875885,
+    "mse": 0.001600451534613967,
+    "mae": 0.020543809980154037,
+    "discrimination_score_l1": 0.6031746031746033
+  },
+  {
+    "perturbation": "BET1",
+    "pearson_delta": 0.1625409573316574,
+    "mse": 0.00234165508300066,
+    "mae": 0.02412351965904236,
+    "discrimination_score_l1": 0.36931216931216926
+  },
+  {
+    "perturbation": "BMS1",
+    "pearson_delta": 0.38776347041130066,
+    "mse": 0.004774767905473709,
+    "mae": 0.028800537809729576,
+    "discrimination_score_l1": 0.22962962962962963
+  },
+  {
+    "perturbation": "BOD1L1",
+    "pearson_delta": 0.22141839563846588,
+    "mse": 0.0015001499559730291,
+    "mae": 0.019812732934951782,
+    "discrimination_score_l1": 0.6507936507936508
+  },
+  {
+    "perturbation": "BORA",
+    "pearson_delta": 0.11713790148496628,
+    "mse": 0.0013127116253599524,
+    "mae": 0.018138254061341286,
+    "discrimination_score_l1": 0.764021164021164
+  },
+  {
+    "perturbation": "BPTF",
+    "pearson_delta": 0.308725506067276,
+    "mse": 0.0009463466703891754,
+    "mae": 0.013856399804353714,
+    "discrimination_score_l1": 0.9544973544973545
+  },
+  {
+    "perturbation": "BRCA1",
+    "pearson_delta": 0.050124701112508774,
+    "mse": 0.002354793483391404,
+    "mae": 0.023460213094949722,
+    "discrimination_score_l1": 0.40529100529100526
+  },
+  {
+    "perturbation": "BRCA2",
+    "pearson_delta": 0.25584715604782104,
+    "mse": 0.0009286736603826284,
+    "mae": 0.015144813805818558,
+    "discrimination_score_l1": 0.9227513227513228
+  },
+  {
+    "perturbation": "BRD2",
+    "pearson_delta": 0.13754133880138397,
+    "mse": 0.0015691554872319102,
+    "mae": 0.01948484405875206,
+    "discrimination_score_l1": 0.6793650793650794
+  },
+  {
+    "perturbation": "BRF1",
+    "pearson_delta": 0.235392764210701,
+    "mse": 0.0012809919426217675,
+    "mae": 0.01798826828598976,
+    "discrimination_score_l1": 0.7735449735449735
+  },
+  {
+    "perturbation": "BRF2",
+    "pearson_delta": 0.08040619641542435,
+    "mse": 0.0013684987789019942,
+    "mae": 0.01936989650130272,
+    "discrimination_score_l1": 0.6846560846560846
+  },
+  {
+    "perturbation": "BTAF1",
+    "pearson_delta": 0.20369480550289154,
+    "mse": 0.00237194518558681,
+    "mae": 0.024513622745871544,
+    "discrimination_score_l1": 0.35343915343915344
+  },
+  {
+    "perturbation": "BTF3",
+    "pearson_delta": 0.47559016942977905,
+    "mse": 0.0008903329144231975,
+    "mae": 0.013267779722809792,
+    "discrimination_score_l1": 0.9661375661375662
+  },
+  {
+    "perturbation": "BTF3L4",
+    "pearson_delta": 0.15264445543289185,
+    "mse": 0.0007699263514950871,
+    "mae": 0.01436318177729845,
+    "discrimination_score_l1": 0.946031746031746
+  },
+  {
+    "perturbation": "BUB1",
+    "pearson_delta": 0.09389345347881317,
+    "mse": 0.0009649405837990344,
+    "mae": 0.01580500230193138,
+    "discrimination_score_l1": 0.8867724867724868
+  },
+  {
+    "perturbation": "C12orf45",
+    "pearson_delta": 0.16853821277618408,
+    "mse": 0.005641110707074404,
+    "mae": 0.03279801830649376,
+    "discrimination_score_l1": 0.14920634920634923
+  },
+  {
+    "perturbation": "C17orf58",
+    "pearson_delta": 0.22688929736614227,
+    "mse": 0.0012755435891449451,
+    "mae": 0.01792578026652336,
+    "discrimination_score_l1": 0.7798941798941799
+  },
+  {
+    "perturbation": "C19orf25",
+    "pearson_delta": 0.10407888144254684,
+    "mse": 0.002147451275959611,
+    "mae": 0.023252107203006744,
+    "discrimination_score_l1": 0.4201058201058201
+  },
+  {
+    "perturbation": "C19orf53",
+    "pearson_delta": 0.05741048976778984,
+    "mse": 0.0019015506841242313,
+    "mae": 0.022118160501122475,
+    "discrimination_score_l1": 0.5026455026455027
+  },
+  {
+    "perturbation": "C1orf131",
+    "pearson_delta": 0.2956227958202362,
+    "mse": 0.007093616761267185,
+    "mae": 0.03632339835166931,
+    "discrimination_score_l1": 0.10899470899470898
+  },
+  {
+    "perturbation": "C7orf26",
+    "pearson_delta": 0.22132235765457153,
+    "mse": 0.0009796121157705784,
+    "mae": 0.014430818147957325,
+    "discrimination_score_l1": 0.9439153439153439
+  },
+  {
+    "perturbation": "C9orf16",
+    "pearson_delta": 0.09763077646493912,
+    "mse": 0.000882000895217061,
+    "mae": 0.015440252609550953,
+    "discrimination_score_l1": 0.908994708994709
+  },
+  {
+    "perturbation": "C9orf78",
+    "pearson_delta": 0.0686478540301323,
+    "mse": 0.0015296239871531725,
+    "mae": 0.02010100893676281,
+    "discrimination_score_l1": 0.6349206349206349
+  },
+  {
+    "perturbation": "CALR",
+    "pearson_delta": 0.4915648102760315,
+    "mse": 0.0011960127158090472,
+    "mae": 0.015055452473461628,
+    "discrimination_score_l1": 0.9291005291005291
+  },
+  {
+    "perturbation": "CBX1",
+    "pearson_delta": 0.14667607843875885,
+    "mse": 0.0010670693591237068,
+    "mae": 0.01686338521540165,
+    "discrimination_score_l1": 0.8486772486772487
+  },
+  {
+    "perturbation": "CCAR1",
+    "pearson_delta": 0.08304193615913391,
+    "mse": 0.0020929595921188593,
+    "mae": 0.023429976776242256,
+    "discrimination_score_l1": 0.41481481481481486
+  },
+  {
+    "perturbation": "CCDC115",
+    "pearson_delta": 0.09724100679159164,
+    "mse": 0.0009228592971339822,
+    "mae": 0.015450626611709595,
+    "discrimination_score_l1": 0.9068783068783068
+  },
+  {
+    "perturbation": "CCDC174",
+    "pearson_delta": 0.3584117591381073,
+    "mse": 0.0025516136083751917,
+    "mae": 0.024740466848015785,
+    "discrimination_score_l1": 0.34179894179894177
+  },
+  {
+    "perturbation": "CCDC59",
+    "pearson_delta": 0.24263636767864227,
+    "mse": 0.0008380871149711311,
+    "mae": 0.014491492882370949,
+    "discrimination_score_l1": 0.9407407407407408
+  },
+  {
+    "perturbation": "CCDC6",
+    "pearson_delta": 0.23381678760051727,
+    "mse": 0.0004980600788258016,
+    "mae": 0.010280948132276535,
+    "discrimination_score_l1": 0.9904761904761905
+  },
+  {
+    "perturbation": "CCDC86",
+    "pearson_delta": 0.3008410632610321,
+    "mse": 0.006823252886533737,
+    "mae": 0.03617328032851219,
+    "discrimination_score_l1": 0.11216931216931214
+  },
+  {
+    "perturbation": "CCNB1",
+    "pearson_delta": 0.12200730293989182,
+    "mse": 0.00146015256177634,
+    "mae": 0.01982058212161064,
+    "discrimination_score_l1": 0.6518518518518519
+  },
+  {
+    "perturbation": "CCNC",
+    "pearson_delta": 0.15253829956054688,
+    "mse": 0.0017038658261299133,
+    "mae": 0.02039763517677784,
+    "discrimination_score_l1": 0.6148148148148148
+  },
+  {
+    "perturbation": "CCNH",
+    "pearson_delta": 0.28794869780540466,
+    "mse": 0.001257923780940473,
+    "mae": 0.01748841442167759,
+    "discrimination_score_l1": 0.8084656084656084
+  },
+  {
+    "perturbation": "CCP110",
+    "pearson_delta": 0.02143390104174614,
+    "mse": 0.0013522470835596323,
+    "mae": 0.01915568858385086,
+    "discrimination_score_l1": 0.7005291005291006
+  },
+  {
+    "perturbation": "CCT2",
+    "pearson_delta": 0.30909422039985657,
+    "mse": 0.0064180693589150906,
+    "mae": 0.03413006290793419,
+    "discrimination_score_l1": 0.13227513227513232
+  },
+  {
+    "perturbation": "CCT3",
+    "pearson_delta": 0.26933062076568604,
+    "mse": 0.007534713950008154,
+    "mae": 0.0375174917280674,
+    "discrimination_score_l1": 0.0973544973544973
+  },
+  {
+    "perturbation": "CCT4",
+    "pearson_delta": 0.3840799927711487,
+    "mse": 0.004540549125522375,
+    "mae": 0.029115334153175354,
+    "discrimination_score_l1": 0.2222222222222222
+  },
+  {
+    "perturbation": "CCT5",
+    "pearson_delta": 0.28596481680870056,
+    "mse": 0.005123212933540344,
+    "mae": 0.031871721148490906,
+    "discrimination_score_l1": 0.16402116402116407
+  },
+  {
+    "perturbation": "CCT6A",
+    "pearson_delta": 0.21989308297634125,
+    "mse": 0.005608465056866407,
+    "mae": 0.031754717230796814,
+    "discrimination_score_l1": 0.16507936507936505
+  },
+  {
+    "perturbation": "CCT7",
+    "pearson_delta": 0.38402917981147766,
+    "mse": 0.004864622838795185,
+    "mae": 0.02964981086552143,
+    "discrimination_score_l1": 0.2063492063492064
+  },
+  {
+    "perturbation": "CCT8",
+    "pearson_delta": 0.3191634714603424,
+    "mse": 0.002456275513395667,
+    "mae": 0.022805485874414444,
+    "discrimination_score_l1": 0.4465608465608466
+  },
+  {
+    "perturbation": "CD2BP2",
+    "pearson_delta": 0.09979341179132462,
+    "mse": 0.0018576565198600292,
+    "mae": 0.02239013835787773,
+    "discrimination_score_l1": 0.47619047619047616
+  },
+  {
+    "perturbation": "CD3EAP",
+    "pearson_delta": 0.13601054251194,
+    "mse": 0.0050827511586248875,
+    "mae": 0.030215365812182426,
+    "discrimination_score_l1": 0.20211640211640214
+  },
+  {
+    "perturbation": "CDC16",
+    "pearson_delta": 0.15622106194496155,
+    "mse": 0.0027568393852561712,
+    "mae": 0.024554507806897163,
+    "discrimination_score_l1": 0.35238095238095235
+  },
+  {
+    "perturbation": "CDC42",
+    "pearson_delta": 0.18408235907554626,
+    "mse": 0.0009727762080729008,
+    "mae": 0.014741694554686546,
+    "discrimination_score_l1": 0.9343915343915344
+  },
+  {
+    "perturbation": "CDC45",
+    "pearson_delta": -0.011053454130887985,
+    "mse": 0.0023179890122264624,
+    "mae": 0.023988883942365646,
+    "discrimination_score_l1": 0.37883597883597886
+  },
+  {
+    "perturbation": "CDC6",
+    "pearson_delta": 0.34284302592277527,
+    "mse": 0.004697328899055719,
+    "mae": 0.030254026874899864,
+    "discrimination_score_l1": 0.1957671957671958
+  },
+  {
+    "perturbation": "CDT1",
+    "pearson_delta": 0.22711792588233948,
+    "mse": 0.0036635196302086115,
+    "mae": 0.026298033073544502,
+    "discrimination_score_l1": 0.29100529100529104
+  },
+  {
+    "perturbation": "CENPC",
+    "pearson_delta": 0.26105743646621704,
+    "mse": 0.002169189276173711,
+    "mae": 0.02358548529446125,
+    "discrimination_score_l1": 0.39682539682539686
+  },
+  {
+    "perturbation": "CENPJ",
+    "pearson_delta": 0.236265629529953,
+    "mse": 0.0048053329810500145,
+    "mae": 0.029548510909080505,
+    "discrimination_score_l1": 0.20846560846560847
+  },
+  {
+    "perturbation": "CENPK",
+    "pearson_delta": 0.27537333965301514,
+    "mse": 0.000858947925735265,
+    "mae": 0.014445509761571884,
+    "discrimination_score_l1": 0.9428571428571428
+  },
+  {
+    "perturbation": "CENPN",
+    "pearson_delta": 0.10838877409696579,
+    "mse": 0.0016465563094243407,
+    "mae": 0.020733481273055077,
+    "discrimination_score_l1": 0.5851851851851853
+  },
+  {
+    "perturbation": "CENPT",
+    "pearson_delta": 0.1656688153743744,
+    "mse": 0.0012464075116440654,
+    "mae": 0.017586665228009224,
+    "discrimination_score_l1": 0.8
+  },
+  {
+    "perturbation": "CENPW",
+    "pearson_delta": 0.23350073397159576,
+    "mse": 0.001927632256411016,
+    "mae": 0.021566027775406837,
+    "discrimination_score_l1": 0.5396825396825398
+  },
+  {
+    "perturbation": "CEP68",
+    "pearson_delta": 0.013485430739820004,
+    "mse": 0.001497661112807691,
+    "mae": 0.020153110846877098,
+    "discrimination_score_l1": 0.6275132275132276
+  },
+  {
+    "perturbation": "CEP85",
+    "pearson_delta": 0.025395937263965607,
+    "mse": 0.0011504028225317597,
+    "mae": 0.017409849911928177,
+    "discrimination_score_l1": 0.816931216931217
+  },
+  {
+    "perturbation": "CFL1",
+    "pearson_delta": 0.302402526140213,
+    "mse": 0.0019415316637605429,
+    "mae": 0.021918529644608498,
+    "discrimination_score_l1": 0.5206349206349206
+  },
+  {
+    "perturbation": "CHCHD1",
+    "pearson_delta": 0.1376873403787613,
+    "mse": 0.0014522828860208392,
+    "mae": 0.019735002890229225,
+    "discrimination_score_l1": 0.6582010582010582
+  },
+  {
+    "perturbation": "CHCHD2",
+    "pearson_delta": 0.3798131048679352,
+    "mse": 0.0015305995475500822,
+    "mae": 0.01902811788022518,
+    "discrimination_score_l1": 0.7089947089947091
+  },
+  {
+    "perturbation": "CHCHD4",
+    "pearson_delta": 0.42976659536361694,
+    "mse": 0.003128219395875931,
+    "mae": 0.024986155331134796,
+    "discrimination_score_l1": 0.3301587301587302
+  },
+  {
+    "perturbation": "CHD4",
+    "pearson_delta": 0.20516885817050934,
+    "mse": 0.0036274450831115246,
+    "mae": 0.027463814243674278,
+    "discrimination_score_l1": 0.2656084656084656
+  },
+  {
+    "perturbation": "CHEK1",
+    "pearson_delta": 0.20364946126937866,
+    "mse": 0.0019688354805111885,
+    "mae": 0.0210956372320652,
+    "discrimination_score_l1": 0.5640211640211641
+  },
+  {
+    "perturbation": "CHERP",
+    "pearson_delta": 0.33221492171287537,
+    "mse": 0.0018879021517932415,
+    "mae": 0.020550701767206192,
+    "discrimination_score_l1": 0.602116402116402
+  },
+  {
+    "perturbation": "CHMP7",
+    "pearson_delta": -0.007563927676528692,
+    "mse": 0.002002944005653262,
+    "mae": 0.022933313623070717,
+    "discrimination_score_l1": 0.4391534391534392
+  },
+  {
+    "perturbation": "CHORDC1",
+    "pearson_delta": 0.07720473408699036,
+    "mse": 0.0012576398439705372,
+    "mae": 0.01795107312500477,
+    "discrimination_score_l1": 0.7777777777777778
+  },
+  {
+    "perturbation": "CHTOP",
+    "pearson_delta": 0.07849565148353577,
+    "mse": 0.0014174134703353047,
+    "mae": 0.01960909180343151,
+    "discrimination_score_l1": 0.6698412698412699
+  },
+  {
+    "perturbation": "CIAO1",
+    "pearson_delta": 0.11907418072223663,
+    "mse": 0.0011416298802942038,
+    "mae": 0.016321752220392227,
+    "discrimination_score_l1": 0.8666666666666667
+  },
+  {
+    "perturbation": "CIAPIN1",
+    "pearson_delta": 0.2264794260263443,
+    "mse": 0.0023766234517097473,
+    "mae": 0.022622648626565933,
+    "discrimination_score_l1": 0.45820105820105816
+  },
+  {
+    "perturbation": "CLPB",
+    "pearson_delta": 0.04006074368953705,
+    "mse": 0.0018147883238270879,
+    "mae": 0.02222209982573986,
+    "discrimination_score_l1": 0.48571428571428577
+  },
+  {
+    "perturbation": "CMTR1",
+    "pearson_delta": 0.07670890539884567,
+    "mse": 0.0016827201470732689,
+    "mae": 0.020571455359458923,
+    "discrimination_score_l1": 0.5989417989417989
+  },
+  {
+    "perturbation": "CNN2",
+    "pearson_delta": 0.12081573158502579,
+    "mse": 0.0007918950286693871,
+    "mae": 0.014490481466054916,
+    "discrimination_score_l1": 0.9417989417989419
+  },
+  {
+    "perturbation": "CNOT1",
+    "pearson_delta": 0.3410831093788147,
+    "mse": 0.0046546971425414085,
+    "mae": 0.03211667761206627,
+    "discrimination_score_l1": 0.15873015873015872
+  },
+  {
+    "perturbation": "CNOT9",
+    "pearson_delta": 0.11722422391176224,
+    "mse": 0.0011281167389824986,
+    "mae": 0.017135662958025932,
+    "discrimination_score_l1": 0.8317460317460317
+  },
+  {
+    "perturbation": "COASY",
+    "pearson_delta": 0.11261831223964691,
+    "mse": 0.0014247383223846555,
+    "mae": 0.01928735338151455,
+    "discrimination_score_l1": 0.692063492063492
+  },
+  {
+    "perturbation": "COG1",
+    "pearson_delta": 0.014676808379590511,
+    "mse": 0.0011899416567757726,
+    "mae": 0.01761874184012413,
+    "discrimination_score_l1": 0.7978835978835979
+  },
+  {
+    "perturbation": "COG2",
+    "pearson_delta": 0.07942201942205429,
+    "mse": 0.0020427347626537085,
+    "mae": 0.023265298455953598,
+    "discrimination_score_l1": 0.4201058201058201
+  },
+  {
+    "perturbation": "COMTD1",
+    "pearson_delta": 0.19822166860103607,
+    "mse": 0.002163829980418086,
+    "mae": 0.02249307744204998,
+    "discrimination_score_l1": 0.46878306878306875
+  },
+  {
+    "perturbation": "COPS2",
+    "pearson_delta": 0.2512776255607605,
+    "mse": 0.003019163850694895,
+    "mae": 0.024325283244252205,
+    "discrimination_score_l1": 0.36190476190476195
+  },
+  {
+    "perturbation": "COPS3",
+    "pearson_delta": 0.15995219349861145,
+    "mse": 0.003863553749397397,
+    "mae": 0.02951648086309433,
+    "discrimination_score_l1": 0.21058201058201054
+  },
+  {
+    "perturbation": "COPS4",
+    "pearson_delta": 0.24437937140464783,
+    "mse": 0.0029815284069627523,
+    "mae": 0.024762995541095734,
+    "discrimination_score_l1": 0.3386243386243386
+  },
+  {
+    "perturbation": "COPS5",
+    "pearson_delta": 0.13676707446575165,
+    "mse": 0.002519858069717884,
+    "mae": 0.0245389211922884,
+    "discrimination_score_l1": 0.35343915343915344
+  },
+  {
+    "perturbation": "COPS8",
+    "pearson_delta": 0.10915205627679825,
+    "mse": 0.0009645677055232227,
+    "mae": 0.015904368832707405,
+    "discrimination_score_l1": 0.8825396825396825
+  },
+  {
+    "perturbation": "COQ4",
+    "pearson_delta": 0.07117170840501785,
+    "mse": 0.0013691828353330493,
+    "mae": 0.019004829227924347,
+    "discrimination_score_l1": 0.7079365079365079
+  },
+  {
+    "perturbation": "COQ5",
+    "pearson_delta": 0.010515273548662663,
+    "mse": 0.0018771812319755554,
+    "mae": 0.022630557417869568,
+    "discrimination_score_l1": 0.45820105820105816
+  },
+  {
+    "perturbation": "COTL1",
+    "pearson_delta": 0.1414106786251068,
+    "mse": 0.001358702196739614,
+    "mae": 0.01844058744609356,
+    "discrimination_score_l1": 0.7513227513227514
+  },
+  {
+    "perturbation": "COX10",
+    "pearson_delta": 0.08484818786382675,
+    "mse": 0.0011986580211669207,
+    "mae": 0.017585843801498413,
+    "discrimination_score_l1": 0.8
+  },
+  {
+    "perturbation": "COX5A",
+    "pearson_delta": 0.2468981295824051,
+    "mse": 0.004761589225381613,
+    "mae": 0.030988845974206924,
+    "discrimination_score_l1": 0.17989417989417988
+  },
+  {
+    "perturbation": "COX7C",
+    "pearson_delta": 0.2333681732416153,
+    "mse": 0.003004121594130993,
+    "mae": 0.02514558844268322,
+    "discrimination_score_l1": 0.32592592592592595
+  },
+  {
+    "perturbation": "CPSF3",
+    "pearson_delta": 0.4399033784866333,
+    "mse": 0.002026374451816082,
+    "mae": 0.02000674046576023,
+    "discrimination_score_l1": 0.6402116402116402
+  },
+  {
+    "perturbation": "CPSF4",
+    "pearson_delta": 0.4980109930038452,
+    "mse": 0.004240668844431639,
+    "mae": 0.03024914674460888,
+    "discrimination_score_l1": 0.19259259259259254
+  },
+  {
+    "perturbation": "CPSF6",
+    "pearson_delta": 0.37351301312446594,
+    "mse": 0.004163412377238274,
+    "mae": 0.030498338863253593,
+    "discrimination_score_l1": 0.1883597883597884
+  },
+  {
+    "perturbation": "CS",
+    "pearson_delta": 0.16601154208183289,
+    "mse": 0.000881592626683414,
+    "mae": 0.014884058386087418,
+    "discrimination_score_l1": 0.9322751322751323
+  },
+  {
+    "perturbation": "CSE1L",
+    "pearson_delta": 0.4867111146450043,
+    "mse": 0.006079172715544701,
+    "mae": 0.03437793254852295,
+    "discrimination_score_l1": 0.13121693121693123
+  },
+  {
+    "perturbation": "CSNK2B",
+    "pearson_delta": 0.12191163003444672,
+    "mse": 0.003075609914958477,
+    "mae": 0.02301248535513878,
+    "discrimination_score_l1": 0.437037037037037
+  },
+  {
+    "perturbation": "CSTF1",
+    "pearson_delta": 0.37831172347068787,
+    "mse": 0.001347029348835349,
+    "mae": 0.016219835728406906,
+    "discrimination_score_l1": 0.873015873015873
+  },
+  {
+    "perturbation": "CSTF3",
+    "pearson_delta": 0.48644760251045227,
+    "mse": 0.004579228349030018,
+    "mae": 0.030636930838227272,
+    "discrimination_score_l1": 0.1862433862433862
+  },
+  {
+    "perturbation": "CTDP1",
+    "pearson_delta": 0.14945568144321442,
+    "mse": 0.0009106318466365337,
+    "mae": 0.01565798558294773,
+    "discrimination_score_l1": 0.8984126984126984
+  },
+  {
+    "perturbation": "CTNNBL1",
+    "pearson_delta": 0.18717624247074127,
+    "mse": 0.0022925303783267736,
+    "mae": 0.02311328798532486,
+    "discrimination_score_l1": 0.4306878306878307
+  },
+  {
+    "perturbation": "CTU2",
+    "pearson_delta": 0.18508484959602356,
+    "mse": 0.0015588296810165048,
+    "mae": 0.01951546221971512,
+    "discrimination_score_l1": 0.6761904761904762
+  },
+  {
+    "perturbation": "CUL1",
+    "pearson_delta": 0.15256452560424805,
+    "mse": 0.0022003804333508015,
+    "mae": 0.02310885488986969,
+    "discrimination_score_l1": 0.4306878306878307
+  },
+  {
+    "perturbation": "CUL2",
+    "pearson_delta": 0.14828196167945862,
+    "mse": 0.0027082671876996756,
+    "mae": 0.023008795455098152,
+    "discrimination_score_l1": 0.437037037037037
+  },
+  {
+    "perturbation": "CYREN",
+    "pearson_delta": 0.2284318208694458,
+    "mse": 0.002966870553791523,
+    "mae": 0.025537649169564247,
+    "discrimination_score_l1": 0.30687830687830686
+  },
+  {
+    "perturbation": "DAP3",
+    "pearson_delta": 0.12375083565711975,
+    "mse": 0.0013338172575458884,
+    "mae": 0.01851542480289936,
+    "discrimination_score_l1": 0.744973544973545
+  },
+  {
+    "perturbation": "DARS",
+    "pearson_delta": 0.19480183720588684,
+    "mse": 0.006139835342764854,
+    "mae": 0.034264687448740005,
+    "discrimination_score_l1": 0.12698412698412698
+  },
+  {
+    "perturbation": "DAXX",
+    "pearson_delta": 0.09265415370464325,
+    "mse": 0.003462722059339285,
+    "mae": 0.02508113905787468,
+    "discrimination_score_l1": 0.32592592592592595
+  },
+  {
+    "perturbation": "DBR1",
+    "pearson_delta": 0.32191917300224304,
+    "mse": 0.0035071633756160736,
+    "mae": 0.027415616437792778,
+    "discrimination_score_l1": 0.2666666666666667
+  },
+  {
+    "perturbation": "DCAF6",
+    "pearson_delta": 0.11589079350233078,
+    "mse": 0.0012189231347292662,
+    "mae": 0.018071092665195465,
+    "discrimination_score_l1": 0.7682539682539682
+  },
+  {
+    "perturbation": "DCTN1",
+    "pearson_delta": 0.04635171964764595,
+    "mse": 0.0012010540813207626,
+    "mae": 0.017428671941161156,
+    "discrimination_score_l1": 0.8158730158730159
+  },
+  {
+    "perturbation": "DCTN2",
+    "pearson_delta": 0.2837333679199219,
+    "mse": 0.001778935780748725,
+    "mae": 0.02021080255508423,
+    "discrimination_score_l1": 0.6264550264550264
+  },
+  {
+    "perturbation": "DCTN4",
+    "pearson_delta": 0.28073829412460327,
+    "mse": 0.0015458447160199285,
+    "mae": 0.019160471856594086,
+    "discrimination_score_l1": 0.7005291005291006
+  },
+  {
+    "perturbation": "DCTN6",
+    "pearson_delta": 0.17391963303089142,
+    "mse": 0.0023098087403923273,
+    "mae": 0.023763788864016533,
+    "discrimination_score_l1": 0.38730158730158726
+  },
+  {
+    "perturbation": "DDX1",
+    "pearson_delta": 0.1227179616689682,
+    "mse": 0.0012942141620442271,
+    "mae": 0.018629319965839386,
+    "discrimination_score_l1": 0.7312169312169312
+  },
+  {
+    "perturbation": "DDX17",
+    "pearson_delta": 0.25688931345939636,
+    "mse": 0.001490810071118176,
+    "mae": 0.01886105164885521,
+    "discrimination_score_l1": 0.7132275132275132
+  },
+  {
+    "perturbation": "DDX19A",
+    "pearson_delta": 0.0932343453168869,
+    "mse": 0.00039457922684960067,
+    "mae": 0.010328355245292187,
+    "discrimination_score_l1": 0.9894179894179894
+  },
+  {
+    "perturbation": "DDX20",
+    "pearson_delta": 0.34492284059524536,
+    "mse": 0.0036768103018403053,
+    "mae": 0.029280928894877434,
+    "discrimination_score_l1": 0.21587301587301588
+  },
+  {
+    "perturbation": "DDX21",
+    "pearson_delta": 0.3804006576538086,
+    "mse": 0.006084614433348179,
+    "mae": 0.03271159902215004,
+    "discrimination_score_l1": 0.1502645502645502
+  },
+  {
+    "perturbation": "DDX23",
+    "pearson_delta": 0.4444684386253357,
+    "mse": 0.0030035064555704594,
+    "mae": 0.024555465206503868,
+    "discrimination_score_l1": 0.35132275132275137
+  },
+  {
+    "perturbation": "DDX27",
+    "pearson_delta": 0.5114741921424866,
+    "mse": 0.0033487952314317226,
+    "mae": 0.024935821071267128,
+    "discrimination_score_l1": 0.3322751322751323
+  },
+  {
+    "perturbation": "DDX41",
+    "pearson_delta": 0.49404454231262207,
+    "mse": 0.012863579206168652,
+    "mae": 0.051802463829517365,
+    "discrimination_score_l1": 0.010582010582010581
+  },
+  {
+    "perturbation": "DDX5",
+    "pearson_delta": 0.2991931438446045,
+    "mse": 0.0015013189986348152,
+    "mae": 0.018148446455597878,
+    "discrimination_score_l1": 0.7671957671957672
+  },
+  {
+    "perturbation": "DDX52",
+    "pearson_delta": 0.3378467261791229,
+    "mse": 0.003602846758440137,
+    "mae": 0.026252325624227524,
+    "discrimination_score_l1": 0.292063492063492
+  },
+  {
+    "perturbation": "DDX56",
+    "pearson_delta": 0.35391998291015625,
+    "mse": 0.00444029038771987,
+    "mae": 0.02908455766737461,
+    "discrimination_score_l1": 0.2222222222222222
+  },
+  {
+    "perturbation": "DDX6",
+    "pearson_delta": 0.2335265576839447,
+    "mse": 0.002723717363551259,
+    "mae": 0.023651497438549995,
+    "discrimination_score_l1": 0.3925925925925926
+  },
+  {
+    "perturbation": "DENR",
+    "pearson_delta": 0.2793969511985779,
+    "mse": 0.0016784743638709188,
+    "mae": 0.020388923585414886,
+    "discrimination_score_l1": 0.6158730158730159
+  },
+  {
+    "perturbation": "DERL2",
+    "pearson_delta": 0.41225212812423706,
+    "mse": 0.004174138884991407,
+    "mae": 0.028304358944296837,
+    "discrimination_score_l1": 0.23703703703703705
+  },
+  {
+    "perturbation": "DHPS",
+    "pearson_delta": 0.13189519941806793,
+    "mse": 0.0019137413473799825,
+    "mae": 0.022416340187191963,
+    "discrimination_score_l1": 0.4751322751322752
+  },
+  {
+    "perturbation": "DHX15",
+    "pearson_delta": 0.44711393117904663,
+    "mse": 0.010242339223623276,
+    "mae": 0.04389966279268265,
+    "discrimination_score_l1": 0.033862433862433816
+  },
+  {
+    "perturbation": "DHX16",
+    "pearson_delta": 0.40051892399787903,
+    "mse": 0.006422247737646103,
+    "mae": 0.03731219843029976,
+    "discrimination_score_l1": 0.10052910052910058
+  },
+  {
+    "perturbation": "DHX29",
+    "pearson_delta": 0.0354907400906086,
+    "mse": 0.0021119853481650352,
+    "mae": 0.023369697853922844,
+    "discrimination_score_l1": 0.41587301587301584
+  },
+  {
+    "perturbation": "DHX36",
+    "pearson_delta": 0.2726038992404938,
+    "mse": 0.0017758911708369851,
+    "mae": 0.02140737697482109,
+    "discrimination_score_l1": 0.5460317460317461
+  },
+  {
+    "perturbation": "DIMT1",
+    "pearson_delta": 0.4247772693634033,
+    "mse": 0.0037034398410469294,
+    "mae": 0.027904609218239784,
+    "discrimination_score_l1": 0.2497354497354497
+  },
+  {
+    "perturbation": "DLD",
+    "pearson_delta": 0.42104223370552063,
+    "mse": 0.003722927998751402,
+    "mae": 0.026873061433434486,
+    "discrimination_score_l1": 0.2772486772486773
+  },
+  {
+    "perturbation": "DNAJA1",
+    "pearson_delta": 0.1920286864042282,
+    "mse": 0.000997292110696435,
+    "mae": 0.016181759536266327,
+    "discrimination_score_l1": 0.8761904761904762
+  },
+  {
+    "perturbation": "DNAJA3",
+    "pearson_delta": 0.5238929390907288,
+    "mse": 0.002708222484216094,
+    "mae": 0.022411270067095757,
+    "discrimination_score_l1": 0.473015873015873
+  },
+  {
+    "perturbation": "DNAJC17",
+    "pearson_delta": 0.41919565200805664,
+    "mse": 0.007305018603801727,
+    "mae": 0.03923914581537247,
+    "discrimination_score_l1": 0.07407407407407407
+  },
+  {
+    "perturbation": "DNM1L",
+    "pearson_delta": 0.062311019748449326,
+    "mse": 0.0015322158578783274,
+    "mae": 0.020556168630719185,
+    "discrimination_score_l1": 0.602116402116402
+  },
+  {
+    "perturbation": "DNTTIP2",
+    "pearson_delta": 0.4483257532119751,
+    "mse": 0.008672711439430714,
+    "mae": 0.04168079048395157,
+    "discrimination_score_l1": 0.04550264550264549
+  },
+  {
+    "perturbation": "DOLK",
+    "pearson_delta": 0.010445188730955124,
+    "mse": 0.001039477763697505,
+    "mae": 0.016479207202792168,
+    "discrimination_score_l1": 0.8571428571428572
+  },
+  {
+    "perturbation": "DPH2",
+    "pearson_delta": 0.2729450464248657,
+    "mse": 0.0016019302420318127,
+    "mae": 0.01988067477941513,
+    "discrimination_score_l1": 0.6465608465608466
+  },
+  {
+    "perturbation": "DPH3",
+    "pearson_delta": 0.08281002193689346,
+    "mse": 0.0014235685812309384,
+    "mae": 0.019666306674480438,
+    "discrimination_score_l1": 0.6634920634920635
+  },
+  {
+    "perturbation": "DRAP1",
+    "pearson_delta": 0.15738964080810547,
+    "mse": 0.0013324265601113439,
+    "mae": 0.018507597967982292,
+    "discrimination_score_l1": 0.744973544973545
+  },
+  {
+    "perturbation": "DRG1",
+    "pearson_delta": 0.08222191780805588,
+    "mse": 0.001719532418064773,
+    "mae": 0.021264493465423584,
+    "discrimination_score_l1": 0.5534391534391534
+  },
+  {
+    "perturbation": "DSTYK",
+    "pearson_delta": 0.12038180232048035,
+    "mse": 0.001002445351332426,
+    "mae": 0.01609158143401146,
+    "discrimination_score_l1": 0.8772486772486773
+  },
+  {
+    "perturbation": "DTL",
+    "pearson_delta": 0.15509699285030365,
+    "mse": 0.002584851812571287,
+    "mae": 0.023434042930603027,
+    "discrimination_score_l1": 0.4105820105820106
+  },
+  {
+    "perturbation": "DYNC1I2",
+    "pearson_delta": 0.16782419383525848,
+    "mse": 0.0015977357979863882,
+    "mae": 0.02001778781414032,
+    "discrimination_score_l1": 0.6412698412698412
+  },
+  {
+    "perturbation": "DYNLL2",
+    "pearson_delta": 0.13873592019081116,
+    "mse": 0.0009890950750559568,
+    "mae": 0.015767548233270645,
+    "discrimination_score_l1": 0.8899470899470899
+  },
+  {
+    "perturbation": "E2F6",
+    "pearson_delta": 0.0597703792154789,
+    "mse": 0.001113592297770083,
+    "mae": 0.017520274966955185,
+    "discrimination_score_l1": 0.8063492063492064
+  },
+  {
+    "perturbation": "E4F1",
+    "pearson_delta": 0.43280863761901855,
+    "mse": 0.002442523604258895,
+    "mae": 0.022255556657910347,
+    "discrimination_score_l1": 0.4804232804232804
+  },
+  {
+    "perturbation": "EBNA1BP2",
+    "pearson_delta": 0.3333292305469513,
+    "mse": 0.006492921616882086,
+    "mae": 0.03390340879559517,
+    "discrimination_score_l1": 0.1343915343915344
+  },
+  {
+    "perturbation": "EDC4",
+    "pearson_delta": 0.08891728520393372,
+    "mse": 0.0017419925425201654,
+    "mae": 0.020674778148531914,
+    "discrimination_score_l1": 0.5904761904761905
+  },
+  {
+    "perturbation": "EFTUD2",
+    "pearson_delta": 0.27599480748176575,
+    "mse": 0.006057604216039181,
+    "mae": 0.035560816526412964,
+    "discrimination_score_l1": 0.11746031746031749
+  },
+  {
+    "perturbation": "EHMT2",
+    "pearson_delta": 0.0608823336660862,
+    "mse": 0.0010247225873172283,
+    "mae": 0.015341200865805149,
+    "discrimination_score_l1": 0.9132275132275132
+  },
+  {
+    "perturbation": "EIF1",
+    "pearson_delta": 0.313992977142334,
+    "mse": 0.0015900521539151669,
+    "mae": 0.019194241613149643,
+    "discrimination_score_l1": 0.7047619047619047
+  },
+  {
+    "perturbation": "EIF1AD",
+    "pearson_delta": 0.05122510343790054,
+    "mse": 0.001614913111552596,
+    "mae": 0.02068302221596241,
+    "discrimination_score_l1": 0.5883597883597884
+  },
+  {
+    "perturbation": "EIF1AX",
+    "pearson_delta": 0.1910894215106964,
+    "mse": 0.0008853125618770719,
+    "mae": 0.015213854610919952,
+    "discrimination_score_l1": 0.9206349206349207
+  },
+  {
+    "perturbation": "EIF2B1",
+    "pearson_delta": 0.4656088054180145,
+    "mse": 0.0029913797043263912,
+    "mae": 0.022901857271790504,
+    "discrimination_score_l1": 0.44021164021164016
+  },
+  {
+    "perturbation": "EIF2B2",
+    "pearson_delta": 0.3393252491950989,
+    "mse": 0.007680356036871672,
+    "mae": 0.03468059003353119,
+    "discrimination_score_l1": 0.12275132275132272
+  },
+  {
+    "perturbation": "EIF2B3",
+    "pearson_delta": 0.3398735821247101,
+    "mse": 0.013277547433972359,
+    "mae": 0.04614656791090965,
+    "discrimination_score_l1": 0.023280423280423235
+  },
+  {
+    "perturbation": "EIF2B4",
+    "pearson_delta": 0.28568506240844727,
+    "mse": 0.009370212443172932,
+    "mae": 0.039492230862379074,
+    "discrimination_score_l1": 0.06878306878306883
+  },
+  {
+    "perturbation": "EIF2S1",
+    "pearson_delta": 0.2286285012960434,
+    "mse": 0.02006555162370205,
+    "mae": 0.05607379227876663,
+    "discrimination_score_l1": 0.002116402116402072
+  },
+  {
+    "perturbation": "EIF2S2",
+    "pearson_delta": 0.31549331545829773,
+    "mse": 0.005085307639092207,
+    "mae": 0.029350239783525467,
+    "discrimination_score_l1": 0.2148148148148148
+  },
+  {
+    "perturbation": "EIF2S3",
+    "pearson_delta": 0.30593612790107727,
+    "mse": 0.013948339968919754,
+    "mae": 0.04886366054415703,
+    "discrimination_score_l1": 0.011640211640211673
+  },
+  {
+    "perturbation": "EIF3A",
+    "pearson_delta": 0.40025749802589417,
+    "mse": 0.0073461043648421764,
+    "mae": 0.03574201837182045,
+    "discrimination_score_l1": 0.1164021164021164
+  },
+  {
+    "perturbation": "EIF3I",
+    "pearson_delta": 0.3079081177711487,
+    "mse": 0.013900455087423325,
+    "mae": 0.04836425185203552,
+    "discrimination_score_l1": 0.014814814814814836
+  },
+  {
+    "perturbation": "EIF3L",
+    "pearson_delta": 0.25132080912590027,
+    "mse": 0.001500199898146093,
+    "mae": 0.01960844174027443,
+    "discrimination_score_l1": 0.6708994708994709
+  },
+  {
+    "perturbation": "EIF4A1",
+    "pearson_delta": 0.3294561207294464,
+    "mse": 0.0028672341722995043,
+    "mae": 0.02502625435590744,
+    "discrimination_score_l1": 0.3312169312169312
+  },
+  {
+    "perturbation": "EIF4B",
+    "pearson_delta": 0.46898096799850464,
+    "mse": 0.0005980910500511527,
+    "mae": 0.01083347201347351,
+    "discrimination_score_l1": 0.9873015873015873
+  },
+  {
+    "perturbation": "EIF4E",
+    "pearson_delta": 0.477411687374115,
+    "mse": 0.005087720695883036,
+    "mae": 0.03138797730207443,
+    "discrimination_score_l1": 0.17248677248677247
+  },
+  {
+    "perturbation": "EIF4G2",
+    "pearson_delta": 0.2937261760234833,
+    "mse": 0.0013688028557226062,
+    "mae": 0.01788678579032421,
+    "discrimination_score_l1": 0.783068783068783
+  },
+  {
+    "perturbation": "EIF4H",
+    "pearson_delta": 0.17267489433288574,
+    "mse": 0.0012508438667282462,
+    "mae": 0.01812737248837948,
+    "discrimination_score_l1": 0.7661375661375661
+  },
+  {
+    "perturbation": "EIF5A",
+    "pearson_delta": 0.19433534145355225,
+    "mse": 0.003452681703492999,
+    "mae": 0.02680586837232113,
+    "discrimination_score_l1": 0.27936507936507937
+  },
+  {
+    "perturbation": "ELAC2",
+    "pearson_delta": 0.17529259622097015,
+    "mse": 0.001192622003145516,
+    "mae": 0.0173318050801754,
+    "discrimination_score_l1": 0.8243386243386244
+  },
+  {
+    "perturbation": "ELL",
+    "pearson_delta": 0.303246408700943,
+    "mse": 0.0008368336129933596,
+    "mae": 0.013899083249270916,
+    "discrimination_score_l1": 0.9534391534391534
+  },
+  {
+    "perturbation": "ELOB",
+    "pearson_delta": 0.2050938457250595,
+    "mse": 0.0031299625989049673,
+    "mae": 0.02357708103954792,
+    "discrimination_score_l1": 0.4010582010582011
+  },
+  {
+    "perturbation": "ELOVL1",
+    "pearson_delta": 0.18823611736297607,
+    "mse": 0.000933145172894001,
+    "mae": 0.015687886625528336,
+    "discrimination_score_l1": 0.8973544973544973
+  },
+  {
+    "perturbation": "ELP3",
+    "pearson_delta": 0.19841358065605164,
+    "mse": 0.0017006025882437825,
+    "mae": 0.01921236142516136,
+    "discrimination_score_l1": 0.6962962962962963
+  },
+  {
+    "perturbation": "ELP5",
+    "pearson_delta": 0.3961474597454071,
+    "mse": 0.0031925977673381567,
+    "mae": 0.02656848169863224,
+    "discrimination_score_l1": 0.2857142857142857
+  },
+  {
+    "perturbation": "ELP6",
+    "pearson_delta": -0.01760767586529255,
+    "mse": 0.002676095115020871,
+    "mae": 0.025428783148527145,
+    "discrimination_score_l1": 0.30899470899470904
+  },
+  {
+    "perturbation": "EMC1",
+    "pearson_delta": 0.1801983118057251,
+    "mse": 0.0011790826683863997,
+    "mae": 0.01734752021729946,
+    "discrimination_score_l1": 0.8232804232804233
+  },
+  {
+    "perturbation": "EMC4",
+    "pearson_delta": 0.08760327845811844,
+    "mse": 0.0012181613128632307,
+    "mae": 0.017949864268302917,
+    "discrimination_score_l1": 0.7798941798941799
+  },
+  {
+    "perturbation": "ENO1",
+    "pearson_delta": 0.4787917137145996,
+    "mse": 0.0015081511810421944,
+    "mae": 0.017462965101003647,
+    "discrimination_score_l1": 0.8243386243386244
+  },
+  {
+    "perturbation": "EPRS",
+    "pearson_delta": 0.18551528453826904,
+    "mse": 0.009061179123818874,
+    "mae": 0.040183935314416885,
+    "discrimination_score_l1": 0.059259259259259234
+  },
+  {
+    "perturbation": "ERCC2",
+    "pearson_delta": 0.3656129539012909,
+    "mse": 0.001959446584805846,
+    "mae": 0.022188497707247734,
+    "discrimination_score_l1": 0.48677248677248675
+  },
+  {
+    "perturbation": "ERCC3",
+    "pearson_delta": 0.023199332877993584,
+    "mse": 0.0015899976715445518,
+    "mae": 0.02072017826139927,
+    "discrimination_score_l1": 0.5851851851851853
+  },
+  {
+    "perturbation": "ETF1",
+    "pearson_delta": 0.23746581375598907,
+    "mse": 0.004371607210487127,
+    "mae": 0.02804710529744625,
+    "discrimination_score_l1": 0.2518518518518519
+  },
+  {
+    "perturbation": "EXOC1",
+    "pearson_delta": 0.11825070530176163,
+    "mse": 0.0021152421832084656,
+    "mae": 0.02339806780219078,
+    "discrimination_score_l1": 0.41375661375661377
+  },
+  {
+    "perturbation": "EXOC2",
+    "pearson_delta": 0.027035018429160118,
+    "mse": 0.001598433475010097,
+    "mae": 0.02066062018275261,
+    "discrimination_score_l1": 0.5925925925925926
+  },
+  {
+    "perturbation": "EXOC3",
+    "pearson_delta": -0.000559560430701822,
+    "mse": 0.001239149714820087,
+    "mae": 0.018514258787035942,
+    "discrimination_score_l1": 0.744973544973545
+  },
+  {
+    "perturbation": "EXOC4",
+    "pearson_delta": 0.20205605030059814,
+    "mse": 0.0016386371571570635,
+    "mae": 0.02071360871195793,
+    "discrimination_score_l1": 0.5851851851851853
+  },
+  {
+    "perturbation": "EXOC7",
+    "pearson_delta": 0.3041192591190338,
+    "mse": 0.0024230564013123512,
+    "mae": 0.02340829372406006,
+    "discrimination_score_l1": 0.4116402116402117
+  },
+  {
+    "perturbation": "EXOSC2",
+    "pearson_delta": 0.42294755578041077,
+    "mse": 0.004147814586758614,
+    "mae": 0.028036026284098625,
+    "discrimination_score_l1": 0.24550264550264556
+  },
+  {
+    "perturbation": "EXOSC3",
+    "pearson_delta": 0.4751611649990082,
+    "mse": 0.0040154666639864445,
+    "mae": 0.027963804081082344,
+    "discrimination_score_l1": 0.24656084656084654
+  },
+  {
+    "perturbation": "EXOSC4",
+    "pearson_delta": 0.42949044704437256,
+    "mse": 0.003409865777939558,
+    "mae": 0.02581786923110485,
+    "discrimination_score_l1": 0.29947089947089944
+  },
+  {
+    "perturbation": "EXOSC5",
+    "pearson_delta": 0.4391137957572937,
+    "mse": 0.0025710449554026127,
+    "mae": 0.022481868043541908,
+    "discrimination_score_l1": 0.46772486772486777
+  },
+  {
+    "perturbation": "EXOSC7",
+    "pearson_delta": 0.34815359115600586,
+    "mse": 0.002222835086286068,
+    "mae": 0.023235898464918137,
+    "discrimination_score_l1": 0.4222222222222223
+  },
+  {
+    "perturbation": "F8A1",
+    "pearson_delta": -0.006694470066577196,
+    "mse": 0.0017566001042723656,
+    "mae": 0.02194012515246868,
+    "discrimination_score_l1": 0.5121693121693122
+  },
+  {
+    "perturbation": "FAM207A",
+    "pearson_delta": 0.009374570101499557,
+    "mse": 0.0008665885543450713,
+    "mae": 0.015394162386655807,
+    "discrimination_score_l1": 0.91005291005291
+  },
+  {
+    "perturbation": "FAM32A",
+    "pearson_delta": 0.3642864227294922,
+    "mse": 0.003448598785325885,
+    "mae": 0.0277858879417181,
+    "discrimination_score_l1": 0.2571428571428571
+  },
+  {
+    "perturbation": "FARSA",
+    "pearson_delta": 0.3522995114326477,
+    "mse": 0.008330159820616245,
+    "mae": 0.03851502388715744,
+    "discrimination_score_l1": 0.08148148148148149
+  },
+  {
+    "perturbation": "FASN",
+    "pearson_delta": 0.21277983486652374,
+    "mse": 0.00216320576146245,
+    "mae": 0.023420367389917374,
+    "discrimination_score_l1": 0.41375661375661377
+  },
+  {
+    "perturbation": "FAU",
+    "pearson_delta": 0.3689272999763489,
+    "mse": 0.006681636907160282,
+    "mae": 0.03744864463806152,
+    "discrimination_score_l1": 0.0984126984126984
+  },
+  {
+    "perturbation": "FBXO42",
+    "pearson_delta": 0.05889328941702843,
+    "mse": 0.00026678419089876115,
+    "mae": 0.008394163101911545,
+    "discrimination_score_l1": 0.9957671957671957
+  },
+  {
+    "perturbation": "FCF1",
+    "pearson_delta": 0.24489891529083252,
+    "mse": 0.00241311127319932,
+    "mae": 0.023178040981292725,
+    "discrimination_score_l1": 0.4275132275132275
+  },
+  {
+    "perturbation": "FDPS",
+    "pearson_delta": 0.07493987679481506,
+    "mse": 0.002393461065366864,
+    "mae": 0.024400778114795685,
+    "discrimination_score_l1": 0.3576719576719577
+  },
+  {
+    "perturbation": "FDXR",
+    "pearson_delta": 0.13188830018043518,
+    "mse": 0.0015168393729254603,
+    "mae": 0.02010173909366131,
+    "discrimination_score_l1": 0.635978835978836
+  },
+  {
+    "perturbation": "FKBP9",
+    "pearson_delta": 0.23418647050857544,
+    "mse": 0.0011810393771156669,
+    "mae": 0.01702461950480938,
+    "discrimination_score_l1": 0.8412698412698413
+  },
+  {
+    "perturbation": "FNBP4",
+    "pearson_delta": 0.1547585427761078,
+    "mse": 0.000769208068959415,
+    "mae": 0.01408366858959198,
+    "discrimination_score_l1": 0.9513227513227513
+  },
+  {
+    "perturbation": "FNTA",
+    "pearson_delta": 0.14869359135627747,
+    "mse": 0.0016324707539752126,
+    "mae": 0.01772546023130417,
+    "discrimination_score_l1": 0.7925925925925926
+  },
+  {
+    "perturbation": "GABPA",
+    "pearson_delta": 0.13425618410110474,
+    "mse": 0.001267453539185226,
+    "mae": 0.01708166114985943,
+    "discrimination_score_l1": 0.8518518518518519
+  },
+  {
+    "perturbation": "GABPB1",
+    "pearson_delta": 0.35969558358192444,
+    "mse": 0.004093792289495468,
+    "mae": 0.030254652723670006,
+    "discrimination_score_l1": 0.1957671957671958
+  },
+  {
+    "perturbation": "GAR1",
+    "pearson_delta": 0.13597477972507477,
+    "mse": 0.002185693709179759,
+    "mae": 0.022540470585227013,
+    "discrimination_score_l1": 0.4666666666666667
+  },
+  {
+    "perturbation": "GART",
+    "pearson_delta": 0.14359988272190094,
+    "mse": 0.0013141485396772623,
+    "mae": 0.01840221881866455,
+    "discrimination_score_l1": 0.7513227513227514
+  },
+  {
+    "perturbation": "GEMIN4",
+    "pearson_delta": 0.36771291494369507,
+    "mse": 0.0031342317815870047,
+    "mae": 0.028119906783103943,
+    "discrimination_score_l1": 0.24338624338624337
+  },
+  {
+    "perturbation": "GEMIN5",
+    "pearson_delta": 0.43898966908454895,
+    "mse": 0.00601425115019083,
+    "mae": 0.03651920333504677,
+    "discrimination_score_l1": 0.1068783068783069
+  },
+  {
+    "perturbation": "GFER",
+    "pearson_delta": 0.19715869426727295,
+    "mse": 0.0017155851237475872,
+    "mae": 0.020768899470567703,
+    "discrimination_score_l1": 0.5809523809523809
+  },
+  {
+    "perturbation": "GFM1",
+    "pearson_delta": 0.4515860080718994,
+    "mse": 0.0007271586218848825,
+    "mae": 0.01150105707347393,
+    "discrimination_score_l1": 0.982010582010582
+  },
+  {
+    "perturbation": "GFOD2",
+    "pearson_delta": 0.10780135542154312,
+    "mse": 0.0007014930597506464,
+    "mae": 0.012761937454342842,
+    "discrimination_score_l1": 0.9714285714285714
+  },
+  {
+    "perturbation": "GINS1",
+    "pearson_delta": 0.2640434801578522,
+    "mse": 0.0029398833867162466,
+    "mae": 0.024558033794164658,
+    "discrimination_score_l1": 0.35238095238095235
+  },
+  {
+    "perturbation": "GINS2",
+    "pearson_delta": 0.236561119556427,
+    "mse": 0.0015769277233630419,
+    "mae": 0.01919778808951378,
+    "discrimination_score_l1": 0.6994708994708995
+  },
+  {
+    "perturbation": "GINS4",
+    "pearson_delta": 0.18584612011909485,
+    "mse": 0.001482329680584371,
+    "mae": 0.018238583579659462,
+    "discrimination_score_l1": 0.7566137566137566
+  },
+  {
+    "perturbation": "GLE1",
+    "pearson_delta": 0.2756718099117279,
+    "mse": 0.0032864422537386417,
+    "mae": 0.0256204716861248,
+    "discrimination_score_l1": 0.3037037037037037
+  },
+  {
+    "perturbation": "GLRX3",
+    "pearson_delta": 0.14453667402267456,
+    "mse": 0.0014159396523609757,
+    "mae": 0.0193933192640543,
+    "discrimination_score_l1": 0.6867724867724867
+  },
+  {
+    "perturbation": "GLRX5",
+    "pearson_delta": 0.2534089684486389,
+    "mse": 0.0007550222217105329,
+    "mae": 0.013761845417320728,
+    "discrimination_score_l1": 0.9555555555555556
+  },
+  {
+    "perturbation": "GMPPB",
+    "pearson_delta": 0.19944213330745697,
+    "mse": 0.0020971044432371855,
+    "mae": 0.022916637361049652,
+    "discrimination_score_l1": 0.44021164021164016
+  },
+  {
+    "perturbation": "GNL2",
+    "pearson_delta": 0.26450932025909424,
+    "mse": 0.008306424133479595,
+    "mae": 0.03781849518418312,
+    "discrimination_score_l1": 0.09206349206349207
+  },
+  {
+    "perturbation": "GNL3L",
+    "pearson_delta": 0.29151004552841187,
+    "mse": 0.0038287071511149406,
+    "mae": 0.027556560933589935,
+    "discrimination_score_l1": 0.26243386243386246
+  },
+  {
+    "perturbation": "GNPNAT1",
+    "pearson_delta": 0.32691389322280884,
+    "mse": 0.0008199128787964582,
+    "mae": 0.014221197925508022,
+    "discrimination_score_l1": 0.9492063492063492
+  },
+  {
+    "perturbation": "GPN1",
+    "pearson_delta": 0.3182055652141571,
+    "mse": 0.00375975389033556,
+    "mae": 0.029183976352214813,
+    "discrimination_score_l1": 0.21904761904761905
+  },
+  {
+    "perturbation": "GPN3",
+    "pearson_delta": 0.43515634536743164,
+    "mse": 0.008379067294299603,
+    "mae": 0.041715819388628006,
+    "discrimination_score_l1": 0.04550264550264549
+  },
+  {
+    "perturbation": "GPS1",
+    "pearson_delta": 0.3052259683609009,
+    "mse": 0.0017105870647355914,
+    "mae": 0.01772930473089218,
+    "discrimination_score_l1": 0.7925925925925926
+  },
+  {
+    "perturbation": "GPS2",
+    "pearson_delta": 0.10111536085605621,
+    "mse": 0.001402194844558835,
+    "mae": 0.01942533627152443,
+    "discrimination_score_l1": 0.6814814814814815
+  },
+  {
+    "perturbation": "GRPEL1",
+    "pearson_delta": 0.4392639398574829,
+    "mse": 0.004159324802458286,
+    "mae": 0.02778743952512741,
+    "discrimination_score_l1": 0.25502645502645505
+  },
+  {
+    "perturbation": "GRSF1",
+    "pearson_delta": 0.23708947002887726,
+    "mse": 0.0011871415190398693,
+    "mae": 0.016693055629730225,
+    "discrimination_score_l1": 0.8539682539682539
+  },
+  {
+    "perturbation": "GSK3B",
+    "pearson_delta": 0.07632185518741608,
+    "mse": 0.00143785763066262,
+    "mae": 0.01854633539915085,
+    "discrimination_score_l1": 0.7365079365079366
+  },
+  {
+    "perturbation": "GSPT1",
+    "pearson_delta": 0.4285697340965271,
+    "mse": 0.005359049886465073,
+    "mae": 0.031695570796728134,
+    "discrimination_score_l1": 0.16613756613756614
+  },
+  {
+    "perturbation": "GTF2A1",
+    "pearson_delta": 0.37099504470825195,
+    "mse": 0.008412588387727737,
+    "mae": 0.03926156461238861,
+    "discrimination_score_l1": 0.07407407407407407
+  },
+  {
+    "perturbation": "GTF2E1",
+    "pearson_delta": 0.014471611939370632,
+    "mse": 0.00173617631662637,
+    "mae": 0.02098969556391239,
+    "discrimination_score_l1": 0.5671957671957673
+  },
+  {
+    "perturbation": "GTF2E2",
+    "pearson_delta": 0.4306847155094147,
+    "mse": 0.002198456320911646,
+    "mae": 0.021163085475564003,
+    "discrimination_score_l1": 0.5597883597883597
+  },
+  {
+    "perturbation": "GTF2H4",
+    "pearson_delta": 0.23217463493347168,
+    "mse": 0.0016610549064353108,
+    "mae": 0.02075202204287052,
+    "discrimination_score_l1": 0.5809523809523809
+  },
+  {
+    "perturbation": "GTF3A",
+    "pearson_delta": 0.24494171142578125,
+    "mse": 0.002006175694987178,
+    "mae": 0.022243104875087738,
+    "discrimination_score_l1": 0.48571428571428577
+  },
+  {
+    "perturbation": "GTF3C1",
+    "pearson_delta": 0.06237522140145302,
+    "mse": 0.0009383430588059127,
+    "mae": 0.015660228207707405,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "GTF3C2",
+    "pearson_delta": 0.010399958118796349,
+    "mse": 0.0013376636197790504,
+    "mae": 0.018602481111884117,
+    "discrimination_score_l1": 0.7312169312169312
+  },
+  {
+    "perturbation": "GTF3C6",
+    "pearson_delta": 0.20454087853431702,
+    "mse": 0.0013196637155488133,
+    "mae": 0.01844901777803898,
+    "discrimination_score_l1": 0.7513227513227514
+  },
+  {
+    "perturbation": "GTPBP4",
+    "pearson_delta": 0.17965959012508392,
+    "mse": 0.0016760184662416577,
+    "mae": 0.01813545636832714,
+    "discrimination_score_l1": 0.7661375661375661
+  },
+  {
+    "perturbation": "GUK1",
+    "pearson_delta": 0.188831627368927,
+    "mse": 0.0013199331006035209,
+    "mae": 0.018555786460638046,
+    "discrimination_score_l1": 0.7396825396825397
+  },
+  {
+    "perturbation": "GYG1",
+    "pearson_delta": 0.1132427453994751,
+    "mse": 0.0011831154115498066,
+    "mae": 0.01750381477177143,
+    "discrimination_score_l1": 0.8084656084656084
+  },
+  {
+    "perturbation": "H2AFZ",
+    "pearson_delta": -0.0005192443495616317,
+    "mse": 0.0012505403719842434,
+    "mae": 0.01759767159819603,
+    "discrimination_score_l1": 0.8074074074074074
+  },
+  {
+    "perturbation": "H3F3A",
+    "pearson_delta": 0.02978109009563923,
+    "mse": 0.0013248830800876021,
+    "mae": 0.01880239136517048,
+    "discrimination_score_l1": 0.7259259259259259
+  },
+  {
+    "perturbation": "HARS",
+    "pearson_delta": 0.2893359363079071,
+    "mse": 0.006408568471670151,
+    "mae": 0.03513336926698685,
+    "discrimination_score_l1": 0.11746031746031749
+  },
+  {
+    "perturbation": "HAUS8",
+    "pearson_delta": 0.11421514302492142,
+    "mse": 0.0013171657919883728,
+    "mae": 0.018441317602992058,
+    "discrimination_score_l1": 0.747089947089947
+  },
+  {
+    "perturbation": "HDAC3",
+    "pearson_delta": 0.23204463720321655,
+    "mse": 0.002063244115561247,
+    "mae": 0.02159801498055458,
+    "discrimination_score_l1": 0.5343915343915344
+  },
+  {
+    "perturbation": "HDAC7",
+    "pearson_delta": 0.1959681510925293,
+    "mse": 0.0030846812296658754,
+    "mae": 0.025962375104427338,
+    "discrimination_score_l1": 0.29735449735449737
+  },
+  {
+    "perturbation": "HERC1",
+    "pearson_delta": 0.10918810963630676,
+    "mse": 0.0008487135637551546,
+    "mae": 0.015000294893980026,
+    "discrimination_score_l1": 0.926984126984127
+  },
+  {
+    "perturbation": "HGS",
+    "pearson_delta": 0.32996755838394165,
+    "mse": 0.005505267530679703,
+    "mae": 0.03204367682337761,
+    "discrimination_score_l1": 0.15873015873015872
+  },
+  {
+    "perturbation": "HIPK1",
+    "pearson_delta": 0.2541520893573761,
+    "mse": 0.002051576739177108,
+    "mae": 0.02266232855618,
+    "discrimination_score_l1": 0.453968253968254
+  },
+  {
+    "perturbation": "HJURP",
+    "pearson_delta": 0.1695479303598404,
+    "mse": 0.001046927529387176,
+    "mae": 0.016198772937059402,
+    "discrimination_score_l1": 0.8740740740740741
+  },
+  {
+    "perturbation": "HMGB3",
+    "pearson_delta": 0.2724500000476837,
+    "mse": 0.0020007307175546885,
+    "mae": 0.022267185151576996,
+    "discrimination_score_l1": 0.4835978835978836
+  },
+  {
+    "perturbation": "HNRNPA1",
+    "pearson_delta": 0.27021828293800354,
+    "mse": 0.0015528469812124968,
+    "mae": 0.0197116918861866,
+    "discrimination_score_l1": 0.6582010582010582
+  },
+  {
+    "perturbation": "HNRNPDL",
+    "pearson_delta": 0.2798073887825012,
+    "mse": 0.002263052621856332,
+    "mae": 0.02255954220890999,
+    "discrimination_score_l1": 0.46772486772486777
+  },
+  {
+    "perturbation": "HNRNPH1",
+    "pearson_delta": 0.3134702444076538,
+    "mse": 0.0014290688559412956,
+    "mae": 0.018490806221961975,
+    "discrimination_score_l1": 0.744973544973545
+  },
+  {
+    "perturbation": "HNRNPK",
+    "pearson_delta": 0.46744176745414734,
+    "mse": 0.005515285301953554,
+    "mae": 0.0331832617521286,
+    "discrimination_score_l1": 0.1428571428571429
+  },
+  {
+    "perturbation": "HS6ST1",
+    "pearson_delta": 0.03137180954217911,
+    "mse": 0.0009443268645554781,
+    "mae": 0.0159299299120903,
+    "discrimination_score_l1": 0.8814814814814815
+  },
+  {
+    "perturbation": "HSCB",
+    "pearson_delta": -0.021944867447018623,
+    "mse": 0.0004867413663305342,
+    "mae": 0.009996517561376095,
+    "discrimination_score_l1": 0.9936507936507937
+  },
+  {
+    "perturbation": "HSD17B10",
+    "pearson_delta": 0.30348631739616394,
+    "mse": 0.0009131125407293439,
+    "mae": 0.012953524477779865,
+    "discrimination_score_l1": 0.9703703703703703
+  },
+  {
+    "perturbation": "HSD17B12",
+    "pearson_delta": 0.07028450816869736,
+    "mse": 0.00048211307148449123,
+    "mae": 0.011154024861752987,
+    "discrimination_score_l1": 0.9851851851851852
+  },
+  {
+    "perturbation": "HSP90B1",
+    "pearson_delta": 0.44429996609687805,
+    "mse": 0.0015397180104628205,
+    "mae": 0.01766611635684967,
+    "discrimination_score_l1": 0.8
+  },
+  {
+    "perturbation": "HSPA9",
+    "pearson_delta": 0.4030125141143799,
+    "mse": 0.01667824760079384,
+    "mae": 0.04838139936327934,
+    "discrimination_score_l1": 0.014814814814814836
+  },
+  {
+    "perturbation": "HUS1",
+    "pearson_delta": 0.08333833515644073,
+    "mse": 0.0010048954281955957,
+    "mae": 0.016413288190960884,
+    "discrimination_score_l1": 0.8613756613756614
+  },
+  {
+    "perturbation": "HUWE1",
+    "pearson_delta": 0.2717569172382355,
+    "mse": 0.0017607484478503466,
+    "mae": 0.020651359111070633,
+    "discrimination_score_l1": 0.5947089947089947
+  },
+  {
+    "perturbation": "IARS",
+    "pearson_delta": 0.18726246058940887,
+    "mse": 0.002955688862130046,
+    "mae": 0.025067443028092384,
+    "discrimination_score_l1": 0.32698412698412693
+  },
+  {
+    "perturbation": "IARS2",
+    "pearson_delta": 0.3306926488876343,
+    "mse": 0.004944914020597935,
+    "mae": 0.030176755040884018,
+    "discrimination_score_l1": 0.1968253968253968
+  },
+  {
+    "perturbation": "ICE1",
+    "pearson_delta": 0.5148836374282837,
+    "mse": 0.006428882014006376,
+    "mae": 0.037311796098947525,
+    "discrimination_score_l1": 0.10158730158730156
+  },
+  {
+    "perturbation": "ILF3",
+    "pearson_delta": 0.22274436056613922,
+    "mse": 0.0021532971877604723,
+    "mae": 0.02284182608127594,
+    "discrimination_score_l1": 0.4455026455026455
+  },
+  {
+    "perturbation": "IMP4",
+    "pearson_delta": 0.35212066769599915,
+    "mse": 0.005896068178117275,
+    "mae": 0.03326266258955002,
+    "discrimination_score_l1": 0.1417989417989418
+  },
+  {
+    "perturbation": "IMPA2",
+    "pearson_delta": 0.23970961570739746,
+    "mse": 0.0020677533466368914,
+    "mae": 0.02116256207227707,
+    "discrimination_score_l1": 0.5619047619047619
+  },
+  {
+    "perturbation": "IMPDH2",
+    "pearson_delta": 0.19824911653995514,
+    "mse": 0.0011970789637416601,
+    "mae": 0.016609352082014084,
+    "discrimination_score_l1": 0.8560846560846561
+  },
+  {
+    "perturbation": "INO80",
+    "pearson_delta": 0.28038111329078674,
+    "mse": 0.0028234554920345545,
+    "mae": 0.02573283575475216,
+    "discrimination_score_l1": 0.3015873015873016
+  },
+  {
+    "perturbation": "INO80B",
+    "pearson_delta": 0.28490906953811646,
+    "mse": 0.0017195536056533456,
+    "mae": 0.020425572991371155,
+    "discrimination_score_l1": 0.6116402116402117
+  },
+  {
+    "perturbation": "INPPL1",
+    "pearson_delta": 0.07692616432905197,
+    "mse": 0.0021265961695462465,
+    "mae": 0.02382848411798477,
+    "discrimination_score_l1": 0.3851851851851852
+  },
+  {
+    "perturbation": "INTS1",
+    "pearson_delta": 0.14467424154281616,
+    "mse": 0.0012367015006020665,
+    "mae": 0.018025582656264305,
+    "discrimination_score_l1": 0.7714285714285715
+  },
+  {
+    "perturbation": "INTS10",
+    "pearson_delta": 0.25417572259902954,
+    "mse": 0.002361425431445241,
+    "mae": 0.02385105937719345,
+    "discrimination_score_l1": 0.3830687830687831
+  },
+  {
+    "perturbation": "INTS11",
+    "pearson_delta": 0.43594032526016235,
+    "mse": 0.003037310903891921,
+    "mae": 0.024244118481874466,
+    "discrimination_score_l1": 0.3650793650793651
+  },
+  {
+    "perturbation": "INTS12",
+    "pearson_delta": 0.1345590204000473,
+    "mse": 0.0008448004373349249,
+    "mae": 0.014967229217290878,
+    "discrimination_score_l1": 0.9291005291005291
+  },
+  {
+    "perturbation": "INTS13",
+    "pearson_delta": 0.27079105377197266,
+    "mse": 0.0008651022217236459,
+    "mae": 0.01411522552371025,
+    "discrimination_score_l1": 0.9502645502645503
+  },
+  {
+    "perturbation": "INTS14",
+    "pearson_delta": 0.2585497200489044,
+    "mse": 0.0014196818228811026,
+    "mae": 0.017286432906985283,
+    "discrimination_score_l1": 0.8264550264550264
+  },
+  {
+    "perturbation": "INTS3",
+    "pearson_delta": 0.46934574842453003,
+    "mse": 0.0029921652749180794,
+    "mae": 0.025913648307323456,
+    "discrimination_score_l1": 0.2962962962962963
+  },
+  {
+    "perturbation": "INTS4",
+    "pearson_delta": 0.4987064599990845,
+    "mse": 0.0045932987704873085,
+    "mae": 0.03157689422369003,
+    "discrimination_score_l1": 0.16719576719576723
+  },
+  {
+    "perturbation": "INTS5",
+    "pearson_delta": 0.5375443696975708,
+    "mse": 0.009013288654386997,
+    "mae": 0.04117463156580925,
+    "discrimination_score_l1": 0.051851851851851816
+  },
+  {
+    "perturbation": "INTS6",
+    "pearson_delta": 0.13956594467163086,
+    "mse": 0.004348753951489925,
+    "mae": 0.030822038650512695,
+    "discrimination_score_l1": 0.18412698412698414
+  },
+  {
+    "perturbation": "INTS8",
+    "pearson_delta": 0.5703632235527039,
+    "mse": 0.008877740241587162,
+    "mae": 0.03931846469640732,
+    "discrimination_score_l1": 0.071957671957672
+  },
+  {
+    "perturbation": "INTS9",
+    "pearson_delta": 0.4403660297393799,
+    "mse": 0.002620002720504999,
+    "mae": 0.024205239489674568,
+    "discrimination_score_l1": 0.36296296296296293
+  },
+  {
+    "perturbation": "IPO11",
+    "pearson_delta": 0.1757229119539261,
+    "mse": 0.001265952130779624,
+    "mae": 0.01792324148118496,
+    "discrimination_score_l1": 0.7798941798941799
+  },
+  {
+    "perturbation": "IPO7",
+    "pearson_delta": 0.22699199616909027,
+    "mse": 0.0016048649558797479,
+    "mae": 0.018544811755418777,
+    "discrimination_score_l1": 0.7354497354497355
+  },
+  {
+    "perturbation": "IPO9",
+    "pearson_delta": 0.1563275158405304,
+    "mse": 0.002219922374933958,
+    "mae": 0.02386235073208809,
+    "discrimination_score_l1": 0.3830687830687831
+  },
+  {
+    "perturbation": "ISCA2",
+    "pearson_delta": 0.22622448205947876,
+    "mse": 0.0011740473564714193,
+    "mae": 0.01708442158997059,
+    "discrimination_score_l1": 0.8328042328042328
+  },
+  {
+    "perturbation": "IST1",
+    "pearson_delta": 0.04444874823093414,
+    "mse": 0.0013435350265353918,
+    "mae": 0.018787594512104988,
+    "discrimination_score_l1": 0.7185185185185186
+  },
+  {
+    "perturbation": "ITGB1BP1",
+    "pearson_delta": 0.18415680527687073,
+    "mse": 0.00196745153516531,
+    "mae": 0.022410599514842033,
+    "discrimination_score_l1": 0.47619047619047616
+  },
+  {
+    "perturbation": "IWS1",
+    "pearson_delta": 0.1484321653842926,
+    "mse": 0.0016892405692487955,
+    "mae": 0.020777318626642227,
+    "discrimination_score_l1": 0.5809523809523809
+  },
+  {
+    "perturbation": "JMJD6",
+    "pearson_delta": 0.09495016187429428,
+    "mse": 0.0010674512013792992,
+    "mae": 0.01704130880534649,
+    "discrimination_score_l1": 0.8391534391534392
+  },
+  {
+    "perturbation": "KAT7",
+    "pearson_delta": 0.09471715241670609,
+    "mse": 0.0019577962812036276,
+    "mae": 0.021923035383224487,
+    "discrimination_score_l1": 0.5164021164021164
+  },
+  {
+    "perturbation": "KEAP1",
+    "pearson_delta": 0.2601051926612854,
+    "mse": 0.004266142379492521,
+    "mae": 0.02290372923016548,
+    "discrimination_score_l1": 0.44338624338624344
+  },
+  {
+    "perturbation": "KIAA0586",
+    "pearson_delta": 0.1279430091381073,
+    "mse": 0.0019091408466920257,
+    "mae": 0.022124364972114563,
+    "discrimination_score_l1": 0.49312169312169307
+  },
+  {
+    "perturbation": "KIF18B",
+    "pearson_delta": 0.2975326478481293,
+    "mse": 0.0019193297484889627,
+    "mae": 0.02032291702926159,
+    "discrimination_score_l1": 0.62010582010582
+  },
+  {
+    "perturbation": "KIN",
+    "pearson_delta": 0.18755583465099335,
+    "mse": 0.004920219536870718,
+    "mae": 0.03027161955833435,
+    "discrimination_score_l1": 0.19470899470899472
+  },
+  {
+    "perturbation": "KRI1",
+    "pearson_delta": 0.44623175263404846,
+    "mse": 0.005171526689082384,
+    "mae": 0.031313009560108185,
+    "discrimination_score_l1": 0.17460317460317465
+  },
+  {
+    "perturbation": "KRR1",
+    "pearson_delta": 0.30558666586875916,
+    "mse": 0.004073519725352526,
+    "mae": 0.02932577393949032,
+    "discrimination_score_l1": 0.21587301587301588
+  },
+  {
+    "perturbation": "KTI12",
+    "pearson_delta": 0.13468116521835327,
+    "mse": 0.0010746882762759924,
+    "mae": 0.0164415892213583,
+    "discrimination_score_l1": 0.8603174603174604
+  },
+  {
+    "perturbation": "LAMTOR1",
+    "pearson_delta": 0.16874092817306519,
+    "mse": 0.000632922223303467,
+    "mae": 0.012327980250120163,
+    "discrimination_score_l1": 0.9756613756613757
+  },
+  {
+    "perturbation": "LAS1L",
+    "pearson_delta": 0.2533733546733856,
+    "mse": 0.003176356665790081,
+    "mae": 0.024791108444333076,
+    "discrimination_score_l1": 0.3375661375661375
+  },
+  {
+    "perturbation": "LDB1",
+    "pearson_delta": -0.05177510157227516,
+    "mse": 0.0014202740276232362,
+    "mae": 0.019242476671934128,
+    "discrimination_score_l1": 0.6941798941798942
+  },
+  {
+    "perturbation": "LETM1",
+    "pearson_delta": 0.30373916029930115,
+    "mse": 0.0013158631045371294,
+    "mae": 0.017732851207256317,
+    "discrimination_score_l1": 0.7904761904761904
+  },
+  {
+    "perturbation": "LIMS1",
+    "pearson_delta": 0.05526600405573845,
+    "mse": 0.0011665931669995189,
+    "mae": 0.017875684425234795,
+    "discrimination_score_l1": 0.783068783068783
+  },
+  {
+    "perturbation": "LONP1",
+    "pearson_delta": 0.4098241925239563,
+    "mse": 0.002074336865916848,
+    "mae": 0.021698415279388428,
+    "discrimination_score_l1": 0.526984126984127
+  },
+  {
+    "perturbation": "LPIN1",
+    "pearson_delta": 0.02716795913875103,
+    "mse": 0.0009134405991062522,
+    "mae": 0.015726514160633087,
+    "discrimination_score_l1": 0.892063492063492
+  },
+  {
+    "perturbation": "LRR1",
+    "pearson_delta": -0.013215719722211361,
+    "mse": 0.001476926147006452,
+    "mae": 0.018601469695568085,
+    "discrimination_score_l1": 0.7322751322751323
+  },
+  {
+    "perturbation": "LSG1",
+    "pearson_delta": 0.1542671024799347,
+    "mse": 0.005788170266896486,
+    "mae": 0.032203882932662964,
+    "discrimination_score_l1": 0.15767195767195763
+  },
+  {
+    "perturbation": "LSM10",
+    "pearson_delta": 0.03532031551003456,
+    "mse": 0.0012113878037780523,
+    "mae": 0.018051642924547195,
+    "discrimination_score_l1": 0.7703703703703704
+  },
+  {
+    "perturbation": "LSM3",
+    "pearson_delta": 0.3186589777469635,
+    "mse": 0.0032681110315024853,
+    "mae": 0.02825922518968582,
+    "discrimination_score_l1": 0.2412698412698413
+  },
+  {
+    "perturbation": "LSM4",
+    "pearson_delta": 0.4079521894454956,
+    "mse": 0.006846095900982618,
+    "mae": 0.037936609238386154,
+    "discrimination_score_l1": 0.08994708994709
+  },
+  {
+    "perturbation": "LSM5",
+    "pearson_delta": 0.3712248206138611,
+    "mse": 0.0025097632315009832,
+    "mae": 0.023214247077703476,
+    "discrimination_score_l1": 0.42539682539682544
+  },
+  {
+    "perturbation": "LSM6",
+    "pearson_delta": 0.5040662288665771,
+    "mse": 0.008315162733197212,
+    "mae": 0.04125680401921272,
+    "discrimination_score_l1": 0.049735449735449744
+  },
+  {
+    "perturbation": "LSM7",
+    "pearson_delta": 0.43508175015449524,
+    "mse": 0.0038256829138845205,
+    "mae": 0.028880974277853966,
+    "discrimination_score_l1": 0.22751322751322756
+  },
+  {
+    "perturbation": "LTV1",
+    "pearson_delta": 0.3915051817893982,
+    "mse": 0.0077539547346532345,
+    "mae": 0.038416486233472824,
+    "discrimination_score_l1": 0.08571428571428574
+  },
+  {
+    "perturbation": "LYRM4",
+    "pearson_delta": 0.04446998983621597,
+    "mse": 0.0015036205295473337,
+    "mae": 0.01997019350528717,
+    "discrimination_score_l1": 0.6444444444444444
+  },
+  {
+    "perturbation": "MAK16",
+    "pearson_delta": 0.2250106930732727,
+    "mse": 0.008957641199231148,
+    "mae": 0.0407741442322731,
+    "discrimination_score_l1": 0.05608465608465607
+  },
+  {
+    "perturbation": "MALSU1",
+    "pearson_delta": 0.18395565450191498,
+    "mse": 0.0015580870676785707,
+    "mae": 0.02017572522163391,
+    "discrimination_score_l1": 0.6275132275132276
+  },
+  {
+    "perturbation": "MANF",
+    "pearson_delta": 0.18766526877880096,
+    "mse": 0.0008228453225456178,
+    "mae": 0.01494139526039362,
+    "discrimination_score_l1": 0.9312169312169312
+  },
+  {
+    "perturbation": "MARS",
+    "pearson_delta": 0.21975572407245636,
+    "mse": 0.00424771336838603,
+    "mae": 0.029057154431939125,
+    "discrimination_score_l1": 0.22010582010582014
+  },
+  {
+    "perturbation": "MASTL",
+    "pearson_delta": 0.02673245593905449,
+    "mse": 0.0011086631566286087,
+    "mae": 0.017463600262999535,
+    "discrimination_score_l1": 0.8126984126984127
+  },
+  {
+    "perturbation": "MAT2A",
+    "pearson_delta": 0.15603573620319366,
+    "mse": 0.0006995367002673447,
+    "mae": 0.013666682876646519,
+    "discrimination_score_l1": 0.9587301587301588
+  },
+  {
+    "perturbation": "MAX",
+    "pearson_delta": 0.32155221700668335,
+    "mse": 0.002540466608479619,
+    "mae": 0.023940041661262512,
+    "discrimination_score_l1": 0.3746031746031746
+  },
+  {
+    "perturbation": "MBD3",
+    "pearson_delta": 0.11168114095926285,
+    "mse": 0.0024174824357032776,
+    "mae": 0.024119175970554352,
+    "discrimination_score_l1": 0.37037037037037035
+  },
+  {
+    "perturbation": "MBNL1",
+    "pearson_delta": 0.2648124694824219,
+    "mse": 0.0013226298615336418,
+    "mae": 0.017027797177433968,
+    "discrimination_score_l1": 0.8412698412698413
+  },
+  {
+    "perturbation": "MBTPS1",
+    "pearson_delta": 0.4091907739639282,
+    "mse": 0.0010502439690753818,
+    "mae": 0.014954554848372936,
+    "discrimination_score_l1": 0.9301587301587302
+  },
+  {
+    "perturbation": "MBTPS2",
+    "pearson_delta": 0.3517959713935852,
+    "mse": 0.0011063063284382224,
+    "mae": 0.015655141323804855,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "MCM3",
+    "pearson_delta": 0.20233090221881866,
+    "mse": 0.0014915643259882927,
+    "mae": 0.017454219982028008,
+    "discrimination_score_l1": 0.816931216931217
+  },
+  {
+    "perturbation": "MCM3AP",
+    "pearson_delta": 0.16610634326934814,
+    "mse": 0.001517886994406581,
+    "mae": 0.019323112443089485,
+    "discrimination_score_l1": 0.6888888888888889
+  },
+  {
+    "perturbation": "MCM6",
+    "pearson_delta": 0.036208365112543106,
+    "mse": 0.003936005290597677,
+    "mae": 0.02722412347793579,
+    "discrimination_score_l1": 0.27301587301587305
+  },
+  {
+    "perturbation": "MCM7",
+    "pearson_delta": 0.10215078294277191,
+    "mse": 0.0013082374352961779,
+    "mae": 0.018191492184996605,
+    "discrimination_score_l1": 0.7576719576719577
+  },
+  {
+    "perturbation": "MCMBP",
+    "pearson_delta": 0.18130317330360413,
+    "mse": 0.0016252652276307344,
+    "mae": 0.01867779903113842,
+    "discrimination_score_l1": 0.728042328042328
+  },
+  {
+    "perturbation": "MDN1",
+    "pearson_delta": 0.33834412693977356,
+    "mse": 0.005113293416798115,
+    "mae": 0.030429402366280556,
+    "discrimination_score_l1": 0.18941798941798937
+  },
+  {
+    "perturbation": "MED11",
+    "pearson_delta": 0.363756000995636,
+    "mse": 0.002873506397008896,
+    "mae": 0.025331616401672363,
+    "discrimination_score_l1": 0.31005291005291
+  },
+  {
+    "perturbation": "MED14",
+    "pearson_delta": 0.3610938489437103,
+    "mse": 0.001855415990576148,
+    "mae": 0.01987636461853981,
+    "discrimination_score_l1": 0.6476190476190475
+  },
+  {
+    "perturbation": "MED16",
+    "pearson_delta": 0.16672615706920624,
+    "mse": 0.0015913168899714947,
+    "mae": 0.020316971465945244,
+    "discrimination_score_l1": 0.6222222222222222
+  },
+  {
+    "perturbation": "MED17",
+    "pearson_delta": 0.4122392535209656,
+    "mse": 0.00675198482349515,
+    "mae": 0.038719695061445236,
+    "discrimination_score_l1": 0.07830687830687832
+  },
+  {
+    "perturbation": "MED21",
+    "pearson_delta": 0.4256969392299652,
+    "mse": 0.003828476881608367,
+    "mae": 0.02889089472591877,
+    "discrimination_score_l1": 0.2232804232804233
+  },
+  {
+    "perturbation": "MED26",
+    "pearson_delta": 0.182199627161026,
+    "mse": 0.002998149488121271,
+    "mae": 0.027380092069506645,
+    "discrimination_score_l1": 0.2687830687830688
+  },
+  {
+    "perturbation": "MED30",
+    "pearson_delta": 0.31435155868530273,
+    "mse": 0.010377694852650166,
+    "mae": 0.04691194370388985,
+    "discrimination_score_l1": 0.017989417989418
+  },
+  {
+    "perturbation": "MED4",
+    "pearson_delta": 0.4411062002182007,
+    "mse": 0.007913411594927311,
+    "mae": 0.03940996527671814,
+    "discrimination_score_l1": 0.0708994708994709
+  },
+  {
+    "perturbation": "MED8",
+    "pearson_delta": 0.37841883301734924,
+    "mse": 0.0039000220131129026,
+    "mae": 0.02923736535012722,
+    "discrimination_score_l1": 0.21587301587301588
+  },
+  {
+    "perturbation": "METAP2",
+    "pearson_delta": 0.18874534964561462,
+    "mse": 0.0018701516091823578,
+    "mae": 0.022038107737898827,
+    "discrimination_score_l1": 0.5026455026455027
+  },
+  {
+    "perturbation": "METTL14",
+    "pearson_delta": 0.29394420981407166,
+    "mse": 0.0024724523536860943,
+    "mae": 0.02524571307003498,
+    "discrimination_score_l1": 0.31851851851851853
+  },
+  {
+    "perturbation": "MEX3A",
+    "pearson_delta": 0.007969262078404427,
+    "mse": 0.004083862993866205,
+    "mae": 0.030750609934329987,
+    "discrimination_score_l1": 0.1862433862433862
+  },
+  {
+    "perturbation": "MIOS",
+    "pearson_delta": 0.2058560699224472,
+    "mse": 0.0011498413514345884,
+    "mae": 0.017529860138893127,
+    "discrimination_score_l1": 0.8031746031746032
+  },
+  {
+    "perturbation": "MIPEP",
+    "pearson_delta": 0.024626802653074265,
+    "mse": 0.0015077526913955808,
+    "mae": 0.01982717774808407,
+    "discrimination_score_l1": 0.6624338624338624
+  },
+  {
+    "perturbation": "MIS18BP1",
+    "pearson_delta": 0.08792343735694885,
+    "mse": 0.001686977338977158,
+    "mae": 0.019536953419446945,
+    "discrimination_score_l1": 0.6761904761904762
+  },
+  {
+    "perturbation": "MLLT6",
+    "pearson_delta": 0.14162561297416687,
+    "mse": 0.0011956964153796434,
+    "mae": 0.016468103975057602,
+    "discrimination_score_l1": 0.8592592592592593
+  },
+  {
+    "perturbation": "MMS19",
+    "pearson_delta": 0.04016256332397461,
+    "mse": 0.001487641828134656,
+    "mae": 0.01935536414384842,
+    "discrimination_score_l1": 0.6867724867724867
+  },
+  {
+    "perturbation": "MMS22L",
+    "pearson_delta": 0.011443926952779293,
+    "mse": 0.002318804385140538,
+    "mae": 0.023443682119250298,
+    "discrimination_score_l1": 0.41375661375661377
+  },
+  {
+    "perturbation": "MNAT1",
+    "pearson_delta": 0.2766372561454773,
+    "mse": 0.0016730964416638017,
+    "mae": 0.020603807643055916,
+    "discrimination_score_l1": 0.5968253968253968
+  },
+  {
+    "perturbation": "MPHOSPH10",
+    "pearson_delta": 0.4310801923274994,
+    "mse": 0.0041581629775464535,
+    "mae": 0.028195489197969437,
+    "discrimination_score_l1": 0.2412698412698413
+  },
+  {
+    "perturbation": "MPHOSPH6",
+    "pearson_delta": 0.17918406426906586,
+    "mse": 0.0015801868867129087,
+    "mae": 0.018882902339100838,
+    "discrimination_score_l1": 0.7121693121693122
+  },
+  {
+    "perturbation": "MRPL10",
+    "pearson_delta": 0.2719394266605377,
+    "mse": 0.002485869685187936,
+    "mae": 0.023423433303833008,
+    "discrimination_score_l1": 0.4084656084656084
+  },
+  {
+    "perturbation": "MRPL16",
+    "pearson_delta": 0.31429973244667053,
+    "mse": 0.0017791271675378084,
+    "mae": 0.02024913765490055,
+    "discrimination_score_l1": 0.6243386243386244
+  },
+  {
+    "perturbation": "MRPL20",
+    "pearson_delta": 0.14045456051826477,
+    "mse": 0.0020665847696363926,
+    "mae": 0.022885557264089584,
+    "discrimination_score_l1": 0.44338624338624344
+  },
+  {
+    "perturbation": "MRPL24",
+    "pearson_delta": 0.2998131811618805,
+    "mse": 0.0022982382215559483,
+    "mae": 0.022136960178613663,
+    "discrimination_score_l1": 0.4899470899470899
+  },
+  {
+    "perturbation": "MRPL27",
+    "pearson_delta": 0.2627254128456116,
+    "mse": 0.002488447120413184,
+    "mae": 0.023093262687325478,
+    "discrimination_score_l1": 0.4306878306878307
+  },
+  {
+    "perturbation": "MRPL3",
+    "pearson_delta": 0.32064372301101685,
+    "mse": 0.001267960644327104,
+    "mae": 0.01746787317097187,
+    "discrimination_score_l1": 0.8095238095238095
+  },
+  {
+    "perturbation": "MRPL32",
+    "pearson_delta": 0.25165101885795593,
+    "mse": 0.001795721473172307,
+    "mae": 0.021223286166787148,
+    "discrimination_score_l1": 0.5555555555555556
+  },
+  {
+    "perturbation": "MRPL34",
+    "pearson_delta": 0.3785879909992218,
+    "mse": 0.0015209221746772528,
+    "mae": 0.016010474413633347,
+    "discrimination_score_l1": 0.8793650793650793
+  },
+  {
+    "perturbation": "MRPL36",
+    "pearson_delta": 0.46684038639068604,
+    "mse": 0.0012844244483858347,
+    "mae": 0.015178277157247066,
+    "discrimination_score_l1": 0.9206349206349207
+  },
+  {
+    "perturbation": "MRPL38",
+    "pearson_delta": 0.25678813457489014,
+    "mse": 0.001634925720281899,
+    "mae": 0.02012658677995205,
+    "discrimination_score_l1": 0.6296296296296297
+  },
+  {
+    "perturbation": "MRPL39",
+    "pearson_delta": 0.243673637509346,
+    "mse": 0.0017712092958390713,
+    "mae": 0.020484689623117447,
+    "discrimination_score_l1": 0.6084656084656085
+  },
+  {
+    "perturbation": "MRPL4",
+    "pearson_delta": 0.2525877356529236,
+    "mse": 0.0025927340611815453,
+    "mae": 0.024752195924520493,
+    "discrimination_score_l1": 0.3407407407407408
+  },
+  {
+    "perturbation": "MRPL41",
+    "pearson_delta": 0.24075889587402344,
+    "mse": 0.002564350375905633,
+    "mae": 0.023464521393179893,
+    "discrimination_score_l1": 0.4042328042328043
+  },
+  {
+    "perturbation": "MRPL49",
+    "pearson_delta": 0.3090253472328186,
+    "mse": 0.003219580976292491,
+    "mae": 0.0268887709826231,
+    "discrimination_score_l1": 0.2772486772486773
+  },
+  {
+    "perturbation": "MRPL51",
+    "pearson_delta": 0.23639391362667084,
+    "mse": 0.0023842379450798035,
+    "mae": 0.023871399462223053,
+    "discrimination_score_l1": 0.37989417989417984
+  },
+  {
+    "perturbation": "MRPL54",
+    "pearson_delta": 0.21403257548809052,
+    "mse": 0.0017196558183059096,
+    "mae": 0.020354993641376495,
+    "discrimination_score_l1": 0.6169312169312169
+  },
+  {
+    "perturbation": "MRPL9",
+    "pearson_delta": 0.2524906098842621,
+    "mse": 0.0021732242312282324,
+    "mae": 0.02320539578795433,
+    "discrimination_score_l1": 0.42433862433862435
+  },
+  {
+    "perturbation": "MRPS10",
+    "pearson_delta": 0.08621957898139954,
+    "mse": 0.002537237713113427,
+    "mae": 0.024641865864396095,
+    "discrimination_score_l1": 0.34391534391534395
+  },
+  {
+    "perturbation": "MRPS16",
+    "pearson_delta": 0.053912073373794556,
+    "mse": 0.0012368230381980538,
+    "mae": 0.01815110072493553,
+    "discrimination_score_l1": 0.7597883597883598
+  },
+  {
+    "perturbation": "MRPS17",
+    "pearson_delta": 0.1783035695552826,
+    "mse": 0.0015432913787662983,
+    "mae": 0.019751006737351418,
+    "discrimination_score_l1": 0.653968253968254
+  },
+  {
+    "perturbation": "MRPS21",
+    "pearson_delta": 0.2110150009393692,
+    "mse": 0.001528081833384931,
+    "mae": 0.018706131726503372,
+    "discrimination_score_l1": 0.7238095238095238
+  },
+  {
+    "perturbation": "MRPS23",
+    "pearson_delta": 0.143349751830101,
+    "mse": 0.0020063421688973904,
+    "mae": 0.021914690732955933,
+    "discrimination_score_l1": 0.5153439153439153
+  },
+  {
+    "perturbation": "MRPS25",
+    "pearson_delta": 0.13569959998130798,
+    "mse": 0.0022554690949618816,
+    "mae": 0.023950006812810898,
+    "discrimination_score_l1": 0.3756613756613757
+  },
+  {
+    "perturbation": "MRPS26",
+    "pearson_delta": 0.15067823231220245,
+    "mse": 0.002518456894904375,
+    "mae": 0.024390190839767456,
+    "discrimination_score_l1": 0.3566137566137566
+  },
+  {
+    "perturbation": "MRPS30",
+    "pearson_delta": 0.2580794095993042,
+    "mse": 0.002939484314993024,
+    "mae": 0.025702236220240593,
+    "discrimination_score_l1": 0.3026455026455026
+  },
+  {
+    "perturbation": "MRPS33",
+    "pearson_delta": 0.23077692091464996,
+    "mse": 0.0020062800031155348,
+    "mae": 0.02181604877114296,
+    "discrimination_score_l1": 0.5206349206349206
+  },
+  {
+    "perturbation": "MRPS35",
+    "pearson_delta": 0.10427156835794449,
+    "mse": 0.0032675606198608875,
+    "mae": 0.027408085763454437,
+    "discrimination_score_l1": 0.2677248677248677
+  },
+  {
+    "perturbation": "MRPS5",
+    "pearson_delta": 0.14857587218284607,
+    "mse": 0.0022547957487404346,
+    "mae": 0.02254761941730976,
+    "discrimination_score_l1": 0.4624338624338624
+  },
+  {
+    "perturbation": "MRPS7",
+    "pearson_delta": 0.027683818712830544,
+    "mse": 0.0015652283327654004,
+    "mae": 0.02032652124762535,
+    "discrimination_score_l1": 0.62010582010582
+  },
+  {
+    "perturbation": "MSL1",
+    "pearson_delta": 0.1375659555196762,
+    "mse": 0.0015944592887535691,
+    "mae": 0.02052232250571251,
+    "discrimination_score_l1": 0.6074074074074074
+  },
+  {
+    "perturbation": "MSRB1",
+    "pearson_delta": 0.11314550042152405,
+    "mse": 0.0013757349224761128,
+    "mae": 0.019364070147275925,
+    "discrimination_score_l1": 0.6867724867724867
+  },
+  {
+    "perturbation": "MTHFD1",
+    "pearson_delta": 0.15765976905822754,
+    "mse": 0.0017790523124858737,
+    "mae": 0.02151697315275669,
+    "discrimination_score_l1": 0.5407407407407407
+  },
+  {
+    "perturbation": "MTOR",
+    "pearson_delta": 0.2865372598171234,
+    "mse": 0.0010616249637678266,
+    "mae": 0.01626904308795929,
+    "discrimination_score_l1": 0.8677248677248677
+  },
+  {
+    "perturbation": "MVK",
+    "pearson_delta": 0.12649832665920258,
+    "mse": 0.0005849501467309892,
+    "mae": 0.012157287448644638,
+    "discrimination_score_l1": 0.9767195767195768
+  },
+  {
+    "perturbation": "MYBL2",
+    "pearson_delta": 0.1250963658094406,
+    "mse": 0.0014387262053787708,
+    "mae": 0.017422426491975784,
+    "discrimination_score_l1": 0.816931216931217
+  },
+  {
+    "perturbation": "MYC",
+    "pearson_delta": 0.31396323442459106,
+    "mse": 0.0053701517172157764,
+    "mae": 0.03098428063094616,
+    "discrimination_score_l1": 0.18095238095238098
+  },
+  {
+    "perturbation": "MYCBP",
+    "pearson_delta": 0.048817045986652374,
+    "mse": 0.001089461729861796,
+    "mae": 0.017351798713207245,
+    "discrimination_score_l1": 0.8211640211640212
+  },
+  {
+    "perturbation": "NAA10",
+    "pearson_delta": 0.04693920165300369,
+    "mse": 0.003324993187561631,
+    "mae": 0.0268873181194067,
+    "discrimination_score_l1": 0.2835978835978836
+  },
+  {
+    "perturbation": "NAA15",
+    "pearson_delta": 0.11442571878433228,
+    "mse": 0.002123198937624693,
+    "mae": 0.023756613954901695,
+    "discrimination_score_l1": 0.38730158730158726
+  },
+  {
+    "perturbation": "NAA20",
+    "pearson_delta": 0.15825848281383514,
+    "mse": 0.0015843190485611558,
+    "mae": 0.020556563511490822,
+    "discrimination_score_l1": 0.6042328042328042
+  },
+  {
+    "perturbation": "NAA25",
+    "pearson_delta": 0.23891860246658325,
+    "mse": 0.0012187332613393664,
+    "mae": 0.01691257953643799,
+    "discrimination_score_l1": 0.8465608465608465
+  },
+  {
+    "perturbation": "NAA30",
+    "pearson_delta": 0.1322856992483139,
+    "mse": 0.0017248913645744324,
+    "mae": 0.020887888967990875,
+    "discrimination_score_l1": 0.5724867724867725
+  },
+  {
+    "perturbation": "NAA35",
+    "pearson_delta": 0.10089003294706345,
+    "mse": 0.0009601438650861382,
+    "mae": 0.016003131866455078,
+    "discrimination_score_l1": 0.8793650793650793
+  },
+  {
+    "perturbation": "NAA50",
+    "pearson_delta": 0.15846863389015198,
+    "mse": 0.001199959428049624,
+    "mae": 0.017558833584189415,
+    "discrimination_score_l1": 0.8031746031746032
+  },
+  {
+    "perturbation": "NACA",
+    "pearson_delta": 0.4013809263706207,
+    "mse": 0.005280760116875172,
+    "mae": 0.03337153419852257,
+    "discrimination_score_l1": 0.13756613756613756
+  },
+  {
+    "perturbation": "NAF1",
+    "pearson_delta": 0.24527660012245178,
+    "mse": 0.0010698316618800163,
+    "mae": 0.01568521186709404,
+    "discrimination_score_l1": 0.8973544973544973
+  },
+  {
+    "perturbation": "NAGLU",
+    "pearson_delta": 0.04643630608916283,
+    "mse": 0.0006923226173967123,
+    "mae": 0.013679618015885353,
+    "discrimination_score_l1": 0.9576719576719577
+  },
+  {
+    "perturbation": "NARS",
+    "pearson_delta": 0.23092535138130188,
+    "mse": 0.005134762264788151,
+    "mae": 0.030724797397851944,
+    "discrimination_score_l1": 0.18201058201058196
+  },
+  {
+    "perturbation": "NARS2",
+    "pearson_delta": 0.057150427252054214,
+    "mse": 0.0007745594484731555,
+    "mae": 0.01435462012887001,
+    "discrimination_score_l1": 0.946031746031746
+  },
+  {
+    "perturbation": "NCAPD2",
+    "pearson_delta": 0.026880525052547455,
+    "mse": 0.0010275800013914704,
+    "mae": 0.016362681984901428,
+    "discrimination_score_l1": 0.8656084656084656
+  },
+  {
+    "perturbation": "NCAPH2",
+    "pearson_delta": 0.08475621789693832,
+    "mse": 0.0027016480453312397,
+    "mae": 0.02205752581357956,
+    "discrimination_score_l1": 0.5005291005291006
+  },
+  {
+    "perturbation": "NCKAP1",
+    "pearson_delta": -0.032952431589365005,
+    "mse": 0.0013630333123728633,
+    "mae": 0.019110552966594696,
+    "discrimination_score_l1": 0.7047619047619047
+  },
+  {
+    "perturbation": "NDC1",
+    "pearson_delta": -0.0014807386323809624,
+    "mse": 0.001701250672340393,
+    "mae": 0.02090354450047016,
+    "discrimination_score_l1": 0.5714285714285714
+  },
+  {
+    "perturbation": "NDUFA3",
+    "pearson_delta": 0.11201145499944687,
+    "mse": 0.0036299657076597214,
+    "mae": 0.028446849435567856,
+    "discrimination_score_l1": 0.23597883597883595
+  },
+  {
+    "perturbation": "NDUFA6",
+    "pearson_delta": 0.07818759977817535,
+    "mse": 0.0025842729955911636,
+    "mae": 0.02459813840687275,
+    "discrimination_score_l1": 0.3492063492063492
+  },
+  {
+    "perturbation": "NDUFAB1",
+    "pearson_delta": 0.3435640037059784,
+    "mse": 0.0032232413068413734,
+    "mae": 0.02537829428911209,
+    "discrimination_score_l1": 0.31640211640211635
+  },
+  {
+    "perturbation": "NDUFAF3",
+    "pearson_delta": 0.15043282508850098,
+    "mse": 0.001541295787319541,
+    "mae": 0.020405786111950874,
+    "discrimination_score_l1": 0.6148148148148148
+  },
+  {
+    "perturbation": "NDUFAF7",
+    "pearson_delta": 0.2336493730545044,
+    "mse": 0.0019247690215706825,
+    "mae": 0.021907294169068336,
+    "discrimination_score_l1": 0.5164021164021164
+  },
+  {
+    "perturbation": "NDUFB4",
+    "pearson_delta": 0.10045795887708664,
+    "mse": 0.0038037460763007402,
+    "mae": 0.02876763418316841,
+    "discrimination_score_l1": 0.2328042328042328
+  },
+  {
+    "perturbation": "NDUFB8",
+    "pearson_delta": 0.16511240601539612,
+    "mse": 0.0028547681868076324,
+    "mae": 0.025378508493304253,
+    "discrimination_score_l1": 0.31534391534391537
+  },
+  {
+    "perturbation": "NDUFS3",
+    "pearson_delta": 0.08900953084230423,
+    "mse": 0.002367204986512661,
+    "mae": 0.02415788732469082,
+    "discrimination_score_l1": 0.3682539682539683
+  },
+  {
+    "perturbation": "NELFA",
+    "pearson_delta": 0.4128015637397766,
+    "mse": 0.00518457219004631,
+    "mae": 0.03097166121006012,
+    "discrimination_score_l1": 0.18095238095238098
+  },
+  {
+    "perturbation": "NELFE",
+    "pearson_delta": 0.386508584022522,
+    "mse": 0.003170639742165804,
+    "mae": 0.025000113993883133,
+    "discrimination_score_l1": 0.3301587301587302
+  },
+  {
+    "perturbation": "NFATC2IP",
+    "pearson_delta": 0.0556805245578289,
+    "mse": 0.0010177207877859473,
+    "mae": 0.01675812341272831,
+    "discrimination_score_l1": 0.8518518518518519
+  },
+  {
+    "perturbation": "NFS1",
+    "pearson_delta": 0.3070489466190338,
+    "mse": 0.002352206502109766,
+    "mae": 0.02230004593729973,
+    "discrimination_score_l1": 0.4804232804232804
+  },
+  {
+    "perturbation": "NFYB",
+    "pearson_delta": 0.23988404870033264,
+    "mse": 0.000969991902820766,
+    "mae": 0.015109802596271038,
+    "discrimination_score_l1": 0.9238095238095239
+  },
+  {
+    "perturbation": "NFYC",
+    "pearson_delta": 0.32429391145706177,
+    "mse": 0.002353832358494401,
+    "mae": 0.02159705199301243,
+    "discrimination_score_l1": 0.5365079365079365
+  },
+  {
+    "perturbation": "NHLRC2",
+    "pearson_delta": 0.005229316186159849,
+    "mse": 0.001570929423905909,
+    "mae": 0.020810110494494438,
+    "discrimination_score_l1": 0.5767195767195767
+  },
+  {
+    "perturbation": "NHP2",
+    "pearson_delta": 0.2751770317554474,
+    "mse": 0.0027590319514274597,
+    "mae": 0.025071488693356514,
+    "discrimination_score_l1": 0.3291005291005291
+  },
+  {
+    "perturbation": "NKAP",
+    "pearson_delta": 0.45299220085144043,
+    "mse": 0.009330352768301964,
+    "mae": 0.04510948061943054,
+    "discrimination_score_l1": 0.025396825396825418
+  },
+  {
+    "perturbation": "NLE1",
+    "pearson_delta": 0.33752360939979553,
+    "mse": 0.0076375966891646385,
+    "mae": 0.03712872788310051,
+    "discrimination_score_l1": 0.10264550264550265
+  },
+  {
+    "perturbation": "NMD3",
+    "pearson_delta": 0.4099798798561096,
+    "mse": 0.004049782175570726,
+    "mae": 0.027413055300712585,
+    "discrimination_score_l1": 0.2666666666666667
+  },
+  {
+    "perturbation": "NOB1",
+    "pearson_delta": 0.24942617118358612,
+    "mse": 0.001468342961743474,
+    "mae": 0.017710067331790924,
+    "discrimination_score_l1": 0.7925925925925926
+  },
+  {
+    "perturbation": "NOC3L",
+    "pearson_delta": 0.44862085580825806,
+    "mse": 0.0035019160714000463,
+    "mae": 0.02557881735265255,
+    "discrimination_score_l1": 0.3047619047619048
+  },
+  {
+    "perturbation": "NOL10",
+    "pearson_delta": 0.3536180853843689,
+    "mse": 0.004652438685297966,
+    "mae": 0.030886469408869743,
+    "discrimination_score_l1": 0.18201058201058196
+  },
+  {
+    "perturbation": "NOL11",
+    "pearson_delta": 0.34982535243034363,
+    "mse": 0.00761508010327816,
+    "mae": 0.03707797825336456,
+    "discrimination_score_l1": 0.10370370370370374
+  },
+  {
+    "perturbation": "NOL12",
+    "pearson_delta": 0.29410257935523987,
+    "mse": 0.00404716981574893,
+    "mae": 0.028284618631005287,
+    "discrimination_score_l1": 0.23915343915343912
+  },
+  {
+    "perturbation": "NOL6",
+    "pearson_delta": 0.3439812660217285,
+    "mse": 0.0056382277980446815,
+    "mae": 0.03235691785812378,
+    "discrimination_score_l1": 0.1534391534391535
+  },
+  {
+    "perturbation": "NOL7",
+    "pearson_delta": 0.18506483733654022,
+    "mse": 0.001350156613625586,
+    "mae": 0.01864418387413025,
+    "discrimination_score_l1": 0.7322751322751323
+  },
+  {
+    "perturbation": "NOL8",
+    "pearson_delta": 0.32149603962898254,
+    "mse": 0.0059310058131814,
+    "mae": 0.03187577426433563,
+    "discrimination_score_l1": 0.16296296296296298
+  },
+  {
+    "perturbation": "NOLC1",
+    "pearson_delta": 0.1961003839969635,
+    "mse": 0.002604231471195817,
+    "mae": 0.0230468288064003,
+    "discrimination_score_l1": 0.435978835978836
+  },
+  {
+    "perturbation": "NOM1",
+    "pearson_delta": 0.3727715313434601,
+    "mse": 0.0031000396702438593,
+    "mae": 0.024041637778282166,
+    "discrimination_score_l1": 0.3735449735449735
+  },
+  {
+    "perturbation": "NOP16",
+    "pearson_delta": 0.3437059223651886,
+    "mse": 0.007566068787127733,
+    "mae": 0.03828597441315651,
+    "discrimination_score_l1": 0.08677248677248672
+  },
+  {
+    "perturbation": "NOP9",
+    "pearson_delta": 0.04180986061692238,
+    "mse": 0.001336345449090004,
+    "mae": 0.019197607412934303,
+    "discrimination_score_l1": 0.6973544973544974
+  },
+  {
+    "perturbation": "NPLOC4",
+    "pearson_delta": 0.3755587041378021,
+    "mse": 0.0073578436858952045,
+    "mae": 0.03765987977385521,
+    "discrimination_score_l1": 0.09312169312169316
+  },
+  {
+    "perturbation": "NPM1",
+    "pearson_delta": -0.004963716957718134,
+    "mse": 0.0015806164592504501,
+    "mae": 0.02033192664384842,
+    "discrimination_score_l1": 0.6190476190476191
+  },
+  {
+    "perturbation": "NRBP1",
+    "pearson_delta": 0.18913008272647858,
+    "mse": 0.0016478856559842825,
+    "mae": 0.020104004070162773,
+    "discrimination_score_l1": 0.635978835978836
+  },
+  {
+    "perturbation": "NSA2",
+    "pearson_delta": 0.10534145683050156,
+    "mse": 0.003707275725901127,
+    "mae": 0.026614466682076454,
+    "discrimination_score_l1": 0.2857142857142857
+  },
+  {
+    "perturbation": "NSMCE2",
+    "pearson_delta": 0.06337957829236984,
+    "mse": 0.0013505505630746484,
+    "mae": 0.018518326804041862,
+    "discrimination_score_l1": 0.7417989417989418
+  },
+  {
+    "perturbation": "NSUN4",
+    "pearson_delta": 0.08236484229564667,
+    "mse": 0.0010155192576348782,
+    "mae": 0.01676979288458824,
+    "discrimination_score_l1": 0.8497354497354497
+  },
+  {
+    "perturbation": "NUB1",
+    "pearson_delta": 0.22373265027999878,
+    "mse": 0.0011881901882588863,
+    "mae": 0.016734043136239052,
+    "discrimination_score_l1": 0.852910052910053
+  },
+  {
+    "perturbation": "NUBP2",
+    "pearson_delta": 0.07589533179998398,
+    "mse": 0.0011400524526834488,
+    "mae": 0.017019428312778473,
+    "discrimination_score_l1": 0.8433862433862434
+  },
+  {
+    "perturbation": "NUDC",
+    "pearson_delta": 0.39888328313827515,
+    "mse": 0.002132150810211897,
+    "mae": 0.021299274638295174,
+    "discrimination_score_l1": 0.5544973544973545
+  },
+  {
+    "perturbation": "NUDT15",
+    "pearson_delta": 0.023748481646180153,
+    "mse": 0.0016533145681023598,
+    "mae": 0.020856967195868492,
+    "discrimination_score_l1": 0.5735449735449736
+  },
+  {
+    "perturbation": "NUFIP1",
+    "pearson_delta": 0.13877660036087036,
+    "mse": 0.0014381465734913945,
+    "mae": 0.01971341483294964,
+    "discrimination_score_l1": 0.6582010582010582
+  },
+  {
+    "perturbation": "NUP133",
+    "pearson_delta": 0.2346247136592865,
+    "mse": 0.0010601107496768236,
+    "mae": 0.015126228332519531,
+    "discrimination_score_l1": 0.9238095238095239
+  },
+  {
+    "perturbation": "NUP153",
+    "pearson_delta": 0.16950924694538116,
+    "mse": 0.0017508321907371283,
+    "mae": 0.019489534199237823,
+    "discrimination_score_l1": 0.6793650793650794
+  },
+  {
+    "perturbation": "NUP160",
+    "pearson_delta": 0.43763795495033264,
+    "mse": 0.004210855811834335,
+    "mae": 0.03012380190193653,
+    "discrimination_score_l1": 0.19999999999999996
+  },
+  {
+    "perturbation": "NUP35",
+    "pearson_delta": 0.09766950458288193,
+    "mse": 0.0013312319060787559,
+    "mae": 0.018879922106862068,
+    "discrimination_score_l1": 0.7111111111111111
+  },
+  {
+    "perturbation": "NUP43",
+    "pearson_delta": 0.016258304938673973,
+    "mse": 0.0008497056551277637,
+    "mae": 0.01518626045435667,
+    "discrimination_score_l1": 0.9206349206349207
+  },
+  {
+    "perturbation": "NUP54",
+    "pearson_delta": 0.3869870901107788,
+    "mse": 0.0034144483506679535,
+    "mae": 0.027935899794101715,
+    "discrimination_score_l1": 0.24867724867724872
+  },
+  {
+    "perturbation": "NUP85",
+    "pearson_delta": 0.1889626532793045,
+    "mse": 0.0010612685000523925,
+    "mae": 0.01576373353600502,
+    "discrimination_score_l1": 0.8899470899470899
+  },
+  {
+    "perturbation": "NVL",
+    "pearson_delta": 0.3079420030117035,
+    "mse": 0.006449948530644178,
+    "mae": 0.033777493983507156,
+    "discrimination_score_l1": 0.1354497354497355
+  },
+  {
+    "perturbation": "OGFOD1",
+    "pearson_delta": 0.31467127799987793,
+    "mse": 0.0019237817032262683,
+    "mae": 0.021653849631547928,
+    "discrimination_score_l1": 0.5312169312169313
+  },
+  {
+    "perturbation": "OIP5",
+    "pearson_delta": 0.07938814163208008,
+    "mse": 0.0012084709014743567,
+    "mae": 0.018006227910518646,
+    "discrimination_score_l1": 0.7724867724867726
+  },
+  {
+    "perturbation": "OPA1",
+    "pearson_delta": 0.3367314338684082,
+    "mse": 0.0020814959425479174,
+    "mae": 0.022097600623965263,
+    "discrimination_score_l1": 0.49629629629629635
+  },
+  {
+    "perturbation": "ORC6",
+    "pearson_delta": 0.3076613247394562,
+    "mse": 0.0024760940577834845,
+    "mae": 0.023495245724916458,
+    "discrimination_score_l1": 0.4031746031746032
+  },
+  {
+    "perturbation": "OSGEP",
+    "pearson_delta": 0.11371448636054993,
+    "mse": 0.0016947807744145393,
+    "mae": 0.020952507853507996,
+    "discrimination_score_l1": 0.5693121693121693
+  },
+  {
+    "perturbation": "OSTC",
+    "pearson_delta": 0.226634681224823,
+    "mse": 0.0018637594766914845,
+    "mae": 0.021382484585046768,
+    "discrimination_score_l1": 0.5481481481481482
+  },
+  {
+    "perturbation": "PABPC4",
+    "pearson_delta": 0.25496020913124084,
+    "mse": 0.0013907977845519781,
+    "mae": 0.018121453002095222,
+    "discrimination_score_l1": 0.7661375661375661
+  },
+  {
+    "perturbation": "PABPN1",
+    "pearson_delta": 0.46135514974594116,
+    "mse": 0.003433931851759553,
+    "mae": 0.027080800384283066,
+    "discrimination_score_l1": 0.274074074074074
+  },
+  {
+    "perturbation": "PAF1",
+    "pearson_delta": 0.367870956659317,
+    "mse": 0.009936791844666004,
+    "mae": 0.044755786657333374,
+    "discrimination_score_l1": 0.02857142857142858
+  },
+  {
+    "perturbation": "PALB2",
+    "pearson_delta": 0.0710853561758995,
+    "mse": 0.0013189753517508507,
+    "mae": 0.01876598782837391,
+    "discrimination_score_l1": 0.7195767195767195
+  },
+  {
+    "perturbation": "PAM16",
+    "pearson_delta": 0.4116514027118683,
+    "mse": 0.005704512353986502,
+    "mae": 0.03189084678888321,
+    "discrimination_score_l1": 0.1608465608465608
+  },
+  {
+    "perturbation": "PAXBP1",
+    "pearson_delta": 0.33797940611839294,
+    "mse": 0.002660909201949835,
+    "mae": 0.024215862154960632,
+    "discrimination_score_l1": 0.3650793650793651
+  },
+  {
+    "perturbation": "PCBP1",
+    "pearson_delta": 0.33660176396369934,
+    "mse": 0.0024821883998811245,
+    "mae": 0.022868797183036804,
+    "discrimination_score_l1": 0.4455026455026455
+  },
+  {
+    "perturbation": "PCNX3",
+    "pearson_delta": -0.0033105001784861088,
+    "mse": 0.0009194625308737159,
+    "mae": 0.01589168980717659,
+    "discrimination_score_l1": 0.8846560846560847
+  },
+  {
+    "perturbation": "PDAP1",
+    "pearson_delta": 0.10790953040122986,
+    "mse": 0.0017703056801110506,
+    "mae": 0.021144689992070198,
+    "discrimination_score_l1": 0.5619047619047619
+  },
+  {
+    "perturbation": "PDCD11",
+    "pearson_delta": 0.48675087094306946,
+    "mse": 0.007191758137196302,
+    "mae": 0.034899111837148666,
+    "discrimination_score_l1": 0.12169312169312174
+  },
+  {
+    "perturbation": "PDCD6",
+    "pearson_delta": 0.15806250274181366,
+    "mse": 0.0014209822984412313,
+    "mae": 0.019590895622968674,
+    "discrimination_score_l1": 0.671957671957672
+  },
+  {
+    "perturbation": "PDCD6IP",
+    "pearson_delta": 0.07195241749286652,
+    "mse": 0.0007784377667121589,
+    "mae": 0.01456365454941988,
+    "discrimination_score_l1": 0.9386243386243386
+  },
+  {
+    "perturbation": "PDHA1",
+    "pearson_delta": 0.13263508677482605,
+    "mse": 0.0010840252507477999,
+    "mae": 0.016835404559969902,
+    "discrimination_score_l1": 0.8486772486772487
+  },
+  {
+    "perturbation": "PDRG1",
+    "pearson_delta": 0.3175995945930481,
+    "mse": 0.0028956118039786816,
+    "mae": 0.026338879019021988,
+    "discrimination_score_l1": 0.28888888888888886
+  },
+  {
+    "perturbation": "PELP1",
+    "pearson_delta": 0.43610042333602905,
+    "mse": 0.0060140639543533325,
+    "mae": 0.0322587788105011,
+    "discrimination_score_l1": 0.15661375661375665
+  },
+  {
+    "perturbation": "PES1",
+    "pearson_delta": 0.35804805159568787,
+    "mse": 0.006260595750063658,
+    "mae": 0.033209264278411865,
+    "discrimination_score_l1": 0.1428571428571429
+  },
+  {
+    "perturbation": "PET117",
+    "pearson_delta": 0.061479028314352036,
+    "mse": 0.0013521313667297363,
+    "mae": 0.018845196813344955,
+    "discrimination_score_l1": 0.7238095238095238
+  },
+  {
+    "perturbation": "PEX19",
+    "pearson_delta": 0.04422535002231598,
+    "mse": 0.0013170881429687142,
+    "mae": 0.01875436119735241,
+    "discrimination_score_l1": 0.7259259259259259
+  },
+  {
+    "perturbation": "PFDN2",
+    "pearson_delta": 0.42111536860466003,
+    "mse": 0.004852889105677605,
+    "mae": 0.03304339945316315,
+    "discrimination_score_l1": 0.14603174603174607
+  },
+  {
+    "perturbation": "PFDN6",
+    "pearson_delta": 0.13124024868011475,
+    "mse": 0.0017918572993949056,
+    "mae": 0.021748388186097145,
+    "discrimination_score_l1": 0.5248677248677249
+  },
+  {
+    "perturbation": "PFN1",
+    "pearson_delta": 0.45661789178848267,
+    "mse": 0.0011897339718416333,
+    "mae": 0.015759708359837532,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "PGAM1",
+    "pearson_delta": 0.36514219641685486,
+    "mse": 0.001061492133885622,
+    "mae": 0.015692919492721558,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "PGD",
+    "pearson_delta": 0.13710390031337738,
+    "mse": 0.0023173168301582336,
+    "mae": 0.024141674861311913,
+    "discrimination_score_l1": 0.37037037037037035
+  },
+  {
+    "perturbation": "PGPEP1",
+    "pearson_delta": 0.21031852066516876,
+    "mse": 0.002280580112710595,
+    "mae": 0.023652350530028343,
+    "discrimination_score_l1": 0.3925925925925926
+  },
+  {
+    "perturbation": "PGS1",
+    "pearson_delta": 0.05279985070228577,
+    "mse": 0.0018111411482095718,
+    "mae": 0.021950673311948776,
+    "discrimination_score_l1": 0.5068783068783069
+  },
+  {
+    "perturbation": "PHB2",
+    "pearson_delta": 0.37004733085632324,
+    "mse": 0.008669314906001091,
+    "mae": 0.03859967365860939,
+    "discrimination_score_l1": 0.0804232804232804
+  },
+  {
+    "perturbation": "PHF12",
+    "pearson_delta": 0.17981740832328796,
+    "mse": 0.0015294597251340747,
+    "mae": 0.019643835723400116,
+    "discrimination_score_l1": 0.6645502645502646
+  },
+  {
+    "perturbation": "PI4KA",
+    "pearson_delta": 0.09258191287517548,
+    "mse": 0.0006524345953948796,
+    "mae": 0.011910122819244862,
+    "discrimination_score_l1": 0.9798941798941799
+  },
+  {
+    "perturbation": "PITRM1",
+    "pearson_delta": 0.1113804280757904,
+    "mse": 0.0009547928930260241,
+    "mae": 0.015354074537754059,
+    "discrimination_score_l1": 0.9132275132275132
+  },
+  {
+    "perturbation": "PLEKHN1",
+    "pearson_delta": -0.004008583724498749,
+    "mse": 0.0018364700954407454,
+    "mae": 0.02252604067325592,
+    "discrimination_score_l1": 0.4666666666666667
+  },
+  {
+    "perturbation": "PLK1",
+    "pearson_delta": 0.06428559124469757,
+    "mse": 0.001990231918171048,
+    "mae": 0.021686512976884842,
+    "discrimination_score_l1": 0.526984126984127
+  },
+  {
+    "perturbation": "PMF1",
+    "pearson_delta": 0.2131640613079071,
+    "mse": 0.0015745138516649604,
+    "mae": 0.018626660108566284,
+    "discrimination_score_l1": 0.7365079365079366
+  },
+  {
+    "perturbation": "PMPCA",
+    "pearson_delta": 0.2955373525619507,
+    "mse": 0.001992782112210989,
+    "mae": 0.021549170836806297,
+    "discrimination_score_l1": 0.5407407407407407
+  },
+  {
+    "perturbation": "PNKP",
+    "pearson_delta": 0.003130433615297079,
+    "mse": 0.0014067122247070074,
+    "mae": 0.019467772915959358,
+    "discrimination_score_l1": 0.6804232804232804
+  },
+  {
+    "perturbation": "PNN",
+    "pearson_delta": 0.35699814558029175,
+    "mse": 0.002587833208963275,
+    "mae": 0.021562758833169937,
+    "discrimination_score_l1": 0.5407407407407407
+  },
+  {
+    "perturbation": "PNO1",
+    "pearson_delta": 0.43581622838974,
+    "mse": 0.0054649473167955875,
+    "mae": 0.03249010071158409,
+    "discrimination_score_l1": 0.1513227513227513
+  },
+  {
+    "perturbation": "POGLUT3",
+    "pearson_delta": 0.04326441138982773,
+    "mse": 0.00021512358216568828,
+    "mae": 0.00749678909778595,
+    "discrimination_score_l1": 0.9978835978835979
+  },
+  {
+    "perturbation": "POGZ",
+    "pearson_delta": 0.016579991206526756,
+    "mse": 0.0016461508348584175,
+    "mae": 0.021189279854297638,
+    "discrimination_score_l1": 0.5587301587301587
+  },
+  {
+    "perturbation": "POLA1",
+    "pearson_delta": 0.08344311267137527,
+    "mse": 0.0060094487853348255,
+    "mae": 0.03468136489391327,
+    "discrimination_score_l1": 0.1248677248677249
+  },
+  {
+    "perturbation": "POLD1",
+    "pearson_delta": 0.07551943510770798,
+    "mse": 0.008379140868782997,
+    "mae": 0.041080035269260406,
+    "discrimination_score_l1": 0.05291005291005291
+  },
+  {
+    "perturbation": "POLG2",
+    "pearson_delta": 0.10224797576665878,
+    "mse": 0.001784533029422164,
+    "mae": 0.022057227790355682,
+    "discrimination_score_l1": 0.4994708994708995
+  },
+  {
+    "perturbation": "POLL",
+    "pearson_delta": 0.28487542271614075,
+    "mse": 0.0030087782070040703,
+    "mae": 0.02406698279082775,
+    "discrimination_score_l1": 0.37248677248677253
+  },
+  {
+    "perturbation": "POLR2G",
+    "pearson_delta": 0.420991450548172,
+    "mse": 0.012967345304787159,
+    "mae": 0.05237431451678276,
+    "discrimination_score_l1": 0.007407407407407418
+  },
+  {
+    "perturbation": "POLR2I",
+    "pearson_delta": 0.5018978714942932,
+    "mse": 0.008688843809068203,
+    "mae": 0.04129137843847275,
+    "discrimination_score_l1": 0.04867724867724865
+  },
+  {
+    "perturbation": "POLR3B",
+    "pearson_delta": 0.3287161886692047,
+    "mse": 0.0031845627818256617,
+    "mae": 0.026678044348955154,
+    "discrimination_score_l1": 0.28253968253968254
+  },
+  {
+    "perturbation": "POLR3E",
+    "pearson_delta": 0.09237007051706314,
+    "mse": 0.0011823258828371763,
+    "mae": 0.017675962299108505,
+    "discrimination_score_l1": 0.7957671957671958
+  },
+  {
+    "perturbation": "POLR3F",
+    "pearson_delta": 0.21992520987987518,
+    "mse": 0.0016299363924190402,
+    "mae": 0.020003627985715866,
+    "discrimination_score_l1": 0.6402116402116402
+  },
+  {
+    "perturbation": "POLR3K",
+    "pearson_delta": 0.2382812798023224,
+    "mse": 0.00259453896433115,
+    "mae": 0.025188861414790154,
+    "discrimination_score_l1": 0.3195767195767196
+  },
+  {
+    "perturbation": "POP1",
+    "pearson_delta": 0.436626136302948,
+    "mse": 0.0046204798854887486,
+    "mae": 0.029946526512503624,
+    "discrimination_score_l1": 0.20317460317460323
+  },
+  {
+    "perturbation": "POP4",
+    "pearson_delta": 0.46385133266448975,
+    "mse": 0.004907441791146994,
+    "mae": 0.030148403719067574,
+    "discrimination_score_l1": 0.19999999999999996
+  },
+  {
+    "perturbation": "POP7",
+    "pearson_delta": 0.1814643144607544,
+    "mse": 0.0035679771099239588,
+    "mae": 0.02674555778503418,
+    "discrimination_score_l1": 0.28148148148148144
+  },
+  {
+    "perturbation": "PPA1",
+    "pearson_delta": 0.2731670141220093,
+    "mse": 0.0012635482707992196,
+    "mae": 0.01775047741830349,
+    "discrimination_score_l1": 0.7925925925925926
+  },
+  {
+    "perturbation": "PPA2",
+    "pearson_delta": 0.03809288144111633,
+    "mse": 0.00208684871904552,
+    "mae": 0.023585984483361244,
+    "discrimination_score_l1": 0.39894179894179893
+  },
+  {
+    "perturbation": "PPAN",
+    "pearson_delta": 0.23816175758838654,
+    "mse": 0.008334669284522533,
+    "mae": 0.038984399288892746,
+    "discrimination_score_l1": 0.07513227513227516
+  },
+  {
+    "perturbation": "PPIA",
+    "pearson_delta": 0.41991135478019714,
+    "mse": 0.001439324812963605,
+    "mae": 0.017903031781315804,
+    "discrimination_score_l1": 0.783068783068783
+  },
+  {
+    "perturbation": "PPIL2",
+    "pearson_delta": 0.18649674952030182,
+    "mse": 0.003231132635846734,
+    "mae": 0.026060836389660835,
+    "discrimination_score_l1": 0.2941798941798942
+  },
+  {
+    "perturbation": "PPME1",
+    "pearson_delta": 0.07550171762704849,
+    "mse": 0.0015968604711815715,
+    "mae": 0.020440421998500824,
+    "discrimination_score_l1": 0.6116402116402117
+  },
+  {
+    "perturbation": "PPP1R15B",
+    "pearson_delta": 0.17877338826656342,
+    "mse": 0.002534403931349516,
+    "mae": 0.024611592292785645,
+    "discrimination_score_l1": 0.3470899470899471
+  },
+  {
+    "perturbation": "PPP1R37",
+    "pearson_delta": 0.10151662677526474,
+    "mse": 0.00026381740462966263,
+    "mae": 0.00830760132521391,
+    "discrimination_score_l1": 0.9968253968253968
+  },
+  {
+    "perturbation": "PPP2CA",
+    "pearson_delta": 0.11818481236696243,
+    "mse": 0.0007517458871006966,
+    "mae": 0.014231091365218163,
+    "discrimination_score_l1": 0.9492063492063492
+  },
+  {
+    "perturbation": "PPP2R1A",
+    "pearson_delta": 0.21109344065189362,
+    "mse": 0.0007782736211083829,
+    "mae": 0.01344110444188118,
+    "discrimination_score_l1": 0.9619047619047619
+  },
+  {
+    "perturbation": "PPP2R3C",
+    "pearson_delta": 0.02728891372680664,
+    "mse": 0.0013004738138988614,
+    "mae": 0.018709378316998482,
+    "discrimination_score_l1": 0.7259259259259259
+  },
+  {
+    "perturbation": "PPP6C",
+    "pearson_delta": 0.021431485190987587,
+    "mse": 0.0009282740647904575,
+    "mae": 0.012553765438497066,
+    "discrimination_score_l1": 0.9735449735449735
+  },
+  {
+    "perturbation": "PPRC1",
+    "pearson_delta": 0.22191593050956726,
+    "mse": 0.001953396713361144,
+    "mae": 0.0221281498670578,
+    "discrimination_score_l1": 0.49312169312169307
+  },
+  {
+    "perturbation": "PRDM4",
+    "pearson_delta": 0.0996260941028595,
+    "mse": 0.0016170338494703174,
+    "mae": 0.020798243582248688,
+    "discrimination_score_l1": 0.5767195767195767
+  },
+  {
+    "perturbation": "PRELID1",
+    "pearson_delta": 0.3606167733669281,
+    "mse": 0.006941937375813723,
+    "mae": 0.03457426652312279,
+    "discrimination_score_l1": 0.12698412698412698
+  },
+  {
+    "perturbation": "PRELID3B",
+    "pearson_delta": 0.4568297863006592,
+    "mse": 0.006456464063376188,
+    "mae": 0.03271707519888878,
+    "discrimination_score_l1": 0.14920634920634923
+  },
+  {
+    "perturbation": "PRKCA",
+    "pearson_delta": 0.03461466357111931,
+    "mse": 0.0014234319096431136,
+    "mae": 0.019135180860757828,
+    "discrimination_score_l1": 0.7037037037037037
+  },
+  {
+    "perturbation": "PRORP",
+    "pearson_delta": 0.20844782888889313,
+    "mse": 0.0018531959503889084,
+    "mae": 0.021658197045326233,
+    "discrimination_score_l1": 0.5301587301587302
+  },
+  {
+    "perturbation": "PRPF19",
+    "pearson_delta": 0.4179812967777252,
+    "mse": 0.003570400644093752,
+    "mae": 0.027226798236370087,
+    "discrimination_score_l1": 0.27089947089947086
+  },
+  {
+    "perturbation": "PRPF3",
+    "pearson_delta": 0.4789464473724365,
+    "mse": 0.009210721589624882,
+    "mae": 0.04326063022017479,
+    "discrimination_score_l1": 0.035978835978836
+  },
+  {
+    "perturbation": "PRPF31",
+    "pearson_delta": 0.5085629224777222,
+    "mse": 0.005629336461424828,
+    "mae": 0.03376093506813049,
+    "discrimination_score_l1": 0.1343915343915344
+  },
+  {
+    "perturbation": "PRPF39",
+    "pearson_delta": 0.1890585571527481,
+    "mse": 0.0013115782057866454,
+    "mae": 0.01820703037083149,
+    "discrimination_score_l1": 0.7566137566137566
+  },
+  {
+    "perturbation": "PRPF4",
+    "pearson_delta": 0.4832468330860138,
+    "mse": 0.007298448588699102,
+    "mae": 0.03796636313199997,
+    "discrimination_score_l1": 0.0888888888888889
+  },
+  {
+    "perturbation": "PRPF4B",
+    "pearson_delta": 0.3047011196613312,
+    "mse": 0.0027736329939216375,
+    "mae": 0.025233309715986252,
+    "discrimination_score_l1": 0.31851851851851853
+  },
+  {
+    "perturbation": "PRPF8",
+    "pearson_delta": 0.3923656642436981,
+    "mse": 0.006132136564701796,
+    "mae": 0.036145102232694626,
+    "discrimination_score_l1": 0.11216931216931214
+  },
+  {
+    "perturbation": "PRRC2A",
+    "pearson_delta": 0.16127055883407593,
+    "mse": 0.002513296902179718,
+    "mae": 0.024247154593467712,
+    "discrimination_score_l1": 0.3650793650793651
+  },
+  {
+    "perturbation": "PSMA3",
+    "pearson_delta": 0.4515129327774048,
+    "mse": 0.016508305445313454,
+    "mae": 0.05617331713438034,
+    "discrimination_score_l1": 0.0031746031746031633
+  },
+  {
+    "perturbation": "PSMB2",
+    "pearson_delta": 0.4681277871131897,
+    "mse": 0.015488975681364536,
+    "mae": 0.053342223167419434,
+    "discrimination_score_l1": 0.006349206349206327
+  },
+  {
+    "perturbation": "PSMB3",
+    "pearson_delta": 0.4362875819206238,
+    "mse": 0.014085104689002037,
+    "mae": 0.05229296535253525,
+    "discrimination_score_l1": 0.00846560846560851
+  },
+  {
+    "perturbation": "PSMB5",
+    "pearson_delta": 0.37739723920822144,
+    "mse": 0.0179455429315567,
+    "mae": 0.05699410289525986,
+    "discrimination_score_l1": 0.0010582010582010914
+  },
+  {
+    "perturbation": "PSMC1",
+    "pearson_delta": 0.4273000955581665,
+    "mse": 0.012900808826088905,
+    "mae": 0.0487954206764698,
+    "discrimination_score_l1": 0.012698412698412653
+  },
+  {
+    "perturbation": "PSMC5",
+    "pearson_delta": 0.3454682230949402,
+    "mse": 0.017370516434311867,
+    "mae": 0.05522884801030159,
+    "discrimination_score_l1": 0.005291005291005346
+  },
+  {
+    "perturbation": "PSMD14",
+    "pearson_delta": 0.38139891624450684,
+    "mse": 0.012062103487551212,
+    "mae": 0.04668806120753288,
+    "discrimination_score_l1": 0.021164021164021163
+  },
+  {
+    "perturbation": "PSMD4",
+    "pearson_delta": 0.36085066199302673,
+    "mse": 0.004545131698250771,
+    "mae": 0.030148206278681755,
+    "discrimination_score_l1": 0.19999999999999996
+  },
+  {
+    "perturbation": "PSME1",
+    "pearson_delta": 0.08956494182348251,
+    "mse": 0.0021744093392044306,
+    "mae": 0.023720497265458107,
+    "discrimination_score_l1": 0.3904761904761904
+  },
+  {
+    "perturbation": "PSME2",
+    "pearson_delta": 0.14338310062885284,
+    "mse": 0.0015464220196008682,
+    "mae": 0.02051248401403427,
+    "discrimination_score_l1": 0.6084656084656085
+  },
+  {
+    "perturbation": "PSMG2",
+    "pearson_delta": 0.08058146387338638,
+    "mse": 0.001752587966620922,
+    "mae": 0.021622100844979286,
+    "discrimination_score_l1": 0.5343915343915344
+  },
+  {
+    "perturbation": "PTCD3",
+    "pearson_delta": 0.12287686765193939,
+    "mse": 0.0016468784306198359,
+    "mae": 0.020972516387701035,
+    "discrimination_score_l1": 0.5682539682539682
+  },
+  {
+    "perturbation": "PTEN",
+    "pearson_delta": 0.060815583914518356,
+    "mse": 0.0010533332824707031,
+    "mae": 0.01647200807929039,
+    "discrimination_score_l1": 0.8592592592592593
+  },
+  {
+    "perturbation": "PTGR2",
+    "pearson_delta": 0.05718524381518364,
+    "mse": 0.0015751660102978349,
+    "mae": 0.020515307784080505,
+    "discrimination_score_l1": 0.6074074074074074
+  },
+  {
+    "perturbation": "PTPMT1",
+    "pearson_delta": 0.0970238447189331,
+    "mse": 0.0015114633133634925,
+    "mae": 0.01955907791852951,
+    "discrimination_score_l1": 0.674074074074074
+  },
+  {
+    "perturbation": "PTPN11",
+    "pearson_delta": 0.11001318693161011,
+    "mse": 0.0009482267196290195,
+    "mae": 0.01599167287349701,
+    "discrimination_score_l1": 0.8804232804232804
+  },
+  {
+    "perturbation": "PXN",
+    "pearson_delta": 0.16647101938724518,
+    "mse": 0.0018109848024323583,
+    "mae": 0.02060408517718315,
+    "discrimination_score_l1": 0.5957671957671957
+  },
+  {
+    "perturbation": "PYROXD1",
+    "pearson_delta": 0.13877928256988525,
+    "mse": 0.0013912308495491743,
+    "mae": 0.018517663702368736,
+    "discrimination_score_l1": 0.7407407407407407
+  },
+  {
+    "perturbation": "PYURF",
+    "pearson_delta": 0.11070792376995087,
+    "mse": 0.002335055498406291,
+    "mae": 0.022599343210458755,
+    "discrimination_score_l1": 0.4846560846560847
+  },
+  {
+    "perturbation": "QRSL1",
+    "pearson_delta": 0.0484059676527977,
+    "mse": 0.0012975601712241769,
+    "mae": 0.01854570582509041,
+    "discrimination_score_l1": 0.7365079365079366
+  },
+  {
+    "perturbation": "RAB4A",
+    "pearson_delta": 0.18094632029533386,
+    "mse": 0.0008015839266590774,
+    "mae": 0.014452407136559486,
+    "discrimination_score_l1": 0.9439153439153439
+  },
+  {
+    "perturbation": "RAB4B",
+    "pearson_delta": 0.05188913643360138,
+    "mse": 0.00045979380956850946,
+    "mae": 0.010630572214722633,
+    "discrimination_score_l1": 0.9883597883597883
+  },
+  {
+    "perturbation": "RAB6A",
+    "pearson_delta": 0.0034196125343441963,
+    "mse": 0.0015290689188987017,
+    "mae": 0.020120894536376,
+    "discrimination_score_l1": 0.6328042328042328
+  },
+  {
+    "perturbation": "RABGGTA",
+    "pearson_delta": 0.32485413551330566,
+    "mse": 0.006588894408196211,
+    "mae": 0.0345175638794899,
+    "discrimination_score_l1": 0.12910052910052905
+  },
+  {
+    "perturbation": "RABGGTB",
+    "pearson_delta": 0.15179196000099182,
+    "mse": 0.0040442971512675285,
+    "mae": 0.029025718569755554,
+    "discrimination_score_l1": 0.22539682539682537
+  },
+  {
+    "perturbation": "RAC1",
+    "pearson_delta": 0.21853819489479065,
+    "mse": 0.0016528160776942968,
+    "mae": 0.0204590056091547,
+    "discrimination_score_l1": 0.6148148148148148
+  },
+  {
+    "perturbation": "RAC3",
+    "pearson_delta": 0.22270247340202332,
+    "mse": 0.002169918967410922,
+    "mae": 0.02206549234688282,
+    "discrimination_score_l1": 0.5026455026455027
+  },
+  {
+    "perturbation": "RAD51",
+    "pearson_delta": 0.006522912997752428,
+    "mse": 0.0024596869479864836,
+    "mae": 0.023428866639733315,
+    "discrimination_score_l1": 0.4105820105820106
+  },
+  {
+    "perturbation": "RAD51C",
+    "pearson_delta": 0.07073735445737839,
+    "mse": 0.001906831981614232,
+    "mae": 0.022633204236626625,
+    "discrimination_score_l1": 0.45820105820105816
+  },
+  {
+    "perturbation": "RAD51D",
+    "pearson_delta": 0.041301336139440536,
+    "mse": 0.0017266088398173451,
+    "mae": 0.021619174629449844,
+    "discrimination_score_l1": 0.5333333333333333
+  },
+  {
+    "perturbation": "RAD9A",
+    "pearson_delta": 0.08893425017595291,
+    "mse": 0.0016576648922637105,
+    "mae": 0.020697912201285362,
+    "discrimination_score_l1": 0.5873015873015873
+  },
+  {
+    "perturbation": "RAE1",
+    "pearson_delta": 0.43040433526039124,
+    "mse": 0.003955011256039143,
+    "mae": 0.029083790257573128,
+    "discrimination_score_l1": 0.2222222222222222
+  },
+  {
+    "perturbation": "RAMAC",
+    "pearson_delta": 0.23607231676578522,
+    "mse": 0.0022421993780881166,
+    "mae": 0.023717224597930908,
+    "discrimination_score_l1": 0.38835978835978835
+  },
+  {
+    "perturbation": "RARS",
+    "pearson_delta": 0.1993163526058197,
+    "mse": 0.003954960498958826,
+    "mae": 0.02844086103141308,
+    "discrimination_score_l1": 0.23386243386243388
+  },
+  {
+    "perturbation": "RARS2",
+    "pearson_delta": 0.2835541069507599,
+    "mse": 0.0012452423106878996,
+    "mae": 0.0171092227101326,
+    "discrimination_score_l1": 0.8317460317460317
+  },
+  {
+    "perturbation": "RBBP8",
+    "pearson_delta": 0.031633637845516205,
+    "mse": 0.0035903765819966793,
+    "mae": 0.027585269883275032,
+    "discrimination_score_l1": 0.2613756613756614
+  },
+  {
+    "perturbation": "RBM10",
+    "pearson_delta": 0.25901028513908386,
+    "mse": 0.0011037549702450633,
+    "mae": 0.01474565640091896,
+    "discrimination_score_l1": 0.9343915343915344
+  },
+  {
+    "perturbation": "RBM15",
+    "pearson_delta": 0.24455256760120392,
+    "mse": 0.0013992663007229567,
+    "mae": 0.01839710772037506,
+    "discrimination_score_l1": 0.7513227513227514
+  },
+  {
+    "perturbation": "RBM17",
+    "pearson_delta": 0.2540777325630188,
+    "mse": 0.0033741502556949854,
+    "mae": 0.027186498045921326,
+    "discrimination_score_l1": 0.27301587301587305
+  },
+  {
+    "perturbation": "RBM19",
+    "pearson_delta": 0.2719179093837738,
+    "mse": 0.004776079207658768,
+    "mae": 0.030590862035751343,
+    "discrimination_score_l1": 0.1873015873015873
+  },
+  {
+    "perturbation": "RBM28",
+    "pearson_delta": 0.3999600112438202,
+    "mse": 0.005817665718495846,
+    "mae": 0.03196493536233902,
+    "discrimination_score_l1": 0.1608465608465608
+  },
+  {
+    "perturbation": "RBM33",
+    "pearson_delta": 0.2287609577178955,
+    "mse": 0.0017427582060918212,
+    "mae": 0.020719971507787704,
+    "discrimination_score_l1": 0.5851851851851853
+  },
+  {
+    "perturbation": "RBM4",
+    "pearson_delta": 0.20091195404529572,
+    "mse": 0.0019416154827922583,
+    "mae": 0.022452635690569878,
+    "discrimination_score_l1": 0.47089947089947093
+  },
+  {
+    "perturbation": "RBM48",
+    "pearson_delta": 0.26639243960380554,
+    "mse": 0.0014640064910054207,
+    "mae": 0.018811965361237526,
+    "discrimination_score_l1": 0.7153439153439154
+  },
+  {
+    "perturbation": "RBMXL1",
+    "pearson_delta": 0.017417432740330696,
+    "mse": 0.0017224197508767247,
+    "mae": 0.021351315081119537,
+    "discrimination_score_l1": 0.5460317460317461
+  },
+  {
+    "perturbation": "RBX1",
+    "pearson_delta": 0.14091558754444122,
+    "mse": 0.0026840304490178823,
+    "mae": 0.02385064773261547,
+    "discrimination_score_l1": 0.3851851851851852
+  },
+  {
+    "perturbation": "RCL1",
+    "pearson_delta": 0.4547165334224701,
+    "mse": 0.0054864524863660336,
+    "mae": 0.031231718137860298,
+    "discrimination_score_l1": 0.17566137566137563
+  },
+  {
+    "perturbation": "RFC2",
+    "pearson_delta": 0.059584423899650574,
+    "mse": 0.00165440677665174,
+    "mae": 0.019347498193383217,
+    "discrimination_score_l1": 0.6899470899470899
+  },
+  {
+    "perturbation": "RFC3",
+    "pearson_delta": 0.1346767097711563,
+    "mse": 0.0022030214313417673,
+    "mae": 0.021935399621725082,
+    "discrimination_score_l1": 0.5121693121693122
+  },
+  {
+    "perturbation": "RFC4",
+    "pearson_delta": 0.10412132740020752,
+    "mse": 0.002390762558206916,
+    "mae": 0.023953450843691826,
+    "discrimination_score_l1": 0.37777777777777777
+  },
+  {
+    "perturbation": "RFC5",
+    "pearson_delta": 0.06821875274181366,
+    "mse": 0.0013645286671817303,
+    "mae": 0.0187856312841177,
+    "discrimination_score_l1": 0.7185185185185186
+  },
+  {
+    "perturbation": "RIOK1",
+    "pearson_delta": 0.3751329481601715,
+    "mse": 0.0046839527785778046,
+    "mae": 0.03164099529385567,
+    "discrimination_score_l1": 0.16719576719576723
+  },
+  {
+    "perturbation": "RMI1",
+    "pearson_delta": -0.007988044060766697,
+    "mse": 0.0017488187877461314,
+    "mae": 0.02153448946774006,
+    "discrimination_score_l1": 0.5407407407407407
+  },
+  {
+    "perturbation": "RNASEH2C",
+    "pearson_delta": 0.07043512165546417,
+    "mse": 0.0007123390096239746,
+    "mae": 0.013384719379246235,
+    "discrimination_score_l1": 0.9650793650793651
+  },
+  {
+    "perturbation": "RNF113A",
+    "pearson_delta": 0.44261014461517334,
+    "mse": 0.00790742039680481,
+    "mae": 0.04237104952335358,
+    "discrimination_score_l1": 0.041269841269841234
+  },
+  {
+    "perturbation": "RNF14",
+    "pearson_delta": 0.04163423553109169,
+    "mse": 0.001074911910109222,
+    "mae": 0.016973450779914856,
+    "discrimination_score_l1": 0.8455026455026455
+  },
+  {
+    "perturbation": "RNPC3",
+    "pearson_delta": 0.21756592392921448,
+    "mse": 0.002298791194334626,
+    "mae": 0.023986821994185448,
+    "discrimination_score_l1": 0.3746031746031746
+  },
+  {
+    "perturbation": "RPA1",
+    "pearson_delta": 0.3520466983318329,
+    "mse": 0.008038481697440147,
+    "mae": 0.03993677720427513,
+    "discrimination_score_l1": 0.06560846560846556
+  },
+  {
+    "perturbation": "RPA2",
+    "pearson_delta": 0.4134168326854706,
+    "mse": 0.010612202808260918,
+    "mae": 0.04420554265379906,
+    "discrimination_score_l1": 0.031746031746031744
+  },
+  {
+    "perturbation": "RPAP2",
+    "pearson_delta": 0.484584242105484,
+    "mse": 0.008617838844656944,
+    "mae": 0.042646974325180054,
+    "discrimination_score_l1": 0.03915343915343916
+  },
+  {
+    "perturbation": "RPAP3",
+    "pearson_delta": 0.22531066834926605,
+    "mse": 0.0025283077266067266,
+    "mae": 0.024730833247303963,
+    "discrimination_score_l1": 0.3396825396825397
+  },
+  {
+    "perturbation": "RPF1",
+    "pearson_delta": 0.28297290205955505,
+    "mse": 0.006127770058810711,
+    "mae": 0.033770252019166946,
+    "discrimination_score_l1": 0.13650793650793647
+  },
+  {
+    "perturbation": "RPIA",
+    "pearson_delta": 0.15388549864292145,
+    "mse": 0.0012537204893305898,
+    "mae": 0.018259882926940918,
+    "discrimination_score_l1": 0.7555555555555555
+  },
+  {
+    "perturbation": "RPL10",
+    "pearson_delta": 0.46735087037086487,
+    "mse": 0.008950356394052505,
+    "mae": 0.040450483560562134,
+    "discrimination_score_l1": 0.060317460317460325
+  },
+  {
+    "perturbation": "RPL10A",
+    "pearson_delta": 0.45152777433395386,
+    "mse": 0.009603554382920265,
+    "mae": 0.04114387929439545,
+    "discrimination_score_l1": 0.051851851851851816
+  },
+  {
+    "perturbation": "RPL17",
+    "pearson_delta": 0.4361801743507385,
+    "mse": 0.01302243210375309,
+    "mae": 0.04781937226653099,
+    "discrimination_score_l1": 0.015873015873015928
+  },
+  {
+    "perturbation": "RPL18",
+    "pearson_delta": 0.43829959630966187,
+    "mse": 0.012259485200047493,
+    "mae": 0.04616311192512512,
+    "discrimination_score_l1": 0.023280423280423235
+  },
+  {
+    "perturbation": "RPL18A",
+    "pearson_delta": 0.3708503246307373,
+    "mse": 0.0070366887375712395,
+    "mae": 0.03582974895834923,
+    "discrimination_score_l1": 0.1153439153439153
+  },
+  {
+    "perturbation": "RPL23",
+    "pearson_delta": 0.4302157163619995,
+    "mse": 0.010877233929932117,
+    "mae": 0.042768459767103195,
+    "discrimination_score_l1": 0.03915343915343916
+  },
+  {
+    "perturbation": "RPL23A",
+    "pearson_delta": 0.40162211656570435,
+    "mse": 0.012578122317790985,
+    "mae": 0.046754661947488785,
+    "discrimination_score_l1": 0.02010582010582007
+  },
+  {
+    "perturbation": "RPL24",
+    "pearson_delta": 0.4210626184940338,
+    "mse": 0.010891266167163849,
+    "mae": 0.04493430629372597,
+    "discrimination_score_l1": 0.029629629629629672
+  },
+  {
+    "perturbation": "RPL26",
+    "pearson_delta": 0.3105214536190033,
+    "mse": 0.007066764868795872,
+    "mae": 0.03538701310753822,
+    "discrimination_score_l1": 0.11851851851851847
+  },
+  {
+    "perturbation": "RPL27A",
+    "pearson_delta": 0.34286704659461975,
+    "mse": 0.008871636353433132,
+    "mae": 0.04022090509533882,
+    "discrimination_score_l1": 0.0624338624338624
+  },
+  {
+    "perturbation": "RPL28",
+    "pearson_delta": 0.11834614723920822,
+    "mse": 0.002628820016980171,
+    "mae": 0.025349613279104233,
+    "discrimination_score_l1": 0.31534391534391537
+  },
+  {
+    "perturbation": "RPL30",
+    "pearson_delta": 0.45310863852500916,
+    "mse": 0.01241501048207283,
+    "mae": 0.0473925955593586,
+    "discrimination_score_l1": 0.016931216931216908
+  },
+  {
+    "perturbation": "RPL32",
+    "pearson_delta": 0.31935274600982666,
+    "mse": 0.009885613806545734,
+    "mae": 0.04157198593020439,
+    "discrimination_score_l1": 0.04761904761904767
+  },
+  {
+    "perturbation": "RPL35A",
+    "pearson_delta": 0.3937419652938843,
+    "mse": 0.009254686534404755,
+    "mae": 0.03970872238278389,
+    "discrimination_score_l1": 0.06666666666666665
+  },
+  {
+    "perturbation": "RPL37A",
+    "pearson_delta": 0.4559217095375061,
+    "mse": 0.009721186943352222,
+    "mae": 0.041417863219976425,
+    "discrimination_score_l1": 0.049735449735449744
+  },
+  {
+    "perturbation": "RPL4",
+    "pearson_delta": 0.4919178783893585,
+    "mse": 0.010749836452305317,
+    "mae": 0.0432024709880352,
+    "discrimination_score_l1": 0.035978835978836
+  },
+  {
+    "perturbation": "RPL41",
+    "pearson_delta": 0.0740080326795578,
+    "mse": 0.0006874862010590732,
+    "mae": 0.013454562984406948,
+    "discrimination_score_l1": 0.9608465608465608
+  },
+  {
+    "perturbation": "RPL6",
+    "pearson_delta": 0.3440372049808502,
+    "mse": 0.011535145342350006,
+    "mae": 0.04427878186106682,
+    "discrimination_score_l1": 0.030687830687830653
+  },
+  {
+    "perturbation": "RPL7",
+    "pearson_delta": 0.4227833151817322,
+    "mse": 0.01072314940392971,
+    "mae": 0.04281478002667427,
+    "discrimination_score_l1": 0.03809523809523807
+  },
+  {
+    "perturbation": "RPL9",
+    "pearson_delta": 0.39905762672424316,
+    "mse": 0.01042180322110653,
+    "mae": 0.04244036227464676,
+    "discrimination_score_l1": 0.041269841269841234
+  },
+  {
+    "perturbation": "RPLP0",
+    "pearson_delta": 0.3338809609413147,
+    "mse": 0.00799277052283287,
+    "mae": 0.03875187784433365,
+    "discrimination_score_l1": 0.0804232804232804
+  },
+  {
+    "perturbation": "RPP14",
+    "pearson_delta": 0.3722360134124756,
+    "mse": 0.005072248168289661,
+    "mae": 0.030882494524121284,
+    "discrimination_score_l1": 0.18306878306878305
+  },
+  {
+    "perturbation": "RPP30",
+    "pearson_delta": 0.41978758573532104,
+    "mse": 0.004231645260006189,
+    "mae": 0.02852662280201912,
+    "discrimination_score_l1": 0.23492063492063497
+  },
+  {
+    "perturbation": "RPP40",
+    "pearson_delta": 0.3772827088832855,
+    "mse": 0.004131289664655924,
+    "mae": 0.02948121540248394,
+    "discrimination_score_l1": 0.21058201058201054
+  },
+  {
+    "perturbation": "RPS12",
+    "pearson_delta": 0.4792015254497528,
+    "mse": 0.007390399929136038,
+    "mae": 0.03995554894208908,
+    "discrimination_score_l1": 0.06455026455026458
+  },
+  {
+    "perturbation": "RPS13",
+    "pearson_delta": 0.48924800753593445,
+    "mse": 0.008602991700172424,
+    "mae": 0.04182571545243263,
+    "discrimination_score_l1": 0.0444444444444444
+  },
+  {
+    "perturbation": "RPS18",
+    "pearson_delta": 0.38722023367881775,
+    "mse": 0.011531596072018147,
+    "mae": 0.04677237942814827,
+    "discrimination_score_l1": 0.02010582010582007
+  },
+  {
+    "perturbation": "RPS19BP1",
+    "pearson_delta": 0.4059692323207855,
+    "mse": 0.0038986552972346544,
+    "mae": 0.027832482010126114,
+    "discrimination_score_l1": 0.25396825396825395
+  },
+  {
+    "perturbation": "RPS2",
+    "pearson_delta": 0.42397308349609375,
+    "mse": 0.0049368841573596,
+    "mae": 0.03237080201506615,
+    "discrimination_score_l1": 0.1534391534391535
+  },
+  {
+    "perturbation": "RPS21",
+    "pearson_delta": 0.28273144364356995,
+    "mse": 0.003924783319234848,
+    "mae": 0.028766067698597908,
+    "discrimination_score_l1": 0.2328042328042328
+  },
+  {
+    "perturbation": "RPS27",
+    "pearson_delta": 0.01200996246188879,
+    "mse": 0.00106179085560143,
+    "mae": 0.015566698275506496,
+    "discrimination_score_l1": 0.9026455026455027
+  },
+  {
+    "perturbation": "RPS27A",
+    "pearson_delta": 0.43907269835472107,
+    "mse": 0.0075493319891393185,
+    "mae": 0.0383816696703434,
+    "discrimination_score_l1": 0.08571428571428574
+  },
+  {
+    "perturbation": "RPS28",
+    "pearson_delta": 0.3816833794116974,
+    "mse": 0.0071105859242379665,
+    "mae": 0.03893114998936653,
+    "discrimination_score_l1": 0.07724867724867723
+  },
+  {
+    "perturbation": "RPS3",
+    "pearson_delta": 0.3820842504501343,
+    "mse": 0.007477512117475271,
+    "mae": 0.03962324559688568,
+    "discrimination_score_l1": 0.06772486772486774
+  },
+  {
+    "perturbation": "RPS3A",
+    "pearson_delta": 0.42107391357421875,
+    "mse": 0.008266514167189598,
+    "mae": 0.04064325615763664,
+    "discrimination_score_l1": 0.05820105820105825
+  },
+  {
+    "perturbation": "RPS4X",
+    "pearson_delta": 0.18057100474834442,
+    "mse": 0.003927245270460844,
+    "mae": 0.02881830930709839,
+    "discrimination_score_l1": 0.22962962962962963
+  },
+  {
+    "perturbation": "RPS6",
+    "pearson_delta": 0.475905179977417,
+    "mse": 0.008185605518519878,
+    "mae": 0.04087480530142784,
+    "discrimination_score_l1": 0.053968253968254
+  },
+  {
+    "perturbation": "RPS7",
+    "pearson_delta": 0.39913177490234375,
+    "mse": 0.006930724252015352,
+    "mae": 0.036671463400125504,
+    "discrimination_score_l1": 0.10582010582010581
+  },
+  {
+    "perturbation": "RPUSD3",
+    "pearson_delta": 0.0665961503982544,
+    "mse": 0.0011020039673894644,
+    "mae": 0.01675933226943016,
+    "discrimination_score_l1": 0.852910052910053
+  },
+  {
+    "perturbation": "RPUSD4",
+    "pearson_delta": 0.07302170246839523,
+    "mse": 0.0021961729507893324,
+    "mae": 0.022967761382460594,
+    "discrimination_score_l1": 0.453968253968254
+  },
+  {
+    "perturbation": "RRP12",
+    "pearson_delta": 0.3512396514415741,
+    "mse": 0.0058530657552182674,
+    "mae": 0.03249415010213852,
+    "discrimination_score_l1": 0.1523809523809524
+  },
+  {
+    "perturbation": "RRP7A",
+    "pearson_delta": 0.217062309384346,
+    "mse": 0.004900267813354731,
+    "mae": 0.029917389154434204,
+    "discrimination_score_l1": 0.2042328042328042
+  },
+  {
+    "perturbation": "RRP9",
+    "pearson_delta": 0.17830756306648254,
+    "mse": 0.001254226895980537,
+    "mae": 0.017074206843972206,
+    "discrimination_score_l1": 0.8412698412698413
+  },
+  {
+    "perturbation": "RRS1",
+    "pearson_delta": 0.2543332278728485,
+    "mse": 0.007205579895526171,
+    "mae": 0.03449131175875664,
+    "discrimination_score_l1": 0.13121693121693123
+  },
+  {
+    "perturbation": "RSL24D1",
+    "pearson_delta": 0.35114771127700806,
+    "mse": 0.006863282062113285,
+    "mae": 0.035987380892038345,
+    "discrimination_score_l1": 0.11322751322751323
+  },
+  {
+    "perturbation": "RTCB",
+    "pearson_delta": 0.19573409855365753,
+    "mse": 0.0018783451523631811,
+    "mae": 0.022141113877296448,
+    "discrimination_score_l1": 0.49312169312169307
+  },
+  {
+    "perturbation": "RTEL1",
+    "pearson_delta": 0.01808192953467369,
+    "mse": 0.00033297663321718574,
+    "mae": 0.008907431736588478,
+    "discrimination_score_l1": 0.9947089947089947
+  },
+  {
+    "perturbation": "RTRAF",
+    "pearson_delta": 0.26648610830307007,
+    "mse": 0.0007847388624213636,
+    "mae": 0.01364332064986229,
+    "discrimination_score_l1": 0.9587301587301588
+  },
+  {
+    "perturbation": "RTTN",
+    "pearson_delta": 0.022803479805588722,
+    "mse": 0.001409701886586845,
+    "mae": 0.019770720973610878,
+    "discrimination_score_l1": 0.6529100529100529
+  },
+  {
+    "perturbation": "RUVBL1",
+    "pearson_delta": 0.48188984394073486,
+    "mse": 0.01314450055360794,
+    "mae": 0.05190117284655571,
+    "discrimination_score_l1": 0.00952380952380949
+  },
+  {
+    "perturbation": "RUVBL2",
+    "pearson_delta": 0.4615665376186371,
+    "mse": 0.01416128221899271,
+    "mae": 0.055162303149700165,
+    "discrimination_score_l1": 0.005291005291005346
+  },
+  {
+    "perturbation": "SARS2",
+    "pearson_delta": 0.12053791433572769,
+    "mse": 0.001769684487953782,
+    "mae": 0.021300964057445526,
+    "discrimination_score_l1": 0.5502645502645502
+  },
+  {
+    "perturbation": "SART1",
+    "pearson_delta": 0.47855886816978455,
+    "mse": 0.0101903872564435,
+    "mae": 0.044028304517269135,
+    "discrimination_score_l1": 0.033862433862433816
+  },
+  {
+    "perturbation": "SART3",
+    "pearson_delta": 0.4874671995639801,
+    "mse": 0.0017151407664641738,
+    "mae": 0.018653504550457,
+    "discrimination_score_l1": 0.7269841269841271
+  },
+  {
+    "perturbation": "SASS6",
+    "pearson_delta": 0.06117241084575653,
+    "mse": 0.0011983630247414112,
+    "mae": 0.01738758757710457,
+    "discrimination_score_l1": 0.817989417989418
+  },
+  {
+    "perturbation": "SBNO1",
+    "pearson_delta": 0.18933366239070892,
+    "mse": 0.001131017692387104,
+    "mae": 0.017120441421866417,
+    "discrimination_score_l1": 0.8317460317460317
+  },
+  {
+    "perturbation": "SCAF1",
+    "pearson_delta": 0.2381904423236847,
+    "mse": 0.0033512848895043135,
+    "mae": 0.026909979060292244,
+    "discrimination_score_l1": 0.2761904761904762
+  },
+  {
+    "perturbation": "SCAP",
+    "pearson_delta": 0.17726904153823853,
+    "mse": 0.0013733571395277977,
+    "mae": 0.016984112560749054,
+    "discrimination_score_l1": 0.8444444444444444
+  },
+  {
+    "perturbation": "SCD",
+    "pearson_delta": 0.19517870247364044,
+    "mse": 0.0031197674106806517,
+    "mae": 0.024634920060634613,
+    "discrimination_score_l1": 0.3492063492063492
+  },
+  {
+    "perturbation": "SDAD1",
+    "pearson_delta": 0.25476059317588806,
+    "mse": 0.0072529069148004055,
+    "mae": 0.03595960885286331,
+    "discrimination_score_l1": 0.11428571428571432
+  },
+  {
+    "perturbation": "SDC1",
+    "pearson_delta": 0.18299372494220734,
+    "mse": 0.002216336317360401,
+    "mae": 0.02212921343743801,
+    "discrimination_score_l1": 0.49417989417989416
+  },
+  {
+    "perturbation": "SDHAF2",
+    "pearson_delta": 0.1813880056142807,
+    "mse": 0.0009221563814207911,
+    "mae": 0.015452693216502666,
+    "discrimination_score_l1": 0.9068783068783068
+  },
+  {
+    "perturbation": "SEC61G",
+    "pearson_delta": 0.46813803911209106,
+    "mse": 0.007278384640812874,
+    "mae": 0.036261606961488724,
+    "discrimination_score_l1": 0.10899470899470898
+  },
+  {
+    "perturbation": "SEH1L",
+    "pearson_delta": 0.23283815383911133,
+    "mse": 0.0013130822917446494,
+    "mae": 0.017747648060321808,
+    "discrimination_score_l1": 0.7883597883597884
+  },
+  {
+    "perturbation": "SEPHS2",
+    "pearson_delta": 0.19208231568336487,
+    "mse": 0.0011594390962272882,
+    "mae": 0.017046691849827766,
+    "discrimination_score_l1": 0.8433862433862434
+  },
+  {
+    "perturbation": "SEPSECS",
+    "pearson_delta": 0.0056671686470508575,
+    "mse": 0.001186288776807487,
+    "mae": 0.01795187033712864,
+    "discrimination_score_l1": 0.7756613756613757
+  },
+  {
+    "perturbation": "SETD1A",
+    "pearson_delta": 0.357205867767334,
+    "mse": 0.005884235259145498,
+    "mae": 0.03275521472096443,
+    "discrimination_score_l1": 0.14920634920634923
+  },
+  {
+    "perturbation": "SETD5",
+    "pearson_delta": 0.06669120490550995,
+    "mse": 0.0014077117666602135,
+    "mae": 0.01853105053305626,
+    "discrimination_score_l1": 0.7396825396825397
+  },
+  {
+    "perturbation": "SETDB1",
+    "pearson_delta": 0.10973388701677322,
+    "mse": 0.0010431816335767508,
+    "mae": 0.016213905066251755,
+    "discrimination_score_l1": 0.873015873015873
+  },
+  {
+    "perturbation": "SF3B4",
+    "pearson_delta": 0.3811400234699249,
+    "mse": 0.007023322861641645,
+    "mae": 0.037889447063207626,
+    "discrimination_score_l1": 0.09100529100529098
+  },
+  {
+    "perturbation": "SF3B5",
+    "pearson_delta": 0.5109485983848572,
+    "mse": 0.009877005591988564,
+    "mae": 0.04479174315929413,
+    "discrimination_score_l1": 0.029629629629629672
+  },
+  {
+    "perturbation": "SHC1",
+    "pearson_delta": 0.13278217613697052,
+    "mse": 0.0008935316582210362,
+    "mae": 0.015579440630972385,
+    "discrimination_score_l1": 0.9015873015873016
+  },
+  {
+    "perturbation": "SHOC2",
+    "pearson_delta": 0.1783071607351303,
+    "mse": 0.001780631602741778,
+    "mae": 0.01985149271786213,
+    "discrimination_score_l1": 0.6476190476190475
+  },
+  {
+    "perturbation": "SHQ1",
+    "pearson_delta": 0.018081292510032654,
+    "mse": 0.0004669584159273654,
+    "mae": 0.011259886436164379,
+    "discrimination_score_l1": 0.9841269841269842
+  },
+  {
+    "perturbation": "SKA3",
+    "pearson_delta": 0.14029377698898315,
+    "mse": 0.002255998319014907,
+    "mae": 0.022716671228408813,
+    "discrimination_score_l1": 0.44973544973544977
+  },
+  {
+    "perturbation": "SKP1",
+    "pearson_delta": 0.2450805902481079,
+    "mse": 0.0030054550152271986,
+    "mae": 0.025102170184254646,
+    "discrimination_score_l1": 0.328042328042328
+  },
+  {
+    "perturbation": "SLBP",
+    "pearson_delta": 0.19572652876377106,
+    "mse": 0.0029787374660372734,
+    "mae": 0.025746561586856842,
+    "discrimination_score_l1": 0.3026455026455026
+  },
+  {
+    "perturbation": "SLC1A5",
+    "pearson_delta": 0.26176708936691284,
+    "mse": 0.00012254089233465493,
+    "mae": 0.005578671116381884,
+    "discrimination_score_l1": 1.0
+  },
+  {
+    "perturbation": "SLC2A8",
+    "pearson_delta": 0.21177490055561066,
+    "mse": 0.0021531267557293177,
+    "mae": 0.021942805498838425,
+    "discrimination_score_l1": 0.5121693121693122
+  },
+  {
+    "perturbation": "SLC39A7",
+    "pearson_delta": 0.38524794578552246,
+    "mse": 0.003678592387586832,
+    "mae": 0.02793760597705841,
+    "discrimination_score_l1": 0.2497354497354497
+  },
+  {
+    "perturbation": "SLC39A9",
+    "pearson_delta": 0.13143369555473328,
+    "mse": 0.0013874613214284182,
+    "mae": 0.01908421516418457,
+    "discrimination_score_l1": 0.7058201058201059
+  },
+  {
+    "perturbation": "SLC7A6OS",
+    "pearson_delta": 0.3926720917224884,
+    "mse": 0.004858282394707203,
+    "mae": 0.033038776367902756,
+    "discrimination_score_l1": 0.14603174603174607
+  },
+  {
+    "perturbation": "SMC1A",
+    "pearson_delta": 0.05456126481294632,
+    "mse": 0.0043855346739292145,
+    "mae": 0.027835272252559662,
+    "discrimination_score_l1": 0.2613756613756614
+  },
+  {
+    "perturbation": "SMC5",
+    "pearson_delta": 0.060875602066516876,
+    "mse": 0.0008241319446824491,
+    "mae": 0.015009695664048195,
+    "discrimination_score_l1": 0.926984126984127
+  },
+  {
+    "perturbation": "SMC6",
+    "pearson_delta": 0.09500564634799957,
+    "mse": 0.0018728659488260746,
+    "mae": 0.02225727215409279,
+    "discrimination_score_l1": 0.4846560846560847
+  },
+  {
+    "perturbation": "SMG5",
+    "pearson_delta": 0.5537856817245483,
+    "mse": 0.002828989177942276,
+    "mae": 0.02263450250029564,
+    "discrimination_score_l1": 0.45820105820105816
+  },
+  {
+    "perturbation": "SMNDC1",
+    "pearson_delta": 0.29220816493034363,
+    "mse": 0.004077070392668247,
+    "mae": 0.03038756363093853,
+    "discrimination_score_l1": 0.19153439153439156
+  },
+  {
+    "perturbation": "SNAPC2",
+    "pearson_delta": 0.3348329961299896,
+    "mse": 0.00428637582808733,
+    "mae": 0.031507644802331924,
+    "discrimination_score_l1": 0.1703703703703704
+  },
+  {
+    "perturbation": "SNAPC3",
+    "pearson_delta": 0.11784399300813675,
+    "mse": 0.0007470410200767219,
+    "mae": 0.014026984572410583,
+    "discrimination_score_l1": 0.9523809523809523
+  },
+  {
+    "perturbation": "SNAPC5",
+    "pearson_delta": 0.11967531591653824,
+    "mse": 0.0010918304324150085,
+    "mae": 0.017052751034498215,
+    "discrimination_score_l1": 0.8380952380952381
+  },
+  {
+    "perturbation": "SNRNP200",
+    "pearson_delta": 0.46303972601890564,
+    "mse": 0.00557833444327116,
+    "mae": 0.033293236047029495,
+    "discrimination_score_l1": 0.14074074074074072
+  },
+  {
+    "perturbation": "SNRNP27",
+    "pearson_delta": 0.32509294152259827,
+    "mse": 0.002701491117477417,
+    "mae": 0.024892253801226616,
+    "discrimination_score_l1": 0.3322751322751323
+  },
+  {
+    "perturbation": "SNRNP35",
+    "pearson_delta": 0.3628760278224945,
+    "mse": 0.0033256111200898886,
+    "mae": 0.02778766304254532,
+    "discrimination_score_l1": 0.2571428571428571
+  },
+  {
+    "perturbation": "SNRNP40",
+    "pearson_delta": 0.14942766726016998,
+    "mse": 0.0012615821324288845,
+    "mae": 0.017975978553295135,
+    "discrimination_score_l1": 0.7746031746031746
+  },
+  {
+    "perturbation": "SNRNP48",
+    "pearson_delta": 0.49426499009132385,
+    "mse": 0.0031423496548086405,
+    "mae": 0.026247698813676834,
+    "discrimination_score_l1": 0.292063492063492
+  },
+  {
+    "perturbation": "SNRPB",
+    "pearson_delta": 0.3118969202041626,
+    "mse": 0.006796461064368486,
+    "mae": 0.037710465490818024,
+    "discrimination_score_l1": 0.09523809523809523
+  },
+  {
+    "perturbation": "SNRPC",
+    "pearson_delta": 0.471522718667984,
+    "mse": 0.004190013278275728,
+    "mae": 0.029201967641711235,
+    "discrimination_score_l1": 0.21904761904761905
+  },
+  {
+    "perturbation": "SNRPD1",
+    "pearson_delta": 0.5147325992584229,
+    "mse": 0.009753422811627388,
+    "mae": 0.04483398422598839,
+    "discrimination_score_l1": 0.02857142857142858
+  },
+  {
+    "perturbation": "SNRPD3",
+    "pearson_delta": 0.5237613916397095,
+    "mse": 0.010422945022583008,
+    "mae": 0.045888710767030716,
+    "discrimination_score_l1": 0.024338624338624326
+  },
+  {
+    "perturbation": "SOD2",
+    "pearson_delta": 0.09904327988624573,
+    "mse": 0.0012960061430931091,
+    "mae": 0.018672717735171318,
+    "discrimination_score_l1": 0.728042328042328
+  },
+  {
+    "perturbation": "SP1",
+    "pearson_delta": 0.26007595658302307,
+    "mse": 0.0015725749544799328,
+    "mae": 0.019247110933065414,
+    "discrimination_score_l1": 0.6941798941798942
+  },
+  {
+    "perturbation": "SPATA5L1",
+    "pearson_delta": 0.10432314872741699,
+    "mse": 0.0023284147027879953,
+    "mae": 0.02385762333869934,
+    "discrimination_score_l1": 0.3925925925925926
+  },
+  {
+    "perturbation": "SPCS3",
+    "pearson_delta": 0.2633206844329834,
+    "mse": 0.0016323899617418647,
+    "mae": 0.02027442492544651,
+    "discrimination_score_l1": 0.6232804232804232
+  },
+  {
+    "perturbation": "SPG7",
+    "pearson_delta": 0.09692582488059998,
+    "mse": 0.0012494042748585343,
+    "mae": 0.017672119662165642,
+    "discrimination_score_l1": 0.7957671957671958
+  },
+  {
+    "perturbation": "SPRTN",
+    "pearson_delta": -0.003475941251963377,
+    "mse": 0.001622703392058611,
+    "mae": 0.021041791886091232,
+    "discrimination_score_l1": 0.5650793650793651
+  },
+  {
+    "perturbation": "SPTSSA",
+    "pearson_delta": 0.11914617568254471,
+    "mse": 0.001068491255864501,
+    "mae": 0.017034808173775673,
+    "discrimination_score_l1": 0.8433862433862434
+  },
+  {
+    "perturbation": "SRA1",
+    "pearson_delta": 0.04644753783941269,
+    "mse": 0.0004957837518304586,
+    "mae": 0.011591198854148388,
+    "discrimination_score_l1": 0.9809523809523809
+  },
+  {
+    "perturbation": "SRBD1",
+    "pearson_delta": 0.1600835621356964,
+    "mse": 0.001015608781017363,
+    "mae": 0.015246054157614708,
+    "discrimination_score_l1": 0.9153439153439153
+  },
+  {
+    "perturbation": "SRF",
+    "pearson_delta": 0.09701412916183472,
+    "mse": 0.0015484440373256803,
+    "mae": 0.019605867564678192,
+    "discrimination_score_l1": 0.6698412698412699
+  },
+  {
+    "perturbation": "SRP14",
+    "pearson_delta": 0.15288937091827393,
+    "mse": 0.001006103353574872,
+    "mae": 0.01581551879644394,
+    "discrimination_score_l1": 0.8857142857142857
+  },
+  {
+    "perturbation": "SRP68",
+    "pearson_delta": 0.4420461654663086,
+    "mse": 0.003505109343677759,
+    "mae": 0.02478909306228161,
+    "discrimination_score_l1": 0.33544973544973544
+  },
+  {
+    "perturbation": "SRP9",
+    "pearson_delta": 0.2667103111743927,
+    "mse": 0.0009806547313928604,
+    "mae": 0.015216746367514133,
+    "discrimination_score_l1": 0.9206349206349207
+  },
+  {
+    "perturbation": "SRPRB",
+    "pearson_delta": 0.18675947189331055,
+    "mse": 0.0012946989154443145,
+    "mae": 0.017323767766356468,
+    "discrimination_score_l1": 0.8232804232804233
+  },
+  {
+    "perturbation": "SRRM1",
+    "pearson_delta": 0.3467652499675751,
+    "mse": 0.0015932944370433688,
+    "mae": 0.019659562036395073,
+    "discrimination_score_l1": 0.6645502645502646
+  },
+  {
+    "perturbation": "SRRM2",
+    "pearson_delta": 0.20488618314266205,
+    "mse": 0.0022635890636593103,
+    "mae": 0.02394731715321541,
+    "discrimination_score_l1": 0.37883597883597886
+  },
+  {
+    "perturbation": "SRSF1",
+    "pearson_delta": 0.29744693636894226,
+    "mse": 0.004399251192808151,
+    "mae": 0.030906235799193382,
+    "discrimination_score_l1": 0.18095238095238098
+  },
+  {
+    "perturbation": "SRSF6",
+    "pearson_delta": 0.20593449473381042,
+    "mse": 0.0009274243493564427,
+    "mae": 0.015240013599395752,
+    "discrimination_score_l1": 0.9174603174603174
+  },
+  {
+    "perturbation": "SRSF7",
+    "pearson_delta": 0.3911668658256531,
+    "mse": 0.00293901190161705,
+    "mae": 0.024866517633199692,
+    "discrimination_score_l1": 0.33439153439153435
+  },
+  {
+    "perturbation": "SSBP3",
+    "pearson_delta": 0.01783311553299427,
+    "mse": 0.0003504696360323578,
+    "mae": 0.009616668336093426,
+    "discrimination_score_l1": 0.9936507936507937
+  },
+  {
+    "perturbation": "SSU72",
+    "pearson_delta": 0.4265995919704437,
+    "mse": 0.0018376182997599244,
+    "mae": 0.018310241401195526,
+    "discrimination_score_l1": 0.7523809523809524
+  },
+  {
+    "perturbation": "STIL",
+    "pearson_delta": 0.14178520441055298,
+    "mse": 0.0010743545135483146,
+    "mae": 0.015654712915420532,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "STRAP",
+    "pearson_delta": 0.25035449862480164,
+    "mse": 0.0019488343968987465,
+    "mae": 0.021242115646600723,
+    "discrimination_score_l1": 0.5576719576719577
+  },
+  {
+    "perturbation": "STRIP1",
+    "pearson_delta": 0.045295923948287964,
+    "mse": 0.0020095428917557,
+    "mae": 0.023222940042614937,
+    "discrimination_score_l1": 0.42328042328042326
+  },
+  {
+    "perturbation": "STX5",
+    "pearson_delta": 0.11277862638235092,
+    "mse": 0.0023694958072155714,
+    "mae": 0.02370307967066765,
+    "discrimination_score_l1": 0.3904761904761904
+  },
+  {
+    "perturbation": "STXBP4",
+    "pearson_delta": 0.11124174296855927,
+    "mse": 0.0011044456623494625,
+    "mae": 0.017144864425063133,
+    "discrimination_score_l1": 0.8306878306878307
+  },
+  {
+    "perturbation": "SUDS3",
+    "pearson_delta": 0.2880881130695343,
+    "mse": 0.003693855367600918,
+    "mae": 0.029141070321202278,
+    "discrimination_score_l1": 0.22010582010582014
+  },
+  {
+    "perturbation": "SUGT1",
+    "pearson_delta": 0.1188497394323349,
+    "mse": 0.0028662753757089376,
+    "mae": 0.025828469544649124,
+    "discrimination_score_l1": 0.29947089947089944
+  },
+  {
+    "perturbation": "SUPT16H",
+    "pearson_delta": 0.38400569558143616,
+    "mse": 0.0022520089987665415,
+    "mae": 0.022339563816785812,
+    "discrimination_score_l1": 0.47724867724867726
+  },
+  {
+    "perturbation": "SUPT20H",
+    "pearson_delta": 0.20511434972286224,
+    "mse": 0.002018492203205824,
+    "mae": 0.021469157189130783,
+    "discrimination_score_l1": 0.5428571428571429
+  },
+  {
+    "perturbation": "SURF6",
+    "pearson_delta": 0.31924742460250854,
+    "mse": 0.005242879036813974,
+    "mae": 0.03144955635070801,
+    "discrimination_score_l1": 0.17248677248677247
+  },
+  {
+    "perturbation": "SYMPK",
+    "pearson_delta": 0.47856277227401733,
+    "mse": 0.007782882545143366,
+    "mae": 0.038677066564559937,
+    "discrimination_score_l1": 0.0804232804232804
+  },
+  {
+    "perturbation": "SYS1",
+    "pearson_delta": 0.19727636873722076,
+    "mse": 0.0021635107696056366,
+    "mae": 0.021782198920845985,
+    "discrimination_score_l1": 0.5227513227513227
+  },
+  {
+    "perturbation": "TACC3",
+    "pearson_delta": 0.08057107031345367,
+    "mse": 0.0016554711619392037,
+    "mae": 0.01984654739499092,
+    "discrimination_score_l1": 0.6486772486772487
+  },
+  {
+    "perturbation": "TADA1",
+    "pearson_delta": 0.13841956853866577,
+    "mse": 0.0020491937175393105,
+    "mae": 0.022154677659273148,
+    "discrimination_score_l1": 0.49312169312169307
+  },
+  {
+    "perturbation": "TADA2B",
+    "pearson_delta": 0.20925624668598175,
+    "mse": 0.0024638124741613865,
+    "mae": 0.025011751800775528,
+    "discrimination_score_l1": 0.3301587301587302
+  },
+  {
+    "perturbation": "TADA3",
+    "pearson_delta": 0.0859556645154953,
+    "mse": 0.0018331852043047547,
+    "mae": 0.021822147071361542,
+    "discrimination_score_l1": 0.5206349206349206
+  },
+  {
+    "perturbation": "TAF10",
+    "pearson_delta": 0.3728097379207611,
+    "mse": 0.004267936106771231,
+    "mae": 0.03091411665081978,
+    "discrimination_score_l1": 0.18095238095238098
+  },
+  {
+    "perturbation": "TAF12",
+    "pearson_delta": 0.3797638416290283,
+    "mse": 0.0058220927603542805,
+    "mae": 0.03506115451455116,
+    "discrimination_score_l1": 0.11957671957671956
+  },
+  {
+    "perturbation": "TAF1B",
+    "pearson_delta": 0.10881141573190689,
+    "mse": 0.0016649207100272179,
+    "mae": 0.020809300243854523,
+    "discrimination_score_l1": 0.5756613756613757
+  },
+  {
+    "perturbation": "TAF1C",
+    "pearson_delta": 0.08579088747501373,
+    "mse": 0.002045953180640936,
+    "mae": 0.022738782688975334,
+    "discrimination_score_l1": 0.4476190476190476
+  },
+  {
+    "perturbation": "TAF2",
+    "pearson_delta": 0.33483678102493286,
+    "mse": 0.0076966360211372375,
+    "mae": 0.03825423866510391,
+    "discrimination_score_l1": 0.08571428571428574
+  },
+  {
+    "perturbation": "TAF5",
+    "pearson_delta": 0.3799409866333008,
+    "mse": 0.004871651530265808,
+    "mae": 0.031393468379974365,
+    "discrimination_score_l1": 0.17142857142857137
+  },
+  {
+    "perturbation": "TAF6",
+    "pearson_delta": 0.266018271446228,
+    "mse": 0.0023193079978227615,
+    "mae": 0.023528026416897774,
+    "discrimination_score_l1": 0.39894179894179893
+  },
+  {
+    "perturbation": "TAF7",
+    "pearson_delta": 0.4087240695953369,
+    "mse": 0.005683965981006622,
+    "mae": 0.034329500049352646,
+    "discrimination_score_l1": 0.13121693121693123
+  },
+  {
+    "perturbation": "TAF8",
+    "pearson_delta": 0.3363344073295593,
+    "mse": 0.008412727154791355,
+    "mae": 0.039322104305028915,
+    "discrimination_score_l1": 0.07301587301587298
+  },
+  {
+    "perturbation": "TAMM41",
+    "pearson_delta": 0.09567996859550476,
+    "mse": 0.0017635705880820751,
+    "mae": 0.02162197045981884,
+    "discrimination_score_l1": 0.5322751322751322
+  },
+  {
+    "perturbation": "TARS",
+    "pearson_delta": 0.14301079511642456,
+    "mse": 0.0025391613598912954,
+    "mae": 0.02426658757030964,
+    "discrimination_score_l1": 0.364021164021164
+  },
+  {
+    "perturbation": "TARS2",
+    "pearson_delta": 0.1386689990758896,
+    "mse": 0.0017361347563564777,
+    "mae": 0.020672738552093506,
+    "discrimination_score_l1": 0.5904761904761905
+  },
+  {
+    "perturbation": "TAZ",
+    "pearson_delta": -0.027838226407766342,
+    "mse": 0.0011046117870137095,
+    "mae": 0.01710110902786255,
+    "discrimination_score_l1": 0.835978835978836
+  },
+  {
+    "perturbation": "TBCA",
+    "pearson_delta": 0.03794576972723007,
+    "mse": 0.0009032512898556888,
+    "mae": 0.015358468517661095,
+    "discrimination_score_l1": 0.9121693121693122
+  },
+  {
+    "perturbation": "TBCB",
+    "pearson_delta": 0.376227468252182,
+    "mse": 0.0027880901470780373,
+    "mae": 0.025291919708251953,
+    "discrimination_score_l1": 0.31640211640211635
+  },
+  {
+    "perturbation": "TBP",
+    "pearson_delta": 0.10745655000209808,
+    "mse": 0.001282637007534504,
+    "mae": 0.01742546632885933,
+    "discrimination_score_l1": 0.8148148148148149
+  },
+  {
+    "perturbation": "TBPL1",
+    "pearson_delta": 0.15601715445518494,
+    "mse": 0.000917868921533227,
+    "mae": 0.01551696565002203,
+    "discrimination_score_l1": 0.9047619047619048
+  },
+  {
+    "perturbation": "TCERG1",
+    "pearson_delta": 0.21542863547801971,
+    "mse": 0.002543836832046509,
+    "mae": 0.024549447000026703,
+    "discrimination_score_l1": 0.35343915343915344
+  },
+  {
+    "perturbation": "TCOF1",
+    "pearson_delta": 0.1273338943719864,
+    "mse": 0.0015524381306022406,
+    "mae": 0.01781015656888485,
+    "discrimination_score_l1": 0.7851851851851852
+  },
+  {
+    "perturbation": "TEAD3",
+    "pearson_delta": 0.008078563958406448,
+    "mse": 0.000961328623816371,
+    "mae": 0.01599130406975746,
+    "discrimination_score_l1": 0.8835978835978836
+  },
+  {
+    "perturbation": "TERF2",
+    "pearson_delta": 0.34515225887298584,
+    "mse": 0.004217240493744612,
+    "mae": 0.0290118046104908,
+    "discrimination_score_l1": 0.22539682539682537
+  },
+  {
+    "perturbation": "TEX10",
+    "pearson_delta": 0.2859390676021576,
+    "mse": 0.003673083148896694,
+    "mae": 0.025393232703208923,
+    "discrimination_score_l1": 0.3132275132275132
+  },
+  {
+    "perturbation": "TFAM",
+    "pearson_delta": 0.4971025884151459,
+    "mse": 0.00026277374126948416,
+    "mae": 0.006065022200345993,
+    "discrimination_score_l1": 0.9989417989417989
+  },
+  {
+    "perturbation": "TFB1M",
+    "pearson_delta": 0.03921140357851982,
+    "mse": 0.0014675924321636558,
+    "mae": 0.0199145395308733,
+    "discrimination_score_l1": 0.6455026455026456
+  },
+  {
+    "perturbation": "TFDP1",
+    "pearson_delta": 0.014753463678061962,
+    "mse": 0.0006260516820475459,
+    "mae": 0.01217654813081026,
+    "discrimination_score_l1": 0.9777777777777777
+  },
+  {
+    "perturbation": "TFRC",
+    "pearson_delta": 0.12438628822565079,
+    "mse": 0.0019007510272786021,
+    "mae": 0.02054991014301777,
+    "discrimination_score_l1": 0.6063492063492064
+  },
+  {
+    "perturbation": "THAP1",
+    "pearson_delta": 0.3805530369281769,
+    "mse": 0.004308091476559639,
+    "mae": 0.027876049280166626,
+    "discrimination_score_l1": 0.25291005291005286
+  },
+  {
+    "perturbation": "THAP11",
+    "pearson_delta": 0.3406490385532379,
+    "mse": 0.001086632371880114,
+    "mae": 0.016253195703029633,
+    "discrimination_score_l1": 0.8698412698412699
+  },
+  {
+    "perturbation": "THOC1",
+    "pearson_delta": 0.26842471957206726,
+    "mse": 0.002844700124114752,
+    "mae": 0.025861965492367744,
+    "discrimination_score_l1": 0.29841269841269846
+  },
+  {
+    "perturbation": "THOC2",
+    "pearson_delta": 0.5153270363807678,
+    "mse": 0.005491210147738457,
+    "mae": 0.03465399891138077,
+    "discrimination_score_l1": 0.1248677248677249
+  },
+  {
+    "perturbation": "THOC3",
+    "pearson_delta": 0.30165109038352966,
+    "mse": 0.002513846615329385,
+    "mae": 0.02469729259610176,
+    "discrimination_score_l1": 0.34179894179894177
+  },
+  {
+    "perturbation": "THOC5",
+    "pearson_delta": 0.3432202935218811,
+    "mse": 0.002098389668390155,
+    "mae": 0.021984821185469627,
+    "discrimination_score_l1": 0.5037037037037038
+  },
+  {
+    "perturbation": "THOC6",
+    "pearson_delta": 0.1521422415971756,
+    "mse": 0.0012094262056052685,
+    "mae": 0.01776912994682789,
+    "discrimination_score_l1": 0.7873015873015873
+  },
+  {
+    "perturbation": "THOC7",
+    "pearson_delta": 0.25703224539756775,
+    "mse": 0.0005019701202400029,
+    "mae": 0.011091009713709354,
+    "discrimination_score_l1": 0.9862433862433863
+  },
+  {
+    "perturbation": "THRAP3",
+    "pearson_delta": 0.13488085567951202,
+    "mse": 0.0015388476895168424,
+    "mae": 0.020002521574497223,
+    "discrimination_score_l1": 0.6444444444444444
+  },
+  {
+    "perturbation": "TIMM10",
+    "pearson_delta": 0.10528521239757538,
+    "mse": 0.0010036439634859562,
+    "mae": 0.016345055773854256,
+    "discrimination_score_l1": 0.8656084656084656
+  },
+  {
+    "perturbation": "TIMM13",
+    "pearson_delta": 0.3488576412200928,
+    "mse": 0.0018468593480065465,
+    "mae": 0.019776368513703346,
+    "discrimination_score_l1": 0.6571428571428571
+  },
+  {
+    "perturbation": "TIMM23B",
+    "pearson_delta": 0.22880718111991882,
+    "mse": 0.004331974778324366,
+    "mae": 0.024022255092859268,
+    "discrimination_score_l1": 0.40740740740740744
+  },
+  {
+    "perturbation": "TIMM8A",
+    "pearson_delta": 0.06413954496383667,
+    "mse": 0.0010011327685788274,
+    "mae": 0.016622018069028854,
+    "discrimination_score_l1": 0.8560846560846561
+  },
+  {
+    "perturbation": "TIMM9",
+    "pearson_delta": 0.10482971370220184,
+    "mse": 0.0019409903325140476,
+    "mae": 0.022419430315494537,
+    "discrimination_score_l1": 0.4751322751322752
+  },
+  {
+    "perturbation": "TINF2",
+    "pearson_delta": -0.013727521523833275,
+    "mse": 0.002191392704844475,
+    "mae": 0.022634357213974,
+    "discrimination_score_l1": 0.4560846560846561
+  },
+  {
+    "perturbation": "TM7SF2",
+    "pearson_delta": 0.05212337523698807,
+    "mse": 0.0011339876800775528,
+    "mae": 0.017503982409834862,
+    "discrimination_score_l1": 0.8084656084656084
+  },
+  {
+    "perturbation": "TMED10",
+    "pearson_delta": 0.38530465960502625,
+    "mse": 0.0023909714072942734,
+    "mae": 0.023147253319621086,
+    "discrimination_score_l1": 0.4275132275132275
+  },
+  {
+    "perturbation": "TMEM127",
+    "pearson_delta": 0.05434102565050125,
+    "mse": 0.0013525980757549405,
+    "mae": 0.01912163943052292,
+    "discrimination_score_l1": 0.7026455026455026
+  },
+  {
+    "perturbation": "TMEM242",
+    "pearson_delta": 0.27654051780700684,
+    "mse": 0.0007493322482332587,
+    "mae": 0.012719678692519665,
+    "discrimination_score_l1": 0.9724867724867725
+  },
+  {
+    "perturbation": "TMSB10",
+    "pearson_delta": 0.3124711513519287,
+    "mse": 0.0017866881098598242,
+    "mae": 0.01939893327653408,
+    "discrimination_score_l1": 0.692063492063492
+  },
+  {
+    "perturbation": "TMX2",
+    "pearson_delta": 0.3185473382472992,
+    "mse": 0.002285951981320977,
+    "mae": 0.023297693580389023,
+    "discrimination_score_l1": 0.41693121693121693
+  },
+  {
+    "perturbation": "TNPO3",
+    "pearson_delta": 0.35697638988494873,
+    "mse": 0.0037326563615351915,
+    "mae": 0.02877475507557392,
+    "discrimination_score_l1": 0.23068783068783072
+  },
+  {
+    "perturbation": "TNRC6A",
+    "pearson_delta": 0.26626911759376526,
+    "mse": 0.0013398125302046537,
+    "mae": 0.017357172444462776,
+    "discrimination_score_l1": 0.8232804232804233
+  },
+  {
+    "perturbation": "TOMM40",
+    "pearson_delta": 0.30057135224342346,
+    "mse": 0.001953265629708767,
+    "mae": 0.02187987044453621,
+    "discrimination_score_l1": 0.5185185185185186
+  },
+  {
+    "perturbation": "TOP3A",
+    "pearson_delta": 0.024895701557397842,
+    "mse": 0.0014188593486323953,
+    "mae": 0.019712667912244797,
+    "discrimination_score_l1": 0.6571428571428571
+  },
+  {
+    "perturbation": "TOPBP1",
+    "pearson_delta": 0.13686226308345795,
+    "mse": 0.0022623082622885704,
+    "mae": 0.023549610748887062,
+    "discrimination_score_l1": 0.4
+  },
+  {
+    "perturbation": "TP53I13",
+    "pearson_delta": 0.13059169054031372,
+    "mse": 0.0014307533856481314,
+    "mae": 0.018980268388986588,
+    "discrimination_score_l1": 0.7089947089947091
+  },
+  {
+    "perturbation": "TP53RK",
+    "pearson_delta": 0.30918124318122864,
+    "mse": 0.003144341055303812,
+    "mae": 0.026741232722997665,
+    "discrimination_score_l1": 0.28148148148148144
+  },
+  {
+    "perturbation": "TPRKB",
+    "pearson_delta": 0.1917223185300827,
+    "mse": 0.003198685124516487,
+    "mae": 0.026669977232813835,
+    "discrimination_score_l1": 0.2835978835978836
+  },
+  {
+    "perturbation": "TPX2",
+    "pearson_delta": 0.19574028253555298,
+    "mse": 0.0039037412498146296,
+    "mae": 0.026438595727086067,
+    "discrimination_score_l1": 0.2878306878306879
+  },
+  {
+    "perturbation": "TRA2B",
+    "pearson_delta": 0.19095802307128906,
+    "mse": 0.0020435743499547243,
+    "mae": 0.022516876459121704,
+    "discrimination_score_l1": 0.46772486772486777
+  },
+  {
+    "perturbation": "TRAIP",
+    "pearson_delta": 0.03005387634038925,
+    "mse": 0.000677484436891973,
+    "mae": 0.013371379114687443,
+    "discrimination_score_l1": 0.9650793650793651
+  },
+  {
+    "perturbation": "TRAPPC11",
+    "pearson_delta": 0.18334029614925385,
+    "mse": 0.0004114564508199692,
+    "mae": 0.010207217186689377,
+    "discrimination_score_l1": 0.9915343915343915
+  },
+  {
+    "perturbation": "TRAPPC3",
+    "pearson_delta": 0.11627726256847382,
+    "mse": 0.0009234687895514071,
+    "mae": 0.015395321883261204,
+    "discrimination_score_l1": 0.908994708994709
+  },
+  {
+    "perturbation": "TRAPPC4",
+    "pearson_delta": 0.07175107300281525,
+    "mse": 0.0017225773772224784,
+    "mae": 0.021294785663485527,
+    "discrimination_score_l1": 0.5513227513227513
+  },
+  {
+    "perturbation": "TRAPPC5",
+    "pearson_delta": 0.22873368859291077,
+    "mse": 0.001677056890912354,
+    "mae": 0.019303012639284134,
+    "discrimination_score_l1": 0.692063492063492
+  },
+  {
+    "perturbation": "TRAPPC8",
+    "pearson_delta": 0.08419270068407059,
+    "mse": 0.0017761862836778164,
+    "mae": 0.02150549739599228,
+    "discrimination_score_l1": 0.5417989417989417
+  },
+  {
+    "perturbation": "TRIAP1",
+    "pearson_delta": 0.11844015121459961,
+    "mse": 0.0016525044338777661,
+    "mae": 0.020995108410716057,
+    "discrimination_score_l1": 0.5682539682539682
+  },
+  {
+    "perturbation": "TRMT6",
+    "pearson_delta": 0.029222499579191208,
+    "mse": 0.0016125586116686463,
+    "mae": 0.020763307809829712,
+    "discrimination_score_l1": 0.5809523809523809
+  },
+  {
+    "perturbation": "TRNT1",
+    "pearson_delta": 0.41385209560394287,
+    "mse": 0.0015952980611473322,
+    "mae": 0.017229348421096802,
+    "discrimination_score_l1": 0.8275132275132275
+  },
+  {
+    "perturbation": "TSEN54",
+    "pearson_delta": 0.09703969210386276,
+    "mse": 0.00141597306355834,
+    "mae": 0.019534418359398842,
+    "discrimination_score_l1": 0.6751322751322751
+  },
+  {
+    "perturbation": "TSFM",
+    "pearson_delta": 0.09960748255252838,
+    "mse": 0.0013808290241286159,
+    "mae": 0.01952262781560421,
+    "discrimination_score_l1": 0.6761904761904762
+  },
+  {
+    "perturbation": "TSR2",
+    "pearson_delta": 0.48588529229164124,
+    "mse": 0.008106354624032974,
+    "mae": 0.04031554237008095,
+    "discrimination_score_l1": 0.06137566137566142
+  },
+  {
+    "perturbation": "TTC1",
+    "pearson_delta": 0.13531002402305603,
+    "mse": 0.000842668698169291,
+    "mae": 0.014910170808434486,
+    "discrimination_score_l1": 0.9322751322751323
+  },
+  {
+    "perturbation": "TTC4",
+    "pearson_delta": 0.10250677168369293,
+    "mse": 0.0018607375677675009,
+    "mae": 0.021769745275378227,
+    "discrimination_score_l1": 0.5227513227513227
+  },
+  {
+    "perturbation": "TTI1",
+    "pearson_delta": 0.37922465801239014,
+    "mse": 0.0032451532315462828,
+    "mae": 0.027321549132466316,
+    "discrimination_score_l1": 0.2687830687830688
+  },
+  {
+    "perturbation": "TUBA1B",
+    "pearson_delta": 0.49679362773895264,
+    "mse": 0.0013190371682867408,
+    "mae": 0.016184696927666664,
+    "discrimination_score_l1": 0.8772486772486773
+  },
+  {
+    "perturbation": "TUBB",
+    "pearson_delta": 0.3468281924724579,
+    "mse": 0.0011782489018514752,
+    "mae": 0.015724020078778267,
+    "discrimination_score_l1": 0.9005291005291005
+  },
+  {
+    "perturbation": "TUBD1",
+    "pearson_delta": 0.0610002838075161,
+    "mse": 0.001238864497281611,
+    "mae": 0.018079321831464767,
+    "discrimination_score_l1": 0.7671957671957672
+  },
+  {
+    "perturbation": "TUBE1",
+    "pearson_delta": 0.02299792505800724,
+    "mse": 0.0012027135817334056,
+    "mae": 0.01813243143260479,
+    "discrimination_score_l1": 0.764021164021164
+  },
+  {
+    "perturbation": "TUBG1",
+    "pearson_delta": 0.18136337399482727,
+    "mse": 0.0006081471801735461,
+    "mae": 0.012344536371529102,
+    "discrimination_score_l1": 0.9756613756613757
+  },
+  {
+    "perturbation": "TUBGCP4",
+    "pearson_delta": 0.19610008597373962,
+    "mse": 0.001724555273540318,
+    "mae": 0.02122734673321247,
+    "discrimination_score_l1": 0.5555555555555556
+  },
+  {
+    "perturbation": "TXNL4B",
+    "pearson_delta": 0.04567590728402138,
+    "mse": 0.0008799962815828621,
+    "mae": 0.015516379848122597,
+    "discrimination_score_l1": 0.9047619047619048
+  },
+  {
+    "perturbation": "UBAP1",
+    "pearson_delta": 0.23751182854175568,
+    "mse": 0.00976491067558527,
+    "mae": 0.04196339100599289,
+    "discrimination_score_l1": 0.04338624338624342
+  },
+  {
+    "perturbation": "UBE2I",
+    "pearson_delta": 0.19366340339183807,
+    "mse": 0.0024763497058302164,
+    "mae": 0.022343773394823074,
+    "discrimination_score_l1": 0.47724867724867726
+  },
+  {
+    "perturbation": "UBE2L3",
+    "pearson_delta": 0.12384938448667526,
+    "mse": 0.0016738743288442492,
+    "mae": 0.01962369680404663,
+    "discrimination_score_l1": 0.6708994708994709
+  },
+  {
+    "perturbation": "UBE3C",
+    "pearson_delta": 0.12394290417432785,
+    "mse": 0.002110630739480257,
+    "mae": 0.023478562012314796,
+    "discrimination_score_l1": 0.4031746031746032
+  },
+  {
+    "perturbation": "UBQLN4",
+    "pearson_delta": 0.31471937894821167,
+    "mse": 0.005295163486152887,
+    "mae": 0.03311314806342125,
+    "discrimination_score_l1": 0.14497354497354498
+  },
+  {
+    "perturbation": "UBR5",
+    "pearson_delta": 0.09846571087837219,
+    "mse": 0.0018837840761989355,
+    "mae": 0.022032083943486214,
+    "discrimination_score_l1": 0.5026455026455027
+  },
+  {
+    "perturbation": "UCHL5",
+    "pearson_delta": 0.12593604624271393,
+    "mse": 0.0017338719917461276,
+    "mae": 0.02109329216182232,
+    "discrimination_score_l1": 0.5640211640211641
+  },
+  {
+    "perturbation": "UFL1",
+    "pearson_delta": 0.32072874903678894,
+    "mse": 0.0016853868728503585,
+    "mae": 0.01964392513036728,
+    "discrimination_score_l1": 0.6645502645502646
+  },
+  {
+    "perturbation": "UFM1",
+    "pearson_delta": 0.22914502024650574,
+    "mse": 0.003726779483258724,
+    "mae": 0.028060127049684525,
+    "discrimination_score_l1": 0.24656084656084654
+  },
+  {
+    "perturbation": "UHRF1",
+    "pearson_delta": 0.17223411798477173,
+    "mse": 0.0026338407769799232,
+    "mae": 0.024200310930609703,
+    "discrimination_score_l1": 0.3661375661375661
+  },
+  {
+    "perturbation": "UMPS",
+    "pearson_delta": 0.0481768362224102,
+    "mse": 0.0013756371336057782,
+    "mae": 0.019494419917464256,
+    "discrimination_score_l1": 0.6793650793650794
+  },
+  {
+    "perturbation": "UPF2",
+    "pearson_delta": 0.3870318531990051,
+    "mse": 0.0032634539529681206,
+    "mae": 0.026412609964609146,
+    "discrimination_score_l1": 0.2878306878306879
+  },
+  {
+    "perturbation": "UQCC2",
+    "pearson_delta": 0.1607944518327713,
+    "mse": 0.0023523590061813593,
+    "mae": 0.024311957880854607,
+    "discrimination_score_l1": 0.36296296296296293
+  },
+  {
+    "perturbation": "URB2",
+    "pearson_delta": 0.45827075839042664,
+    "mse": 0.0039568087086081505,
+    "mae": 0.027272753417491913,
+    "discrimination_score_l1": 0.2698412698412699
+  },
+  {
+    "perturbation": "URI1",
+    "pearson_delta": 0.37085700035095215,
+    "mse": 0.003648379584774375,
+    "mae": 0.02820451557636261,
+    "discrimination_score_l1": 0.2412698412698413
+  },
+  {
+    "perturbation": "URM1",
+    "pearson_delta": 0.1692521870136261,
+    "mse": 0.0017759207403287292,
+    "mae": 0.021166829392313957,
+    "discrimination_score_l1": 0.5608465608465609
+  },
+  {
+    "perturbation": "USP10",
+    "pearson_delta": 0.09189504384994507,
+    "mse": 0.0015860797138884664,
+    "mae": 0.020310236141085625,
+    "discrimination_score_l1": 0.6222222222222222
+  },
+  {
+    "perturbation": "USP14",
+    "pearson_delta": 0.24873711168766022,
+    "mse": 0.0008460478275083005,
+    "mae": 0.014287968166172504,
+    "discrimination_score_l1": 0.9470899470899471
+  },
+  {
+    "perturbation": "USP8",
+    "pearson_delta": 0.07693780213594437,
+    "mse": 0.001973015023395419,
+    "mae": 0.021948115900158882,
+    "discrimination_score_l1": 0.5121693121693122
+  },
+  {
+    "perturbation": "USP9X",
+    "pearson_delta": 0.06120273098349571,
+    "mse": 0.001778861740604043,
+    "mae": 0.02164316363632679,
+    "discrimination_score_l1": 0.5301587301587302
+  },
+  {
+    "perturbation": "UTP11",
+    "pearson_delta": 0.3444300591945648,
+    "mse": 0.008521877229213715,
+    "mae": 0.04066237807273865,
+    "discrimination_score_l1": 0.05714285714285716
+  },
+  {
+    "perturbation": "UTP15",
+    "pearson_delta": 0.4126421809196472,
+    "mse": 0.008379739709198475,
+    "mae": 0.038477253168821335,
+    "discrimination_score_l1": 0.08253968253968258
+  },
+  {
+    "perturbation": "UTP18",
+    "pearson_delta": 0.3138505816459656,
+    "mse": 0.0025399555452167988,
+    "mae": 0.022534064948558807,
+    "discrimination_score_l1": 0.4634920634920635
+  },
+  {
+    "perturbation": "UTP20",
+    "pearson_delta": 0.4521109163761139,
+    "mse": 0.004021976143121719,
+    "mae": 0.02774602547287941,
+    "discrimination_score_l1": 0.2603174603174603
+  },
+  {
+    "perturbation": "UTP23",
+    "pearson_delta": 0.33308830857276917,
+    "mse": 0.002745844656601548,
+    "mae": 0.023214031010866165,
+    "discrimination_score_l1": 0.42433862433862435
+  },
+  {
+    "perturbation": "UXS1",
+    "pearson_delta": 0.25452226400375366,
+    "mse": 0.0014559077098965645,
+    "mae": 0.01885860785841942,
+    "discrimination_score_l1": 0.7132275132275132
+  },
+  {
+    "perturbation": "UXT",
+    "pearson_delta": 0.3552028238773346,
+    "mse": 0.0035976944491267204,
+    "mae": 0.029240388423204422,
+    "discrimination_score_l1": 0.2148148148148148
+  },
+  {
+    "perturbation": "VARS",
+    "pearson_delta": 0.22202202677726746,
+    "mse": 0.007853018119931221,
+    "mae": 0.0369415283203125,
+    "discrimination_score_l1": 0.10052910052910058
+  },
+  {
+    "perturbation": "VARS2",
+    "pearson_delta": 0.2188689410686493,
+    "mse": 0.0020209690555930138,
+    "mae": 0.023327548056840897,
+    "discrimination_score_l1": 0.41693121693121693
+  },
+  {
+    "perturbation": "VPS29",
+    "pearson_delta": 0.08053520321846008,
+    "mse": 0.001706475275568664,
+    "mae": 0.021313045173883438,
+    "discrimination_score_l1": 0.5513227513227513
+  },
+  {
+    "perturbation": "VPS35",
+    "pearson_delta": 0.2682500183582306,
+    "mse": 0.0008785204845480621,
+    "mae": 0.014665549620985985,
+    "discrimination_score_l1": 0.9365079365079365
+  },
+  {
+    "perturbation": "VPS41",
+    "pearson_delta": 0.13700754940509796,
+    "mse": 0.0011782933725044131,
+    "mae": 0.017333950847387314,
+    "discrimination_score_l1": 0.8232804232804233
+  },
+  {
+    "perturbation": "VPS54",
+    "pearson_delta": 0.04797454550862312,
+    "mse": 0.0006498415023088455,
+    "mae": 0.013461269438266754,
+    "discrimination_score_l1": 0.9608465608465608
+  },
+  {
+    "perturbation": "WARS",
+    "pearson_delta": 0.17056405544281006,
+    "mse": 0.0034447594080120325,
+    "mae": 0.027716126292943954,
+    "discrimination_score_l1": 0.25608465608465614
+  },
+  {
+    "perturbation": "WBP1",
+    "pearson_delta": 0.01934552565217018,
+    "mse": 0.0015460102586075664,
+    "mae": 0.020532846450805664,
+    "discrimination_score_l1": 0.6042328042328042
+  },
+  {
+    "perturbation": "WDFY3",
+    "pearson_delta": 0.12336687743663788,
+    "mse": 0.0015900185098871589,
+    "mae": 0.020693497732281685,
+    "discrimination_score_l1": 0.5873015873015873
+  },
+  {
+    "perturbation": "WDHD1",
+    "pearson_delta": 0.06912896782159805,
+    "mse": 0.0012732641771435738,
+    "mae": 0.018038609996438026,
+    "discrimination_score_l1": 0.7703703703703704
+  },
+  {
+    "perturbation": "WDR1",
+    "pearson_delta": 0.09283921867609024,
+    "mse": 0.002982031786814332,
+    "mae": 0.022328747436404228,
+    "discrimination_score_l1": 0.4814814814814815
+  },
+  {
+    "perturbation": "WDR12",
+    "pearson_delta": 0.2729661464691162,
+    "mse": 0.004428167827427387,
+    "mae": 0.027743378654122353,
+    "discrimination_score_l1": 0.2603174603174603
+  },
+  {
+    "perturbation": "WDR18",
+    "pearson_delta": 0.22305305302143097,
+    "mse": 0.0013069970300421119,
+    "mae": 0.0162143986672163,
+    "discrimination_score_l1": 0.8740740740740741
+  },
+  {
+    "perturbation": "WDR26",
+    "pearson_delta": 0.14890526235103607,
+    "mse": 0.0008393808966502547,
+    "mae": 0.0145599115639925,
+    "discrimination_score_l1": 0.9386243386243386
+  },
+  {
+    "perturbation": "WDR33",
+    "pearson_delta": 0.3964596390724182,
+    "mse": 0.00431916443631053,
+    "mae": 0.03007180616259575,
+    "discrimination_score_l1": 0.20211640211640214
+  },
+  {
+    "perturbation": "WDR43",
+    "pearson_delta": 0.26000362634658813,
+    "mse": 0.006114122923463583,
+    "mae": 0.033309176564216614,
+    "discrimination_score_l1": 0.14074074074074072
+  },
+  {
+    "perturbation": "WDR46",
+    "pearson_delta": 0.3496732711791992,
+    "mse": 0.0024796046782284975,
+    "mae": 0.022101925686001778,
+    "discrimination_score_l1": 0.49629629629629635
+  },
+  {
+    "perturbation": "WDR5",
+    "pearson_delta": 0.2423161417245865,
+    "mse": 0.004290979355573654,
+    "mae": 0.030055271461606026,
+    "discrimination_score_l1": 0.20211640211640214
+  },
+  {
+    "perturbation": "WDR70",
+    "pearson_delta": 0.4285336434841156,
+    "mse": 0.0038060457445681095,
+    "mae": 0.02812732383608818,
+    "discrimination_score_l1": 0.24444444444444446
+  },
+  {
+    "perturbation": "WDR75",
+    "pearson_delta": 0.4496879279613495,
+    "mse": 0.007951086387038231,
+    "mae": 0.03822244703769684,
+    "discrimination_score_l1": 0.08783068783068781
+  },
+  {
+    "perturbation": "WDR77",
+    "pearson_delta": 0.14919336140155792,
+    "mse": 0.0012243000091984868,
+    "mae": 0.0181170254945755,
+    "discrimination_score_l1": 0.7661375661375661
+  },
+  {
+    "perturbation": "WDR83OS",
+    "pearson_delta": 0.16043634712696075,
+    "mse": 0.0014983477303758264,
+    "mae": 0.019626963883638382,
+    "discrimination_score_l1": 0.6708994708994709
+  },
+  {
+    "perturbation": "WTAP",
+    "pearson_delta": 0.21849989891052246,
+    "mse": 0.0005452040932141244,
+    "mae": 0.011460320092737675,
+    "discrimination_score_l1": 0.9830687830687831
+  },
+  {
+    "perturbation": "XPO1",
+    "pearson_delta": 0.46251988410949707,
+    "mse": 0.009448380209505558,
+    "mae": 0.040009401738643646,
+    "discrimination_score_l1": 0.06455026455026458
+  },
+  {
+    "perturbation": "XPO5",
+    "pearson_delta": 0.08426140248775482,
+    "mse": 0.00113542506005615,
+    "mae": 0.017304707318544388,
+    "discrimination_score_l1": 0.8264550264550264
+  },
+  {
+    "perturbation": "XRCC2",
+    "pearson_delta": 0.030285704880952835,
+    "mse": 0.0014592171646654606,
+    "mae": 0.020073045045137405,
+    "discrimination_score_l1": 0.635978835978836
+  },
+  {
+    "perturbation": "XRCC5",
+    "pearson_delta": 0.38635584712028503,
+    "mse": 0.002891187323257327,
+    "mae": 0.025061210617423058,
+    "discrimination_score_l1": 0.3301587301587302
+  },
+  {
+    "perturbation": "XRCC6",
+    "pearson_delta": 0.20193900167942047,
+    "mse": 0.0022439013700932264,
+    "mae": 0.022533569484949112,
+    "discrimination_score_l1": 0.46878306878306875
+  },
+  {
+    "perturbation": "XRN2",
+    "pearson_delta": 0.20869849622249603,
+    "mse": 0.0018684689421206713,
+    "mae": 0.022075511515140533,
+    "discrimination_score_l1": 0.5026455026455027
+  },
+  {
+    "perturbation": "YARS",
+    "pearson_delta": 0.1828489601612091,
+    "mse": 0.002707670908421278,
+    "mae": 0.023418109863996506,
+    "discrimination_score_l1": 0.40740740740740744
+  },
+  {
+    "perturbation": "YARS2",
+    "pearson_delta": 0.19319981336593628,
+    "mse": 0.00214811391197145,
+    "mae": 0.023194579407572746,
+    "discrimination_score_l1": 0.4264550264550264
+  },
+  {
+    "perturbation": "YEATS2",
+    "pearson_delta": 0.17118805646896362,
+    "mse": 0.0016690025804564357,
+    "mae": 0.020615797489881516,
+    "discrimination_score_l1": 0.5947089947089947
+  },
+  {
+    "perturbation": "YTHDC1",
+    "pearson_delta": 0.3073574900627136,
+    "mse": 0.004183479584753513,
+    "mae": 0.0296502523124218,
+    "discrimination_score_l1": 0.2063492063492064
+  },
+  {
+    "perturbation": "ZBTB17",
+    "pearson_delta": 0.2406921237707138,
+    "mse": 0.0007148563163354993,
+    "mae": 0.013385397382080555,
+    "discrimination_score_l1": 0.964021164021164
+  },
+  {
+    "perturbation": "ZC3H4",
+    "pearson_delta": 0.21557562053203583,
+    "mse": 0.001849329099059105,
+    "mae": 0.021199041977524757,
+    "discrimination_score_l1": 0.5576719576719577
+  },
+  {
+    "perturbation": "ZCCHC9",
+    "pearson_delta": 0.40908485651016235,
+    "mse": 0.007505889981985092,
+    "mae": 0.036797139793634415,
+    "discrimination_score_l1": 0.10476190476190472
+  },
+  {
+    "perturbation": "ZDHHC7",
+    "pearson_delta": 0.2852708399295807,
+    "mse": 0.0007160342647694051,
+    "mae": 0.011933497153222561,
+    "discrimination_score_l1": 0.9788359788359788
+  },
+  {
+    "perturbation": "ZFC3H1",
+    "pearson_delta": 0.2717079818248749,
+    "mse": 0.001816274831071496,
+    "mae": 0.02131233550608158,
+    "discrimination_score_l1": 0.5513227513227513
+  },
+  {
+    "perturbation": "ZNF236",
+    "pearson_delta": 0.40446150302886963,
+    "mse": 0.003891655942425132,
+    "mae": 0.02551599219441414,
+    "discrimination_score_l1": 0.30687830687830686
+  },
+  {
+    "perturbation": "ZNF720",
+    "pearson_delta": 0.03800742328166962,
+    "mse": 0.0012495836708694696,
+    "mae": 0.018345288932323456,
+    "discrimination_score_l1": 0.7544973544973546
+  },
+  {
+    "perturbation": "ZNF787",
+    "pearson_delta": 0.13393060863018036,
+    "mse": 0.002238629851490259,
+    "mae": 0.021945971995592117,
+    "discrimination_score_l1": 0.5153439153439153
+  },
+  {
+    "perturbation": "ZNHIT1",
+    "pearson_delta": 0.2702338397502899,
+    "mse": 0.0022687457967549562,
+    "mae": 0.023579472675919533,
+    "discrimination_score_l1": 0.4
+  },
+  {
+    "perturbation": "ZNHIT6",
+    "pearson_delta": 0.3978647291660309,
+    "mse": 0.003355535911396146,
+    "mae": 0.026118623092770576,
+    "discrimination_score_l1": 0.2931216931216931
+  }
+]

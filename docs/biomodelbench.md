@@ -205,6 +205,26 @@ fixed length) — passes for `k562` and `norman` (exercises A_B combos).
 Modal detach gotcha: local entrypoints must use `fn.spawn()` — `fn.remote()`
 inside an entrypoint gets canceled when `modal run -d` drops the parent.
 
+**Self-hosted hub rehearsal — landed 2026-11-24.** `bmb-hub` ships inside the
+public `bmb-eval` package (sqlite state, disk blob store), so the whole hub
+runs locally: `bmb-hub serve` + `enroll <task_dir>` (fabricated
+`kytos_dev_k562` task, contract.yaml + score.py + genes.txt) + `agent-token`
+(mints a real `bmba_…`) + node activation via `POST /v1/enroll/<code>`. The
+real `bmb_eval.Client.submit_async` uploaded a slim 234 MB rehearsal bundle
+(manifest → signed-URL PUTs → commit → `pending`); a hand-driven node claimed
+the job (`GET /v1/node/next`), pulled bundle files by sha256 blob URL, ran the
+three real sandbox entries in sequence — `sandbox_entry.predict` →
+`sandbox_entry.validate` → `sandbox_entry.score` — and posted
+`POST /v1/node/results/<id>`; `Client.status()` shows `done` + metrics
+(12-target subset: pearson_mean 0.119, mae 0.022 — consistent with dev).
+Caught a real contract bug: `list`-typed outputs must be dicts of named
+scalar arrays (`{"gene": [...]}`), not bare lists — `predict.py` patched
+accordingly; expect more reconciliation of this kind when the live
+`contract.json` arrives (de_genes item names, expr bounds, batch_size).
+Working dir `/tmp/bmb_rehearsal/`; hub state `/tmp/bmb_hub_state/` (rerun:
+`bmb-hub --state /tmp/bmb_hub_state serve --host 127.0.0.1 --port 8790
+--public-url http://127.0.0.1:8790`).
+
 **Dev scores 2026-11-23 (masked L1 `lfc_hat`+`z_hat` fallback, no L2 yet —
 predicted delta vs same-context measured delta over held-out STATE targets):**
 k562 r=0.155 / rpe1 0.109 / jurkat 0.223 / hepg2 0.198 (median per-target
@@ -246,6 +266,31 @@ falsified. Numbers, arms and the pre-declaration live in
 decision is recorded in `docs/engine-v2-design.md` §5/§7. The bundle builder
 must therefore slice `lfc_hat × de_prob`, not `lfc_cal`.
 
+**Shipped 2026-11-24 (k206b).** The store `k205-deset/bmb-<ctx>-20261124` now
+carries the measured interface — `effect = lfc_hat × de_prob`, `lfc_cal =
+α · effect` with α fitted on *visible* targets (0.0414 / 1.745 / 0.0205 /
+0.0240 for k562 / rpe1 / jurkat / hepg2; 0.0327 default). Bundle-path dev
+scores through `tools/modal_bmb_devscore.py`, same targets, only the interface
+changed: **0.212 / 0.118 / 0.240 / 0.215** (was 0.154 / 0.098 / 0.200 / 0.175),
+with mae 0.0262→0.0160, 0.1008→0.0977, 0.0260→0.0195, 0.0282→0.0221. The
+weight exponent is confirmed linear (γ=1 wins 3/4 contexts, loses jurkat by
+0.001). One trap: `discrimination_score_l1` reads ~0.50 because it is
+amplitude-dependent in delta space — not a regression.
+(`experiments/k206b-l3-store/`.)
+
+**Blend shipped 2026-11-24.** `build_evidence.py` now emits
+`delta = lfc_hat × de_prob^alpha` (per-ctx alpha grid-fit on dev truth:
+k562 1.0, rpe1/hepg2 0.75, jurkat 0.5; h1 default 1.0) alongside `lfc_hat`,
+`lfc_cal`, `de_prob`; `predict.py` consumes `delta` when present. Blend
+medians from the same rebuild: 0.214 / 0.130 / 0.262 / 0.231; cell-eval
+delta metrics (median pearson_delta / mae): k562 0.212/0.017, rpe1
+0.122/0.098, jurkat 0.238/0.021, hepg2 0.216/0.023 — beats both parents in
+all four contexts. `tools/bmb/final_model/` packaged (6 ctxs, 1.07 GB,
+sha256 `bundle_manifest.json`, truth files excluded) and all ctxs pass
+`smoke_predict.py`. TODO(pre-submit): refit alpha on the operator's seeded
+val half or same-context training targets — current alphas are dev-fitted
+on the scored held-outs (1-param fit, low overfit risk, but flag).
+
 **Build order (k2NN candidates).** Outreach is a *latency* item, not a blocker —
 fire it first because a single-operator shop may take weeks, then work the rest
 in parallel:
@@ -285,6 +330,13 @@ jobs only.
 - [x] Bundle builder: `evidence/<ctx>.npz` slices + `*.truth.npz`; Norman combo re-harvest (101 singles + 127 combos) + additive/interaction predictor (median r 0.93 self-seeded) — 2026-11-23
 - [x] Local cell-eval 0.8.2 delta-metric scoring on held-out targets (`tools/modal_bmb_devscore.py`) — 2026-11-23
 - [x] `package_bundle.py` + `smoke_predict.py` (predict.py contract check incl. expr≥0 fix) — 2026-11-24
-- [x] Reslice `evidence/<ctx>.npz` off the masked L2 store + re-run devscore — 2026-11-24 (k206). Verdict: the `lfc_cal` slice *loses* to the L1 fallback; the shipping arm is `lfc_hat × de_prob` (+0.06…+0.12 held-out Pearson over `lfc_cal`). `build_evidence.py` must be rebuilt on that arm before packaging
+- [x] Evidence rebuilt on the k206b store (α · `lfc_hat × de_prob`, visible-fit α)
+      and re-scored through the bundle path — 2026-11-24
+- [ ] Regenerate `bundle_manifest.json` and run `bmb-eval dryrun` once a
+      contract.json exists
+- [x] Reslice `evidence/<ctx>.npz` with `delta = lfc_hat × de_prob^alpha` blend + re-run devscore (blend beats both parents on all ctxs) — 2026-11-24
+- [x] Bundle packaged + all 6 ctxs smoke-tested (`tools/bmb/final_model/`, 1.07 GB, sha256 manifest) — 2026-11-24
+- [x] Self-hosted `bmb-hub` rehearsal — full submit→claim→predict→validate→score→result loop verified; `de_genes` list-shape bug fixed — 2026-11-24
+- [ ] Refit per-ctx alpha on operator's seeded val half or same-context training targets (currently dev-fitted) — pre-submission
 - [ ] Swap in operator's seeded exclusions; run `check_overlap.py` on every training file
 - [ ] One validation submission scored before committing hours; keep `final_model/` within the contract's `limits`

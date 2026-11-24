@@ -1,0 +1,179 @@
+{
+  "run_id": "k206b-l3-store-20261124",
+  "layer": "L3",
+  "date": "2026-11-24",
+  "store": "k205-deset/bmb-<ctx>-20261124",
+  "interface": "lfc_cal = alpha * lfc_hat * de_prob ; effect = lfc_hat * de_prob",
+  "alpha_protocol": "sum(p*t)/sum(p*p) over VISIBLE (non-held-out) targets of the same context",
+  "contexts": {
+    "k562": {
+      "alpha": 0.041446,
+      "gate_pass": true,
+      "max_abs_diff_effect": 0.0,
+      "max_abs_diff_lfc_cal": 0.0,
+      "k206_hat_soft_pearson": 0.21481,
+      "accept_pearson": 0.21481,
+      "gamma_sweep": {
+        "shipped": {
+          "gamma": 1.0,
+          "alpha": 0.041446,
+          "pearson": 0.21481,
+          "mae": 0.015792
+        },
+        "unscaled": {
+          "gamma": 1.0,
+          "alpha": 1.0,
+          "pearson": 0.21481,
+          "mae": 0.016701
+        },
+        "gamma_05": {
+          "gamma": 0.5,
+          "alpha": 0.041942,
+          "pearson": 0.18787,
+          "mae": 0.015945
+        },
+        "gamma_15": {
+          "gamma": 1.5,
+          "alpha": 0.043199,
+          "pearson": 0.20672,
+          "mae": 0.015786
+        }
+      },
+      "bundle_devscore": {
+        "n": 968,
+        "pearson": 0.21188,
+        "mae": 0.01604,
+        "mse": 0.00126,
+        "disc": 0.50207,
+        "pearson_before_k206b": 0.154
+      }
+    },
+    "rpe1": {
+      "alpha": 1.745165,
+      "gate_pass": true,
+      "max_abs_diff_effect": 0.0,
+      "max_abs_diff_lfc_cal": 0.0,
+      "k206_hat_soft_pearson": 0.12048,
+      "accept_pearson": 0.12048,
+      "gamma_sweep": {
+        "shipped": {
+          "gamma": 1.0,
+          "alpha": 1.745165,
+          "pearson": 0.12048,
+          "mae": 0.10892
+        },
+        "unscaled": {
+          "gamma": 1.0,
+          "alpha": 1.0,
+          "pearson": 0.12048,
+          "mae": 0.108708
+        },
+        "gamma_05": {
+          "gamma": 0.5,
+          "alpha": 1.413573,
+          "pearson": 0.11768,
+          "mae": 0.108907
+        },
+        "gamma_15": {
+          "gamma": 1.5,
+          "alpha": 1.998292,
+          "pearson": 0.11652,
+          "mae": 0.108567
+        }
+      },
+      "bundle_devscore": {
+        "n": 1061,
+        "pearson": 0.11844,
+        "mae": 0.09772,
+        "mse": 0.49474,
+        "disc": 0.50895,
+        "pearson_before_k206b": 0.098
+      }
+    },
+    "jurkat": {
+      "alpha": 0.020529,
+      "gate_pass": true,
+      "max_abs_diff_effect": 0.0,
+      "max_abs_diff_lfc_cal": 0.0,
+      "k206_hat_soft_pearson": 0.24406,
+      "accept_pearson": 0.24405,
+      "gamma_sweep": {
+        "shipped": {
+          "gamma": 1.0,
+          "alpha": 0.020529,
+          "pearson": 0.24405,
+          "mae": 0.019666
+        },
+        "unscaled": {
+          "gamma": 1.0,
+          "alpha": 1.0,
+          "pearson": 0.24406,
+          "mae": 0.020122
+        },
+        "gamma_05": {
+          "gamma": 0.5,
+          "alpha": 0.015969,
+          "pearson": 0.24517,
+          "mae": 0.01967
+        },
+        "gamma_15": {
+          "gamma": 1.5,
+          "alpha": 0.025037,
+          "pearson": 0.23185,
+          "mae": 0.019665
+        }
+      },
+      "bundle_devscore": {
+        "n": 1084,
+        "pearson": 0.24031,
+        "mae": 0.01949,
+        "mse": 0.00168,
+        "disc": 0.50092,
+        "pearson_before_k206b": 0.2
+      }
+    },
+    "hepg2": {
+      "alpha": 0.023965,
+      "gate_pass": true,
+      "max_abs_diff_effect": 0.0,
+      "max_abs_diff_lfc_cal": 0.0,
+      "k206_hat_soft_pearson": 0.22208,
+      "accept_pearson": 0.22208,
+      "gamma_sweep": {
+        "shipped": {
+          "gamma": 1.0,
+          "alpha": 0.023965,
+          "pearson": 0.22208,
+          "mae": 0.021925
+        },
+        "unscaled": {
+          "gamma": 1.0,
+          "alpha": 1.0,
+          "pearson": 0.22208,
+          "mae": 0.022311
+        },
+        "gamma_05": {
+          "gamma": 0.5,
+          "alpha": 0.019537,
+          "pearson": 0.21982,
+          "mae": 0.02193
+        },
+        "gamma_15": {
+          "gamma": 1.5,
+          "alpha": 0.028387,
+          "pearson": 0.21668,
+          "mae": 0.021922
+        }
+      },
+      "bundle_devscore": {
+        "n": 945,
+        "pearson": 0.21543,
+        "mae": 0.02206,
+        "mse": 0.00199,
+        "disc": 0.50265,
+        "pearson_before_k206b": 0.175
+      }
+    }
+  },
+  "default_alpha": 0.03270528974831398
+}

@@ -1,0 +1,42 @@
+{
+  "ctx": "k562",
+  "store": "bmb-k562-20261124",
+  "alpha_store": 0.04144575074315071,
+  "alpha_recomputed": 0.04144575022726807,
+  "max_abs_diff_effect": 0.0,
+  "max_abs_diff_lfc_cal": 0.0,
+  "k206_hat_soft_pearson": 0.2148120328783989,
+  "shipped_pearson": 0.21481246501207352,
+  "gate_pass": true,
+  "arms": {
+    "shipped": {
+      "gamma": 1.0,
+      "alpha": 0.04144575022726807,
+      "pearson_delta_median": 0.21481246501207352,
+      "mae_median": 0.01579206809401512,
+      "discrimination_score_l1_median": 0.5
+    },
+    "unscaled": {
+      "gamma": 1.0,
+      "alpha": 1.0,
+      "pearson_delta_median": 0.2148120328783989,
+      "mae_median": 0.0167009262368083,
+      "discrimination_score_l1_median": 0.5433333333333333
+    },
+    "gamma_05": {
+      "gamma": 0.5,
+      "alpha": 0.04194156432242419,
+      "pearson_delta_median": 0.18786783516407013,
+      "mae_median": 0.015945272520184517,
+      "discrimination_score_l1_median": 0.5
+    },
+    "gamma_15": {
+      "gamma": 1.5,
+      "alpha": 0.043198874715842266,
+      "pearson_delta_median": 0.20671763271093369,
+      "mae_median": 0.015785775147378445,
+      "discrimination_score_l1_median": 0.5
+    }
+  },
+  "n_sub": 300
+}

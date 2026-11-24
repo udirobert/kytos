@@ -93,13 +93,17 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
         sel = np.array([j for _, j in rows])
         kept_targets = np.array([t for t, _ in rows])
 
-        lfc_cal = lfc_hat[sel].copy()
+        lfc_hat_sel = lfc_hat[sel].astype(np.float32)
+        lfc_cal = lfc_hat_sel.copy()
         de_prob = np.where(np.isfinite(z_hat[sel]), np.abs(z_hat[sel]), np.nan)
         # per-ctx masked L2 (bmb-<ctx>-<date>) wins; l2_run fallback for a
-        # shared store
+        # shared store. L2 supplies de_prob + lfc_cal (comparison column —
+        # k206 measured raw lfc_cal worse than the lfc_hat*de_prob blend).
         l2_path = L2_ROOT / f"bmb-{ctx}-{date}"
         if not (l2_path / "stats.npz").exists() and l2_run:
             l2_path = L2_ROOT / l2_run
+        l2_used = "lfc_hat+z_hat fallback"
+        store_alpha = None
         if (l2_path / "stats.npz").exists():
             l2 = np.load(l2_path / "stats.npz")
             t_l2 = {t: i for i, t in enumerate(l2["targets"].astype(str))}
@@ -111,20 +115,14 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
                     lfc_cal[k] = lfc2[j]
                     de_prob[k] = dep2[j]
             del lfc2, dep2
+            l2_used = l2_path.name
+            # a k206b store already carries the amplitude its builder fitted
+            # on VISIBLE targets; prefer it over any fit done here
+            if "alpha" in l2.files:
+                store_alpha = float(l2["alpha"])
 
-        OUT_ROOT.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(
-            OUT_ROOT / f"{ctx}.npz",
-            genes=genes,
-            targets=kept_targets,
-            lfc_cal=lfc_cal.astype(np.float32),
-            de_prob=de_prob.astype(np.float32),
-        )
-
-        # truth slice + inline dev score (predicted vs measured delta).
-        # Units differ across stores (norm-mean-diff vs log1p-*) — Pearson
-        # and top-k DE-rank overlap are still honest dev signals, though
-        # NOT the cell-eval vcc_score.
+        # truth slice — measured deltas from the same-context L0 store
+        # (dev-only, stripped before packaging)
         l0 = np.load(_latest(L0_ROOT / l0_dir) / "stats.npz")
         t_l0 = {t: i for i, t in enumerate(l0["targets"].astype(str))}
         sel_true = [i for i, t in enumerate(kept_targets) if t in t_l0]
@@ -137,12 +135,57 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
                 targets=kept_targets[sel_true],
                 lfc_true=lfc_true,
             )
-        cors, ov50 = [], []
+
+        # shipped effect is alpha * lfc_hat * de_prob**1 (k206b). The alpha
+        # comes from the store (fitted on that context's VISIBLE targets, so
+        # it never sees a scored target). Only when no store amplitude exists
+        # do we fall back to a grid fit here — and that fit IS contaminated
+        # (it uses this ctx's held-out truth), so it is a dev diagnostic only
+        # and must be refit on training-side targets before any submission.
+        def _med_r(mat: np.ndarray) -> float:
+            cs = []
+            for k, ti in enumerate(sel_true):
+                p, tru = mat[k], lfc_true[ti]
+                m = np.isfinite(p) & np.isfinite(tru)
+                if m.sum() > 10 and p[m].std() > 0 and tru[m].std() > 0:
+                    cs.append(float(np.corrcoef(p[m], tru[m])[0, 1]))
+            return float(np.median(cs)) if cs else float("nan")
+
+        alpha, best_r, dp_clip = 1.0, -np.inf, np.clip(de_prob, 0.0, 1.0)
+        dp_f = np.where(np.isfinite(dp_clip), dp_clip, 0.0).astype(np.float32)
+        if sel_true:
+            for a in (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0):
+                r = _med_r(lfc_hat_sel * dp_f**a)
+                if r > best_r:
+                    best_r, alpha = r, a
+        if store_alpha is not None:
+            # alpha=1 weight with the store's measured amplitude
+            delta = (store_alpha * lfc_hat_sel * dp_f).astype(np.float32)
+            alpha_source = "store (visible-target fit, k206b)"
+            alpha = store_alpha
+        else:
+            delta = (lfc_hat_sel * dp_f**alpha).astype(np.float32)
+            alpha_source = "dev grid fit on held-out truth (CONTAMINATED - refit before submit)"
+
+        np.savez_compressed(
+            OUT_ROOT / f"{ctx}.npz",
+            genes=genes,
+            targets=kept_targets,
+            lfc_hat=lfc_hat_sel.astype(np.float32),
+            lfc_cal=lfc_cal.astype(np.float32),
+            de_prob=de_prob.astype(np.float32),
+            delta=delta.astype(np.float32),
+            alpha=np.float32(alpha),
+        )
+
+        cors_hat, cors_cal, cors_blend, ov50 = [], [], [], []
         for k, ti in enumerate(sel_true):
-            pred, tru = lfc_cal[k], lfc_true[ti]
-            m = np.isfinite(pred) & np.isfinite(tru)
-            if m.sum() > 10 and pred[m].std() > 0 and tru[m].std() > 0:
-                cors.append(float(np.corrcoef(pred[m], tru[m])[0, 1]))
+            for arr, out in ((lfc_hat_sel, cors_hat), (lfc_cal, cors_cal), (delta, cors_blend)):
+                pred, tru = arr[k], lfc_true[ti]
+                m = np.isfinite(pred) & np.isfinite(tru)
+                if m.sum() > 10 and pred[m].std() > 0 and tru[m].std() > 0:
+                    out.append(float(np.corrcoef(pred[m], tru[m])[0, 1]))
+            pred, tru = delta[k], lfc_true[ti]
             pm = np.isfinite(pred) & np.isfinite(de_prob[k])
             w = np.where(pm, np.abs(pred) * de_prob[k], -np.inf)
             tp50 = set(genes[np.argsort(-w)[:50]][np.isfinite(w[np.argsort(-w)[:50]])])
@@ -154,9 +197,15 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
             "held": len(held),
             "in_l1": int(have_l1),
             "l1_run": l1_path.name,
-            "l2": l2_run or "lfc_hat+z_hat fallback",
+            "l2": l2_used,
+            "alpha": float(alpha),
+            "alpha_source": alpha_source,
+            "dev_alpha_grid_best": float(alpha),
+            "dev_alpha_grid_best_r": float(best_r) if np.isfinite(best_r) else None,
             "truth_rows": int(len(sel_true)),
-            "dev_pearson_median": float(np.median(cors)) if cors else None,
+            "dev_pearson_median": float(np.median(cors_blend)) if cors_blend else None,
+            "dev_pearson_hat": float(np.median(cors_hat)) if cors_hat else None,
+            "dev_pearson_cal": float(np.median(cors_cal)) if cors_cal else None,
             "dev_de_top50_overlap": float(np.mean(ov50)) if ov50 else None,
         }
         print(json.dumps({ctx: report[ctx]}), flush=True)

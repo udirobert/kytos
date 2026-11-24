@@ -43,7 +43,9 @@ def _load_ctx(ctx: str) -> dict:
     st = {
         "genes": npz["genes"].astype(str),
         "targets": npz["targets"].astype(str),
-        "lfc_cal": npz["lfc_cal"],
+        # shipped effect = lfc_hat * de_prob**alpha (k206b) when the slice
+        # carries `delta`; raw lfc_cal is kept for comparison only
+        "lfc_cal": npz["delta"] if "delta" in npz.files else npz["lfc_cal"],
         "de_prob": npz["de_prob"],
     }
     st["t_idx"] = {t: i for i, t in enumerate(st["targets"])}
@@ -154,5 +156,6 @@ def predict(df: pd.DataFrame, inputs_dir) -> pd.DataFrame:
 
     out = df.copy()
     out["expr"] = list(expr_rows)
-    out["de_genes"] = [r + [""] * (n_de - len(r)) for r in de_rows]
+    # list outputs travel as dicts of named scalar arrays per contract.py
+    out["de_genes"] = [{"gene": r + [""] * (n_de - len(r))} for r in de_rows]
     return out

@@ -396,8 +396,26 @@ enrichment path.
   genes per target at q<0.05 — the 22–44 band is a pseudobulk artefact,
   not a target. Harness caveat: cell-eval's `discrimination_score_l1` is
   amplitude dependent in delta space, so it cannot compare arms at
-  different scales. Receipts: `experiments/k206-l3-swap/`; next milestone
-  k206b (refit the shipped effect + per-context α).
+  different scales. Receipts: `experiments/k206-l3-swap/`; k206b ships the interface below.
+
+- `k206b-l3-store` — **build run 2026-11-24, no submission**: ships the
+  interface k206 measured. `k205-deset/bmb-<ctx>-20261124` carries
+  `effect = lfc_hat × de_prob` (dense, every gene kept) and
+  `lfc_cal = α · effect`, α fitted on **visible** (non-held-out) targets of
+  the same context: 0.0414 / 1.745 / 0.0205 / 0.0240 for
+  k562 / rpe1 / jurkat / hepg2, cross-context default 0.0327
+  (`tools/modal_k206b_l3_store.py`). Acceptance: store reconstruction is
+  bit-identical to the L1×L2 product (max diff 0.0), α reproduces, shipped
+  Pearson matches the k206 `hat_soft` arm to 1e-6 — all four contexts pass.
+  Through the bundle path (`build_evidence --date 20261124` →
+  `modal_bmb_devscore`): 0.154/0.098/0.200/0.175 → **0.212/0.118/0.240/0.215**
+  median Pearson, with mae improving in every context. γ sweep on the weight
+  exponent: linear (γ=1) wins 3/4, loses jurkat by 0.001 — no exponent to
+  tune. Correction recorded: k206's α values were fitted on held-out rows, so
+  its amplitudes were not shippable (its Pearson numbers are scale-invariant
+  and stand); k206b's α is visible-fit. `discrimination_score_l1` reads ~0.50
+  after α scaling because it is amplitude-dependent, not because the slice
+  regressed. Receipts: `experiments/k206b-l3-store/`.
 
 ## 2026-09-20 validation reset
 

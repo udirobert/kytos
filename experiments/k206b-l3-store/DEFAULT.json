@@ -1,0 +1,12 @@
+{
+  "date": "20261124",
+  "alphas": {
+    "k562": 0.04144575022726807,
+    "rpe1": 1.7451649290759994,
+    "jurkat": 0.02052899456248931,
+    "hepg2": 0.023964829269359885
+  },
+  "default_alpha": 0.03270528974831398,
+  "rule": "median of the per-context fitted alphas; use only where a context has no visible measured targets",
+  "unit_note": "rpe1 sits two orders of magnitude away from the others because its L0 store is on a different scale; the default is the median of all four as a conservative middle, and any consumer should prefer a per-context fit when one exists"
+}

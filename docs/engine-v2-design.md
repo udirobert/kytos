@@ -264,11 +264,14 @@ top-30 DE precision outright; the top-30 set interface loses 0.03–0.09
 Pearson versus the dense weighted vector. A DE-*set* is not the right
 hand-off between L2 and L3. The interface that ships is
 `effect = lfc_hat × de_prob` (dense, every gene kept, weighted), with a
-per-context amplitude α fit on visible targets. α came out at
-0.022–0.033 in k562 / jurkat / hepg2 (3.6 for rpe1, whose store uses
-different units): the pooled consensus *over*-states the measured delta
-scale by ~30–50×, the opposite of the pre-declared direction, so any
-bundle must carry a fitted amplitude, not a raw consensus.
+per-context amplitude α fit on visible targets. k206b refit the
+amplitudes honestly (k206's own α values were fitted on held-out rows —
+Pearson is scale-invariant so its comparisons stand, the amplitudes do
+not): α = 0.0414 / 1.745 / 0.0205 / 0.0240 on k562 / rpe1 / jurkat /
+hepg2, i.e. the pooled consensus *over*-states the measured delta scale
+by ~25–50× (rpe1's store uses different units, so its α is >1). Any
+bundle must carry a fitted amplitude, not a raw consensus; a context with
+no visible measured targets falls back to the median, 0.0327.
 
 Note for anyone reusing the harness: cell-eval 0.8.2's
 `discrimination_score_l1` in this delta-space setup is **scale
@@ -316,7 +319,7 @@ within a fixed scale.
 | k204 | L1 meta-analysis v0 — `k204-meta/h204-20261121-03`: 25 KD stores, 18,836 covered targets, z-space DL + per-kind FE lfc | LOLO-consistency: held-out line reconstruction |
 | k205 | DE-set predictor v0 — `k205-deset/h205-20261121-01`: LOSO-trained GBM `de_prob` (AUROC 0.796), EB `lfc_cal`; audit curve picks thr 0.64 → median 29 in band (IQR wide — per-target calibration is k205b work) | DE-count median in 22–44 band on held-outs — met on median criterion |
 | k206 | L3 interface swap measured — `lfc_hat × de_prob` beats dense `lfc_cal` by +0.06…+0.12 median Pearson and +0.11…+0.15 top-30 DE precision in all four held-out contexts; hard zeroing falsified; `lfc_cal` retired (`experiments/k206-l3-swap/`) | met on the delta-space harness; the level-3 gate ("cell-eval2 score ≥ k040-equivalent") still needs per-cell controls, so it carries into k206b |
-| k206b | refit the L2 weighted effect + per-context α as the shipped store; re-run the k206 harness as acceptance; rebuild bundle evidence off it | k206 harness reproduces ≥ `hat_soft` on all four contexts |
+| k206b | **landed 2026-11-24** — `k205-deset/bmb-<ctx>-20261124` carries `lfc_cal = α · lfc_hat · de_prob`, `effect` unscaled, α fitted on visible targets (0.0414 / 1.745 / 0.0205 / 0.0240 k562/rpe1/jurkat/hepg2, cross-context default 0.0327); acceptance reproduces `hat_soft` bit-for-bit and the bundle path moves 0.154/0.098/0.200/0.175 → 0.212/0.118/0.240/0.215. γ sweep: linear weight confirmed. `experiments/k206b-l3-store/` | met — all four contexts pass |
 | k207+ | weight learning, bulk harvest, context layer | per phase gates |
 
 Each lands as an Observatory run — same provenance contract as the

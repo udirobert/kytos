@@ -78,6 +78,15 @@ one context with a same-context label store (dropped for compliance), loses
 the most. Ranked-DE prediction from other lineages is real but weak, which is
 consistent with it being useful as a weight and useless as a hard gate.
 
+## Correction (2026-11-24, from k206b)
+
+The α values above were fitted on **held-out** rows — the harness passed the
+eval rows into the amplitude fit, so the `mae` improvements are optimistic and
+the amplitudes themselves are not shippable. Every Pearson and DE-precision
+number here is scale-invariant and stands unchanged. Honest visible-fit
+amplitudes: 0.0414 / 1.745 / 0.0205 / 0.0240 (k562 / rpe1 / jurkat / hepg2),
+measured in `experiments/k206b-l3-store/`.
+
 ## Next
 
 - k206b: refit `lfc_cal` as `lfc_hat × de_prob` with a per-context amplitude α

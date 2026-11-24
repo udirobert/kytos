@@ -23,8 +23,12 @@
 > regression, and `lfc_hat × de_prob` wins in every context (+0.06…+0.12
 > median Pearson, +0.11…+0.15 top-30 DE precision over the shipped slice;
 > out-of-context `de_prob` AUROC 0.61–0.74 vs 0.80 in-distribution). Receipts
-> `experiments/k206-l3-swap/`; next milestone **k206b** (refit the shipped
-> effect + per-context α).
+> `experiments/k206-l3-swap/`; **k206b** (2026-11-24) shipped it as
+> `k205-deset/bmb-<ctx>-20261124` — `lfc_cal = α · lfc_hat · de_prob` with α
+> fitted on visible targets (0.0414/1.745/0.0205/0.0240, default 0.0327),
+> acceptance bit-identical and the bundle path moving 0.154/0.098/0.200/0.175
+> → 0.212/0.118/0.240/0.215 median Pearson; receipts
+> `experiments/k206b-l3-store/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`
@@ -171,6 +175,11 @@ strategy in `docs/vcc-two-track-strategy.md`; do not treat older labels such as
   locally. **For the Observatory build:** system `python3` (3.14) has a
   broken x86/arm64 numpy — use `uv run --no-project --with jinja2 python
   frontend/build.py ...` (verified working 2026-11-20, 33 runs).
+  **Modal CLI (2026-11-24):** the macOS update removed the Homebrew python the
+  pipx venv's interpreter symlink pointed at, breaking `~/.local/bin/modal`.
+  Rebuilt as an arm64 uv venv at `~/.local/venvs/modal` (modal 1.6.4) with
+  `~/.local/bin/modal` repointed to it; verified against the `kytos-vcc`
+  volume. `pipx` itself is no longer installed.
 - The `vcc` CLI (0.2.2) lived on `snapflip-vultr` — **that VPS is
   decommissioned (2026-11-20)**. Remaining credentialed path: `vcc`
   inside the Modal job images, or re-auth locally with the
