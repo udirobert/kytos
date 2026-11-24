@@ -1,0 +1,58 @@
+{
+  "run_id": "q011-dfthc-decomposition",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "dfthcsos Q_total is 71% inner-state-prep workspace (287 of 405), not the ANGLE circuits (82) or the word registers (35). Inverting the verifier's own cost model on the measured numbers returns a unique (R,B,C)=(46,127,9) at N=76, beta=7, chi=10 - and shrinking B is the only lever that improves BOTH T_total and Q_total.",
+  "question": "Where do the 405 modelled qubits and 13,214 Toffolis of the shipped chemistry artifact actually go, and which term is a submission parameter rather than a fixed cost?",
+  "method": {
+    "verifier_formula": "T_total = angles_toffoli + outer + inner + givens; Q_total = outer_persistent + inner_persistent + J*brot + max(outer_temp, inner_temp, ang_temp) (verifiers/dfthcsos/verify.py docstring).",
+    "measurement": "Ran the unmodified official verifier on the shipped artifact and on the baseline sample, capturing the full `resources` block. The public score reproduced q009 exactly (2.511e8), so the pip kickmix 1.0.0 used here is numerically equivalent for cost purposes.",
+    "inversion": "Swept (R,B,C) through the verifier's own SpinFreeData_V1 cost model at N=76, chi=10, beta=7 against the measured Toffolis (outer 337, inner 4,213). Exactly one configuration matches: R=46, B=127, C=9.",
+    "sweep": "Re-ran the model over B at fixed R,C,N,chi,beta,J and scored S = lambda_eff*T*Q with lambda_eff held fixed."
+  },
+  "execution_status": "completed",
+  "computed_official_scores": true,
+  "submitted": false,
+  "observed": {
+    "public_artifact": {
+      "score": 251089563.87, "lambda_eff": 46.91798,
+      "T_total": 13214, "T_terms": {"angles": 6714, "outer": 337, "inner": 4213, "givens": 1950},
+      "Q_total": 405,
+      "Q_terms": {"outer_persistent": 40, "inner_persistent": 43, "J_times_brot": 35, "max_temp": 287},
+      "workspace_candidates": {"outer_temp": 90, "inner_temp": 287, "angles_temp": 82},
+      "angles_circuit_qubits": 128, "angles_cap": 128, "brot": 7, "keep_bits": 10, "batch_size_J": 5
+    },
+    "baseline_sample": {
+      "score": 3355599588.32, "lambda_eff": 49.30137,
+      "T_total": 93237, "T_terms": {"angles": 79480, "outer": 846, "inner": 9461, "givens": 3450},
+      "Q_total": 730,
+      "Q_terms": {"outer_persistent": 46, "inner_persistent": 44, "J_times_brot": 96, "max_temp": 544},
+      "angles_circuit_qubits": 119, "brot": 12, "keep_bits": 10, "batch_size_J": 8
+    },
+    "inferred_parameters": {"R": 46, "B": 127, "C": 9, "N": 76, "chi": 10, "beta": 7},
+    "B_sweep_s_at_constant_lambda": [
+      {"B": 63, "inner_temp": 270, "Q_total": 388, "T_total": 11405, "S_ratio": 0.827, "dGeomean": 2.169},
+      {"B": 79, "inner_temp": 287, "Q_total": 407, "T_total": 11876, "S_ratio": 0.903, "dGeomean": 1.144},
+      {"B": 95, "inner_temp": 287, "Q_total": 407, "T_total": 12322, "S_ratio": 0.937, "dGeomean": 0.726},
+      {"B": 111, "inner_temp": 287, "Q_total": 407, "T_total": 12768, "S_ratio": 0.971, "dGeomean": 0.327},
+      {"B": 127, "inner_temp": 287, "Q_total": 407, "T_total": 13214, "S_ratio": 1.005, "dGeomean": -0.054},
+      {"B": 143, "inner_temp": 303, "Q_total": 425, "T_total": 13685, "S_ratio": 1.087, "dGeomean": -0.907},
+      {"B": 191, "inner_temp": 304, "Q_total": 426, "T_total": 15023, "S_ratio": 1.196, "dGeomean": -1.919},
+      {"B": 255, "inner_temp": 304, "Q_total": 426, "T_total": 16758, "S_ratio": 1.334, "dGeomean": -3.036}
+    ]
+  },
+  "interpretation": [
+    "Q_total is dominated by the inner state preparation's temporary QROAM workspace: 287 of 405 (71%). The ANGLE circuits contribute 82 and the word registers 35. So the '128-qubit ANGLE cap' the task description emphasises is not the binding constraint at all - the uncapped modelled workspace is.",
+    "The inner temporary is (2^k2 - 1) * b2 with b2 = ceil(log2 B) + chi + 1, k2 chosen by the verifier as large as fits under beta*(N-1) = 525. At B=127, b2=18, k2=4, giving 15*18 = 270 plus index bits. B is a submission parameter, so this is ours to move.",
+    "Shrinking B improves BOTH cost terms - b2 loses a bit and the QROAM sequence shortens - which is why the model predicts +2.17 geomean at B=63 while every step above B=127 is a loss. The shipped artifact sits on the wrong side of that curve by the model's arithmetic."
+  ],
+  "competing_explanations": [
+    "The model does not compute lambda_eff, and lambda_eff = sqrt(Egap(2*Lambda - Egap)) with Lamda > 49.0 and Egap > 3.914898 floors. A coarser factorization with smaller B changes W, H2_I, Lambda and E_SOS together, so the net score change is unproven - lambda_eff could rise enough to eat the 17% cost win.",
+    "Smaller B also raises the DFTHC Frobenius error, which the verifier checks against 20 mHa and rejects outright. Nothing in this run says B=63 passes; the public artifact's B=127 may already be near that bound, or may be conservative.",
+    "The (R,B,C) inversion matched Toffolis uniquely but inner_persistent came out 45 vs 43 measured, so the true parameters are near (46,127,9) rather than proven to be exactly that."
+  ],
+  "decision": "Do not ship anything chemistry-side yet. The gate is a real refit at reduced B followed by the official verifier: it either passes (Frobenius <= 20 mHa, Lambda > 49, Egap > 3.914898) and lands a predicted +1 to +2 geomean, or it fails the bound and tells us B=127 was already minimal. That refit is the next unit of work; it needs dfthc_math + the raw integrals, which ship with the verifiers.",
+  "revisit_evidence": "If a B=63 or B=79 refit fails Frobenius, close the axis and go to the outer/inner k2 boundary or the invsqrt redesign instead. If it passes but lambda_eff rises above ~52, the win is consumed and the axis is a wash.",
+  "artifacts": ["decomp.json", "sweep.py", "verifier_costs_prepare.py.vendor"],
+  "actual_cost": null
+}

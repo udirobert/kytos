@@ -61,6 +61,11 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# Vendored competition code: kept byte-identical to the official verifier, so it
+# is exempt from our style rules (it is evidence, not our source).
+extend-exclude = [
+    "experiments/q011-dfthc-decomposition/verifier_costs_prepare.py",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

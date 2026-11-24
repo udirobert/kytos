@@ -181,6 +181,32 @@ so a qubit there is a redesign; dfthcsos `Q_tot`=405 is a *modelled* workspace
 (uncapped by the 128-qubit rule), which is the cheapest place to test the
 hypothesis first.
 
+**And chemistry is where that value actually sits (`q011`).** Decomposing the
+shipped dfthcsos artifact with the verifier's own formula:
+
+```
+Q_total 405 = outer_p 40 + inner_p 43 + J*brot 35 + max_temp 287
+T_total 13,214 = angles 6,714 + outer 337 + inner 4,213 + givens 1,950
+```
+
+The **uncapped modelled workspace is 71% of Q_total** (inner state prep, 287),
+while the 128-qubit ANGLE circuits — the cap the task description leads with —
+contribute 82. Inverting the cost model on the measured Toffolis pins the shipped
+factorization to **(R, B, C) = (46, 127, 9)** at N=76, β=7, χ=10. `B` is a
+submission parameter, and shrinking it improves *both* cost terms (the QROAM word
+narrows and the sequence shortens):
+
+| B | inner_temp | Q_total | T_total | predicted Δgeomean |
+|---|---|---|---|---|
+| **63** | 270 | 388 | 11,405 | **+2.17** |
+| 95 | 287 | 407 | 12,322 | +0.73 |
+| 127 (shipped) | 287 | 407 | 13,214 | −0.05 |
+
+Unproven and load-bearing: λ_eff is **not** in this model, and a coarser
+factorization changes W, H2_I, Λ and E_SOS together, while the 20 mHa Frobenius
+bound can reject the whole thing. The gate is a real refit at reduced `B` run
+through the official verifier — nothing ships before that passes.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official
