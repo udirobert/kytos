@@ -1,0 +1,47 @@
+{
+  "run_id": "q015-loader-audit",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The shipped ANGLE loaders sit at EXACTLY 128 qubits - the hard cap - and buy their Toffolis with free Clifford gates: 41,757 CX against 245 CCX per circuit. Only Toffoli-like gates are charged, so the field has already spent the entire qubit budget for a 5.4x Toffoli win. There is no floor argument left in either direction: a naive QROAM over the same 1,219-address table with the same 35-bit output floors at 398 Toffolis, nearly 2x WORSE than the shipped 224, so the design is already exploiting table structure a parameter sweep cannot reach.",
+  "question": "T_angles is 6,714 of T_total 13,214 (51%) and it is the one chemistry term the verifier measures rather than models, so it is the last place a submission has freedom. How is the shipped 224 Toffolis/circuit built, and is any of it removable?",
+  "method": {
+    "build": "Read the 15 shipped angle_k_*.kmb from /quantum-vol/public, histogram every instruction by opcode via to_file(format='kmx'), and locate every Toffoli-like site to recover the gate order.",
+    "cost_rule": "Only Toffoli-like gates (CCX, CCZ, CSWAP) are charged; CX, CZ, X, Z edges are free. Simulated per shot, so HMR/measurement-based uncomputation changes the executed count."
+  },
+  "observed": {
+    "n_circuits": 15,
+    "qubits_per_circuit": 128,
+    "qubit_cap": 128,
+    "headroom_under_cap": 0,
+    "per_pass_toffoli_total": 3357,
+    "mean_toffoli_per_circuit": 223.8,
+    "example_circuits": {
+      "angle_k_0": {"Q": 128, "toffoli": 245, "instructions": 51907,
+        "ops": {"CX": 41757, "CZ": 8293, "Z": 1449, "CCX": 245, "HMR": 147,
+                "APPEND_TO_REGISTER": 46, "X": 16, "REGISTER": 6}},
+      "angle_k_1": {"Q": 128, "toffoli": 240, "instructions": 51137,
+        "ops": {"CX": 40959, "CZ": 8340, "Z": 1438, "CCX": 240, "HMR": 144}},
+      "angle_k_2": {"Q": 128, "toffoli": 217, "instructions": 31043,
+        "ops": {"CX": 30638, "CCX": 217, "HMR": 82, "CZ": 82, "X": 24}}
+    },
+    "clifford_per_toffoli": 186,
+    "reference_design": "angle_k_reference_circuit.py: 1,217 Toffolis per circuit = A-2 at A=1,219, plain unary-iteration QROM",
+    "qtotal_accounting": "angles_qubits 128 = selection 11 + J*brot 35 + temp 82, and Q_total charges max(outer_temp 90, inner_temp 287, ang_temp 82) = 287, so the ANGLE circuits' own qubits are NOT charged at all - the 128 cap is their only constraint, which is exactly why the field spends it"
+  },
+  "interpretation": [
+    "The loader axis is not a QROM-parameter axis. A QROAM split of a 1,219-address table with a 35-bit output costs ceil(1219/2^k) + (2^k-1)*35, which bottoms out at 398 (k=3) - worse than the shipped 224. The shipped design must therefore compute the words from structure with Clifford gates instead of table-looking them up, which is why 41,757 CX ride along with 245 CCX.",
+    "Because only Toffoli-like gates are charged and the ANGLE workspace is free in Q_total (82 < inner_temp 287), the ONLY thing that stops a submission from buying more Toffolis with more qubits is the 128-qubit hard cap. At 128/128 the field has already spent it.",
+    "That closes the cheap read: the remaining upside is a construction that computes the same 35 bits with fewer CCX inside a 128-qubit budget, not a parameter choice. The bar for matching the leader is 90 fewer Toffolis per circuit (224 -> 134, i.e. -40%); reaching the naive-QROAM floor of 398 would be a LOSS of 2.7 geomean, so misreading this axis is expensive in both directions.",
+    "q013's J conclusion survives but with a stated caveat: it was measured on the reference construction where per-circuit cost is exactly A-2 and provably J-independent. The shipped construction is also roughly J-independent per circuit (217-245 across circuits), so T_angles ~ 2*ceil(75/J)*224 and the sign of the J trade does not change; but the exact constant is construction-specific."
+  ],
+  "competing_explanations": [
+    "The 128/128 reading could be the cap forcing a design that would prefer more; if so, Toffolis could not be reduced by adding qubits, only by a better algorithm - which is the same conclusion.",
+    "Per-circuit Toffoli varies 217-245 across the 15 circuits, so some structure is already exploited differentially; a per-circuit audit could find which of the 15 is cheapest per word and what it does differently.",
+    "HMR sites (82-147 per circuit) mean the executed count differs from the static count; the verifier's mean is what is charged, and the mean is what q013 measured."
+  ],
+  "decision": "Chemistry's loader axis is a construction question, not a parameter question, and both directions are already at the frontier of what this repo can measure cheaply: the design spends the full 128-qubit cap and beats a naive QROAM by 1.8x. No submission is justified, and no slot is spent. Recorded as closed at our current capability with the bar for reopening stated explicitly: -90 Toffolis/circuit inside 128 qubits.",
+  "revisit_evidence": "A 128-qubit circuit family that outputs the same 5 angle words in <=134 Toffolis, or evidence that the 128 cap can be relaxed by restructuring the selection register (11 qubits for 1,219 addresses is already near-minimal: 2^11 = 2048).",
+  "artifacts": ["audit.json"],
+  "tools": ["tools/modal_quantum_loader_audit.py"],
+  "actual_cost": null
+}

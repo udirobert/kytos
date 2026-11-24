@@ -295,6 +295,33 @@ dqi rewrite (+0.0004); beating it is a dqi inner-loop rewrite (9% of 316,131
 Toffolis) or an invsqrt redesign that buys 3.3 of its 15 scratch qubits inside
 2⁻²⁴ tolerance. Both are research-level.
 
+**The loaders — the one term the verifier measures rather than models — are at
+128/128 qubits (`q015`).** `T_angles` is 6,714 of `T_total` 13,214 (51%) and it
+is the only cost term the verifier *measures*, so it is the last place a
+submission has freedom. Reading all 15 shipped circuits:
+
+| circuit | Q | Toffolis | CX | CZ | Z | HMR |
+|---|---|---|---|---|---|---|
+| `angle_k_0` | **128** | 245 | 41,757 | 8,293 | 1,449 | 147 |
+| `angle_k_1` | **128** | 240 | 40,959 | 8,340 | 1,438 | 144 |
+| `angle_k_2` | **128** | 217 | 30,638 | 82 | — | 82 |
+
+Every circuit is at **exactly the 128-qubit cap** and spends ~186 free Clifford
+gates per charged Toffoli. That is the whole design philosophy: only
+Toffoli-like gates are charged, and the ANGLE circuits' own qubits are not
+charged in `Q_total` at all (their 82-qubit workspace is below the inner prep's
+287, which sets the max), so the cap is the only thing stopping a submission
+from buying Toffolis with qubits — and it is fully spent.
+
+There is no parameter move left here, and the axis is expensive to misread in
+both directions: a naive QROAM over the same 1,219-address table with the same
+35-bit output floors at **398** Toffolis (k=3), 1.8× *worse* than the shipped
+224, so the shipped loaders already exploit table structure. Matching the leader
+needs **−90 Toffolis/circuit inside 128 qubits** (224 → 134, a 40% cut), which
+is a new construction, not a sweep. This also hardens `q013`: the J conclusion
+was measured on the reference construction, and the shipped one is likewise
+~J-independent per circuit (217–245 across all 15), so the sign does not change.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official
