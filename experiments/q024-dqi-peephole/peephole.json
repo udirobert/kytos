@@ -1,0 +1,10 @@
+{
+  "kmx_bytes": 1315460372,
+  "lines_in": 69836333,
+  "lines_out": 69836333,
+  "toffoli_kept": 318972,
+  "toffoli_pairs_removed": 0,
+  "toffolis_removed": 0,
+  "pass_sec": 182.1,
+  "examples": []
+}

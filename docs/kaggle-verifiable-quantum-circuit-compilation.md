@@ -93,6 +93,38 @@ Supporting references:
   close the axis; file submission means Modal does the compute — spend it on
   verified candidates only.
 
+## Status (2026-11-24) — every axis closed by a measurement
+
+**Our portfolio: 33.17029 (entry `58802070`). Plateau band 33.17067. Leader 34.1528.
+Public optimum: ours, on all three tasks.**
+
+| axis | closed by | number |
+|---|---|---|
+| invsqrt precision bits | q007/q008 | champion is the minimum of `Q×C` over the lattice; 5 feasible alternatives 2.3–4.0% worse |
+| invsqrt qubit count | q022 | reference family bottoms at `Q=258`, **32.4× worse**; accuracy within one bit of its floor |
+| invsqrt C | q023 | 1,406.31 Toffolis (90.55% of static) + 240.38 synthesis; perfect accuracy recovers only 83.8 C, and buys less than the bits cost |
+| dqi qubit count | q014 | 840 of 900 mandatory; `peak_live == Q` exactly, zero fragmentation, all 60 ancillas live simultaneously |
+| dqi error factor | q014 | `R` = 1.1912604648 = `repetition_overhead`(Clopper–Pearson at 0 failures) — a benchmark constant |
+| dqi Toffoli count | q016 | 189,147 unique ANDs (1.69× repeat, 152,019 singletons), runs of 1–2, no multiplier trees, 84% unconditional |
+| dqi gate cancellation | q024 | **zero cancelling pairs in 318,972 gates** — the circuit is parity-clean |
+| chemistry factorisation | q012 | residuals 0.019999998/0.020 and `E_gap` at its floor — no accuracy slack |
+| chemistry stream width | q013 | J=4 costs +22.6% T for −1.7% Q; per-circuit cost is `A−2`, J-independent |
+| chemistry loaders | q015 | **128/128 qubits**, ~186 free Clifords per charged Toffoli; naive QROAM is 1.8× worse |
+| chemistry `k2` | q016 | the model's own heuristic picks 4; reaching 3 needs `β≤3` or `R·C·B≤2,304` — a +2.5 geomean that no submission can reach |
+| public inventory | q017–q020 | 40 datasets, 1,840 circuits, 367 families; best public submission **31.69** |
+
+**What reaching the leader would take:** ~9.15% off one task term (+0.98). The
+nearest concrete targets are `C ≤ 1,599.35` on invsqrt (a 71× better error margin,
+unreachable), −28,950 Toffolis/shot on dqi (a 9% cut in a parity-clean
+straight-line decoder), or −90 Toffolis/circuit on chemistry inside the 128-qubit
+cap. All three are new constructions, not searches — and no public artifact has
+more than 1% on us in any direction, so the leader's artifact is private.
+
+**The one documented gain left** is the nine-Toffoli dqi rewrite the plateau's v12
+ships (+0.0004, joining the tie band). `q024` rules out recovering it by
+cancellation; it is a semantic zero-test rewrite, and the gap it closes (0.00038)
+is 100× smaller than a single salt draw's effect on a dqi score (+0.46%).
+
 ## Round 3 — the plateau is architectural, not a precision tune (2026-11-23)
 
 **Our position.** `q003_r1_champ` (ref `58787769`, submitted 2026-11-23 16:49 UTC,
@@ -465,6 +497,17 @@ costs ~3.3 bits, ≈140–280 Toffolis in a 35-bit pipeline = 35–70 C, against
 error is structural truncation, not angle choice. Matching the leader from this
 task alone needs **−47.34 C**, i.e. a margin 71× better than the champion has —
 which is why invsqrt is closed at both ends.
+
+**And the mechanical half of the nine-gate rewrite yields nothing (`q024`).** A
+sound Toffoli-parity pass — identical `CCX`/`CCZ`/`CSWAP` on the same qubit tuple,
+nothing touching those qubits in between, condition stack unchanged, both
+occurrences deleted — swept all 69,836,333 instructions and **318,972 charged
+gates and found zero pairs.** The circuit is parity-clean, so the v12 gain came
+from semantics (controls implied by the enclosing branch), not cancellation, and
+it is not reachable by optimising the gate list. Two bugs in my own first pass were
+caught before the number was trusted: it deleted only one occurrence of a pair, and
+its soundness test could never fire — both are recorded in
+`experiments/q024-dqi-peephole/facts.json`.
 
 **Revised plan (replaces "search the precision space").**
 

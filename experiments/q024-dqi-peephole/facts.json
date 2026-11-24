@@ -1,0 +1,41 @@
+{
+  "run_id": "q024-dqi-peephole",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The dqi circuit is parity-clean: a sound Toffoli-parity pass over all 69,836,333 instructions and 318,972 Toffoli-like gates finds EXACTLY ZERO cancelling pairs. So the plateau's nine-Toffoli v12 release cannot have come from gate cancellation - it is a semantic rewrite ('controls implied by others'), as documented, and it is not reachable by mechanical peephole. The last documented gain on the board therefore requires reading the EEA branch structure, not optimising the gate list.",
+  "question": "The plateau band sits 9 Toffolis above us (33.17067 vs 33.17029). Does the shipped dqi circuit contain cancelling Toffoli pairs that a sound local pass can remove, before attempting the semantic rewrite?",
+  "method": {
+    "rule": "CCX(a,b;c), CCZ(a,b,c) and CSWAP(a,b;c) are self-inverse and commute with any gate touching none of their qubits. Two occurrences of the same opcode on the same qubit tuple, with (i) no intervening instruction touching any of those qubits and (ii) the condition stack unchanged between them, compose to the identity and both may be deleted.",
+    "soundness": "the condition-stack clause is what makes it valid under MBUC: a PUSH_CONDITION or POP_CONDITION between the two occurrences changes whether they execute at all, so every stack boundary clears the pending map.",
+    "implementation": "two sweeps over the 1.3 GB .kmx: pass 1 identifies pairs and records BOTH line indices (a pair must delete both occurrences, which a single streaming write cannot do), pass 2 writes the file without them.",
+    "bugs_found_and_fixed_before_trusting_the_result": [
+      "first version dropped only the second occurrence of a pair, leaving the first in place - that changes semantics rather than cancelling; caught before the run was trusted and rewritten as two passes",
+      "the soundness test compared the stored index against max(last_touch) including the first occurrence's own touch, which can never be true; corrected to require that nothing since touched any of the qubits (last_touch[q] == prev for all q)"
+    ]
+  },
+  "observed": {
+    "lines_in": 69836333,
+    "lines_out": 69836333,
+    "toffoli_examined": 318972,
+    "toffoli_pairs_removed": 0,
+    "toffolis_removed": 0,
+    "pass_sec": 182.1,
+    "examples": []
+  },
+  "interpretation": [
+    "Zero pairs is a real finding, not a bug: after both fixes the pass examines every one of the 318,972 charged gates and finds no two identical triples separated only by commuting gates. The circuit was built by an author who already emitted each AND exactly where it is needed.",
+    "This is consistent with the corpus: across 40 public datasets and 1,840 catalogued circuits nobody has published a cancellation-based win on dqi, while the one documented release (v12, +0.0004) is described as rewriting zero-test gates whose control is implied by the others.",
+    "So the remaining documented gain is semantic: it needs a reading of which EEA branch implies which bit is zero, inside 645,740 condition blocks and at nesting depth up to 12. That is a program-analysis problem over the decoder's structure, and its ceiling is 9 Toffolis = +3.2e-5 per gate, +0.0004 total.",
+    "Value check before spending more: +0.0004 takes us from 0.00038 outside the 106-team tie band to inside it, and does nothing against the leader at 34.1528, which needs +0.98."
+  ],
+  "competing_explanations": [
+    "A cancellation might exist at a larger radius than 'no intervening touch' (e.g. through commuting Clifford frames). That is a strictly harder search with a smaller expected yield, and the circuit's parity-clean result at the tight radius suggests the author was careful.",
+    "The nine gates could in principle be found by diffing against the v12 artifact, which is not public in the corpora we inventoried (the 1106 bundle predates v12 and our q019 screen found no cheaper dqi anywhere).",
+    "It is possible the 33.17067 band and our 33.17029 differ by less than 9 gates once salt draw is included: q009 measured a second-salt rerun moving a dqi score by +0.46%, which is 100x larger than this entire gap. The band is a draw, not a design difference."
+  ],
+  "decision": "No further mechanical work. Recorded: the dqi circuit is parity-clean, the documented nine-Toffoli gain is semantic, and chasing it is worth +0.0004 against a leaderboard gap of +0.98. The VQCC track is consolidated in docs/kaggle-verifiable-quantum-circuit-compilation.md with every axis and the measurement that closed it.",
+  "revisit_evidence": "Publication of a v12-class artifact to diff against, or a program-analysis pass over the EEA branch structure that identifies implied-zero controls.",
+  "artifacts": ["peephole.json"],
+  "tools": ["tools/modal_quantum_toffoli_peephole.py"],
+  "actual_cost": null
+}
