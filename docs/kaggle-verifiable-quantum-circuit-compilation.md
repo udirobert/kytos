@@ -322,6 +322,46 @@ is a new construction, not a sweep. This also hardens `q013`: the J conclusion
 was measured on the reference construction, and the shipped one is likewise
 ~J-independent per circuit (217–245 across all 15), so the sign does not change.
 
+**And dqi has no surgical target either (`q016`).** Its `T` is the only term on
+the board with theoretical room, so the shipped 617 MB circuit was mapped line by
+line (69,836,333 instructions): **only 0.457% of them are charged.**
+
+| opcode | count | charged |
+|---|---|---|
+| CX | 38,856,018 | no |
+| BIT_INVERT | 20,687,847 | no |
+| BIT_STORE0 | 5,425,604 | no |
+| CZ / Z / SWAP / X / HMR / R | 3,059,521 | no |
+| **CCX** | **312,254** | **yes** |
+| CCZ | 6,718 | yes |
+
+The metric rewards exactly this design: 20.7M free classical-control inverts and
+38.9M free CX per 312k ANDs. And the ANDs are **not** a periodic unroll —
+189,147 distinct `(c₁,c₂,t)` triples (1.69× repeat, 152,019 singletons), AND-runs
+dominated by length 1–2 with no multiplier trees anywhere, 84% of them
+unconditional. There is one ~126-fold repeated sub-block (~9% of the CCX), which
+is the only periodic structure present. The circuit is also *not* the platform's
+reference decoder scaled down (that one is 5,725,110 Toffolis at 1,893 qubits):
+its author already re-derived the algorithm.
+
+**The largest number found all session is on chemistry, and it is not
+reachable.** The cost model's inner QROAM factor is a piecewise trade with a far
+better point than the one the shipped artifact sits on:
+
+| `k2` | `inner_temp` | `T_total` | `Q_total` | `λ·T·Q` |
+|---|---|---|---|---|
+| 4 (shipped) | 287 | 13,214 | 405 | 5.35e6 |
+| **3** | **144** | 16,382 | **262** | **4.29e6** (−20%) |
+
+That is **+2.5 geomean — a clear lead at 35.7**. But `k2` is not a submission
+parameter: `verify.py` builds `SpinFreeData_V1(optimize_qubits=True)` and its
+helper scans `k2` downward from 6, breaking at the first value whose temporary
+fits under `β(N−1) = 525`. To land on 3 it would have to skip `k2`=4 (282 ≥ 525
+is false), so it can only happen if the QR start is already ≤ 3 —
+`R·C·B ≤ 2,304` against the accuracy-pinned 52,578 — or if `β ≤ 3`, which
+`error_1` forbids. **The plateau's chemistry point is the verifier's own
+heuristic choice, and it costs every team the same 20%.**
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official

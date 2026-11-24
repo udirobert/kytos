@@ -1,0 +1,58 @@
+{
+  "run_id": "q016-dqi-map",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "Mapping the shipped dqi decoder closes the last axis honestly: its 312,254 charged ANDs are 189,147 distinct triples (1.69x repeat, 152,019 singletons), scattered in runs of 1-2 with no multiplier trees, so there is no periodic unroll and no surgical target - a 9% cut means re-deriving the algorithm. The run also produced the largest single number found all session: a QROAM factor k2=3 would be worth +2.5 geomean on chemistry, and it is locked behind the VERIFIER's own cost heuristic, not behind anything a submission controls.",
+  "question": "dqi's T = 316,131 Toffolis/shot is the one theoretically movable term on the board (1% = +0.111 geomean). Is the shipped circuit a periodic unrolling with a repairable inner block, or a straight-line dataflow?",
+  "method": {
+    "structure": "km.Circuit has no gate iterator, so the 617 MB .kmb was written to .kmx (1.32 GB, 69,836,333 instruction lines) and analysed as text: opcode histogram, PUSH_CONDITION/POP_CONDITION nesting (max depth 12), Toffoli triples, and spatial buckets.",
+    "cost_rule": "Only CCX/CCZ/CSWAP are charged. Installed: CCX 312,254 + CCZ 6,718 = 318,972 static, matching the verifier's static count exactly; per-shot mean 316,131."
+  },
+  "observed": {
+    "instructions": 69782188,
+    "kmx_lines": 69836333,
+    "num_qubits": 900,
+    "opcode_histogram": {
+      "CX": 38856018, "BIT_INVERT": 20687847, "BIT_STORE0": 5425604, "CZ": 1773984,
+      "PUSH_CONDITION": 710906, "POP_CONDITION": 710906, "SWAP": 557467, "Z": 403839,
+      "CCX": 312254, "X": 202688, "HMR": 80632, "APPEND_TO_REGISTER": 49980,
+      "R": 40741, "BIT_STORE1": 12275, "CCZ": 6718, "REGISTER": 4165, "NEG": 309
+    },
+    "charged_fraction": 0.00457,
+    "condition_blocks": {"depth0": 645740, "depth1": 23728, "max_depth": 12,
+      "ccx_inside_depth0_blocks": 51655,
+      "note": "84% of the charged ANDs are unconditional straight-line gates"},
+    "triple_repetition": {"total": 318972, "distinct": 189147, "repeat_factor": 1.686,
+      "singletons": 152019,
+      "one_repeated_subblock": "~234 triples each appearing 124-127 times (~29,500 CCX, ~9% of the total) - the only periodic structure present"},
+    "run_structure": {"1": 153034, "2": 38238, "5": 6252, "11": 4031, "3": 3493, "4": 310,
+      "reading": "no 144-gate schoolbook multiplier trees anywhere; the ANDs are interleaved with free CX/BIT_INVERT control logic"},
+    "spatial_buckets_ccx_per_500k_lines": {
+      "0-20000000": 0,
+      "30000000": 16092, "34500000": 11086, "51500000": 14364, "52000000": 10676,
+      "37500000-42000000": "uniform 4389-4510 per bucket (a repeated block body)",
+      "57000000-59500000": "~130 per bucket (sparsest charged region)"
+    }
+  },
+  "the_number_that_is_not_reachable": {
+    "claim": "The dfthcsos cost model's inner QROAM factor is a piecewise trade with a much better point than the one the shipped artifact sits on: k2=3 gives T 16,382 / Q 262 instead of T 13,214 / Q 405, i.e. S 20% lower and +2.5 geomean (33.17 -> 35.7, clear leader).",
+    "why_unreachable": "k2 is not a submission parameter. verify.py builds SpinFreeData_V1(optimize_qubits=True) and find_qroam_size_to_minimize_global_temp_ancilla() scans k2 down from QR(R*C*B, b2)[0]=6 and breaks at the first k2 whose temporary fits under beta*(N-1)=525. For k2=3 it must skip k2=4, which needs 282 >= 525 (false) - so it can only land on 3 if the QR start is already <=3, i.e. R*C*B <= 128*b2 = 2,304 against the accuracy-pinned 52,578 (23x too large), or if beta <= 3, which error_1 forbids.",
+    "consequence": "The plateau's chemistry point is the verifier's own heuristic choice, not the submitter's, and it costs every team the same 20%. This is a ceiling on the task, not a defect in the artifact."
+  },
+  "interpretation": [
+    "The shipped dqi decoder is not a periodic unrolling: 1.69x repetition with 152,019 singletons and AND-runs dominated by length 1-2 means the arithmetic is a single straight-line dataflow interleaved with free Clifford control. There is no inner block to swap out.",
+    "It is also not built from the platform's reference decoder. The reference is 5,725,110 Toffolis at 1,893 qubits via 73 parallel registers and per-iteration sweeps; the artifact is 18x leaner in gates AND 2.1x leaner in qubits, which means its author already re-derived the algorithm rather than tuning the reference.",
+    "Only 0.457% of instructions are charged, so the metric rewards exactly the design the field shipped: 20.7M BIT_INVERT and 38.9M CX of free classical control per 312k ANDs. Any rewrite must delete ANDs from a dataflow where the ANDs are already sparse and unique.",
+    "dqi's remaining levers therefore reduce to: find 28,950 cheaper ANDs (9% of T) in an 18x-optimised straight-line circuit, or remove ancillas that are all simultaneously live. Neither has a mechanism we can name, so this is a research programme with an unquantified prior, not a probe."
+  ],
+  "competing_explanations": [
+    "The 126-127-fold repeated sub-block (~9% of the CCX) is suspiciously exactly the size of the target; if that block is a per-position body, a 30% cut inside it alone would be +0.5. It is worth naming as the only concrete target left, but its 234 triples are already the *distinct* count, so it is small and already specialised.",
+    "The mean per-shot count (316,131) is only 0.9% below static (318,972), so the circuit does almost no data-dependent skipping even though 645,740 condition blocks exist - consistent with a test distribution at 31/35 errors, and it rules out cheap win from conditional execution.",
+    "A true Toffoli-minimal decoder might exist at a different algorithmic level (Berlekamp-Massey runs 2l=70 iterations against the EEA's 3(n+1)=222), but its per-iteration cost over GF(2^12) is not measured here, so the comparison is a hypothesis, not an estimate."
+  ],
+  "decision": "dqi is closed at our capability: no surgical target, no periodic unroll, no free ancilla. No submission. Together with q013-q015 this ends the VQCC axis work - the portfolio stays at 33.17029 (the field's v11), the ceiling on chemistry is set by the verifier's own k2 heuristic, and beating the leader needs a new decoder or a new loader, both research-level.",
+  "revisit_evidence": "Reopen dqi if the 126-fold repeated sub-block is shown to be a per-position body with removable ANDs, or if a Berlekamp-Massey style decoder is measured at fewer than 2.87e5 Toffolis/shot.",
+  "artifacts": ["map.json", "attrib.json"],
+  "tools": ["tools/modal_quantum_dqi_map.py", "tools/modal_quantum_dqi_attrib.py"],
+  "actual_cost": null
+}
