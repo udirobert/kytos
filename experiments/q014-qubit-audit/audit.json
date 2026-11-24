@@ -1,0 +1,81 @@
+{
+  "started": "2026-11-24T08:58:34Z",
+  "invsqrt": {
+    "path": "/quantum-vol/public/invsqrt.kmb",
+    "mandatory_qubits": 22,
+    "mandatory_why": "x register, width 2*n_p+2",
+    "bytes": 523327,
+    "load_sec": 0.0,
+    "num_qubits": 37,
+    "scratch_qubits": 15,
+    "registers": "{'x': km.array([km.q(0), km.q(1), km.q(2), km.q(3), km.q(4), km.q(5), km.q(6), km.q(7), km.q(8), km.q(9), km.q(10), km.q(11), km.q(12), km.q(13), km.q(14), km.q(15), km.q(16), km.q(17), km.q(18), km.q(19), km.q(20), km.q(21)])}",
+    "api": [
+      "flame_chart_svg",
+      "from_file",
+      "html_diagram",
+      "num_bits",
+      "num_qubits",
+      "num_registers",
+      "operation_statistics",
+      "reaction_depth",
+      "register_data",
+      "text_diagram",
+      "to_file"
+    ],
+    "reaction_depth": 1520,
+    "gate_iteration": {
+      "how": "operation_statistics",
+      "tried": {
+        "operation_statistics": "ok: 15 items of str"
+      },
+      "n": 15
+    },
+    "gate_sample": [
+      "str: NEG",
+      "str: BIT_INVERT",
+      "str: BIT_STORE0",
+      "str: X",
+      "str: Z"
+    ],
+    "gates_without_qubits": 15
+  },
+  "dqi": {
+    "path": "/quantum-vol/public/dqi.kmb",
+    "mandatory_qubits": 840,
+    "mandatory_why": "S0..S69 at width b=12",
+    "bytes": 617641621,
+    "load_sec": 1.0,
+    "num_qubits": 900,
+    "scratch_qubits": 60,
+    "registers": "{'S0': km.array([km.q(214), km.q(150), km.q(50), km.q(302), km.q(749), km.q(636), km.q(571), km.q(717), km.q(650), km.q(600), km.q(262), km.q(854)]), 'S1': km.array([km.q(3), km.q(16), km.q(19), km.q(46), km.q(141), km.q(258), km.q(317), km.q(517), km.q(677), km.q(818), km.q(631), km.q(752)]), 'S2': km.array([km.q(80), km.q(68), km.q(457), km.q(104), km.q(294), km.q(340), km.q(326), km.q(832), km.q(420), km.q(611), km.q(434), km.q(840)]), 'S3': km.array([km.q(96), km.q(588), km.q(475), km.q(313), km.q(383), km.q(567), km.q(484), km.q(89), km.q(481), km.q(629), km.q(834), km.q(734)]), 'S4': km.array([km.q(23), km.q(51), km.q(101), km.q(324), km.q(539), km.q(530), km.q(306), km.q(599), km.q(645), km.q(719), km.q(445), km.q(718)]), 'S5': km.array([km.q(76), km.q(145), km.q(271), km.q(503), km.q(427), km.q(106), km.q(822), km.q(497), km.q(829), km.q(632), km.q(640), km.q(666)]), 'S6': km.array([km.q(498), km.q(696), km.q(743), km.q(400), km.q(655), km.q(798), km.q(682), km.q(841), km.q(470), km.q(566), km.q(865), km.q(533)]), 'S7': km.array([km.q(200), km.q(730), km.q(801), km.q(824), km.q(780), km.q(735), km.q(378), km.q(741), km.q(843), km.q(716), km.q(527), km.q(601)]), 'S8': km.array([km.q(671), km.q(661), km.q(713), km.q(485), km.q(649), km.q(206), km.q(704), km.q(687), km.q(883), km.q(602), km.q(825), km.q(694)]), 'S9': km.array([km.q(223), km.q(448), km.q(349), km.q(320), km.q(325), km.q(119), km.q(590), km.q(783), km.q(401), km.q(416), km.q(345), km.q(591)]), 'S10': km.array([km.q(597), km.q(839), km.q(888), km.q(549), km.q(731), km.q(800), km.q(394), km.q(413), km.q(793), km.q(418), km.q(773), km.q(698)]), 'S11': km.array([km.q(688), km.q(490), km.q(442), km.q(620), km.q(652), km.q(660), km.q(616), km.q(797), km.q(406), km.q(395), km.q(592), km.q(423)]), 'S12': km.array([km.q(476), km.q(491), km.q(815), km.q(331), km.q(870), km.q(762), km.q(703), km.q(582), km.q(766), km.q(670), km.q(802), km.q(764)]), 'S13': km.array([km.q(813), km.q(366), km.q(284), km.q(144), km.q(521), km.q(260), km.q(377), km.q(820), km.q(333), km.q(225), km.q(352), km.q(264)]), 'S14': km.array([km.q(664), km.q(781), km.q(877), km.q(690), km.q(817), km.q(593), km.q(412), km.q(720), km.q(750), km.q(777), km.q(449), km.q(765)]), 'S15': km.array([km.q(381), km.q(695), km.q(753), km.q(807), km.q(795), km.q(775), km.q(621), km.q(662), km.q(542), km.q(853), km.q(884), km.q(772)]), 'S16': km.array([km.q(506), km.q(554), km.q(819), km.q(835), km.q(386), km.q(871), km.q(794), km.q(849), km.q(787), km.q(706), km.q(657), km.q(637)]), 'S17': km.array([km.q(438), km.q(619), km.q(520), km.q(460), km.q(178), km.q(397), km.q(563), km.q(509), km.q(723), km.q(295), km.q(618), km.q(374)]), 'S18': km.array([km.q(710), km.q(665), km.q(647), km.q(477), km.q(464), km.q(699), km.q(683), km.q(758), km.q(872), km.q(407), km.q(615), km.q(876)]), 'S19': km.array([km.q(831), km.q(504), km.q(850), km.q(500), km.q(634), km.q(808), km.q(99), km.q(799), km.q(573), km.q(816), km.q(768), km.q(658)]), 'S20': km.array([km.q(515), km.q(810), km.q(656), km.q(739), km.q(760), km.q(574), km.q(405), km.q(502), km.q(847), km.q(535), km.q(627), km.q(776)]), 'S21': km.array([km.q(745), km.q(334), km.q(514), km.q(414), km.q(269), km.q(467), km.q(198), km.q(686), km.q(846), km.q(518), km.q(653), km.q(594)]), 'S22': km.array([km.q(790), km.q(707), km.q(444), km.q(496), km.q(733), km.q(638), km.q(456), km.q(875), km.q(882), km.q(663), km.q(626), km.q(578)]), 'S23': km.array([km.q(350), km.q(613), km.q(742), km.q(754), km.q(861), km.q(689), km.q(510), km.q(789), km.q(803), km.q(880), km.q(700), km.q(712)]), 'S24': km.array([km.q(814), km.q(403), km.q(675), km.q(791), km.q(639), km.q(830), km.q(721), km.q(833), km.q(827), km.q(209), km.q(499), km.q(785)]), 'S25': km.array([km.q(559), km.q(478), km.q(161), km.q(886), km.q(346), km.q(493), km.q(654), km.q(446), km.q(505), km.q(173), km.q(736), km.q(310)]), 'S26': km.array([km.q(440), km.q(570), km.q(610), km.q(726), km.q(778), km.q(724), km.q(892), km.",
+    "api": [
+      "flame_chart_svg",
+      "from_file",
+      "html_diagram",
+      "num_bits",
+      "num_qubits",
+      "num_registers",
+      "operation_statistics",
+      "reaction_depth",
+      "register_data",
+      "text_diagram",
+      "to_file"
+    ],
+    "reaction_depth": 40915,
+    "gate_iteration": {
+      "how": "operation_statistics",
+      "tried": {
+        "operation_statistics": "ok: 15 items of str"
+      },
+      "n": 15
+    },
+    "gate_sample": [
+      "str: NEG",
+      "str: BIT_INVERT",
+      "str: BIT_STORE0",
+      "str: BIT_STORE1",
+      "str: X"
+    ],
+    "gates_without_qubits": 15
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "run_id": "q014-qubit-audit",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle \u00b7 Google Verifiable Quantum Circuit Compilation)",
+  "headline": "There is no cheap term left on VQCC. The board is a geomean of exactly THREE tasks (there is no unentered family), both artifacts we had never decomposed are perfectly qubit-packed (peak live = Q exactly, zero untouched, zero fragmentation, so no relabel can help), dqi's error factor R is a benchmark constant equal to the zero-failure Clopper-Pearson bound to 10 decimal places, and every chemistry axis is pinned by a named accuracy constraint. Mattering now needs ~9.15% off ONE task's cost term (+0.98 geomean); nothing smaller moves the board.",
+  "question": "Before spending a submission slot: is there any unentered task family, or any free/cheap qubit term (padding, fragmentation, dead allocations) left in the plateau artifacts?",
+  "method": {
+    "cost_models_verified": {
+      "invsqrt": "S = Q * C with C = Toffolis + T/4 (verifier docstring; 37 * 1646.69 = 60,927.53 vs measured 60,927.58)",
+      "dqi": "S = R * Q^2 * T (verify_submission_dqi.py:420; 1.1912604648 * 900^2 * 316131 = 3.0504e11)",
+      "dfthcsos": "S = lambda_eff * T_total * Q_total (verify.py score_from_metrics; 46.91798 * 13214 * 405 = 2.5109e8)"
+    },
+    "liveness": "km.Circuit exposes no gate iterator, but to_file(format='kmx') writes a plain-text instruction list that round-trips exactly (invsqrt: num_qubits 37 both ways, operation_statistics identical). Q = max qubit index + 1, so Q is free to cut only by (1) indices no instruction touches or (2) peak-live being below the index range. Both were measured by streaming the .kmx.",
+    "chemistry_model": "Reproduced dfthcsos's cost model from dfthcsos/scoreinfra/costs_prepare.py with (R,B,C,N,chi,beta)=(46,127,9,76,10,7) to identify which term each accuracy constraint pins."
+  },
+  "observed": {
+    "task_count": 3,
+    "geomean_check": "(2072622.89/1941280.56)^(1/3) = 1.0221 reproduces our own 1.02274 submission, so the score is a geomean of exactly three ratios and there is no fourth term to enter",
+    "invsqrt": {
+      "Q": 37,
+      "mandatory_qubits": 22,
+      "mandatory_why": "x register, width 2*n_p+2 = 22 (n_p=10)",
+      "scratch": 15,
+      "static_instructions": 60766,
+      "static_toffoli": 1553,
+      "static_t_like": 10,
+      "peak_live": 37,
+      "untouched": 0,
+      "fragmentation": 0,
+      "reaction_depth": 1520,
+      "C": 1646.69,
+      "worst_error_over_tolerance": 0.99947
+    },
+    "dqi": {
+      "Q": 900,
+      "mandatory_qubits": 840,
+      "mandatory_why": "S0..S69 quantum syndrome registers at width b=12; E0..E4094 are classical MBUC bits and cost no qubits",
+      "scratch": 60,
+      "static_instructions": 69782188,
+      "static_toffoli": 318972,
+      "peak_live": 900,
+      "untouched": 0,
+      "fragmentation": 0,
+      "reaction_depth": 40915,
+      "T_per_shot": 316131.22,
+      "R": 1.1912604648,
+      "R_identity": "R = repetition_overhead(eps_plus) = ln(2)/-ln(1/2 + 2*sqrt(eps_plus)) with eps_plus the one-sided Clopper-Pearson upper bound at k=0 failures over n=102,400 shots at delta=2^-128: R = 1.1912604648 to 10 dp. It is a repetition-overhead factor driven by the confidence bound, not something a better circuit can reduce - a perfect decoder cannot go below it.",
+      "ancilla_accounting": "60 scratch qubits is exactly the InversionLess extended-Euclid working set (A,B,U,V at 13 bits = 52, plus counters and flags), and peak-live = 900 means all 60 are simultaneously live at some point",
+      "test_distribution": {
+        "mean_k": 31.05,
+        "mode_k": 32,
+        "P_k_ge_30": 0.7751,
+        "P_k_le_10": 1.6e-12,
+        "consequence": "the DQI weight distribution concentrates at 31-32 of the 35 correctable errors, so a zero/low-syndrome fast path saves nothing; mean per-shot Toffoli 316,131 vs static 318,972 (only 0.9% skipped) confirms the artifact already executes the full loop"
+      }
+    },
+    "dfthcsos_model_reproduction": {
+      "given": "R=46, B=127, C=9, N=76, chi=KEEP_BITS=10, beta=brot=7",
+      "inner_temp": "287 (qroam 282 + uniform 5) - EXACT match to the measured 287",
+      "outer_persistent": "40 - EXACT match",
+      "k2_opt": "4, forced: k2=6 gives 1144 and k2=5 gives 569 temporary qubits, both above the model's beta*(N-1)=525 threshold, so the heuristic lands on k2=4 (282 < 525)",
+      "lambda_eff": "sqrt(3.914898003 * (2*283.10 - 3.914898003)) = 46.91789 vs measured 46.91798",
+      "residual": "Q_total 407 vs 405 and T 12,976 vs 13,214 (~1.8%) remain, so (R,B,C)=(46,127,9) is the near-inverse, not exact; every term that matters is reproduced"
+    },
+    "chemistry_axis_pins": {
+      "N": "76, the Hamiltonian's orbital count - not a choice",
+      "chi": "KEEP_BITS = 10, fixed by the competition ('not a verifier option, since a smaller value would lower every score')",
+      "beta=brot": "pinned UP by error_1 = 0.019999998 of the 0.020 bound; error_1 is the only metric that shrinks with brot, so 7 is the cheapest passing width",
+      "B": "pinned by error_2 = 0.019999998 of 0.020 (q012)",
+      "E_gap": "3.914898003 vs floor 3.914898 - riding the strict floor, and lambda_eff increases with E_gap so smaller is better but illegal",
+      "Lambda": "283.10 vs LAMBDA_FLOOR 49.0, but that floor is a LOWER bound: Lambda is a property of the submitted DF-THC factorization, and lambda_eff = sqrt(Egap(2*Lambda-Egap)) is increasing in Lambda, so the 283 is a cost of accuracy, not spendable slack",
+      "J": "losing trade, q013",
+      "k2": "derived from (R,B,C,chi,beta,N) by the verifier's own heuristic - not a submission parameter; landing on k2=3 would need beta*(N-1) <= 282, i.e. beta <= 3, which error_1 forbids"
+    }
+  },
+  "interpretation": [
+    "The free-term hypothesis is dead on measurement, not on argument: both artifacts have peak_live exactly equal to num_qubits, zero untouched indices and zero fragmentation, so no qubit-permutation relabel can lower Q at all. Everything left is real workspace that must be removed algorithmically.",
+    "dqi is 93.3% mandatory qubits. Q=900 with 840 landed by the register contract leaves 60 ancillas, and the measured lifetime profile shows all 60 live at once - they are the EEA working set, not bookkeeping.",
+    "dqi's R is not an error rate we can improve: it is 1.1912604648 = the Clopper-Pearson upper bound at zero failures, n=102,400, delta=2^-128. A perfect decoder cannot go below it, and a few failures cost almost nothing (a handful of failed shots move R by <1e-5 relative), which also means the nine-Toffoli gate rewrite the field is racing on has essentially no correctness margin to exploit either way.",
+    "The chemistry cost model is fully reproduced, and every parameter that appears in it is pinned by a named constraint. That is a stronger closure than the B-sweep alone: there is no unexplored knob left, not just no improving B.",
+    "The score is a geomean of three, so per-unit values are: 1% off any task's gate/count channel = +0.111 geomean; 1% off Q = +0.111 (invsqrt, dfthcsos) or +0.221 (dqi, because Q^2). The leaderboard leader sits 1.0915x above the plateau, i.e. ~9.15% off one task term. Nothing smaller is visible on the board."
+  ],
+  "competing_explanations": [
+    "Peak-live = Q could be an artifact of how kickmix lays out circuits rather than a property of the design - but the measurement is on the shipped gate list, which is what the verifier counts, so for scoring purposes it is exact regardless of intent.",
+    "k=0 for dqi was inferred from R matching the CP formula to 10 dp; a nonzero failure count whose bound happens to coincide is excluded because CP(k=0) > CP(k>=1) strictly for every k, and our measured R reproduces the k=0 value exactly.",
+    "The ~2% mismatch in Q_total/T_total for dfthcsos means (R,B,C) is not the unique inverse; a different factorization could reproduce the same totals. The pin table does not depend on which one it is.",
+    "The 128-qubit ANGLE cap is nowhere near binding (82 used), so it is not a constraint anyone is fighting on this artifact."
+  ],
+  "decision": "No cheap term exists, and no fourth family exists. Our portfolio is the field's v11 at 33.17029; the plateau band is 33.17067. Joining it needs the documented nine-Toffoli dqi rewrite (+0.0004), which is table stakes. Beating it needs ~9.15% off one task term (+0.98): the only quantified candidates are dqi inner-loop Toffoli reduction (9% of 316,131) or an invsqrt redesign that trades C for 3.3 of its 15 scratch qubits. Both are research-level, not search-level.",
+  "revisit_evidence": "Reopen if a dqi inner-loop rewrite of ~9% appears (e.g. a cheaper GF(2^12) multiply-accumulate in the EEA step), or an invsqrt design below 34 qubits inside 2^-24 tolerance. Gate on measurement before any submission slot: q013's lesson was that a plausible parameter trade lost 2 points.",
+  "artifacts": [
+    "audit.json",
+    "liveness.json",
+    "kmx_probe.json"
+  ],
+  "tools": [
+    "tools/modal_quantum_qubit_audit.py",
+    "tools/modal_quantum_liveness.py"
+  ],
+  "actual_cost": null
+}

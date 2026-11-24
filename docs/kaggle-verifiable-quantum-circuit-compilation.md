@@ -252,6 +252,49 @@ starting from the reference loader starts 5× behind.
 accuracy bounds (q012), streaming a losing trade (q013). Remaining upside needs a
 loader that amortises the tree across circuits.
 
+**The audit for a cheap term came back empty (`q014`).** Four questions, four
+measurements:
+
+| Question | Answer |
+|---|---|
+| Is there a fourth task family we have not entered? | **No.** The score is a geomean of exactly three; our own 1.02274 reproduces as `(2072622.89/1941280.56)^(1/3)` |
+| Are there free qubits (padding, fragmentation)? | **No.** `peak_live` equals `Q` exactly on both artifacts, zero untouched indices, zero fragmentation — a qubit-permutation relabel cannot lower `Q` at all |
+| How much of `Q` is mandated? | invsqrt **22/37** (`x` = 2·n_p+2); dqi **840/900** (`S0..S69` × 12 bits; `E*` are classical) |
+| Is the dqi error factor movable? | **No.** `R` = 1.1912604648 is exactly `repetition_overhead(Clopper-Pearson at 0 failures, 102,400 shots, δ=2⁻¹²⁸)` — the artifact is a perfect decoder |
+
+Since `km.Circuit` has no gate iterator, the liveness measurement used
+`to_file(format='kmx')`, which round-trips exactly (37 qubits both ways,
+identical `operation_statistics`) and exposes each instruction in text. The
+dqi scratch is exactly the extended-Euclid working set (A,B,U,V at 13 bits plus
+counters), and all of it is live simultaneously — real workspace, not
+bookkeeping.
+
+The DQI test distribution also closes the decoder fast-path idea: `k` (errors per
+shot) is drawn with probability `w_k²` from the eigenvector of the DQI matrix,
+which concentrates at **31–32 of the 35** correctable errors (mean 31.05, 77.5%
+of shots at k ≥ 30, P(k ≤ 10) ≈ 1.6e-12). There is nothing to skip, and the
+artifact already skips almost nothing (mean 316,131 vs static 318,972 Toffolis).
+
+**And chemistry's closure now has a mechanism per axis, not just a sweep.** The
+cost model reproduces the shipped artifact from `(R,B,C,N,χ,β) = (46,127,9,76,10,7)` —
+`inner_temp` 287 (QROAM 282 + uniform 5) and `outer_persistent` 40 exactly — and
+then every parameter in it is pinned by a named constraint: `N`=76 is the
+Hamiltonian, `χ`=`KEEP_BITS`=10 is fixed by the competition, `β`=brot is pinned
+by `error_1` = 0.019999998/0.020 (it is the only metric that shrinks with brot),
+`B` by `error_2` at the same ratio, `E_gap` rides its strict floor, and Λ=283.10
+is a *cost* of the factorization (λ_eff increases in Λ) rather than slack —
+the 49.0 floor is a lower bound. Even the cost model's internal QROAM factor
+`k2`=4 is forced: `k2`=5 would need `β(N−1)` ≤ 569 and landing on `k2`=3 would
+need `β` ≤ 3, which `error_1` forbids.
+
+**What it costs to matter.** Since the board is a geomean of three: 1% off any
+task's gate channel is **+0.111**; 1% off `Q` is +0.111 (invsqrt, dfthcsos) or
+**+0.221** (dqi, `Q²`). The leader is 1.0915× the plateau, i.e. **~9.15% off one
+task term = +0.98**. Joining the 33.17067 band is the documented nine-Toffoli
+dqi rewrite (+0.0004); beating it is a dqi inner-loop rewrite (9% of 316,131
+Toffolis) or an invsqrt redesign that buys 3.3 of its 15 scratch qubits inside
+2⁻²⁴ tolerance. Both are research-level.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official
