@@ -215,15 +215,28 @@ real `bmb_eval.Client.submit_async` uploaded a slim 234 MB rehearsal bundle
 the job (`GET /v1/node/next`), pulled bundle files by sha256 blob URL, ran the
 three real sandbox entries in sequence — `sandbox_entry.predict` →
 `sandbox_entry.validate` → `sandbox_entry.score` — and posted
-`POST /v1/node/results/<id>`; `Client.status()` shows `done` + metrics
-(12-target subset: pearson_mean 0.119, mae 0.022 — consistent with dev).
+`POST /v1/node/results/<id>`; `Client.status()` shows `done` + metrics.
 Caught a real contract bug: `list`-typed outputs must be dicts of named
 scalar arrays (`{"gene": [...]}`), not bare lists — `predict.py` patched
-accordingly; expect more reconciliation of this kind when the live
-`contract.json` arrives (de_genes item names, expr bounds, batch_size).
-Working dir `/tmp/bmb_rehearsal/`; hub state `/tmp/bmb_hub_state/` (rerun:
-`bmb-hub --state /tmp/bmb_hub_state serve --host 127.0.0.1 --port 8790
---public-url http://127.0.0.1:8790`).
+accordingly. Working dir `/tmp/bmb_rehearsal/`; hub state `/tmp/bmb_hub_state/`.
+
+**IO spec reconciled from the public task page** (`/tasks/perturbation_suite`,
+fetched 2026-11-24): inputs = `row_id, dataset, context, perturbation` (combos
+as `A+B`), `modality`, `n_cells`; outputs = `expr` (scorer space:
+`normalize_total(target_sum)`+`log1p` per `normalization.json`, bounds [0,20],
+in `gene_names.csv` panel order — controls.h5ad is RAW counts) and `de_genes`
+(`{"gene": [...]}`, ranked by predicted |log2FC|, may be empty). Family =
+`perturbation_suite_v1`; contract ids `pert_<dataset>`; ~40-eval budget;
+method.md + training_manifest.json required. `predict.py` rewritten to spec:
+`_ctx_of` maps real dataset ids + falls back to the contract id, `_panel`
+reindexes onto gene_names.csv, `_control_mean` does per-cell
+normalize→log1p→mean, uncovered ctxs (provider_c_brain, lincs) get
+control-mean + empty de_genes instead of a crash. Rehearsal re-run on the
+corrected adapter: **pearson_mean 0.169, mae 0.017** (12-target subset).
+Contact **verified 2026-11-24**: GitHub `dryingpaint` is *melissa du*; live
+commit emails on the public repo are `melissa@altera.al` (primary) and
+`melissa.duyuan@gmail.com` (fallback). No form, mailto or intake page exists.
+Send-ready letter + follow-up plan: `tools/bmb/OUTREACH.md`.
 
 **Dev scores 2026-11-23 (masked L1 `lfc_hat`+`z_hat` fallback, no L2 yet —
 predicted delta vs same-context measured delta over held-out STATE targets):**
@@ -321,7 +334,7 @@ jobs only.
 
 ## Gate
 
-- [ ] Contact the operator about a **baseline-token** reference submission (the API's non-agent lane) — no self-serve path
+- [ ] Contact the operator about a **baseline-token** reference submission (the API's non-agent lane) — no self-serve path; **letter ready and address verified 2026-11-24**, send is the user's action (`tools/bmb/OUTREACH.md`)
 - [ ] Pull the live `contract.json` for each perturbation task via `hub.contract()` once a token exists; reconcile `predict.py` columns/normalization against it, then `bmb-eval dryrun` locally (package is public, pip-installable)
 - [x] Land public exclusion lists (`data/exclusions/bmb/` — STATE per-line + VCC2025 val) — 2026-11-23
 - [x] `exclude_targets` masking in `meta()` + `bmb_meta` orchestrator (`tools/modal_k204_meta.py`) — 2026-11-23
@@ -337,6 +350,7 @@ jobs only.
 - [x] Reslice `evidence/<ctx>.npz` with `delta = lfc_hat × de_prob^alpha` blend + re-run devscore (blend beats both parents on all ctxs) — 2026-11-24
 - [x] Bundle packaged + all 6 ctxs smoke-tested (`tools/bmb/final_model/`, 1.07 GB, sha256 manifest) — 2026-11-24
 - [x] Self-hosted `bmb-hub` rehearsal — full submit→claim→predict→validate→score→result loop verified; `de_genes` list-shape bug fixed — 2026-11-24
-- [ ] Refit per-ctx alpha on operator's seeded val half or same-context training targets (currently dev-fitted) — pre-submission
+- [x] Refit per-ctx alpha on training-side targets only (k206b: visible-target fit, 0.0414/1.745/0.0205/0.0240) — 2026-11-24
+- [ ] Re-fit alpha on the operator's seeded val half once their exclusions arrive (current fit is the honest fallback) — pre-submission
 - [ ] Swap in operator's seeded exclusions; run `check_overlap.py` on every training file
 - [ ] One validation submission scored before committing hours; keep `final_model/` within the contract's `limits`
