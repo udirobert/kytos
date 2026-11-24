@@ -88,6 +88,11 @@ def _metric_label(key: str) -> str:
 
 
 def _h(text: str) -> str:
+    """Escape for HTML. Facts files are hand-written JSON, so a value can be a
+    number, a list or a nested object; coerce rather than crash the whole site
+    build on one malformed run record."""
+    if not isinstance(text, str):
+        text = "" if text is None else json.dumps(text, default=str)
     return html.escape(text, quote=True)
 
 

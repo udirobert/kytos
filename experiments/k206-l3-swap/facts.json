@@ -1,7 +1,59 @@
 {
-  "run_id": "k206-l3-swap-20261124",
+  "run_id": "k206-l3-swap",
+  "created": "2026-11-24",
+  "headline": "L3 hand-off is a DE weight, not a DE set",
+  "metric_family": "cell-eval 0.8.2 delta-space proxies on held-out STATE targets (median per-target pearson_delta). NOT the vcc2026 score: no per-cell controls, so DES/PDS/reach/jaccard are unmeasured.",
+  "headline_metrics": {
+    "delta_space_pearson_k562": 0.2148,
+    "delta_space_pearson_rpe1": 0.1205,
+    "delta_space_pearson_jurkat": 0.2441,
+    "delta_space_pearson_hepg2": 0.2221,
+    "delta_space_top30_de_precision_k562": 0.271,
+    "delta_space_top30_de_precision_rpe1": 0.393,
+    "delta_space_top30_de_precision_jurkat": 0.306,
+    "delta_space_top30_de_precision_hepg2": 0.33,
+    "de_prob_auroc_heldout_k562": 0.613,
+    "de_prob_auroc_heldout_rpe1": 0.669,
+    "de_prob_auroc_heldout_jurkat": 0.738,
+    "de_prob_auroc_heldout_hepg2": 0.726
+  },
+  "hypotheses_preregistered": [
+    "H1 hard DE gating raises de_overlap50 by +2..+8 points over the dense delta",
+    "H2 hard gating costs pearson_delta at thresholds >= 0.70",
+    "H3 discrimination_score_l1 is flat-to-up under gating",
+    "H4 visible-fit alpha > 1 (consensus under-shoots the measured scale)",
+    "H5 the soft gate (effect * de_prob) is the best compromise",
+    "H6 a threshold calibrated to a 30-gene median lands n_nonzero in 22-44"
+  ],
+  "audit_flags": [
+    {
+      "id": "hard-gating-falsified",
+      "severity": "warn",
+      "genes": [],
+      "rule": "preregistered_hypothesis_failed",
+      "note": "H1/H2/H3/H6 failed or were untestable; only the multiplicative weight survived."
+    },
+    {
+      "id": "alpha-fit-on-heldout",
+      "severity": "error",
+      "genes": [],
+      "rule": "harness_contamination",
+      "note": "alpha in this run was fitted on eval rows; corrected in k206b (visible fit)."
+    },
+    {
+      "id": "disc-metric-scale-dependent",
+      "severity": "warn",
+      "genes": [],
+      "rule": "metric_not_comparable_across_amplitudes",
+      "note": "cell-eval discrimination_score_l1 moved 0.655->0.500 for an identical ranking after rescaling."
+    }
+  ],
+  "provenance": {
+    "commit": "6289513",
+    "seed": 0,
+    "code_hash": "tools/modal_k206_l3_swap.py"
+  },
   "layer": "L3",
-  "date": "2026-11-24",
   "harness": "cell-eval 0.8.2 minimal profile (skip_de) + numpy DE metrics",
   "sources": {
     "cal": "k205-deset/bmb-<ctx>-20261123 lfc_cal",
@@ -570,7 +622,7 @@
       }
     }
   },
-  "headline": {
+  "arm_summary": {
     "k562": {
       "shipped_cal_pearson": 0.10011,
       "consensus_hat_pearson": 0.15136,
@@ -607,5 +659,6 @@
       "cal_to_hat_soft": 0.08,
       "recall30_cal_to_hat_soft": 0.11494
     }
-  }
+  },
+  "date": "2026-11-24"
 }

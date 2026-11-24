@@ -1,6 +1,8 @@
 # BioModelBench — perturbation_suite
 
-Status: **tracked opportunity** · Written 2026-11-23 · no run registered, nothing submitted.
+Status: **outreach sent 2026-11-24** to the operator (`melissa@altera.al`) —
+token + task package requested; follow-ups 2026-12-01 / 2026-12-08. Bundle
+built, rehearsed and packaged; no run registered, nothing submitted yet.
 Spec verified against the live task page 2026-11-23.
 
 ## What it is
@@ -334,7 +336,7 @@ jobs only.
 
 ## Gate
 
-- [ ] Contact the operator about a **baseline-token** reference submission (the API's non-agent lane) — no self-serve path; **letter ready and address verified 2026-11-24**, send is the user's action (`tools/bmb/OUTREACH.md`)
+- [x] Contact the operator about a **baseline-token** reference submission (the API's non-agent lane) — **sent 2026-11-24** to `melissa@altera.al` (verified: `dryingpaint` = melissa du); follow-ups scheduled. Letter + log: `tools/bmb/OUTREACH.md`
 - [ ] Pull the live `contract.json` for each perturbation task via `hub.contract()` once a token exists; reconcile `predict.py` columns/normalization against it, then `bmb-eval dryrun` locally (package is public, pip-installable)
 - [x] Land public exclusion lists (`data/exclusions/bmb/` — STATE per-line + VCC2025 val) — 2026-11-23
 - [x] `exclude_targets` masking in `meta()` + `bmb_meta` orchestrator (`tools/modal_k204_meta.py`) — 2026-11-23

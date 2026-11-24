@@ -1,8 +1,52 @@
 {
-  "run_id": "k206b-l3-store-20261124",
+  "run_id": "k206b-l3-store",
+  "created": "2026-11-24",
+  "headline": "shipped the weighted effect: bundle Pearson 0.154->0.212 k562",
+  "metric_family": "cell-eval 0.8.2 delta-space proxies on held-out STATE targets, measured through tools/modal_bmb_devscore.py on the packaged evidence slices. NOT the vcc2026 score.",
+  "headline_metrics": {
+    "delta_space_pearson_k562": 0.2119,
+    "delta_space_pearson_rpe1": 0.1184,
+    "delta_space_pearson_jurkat": 0.2403,
+    "delta_space_pearson_hepg2": 0.2154,
+    "delta_space_mae_k562": 0.01604,
+    "delta_space_mae_rpe1": 0.09772,
+    "delta_space_mae_jurkat": 0.01949,
+    "delta_space_mae_hepg2": 0.02206,
+    "alpha_k562": 0.041446,
+    "alpha_rpe1": 1.745165,
+    "alpha_jurkat": 0.020529,
+    "alpha_hepg2": 0.023965
+  },
+  "hypotheses_preregistered": [
+    "the store reconstructs lfc_hat*de_prob bit-identically and alpha reproduces",
+    "acceptance reproduces the k206 hat_soft arm within 0.002 pearson",
+    "gamma=1 (linear weight) is not beaten by gamma 0.5 or 1.5",
+    "the bundle path improves on all four contexts versus the pre-k206b slices"
+  ],
+  "audit_flags": [
+    {
+      "id": "disc-metric-scale-dependent",
+      "severity": "info",
+      "genes": [],
+      "rule": "metric_not_comparable_across_amplitudes",
+      "note": "discrimination_score_l1 reads ~0.50 after alpha scaling; amplitude effect, not regression."
+    },
+    {
+      "id": "alpha-not-refit-on-operator-val-half",
+      "severity": "warn",
+      "genes": [],
+      "rule": "pre_submission_todo",
+      "note": "alpha is a visible-target fit; refit on the operator's seeded val half before any scored run."
+    }
+  ],
+  "provenance": {
+    "commit": "6289513",
+    "seed": 0,
+    "code_hash": "tools/modal_k206b_l3_store.py"
+  },
   "layer": "L3",
-  "date": "2026-11-24",
   "store": "k205-deset/bmb-<ctx>-20261124",
+  "date": "2026-11-24",
   "interface": "lfc_cal = alpha * lfc_hat * de_prob ; effect = lfc_hat * de_prob",
   "alpha_protocol": "sum(p*t)/sum(p*p) over VISIBLE (non-held-out) targets of the same context",
   "contexts": {

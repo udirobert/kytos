@@ -1,8 +1,8 @@
 # Outreach: token request for the BMB perturbation suite
 
-Status: **ready to send** (drafted 2026-11-24, revised same day after k206b).
-Owner of the send: the user — this repo has no mail tooling, and reaching out
-is an external action.
+Status: **SENT 2026-11-24** to `melissa@altera.al`. Follow-up due
+**2026-12-01** (+7 days, `melissa.duyuan@gmail.com`) and **2026-12-08**
+(+14 days, one GitHub issue). Nothing here blocks further work.
 
 ## Who / where (verified 2026-11-24)
 
@@ -136,4 +136,4 @@ github.com/udingethe
 
 | date | to | subject | reply |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-24 | `melissa@altera.al` | Token request — perturbation-suite submission from an external reference model (kytos engine-v2) | pending; follow up 2026-12-01 to `melissa.duyuan@gmail.com` |

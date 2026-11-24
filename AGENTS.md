@@ -28,7 +28,10 @@
 > fitted on visible targets (0.0414/1.745/0.0205/0.0240, default 0.0327),
 > acceptance bit-identical and the bundle path moving 0.154/0.098/0.200/0.175
 > → 0.212/0.118/0.240/0.215 median Pearson; receipts
-> `experiments/k206b-l3-store/`.
+> `experiments/k206b-l3-store/`. BioModelBench outreach **sent 2026-11-24**
+> to `melissa@altera.al` (verified: GitHub `dryingpaint` = melissa du), asking
+> for an agent-or-baseline token plus the task package; follow-ups 2026-12-01
+> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`
