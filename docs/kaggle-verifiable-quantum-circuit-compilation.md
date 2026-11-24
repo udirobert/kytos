@@ -229,6 +229,29 @@ slack a coarser expansion has nowhere to go: the whole `B`-sweep is **outside**
 the feasible set. Chemistry *factorization* axis closed; the earlier "wrong side
 of the curve" reading was right about the arithmetic and wrong about feasibility.
 
+**The last accuracy-neutral lever also loses (`q013`).** `J` (the ANGLE stream
+width) is 7 qubits each in `Q_total`, so shrinking it looked free. Measured on
+the reference loader builder with the official verifier:
+
+| J | circuits | per-circuit T | T_total | Q_total | S |
+|---|---|---|---|---|---|
+| 5 (shipped) | 15 | 1,217 | 43,010 | 405 | 8.17e8 |
+| 4 | 19 | 1,217 | 52,746 | 398 | 9.85e8 |
+
+−1.7% qubits for **+22.6%** Toffolis: shipping J=4 would have cost **2.0 geomean
+points**. The per-circuit cost is *identical at both J* and equal to `A−2`
+(1,217 at A=1,219) — the segment tree is paid once per circuit, so
+`T_angles = 2·⌈75/J⌉·1217` and J=3, 2, 1 are worse by construction, no runs needed.
+
+Incidental: those loaders cost **1,217 Toffolis/circuit against the shipped
+artifact's ~224** — a 5.4× leaner design that spends 82 ancillas on batching.
+The plateau artifact beats the platform's own reference generator by 5×; anyone
+starting from the reference loader starts 5× behind.
+
+**Chemistry is exhausted at parameter level** — factorization locked by the
+accuracy bounds (q012), streaming a losing trade (q013). Remaining upside needs a
+loader that amortises the tree across circuits.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official

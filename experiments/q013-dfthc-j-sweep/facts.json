@@ -1,0 +1,40 @@
+{
+  "run_id": "q013-dfthc-j-sweep",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The ANGLE stream width J is not a free lever: halving the stream costs +22.6% Toffolis for -1.7% qubits. Shipping J=4 instead of J=5 would have COST 2.0 geomean points. Per-circuit Toffoli cost is flat at 1,217 regardless of J, so circuit count ceil(75/J) is the enemy, and J=3,2,1 are strictly worse without measuring them.",
+  "question": "Does shrinking the dfthcsos ANGLE stream width J (batch_size) trade favourably? q010 predicted up to +0.80 geomean at J=1 IF T_total stayed flat, which was flagged as an upper bound.",
+  "method": {
+    "builder": "comp/verifiers/dfthcsos/example_submission/angle_k_reference_circuit.py, the only loader builder that ships with the verifiers, driven from prvsiyan's angle_words (shape 1219x75) at brot=7.",
+    "scoring": "Unmodified official verifier on each family (15 circuits at J=5, 19 at J=4).",
+    "why_the_reference_design": "J only changes streaming; the angle words and factorization are untouched, so accuracy is identical by construction and the comparison isolates the cost trade."
+  },
+  "execution_status": "completed",
+  "computed_official_scores": true,
+  "submitted": false,
+  "observed": {
+    "J5": {"circuits": 15, "per_circuit_toffoli": 1217, "per_circuit_sum": 18255,
+           "angles_toffoli": 36510, "T_total": 43010, "Q_total": 405,
+           "inner_temp": 287, "lambda_eff": 46.91798, "score": 817266697.6, "status": "PASS"},
+    "J4": {"circuits": 19, "per_circuit_toffoli": 1217, "per_circuit_sum": 23123,
+           "angles_toffoli": 46246, "T_total": 52746, "Q_total": 398,
+           "inner_temp": 287, "lambda_eff": 46.91798, "score": 984944907.7, "status": "PASS"},
+    "delta_J5_to_J4": {"T": 0.226, "Q": -0.017, "S": 0.205, "geomean_if_shipped": -2.0},
+    "invariant": "per-circuit Toffoli count is exactly 1217 at both J (the plain QROM segment tree, A-2 = 1217 at A=1219), so T_angles = 2*ceil(75/J)*1217 regardless of J"
+  },
+  "interpretation": [
+    "The measured trade is not close: -1.7% qubits against +22.6% Toffolis, a net 20.5% worse dfthcsos score. q010's 'up to +0.80 at J=1' was an explicitly flagged upper bound on a flat-T assumption, and Q_total(J) = 370 + 7J is true but irrelevant - T scales as 1/J against it.",
+    "The per-circuit cost being exactly J-independent (1217 at both points, equal to A-2) is the structural reason, and it generalises: ceil(75/J) circuits each pay the tree, so J=3, 2 and 1 are worse by construction. No further runs are needed to close them.",
+    "Incidental finding: the shipped loaders cost ~224 Toffolis per circuit against the reference generator's 1,217 - a 5.4x leaner design that spends 82 ancillas on QROAM-ish batching. The plateau artifact beats the platform's own reference loader by more than 5x; anyone starting from the reference generator starts 5x behind."
+  ],
+  "competing_explanations": [
+    "Absolute scores here (8.17e8, 9.85e8) are worse than the shipped 2.51e8 because the reference loaders are 5.4x more expensive per circuit; only the J scaling is comparable, and it is measured on one design.",
+    "A design whose tree cost were amortised across circuits (sharing the unary iteration between batches) would break the 1/J scaling, but that is a new construction, not a streaming parameter, and nothing measured here supports it.",
+    "J also sets angles_temp: at J=5 the ANGLE circuit is 128 qubits (11 selection + 35 words + 82 temp) and inner_temp 287 dominates Q_total either way, so the qubit saving is capped at the word registers regardless of design."
+  ],
+  "decision": "J AXIS CLOSED, together with the factorization axis (q012). The chemistry task is exhausted for parameter-level work: Q_total is dominated by an accuracy-locked inner workspace, and the one accuracy-neutral lever (J) is a losing trade by 20 points. Shipped artifact remains the plateau portfolio (33.17029). Further chemistry gain requires a new loader construction that amortises the tree cost across circuits.",
+  "revisit_evidence": "A loader whose per-circuit Toffoli falls below ~1/13 of the reference's, or one that shares the unary iteration across batches, would reopen this. The shipped design already sits 5.4x below the reference, so the bar for a new construction is high.",
+  "artifacts": ["sweep.json"],
+  "tools": ["tools/modal_quantum_dfthc_jsweep.py"],
+  "actual_cost": null
+}
