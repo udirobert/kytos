@@ -1,0 +1,41 @@
+{
+  "champion37": {
+    "src": "/quantum-vol/public/invsqrt.kmb",
+    "exists": true,
+    "bytes_kmb": 523327,
+    "num_qubits": 37,
+    "instructions": 60766,
+    "toffoli": 1553,
+    "t_like": 10,
+    "reaction_depth": 1520,
+    "register_data": "{'x': km.array([km.q(0), km.q(1), km.q(2), km.q(3), km.q(4), km.q(5), km.q(6), km.q(7), km.q(8), km.q(9), km.q(10), km.q(11), km.q(12), km.q(13), km.q(14), km.q(15), km.q(16), km.q(17), km.q(18), km.q",
+    "kmx_bytes": 720680,
+    "sec": 0.0
+  },
+  "rival39": {
+    "src": "/quantum-vol/candidates/invsqrt_tony_0023.kmb",
+    "exists": true,
+    "bytes_kmb": 216408,
+    "num_qubits": 39,
+    "instructions": 24387,
+    "toffoli": 1452,
+    "t_like": 1,
+    "reaction_depth": 1231,
+    "register_data": "{'x': km.array([km.q(0), km.q(1), km.q(2), km.q(3), km.q(4), km.q(5), km.q(6), km.q(7), km.q(8), km.q(9), km.q(10), km.q(11), km.q(12), km.q(13), km.q(14), km.q(15), km.q(16), km.q(17), km.q(18), km.q",
+    "kmx_bytes": 278056,
+    "sec": 0.0
+  },
+  "parent62": {
+    "src": "/quantum-vol/public/invsqrt_parent.kmb",
+    "exists": true,
+    "bytes_kmb": 523348,
+    "num_qubits": 37,
+    "instructions": 60767,
+    "toffoli": 1553,
+    "t_like": 13,
+    "reaction_depth": 1521,
+    "register_data": "{'x': km.array([km.q(0), km.q(1), km.q(2), km.q(3), km.q(4), km.q(5), km.q(6), km.q(7), km.q(8), km.q(9), km.q(10), km.q(11), km.q(12), km.q(13), km.q(14), km.q(15), km.q(16), km.q(17), km.q(18), km.q",
+    "kmx_bytes": 720695,
+    "sec": 0.0
+  }
+}

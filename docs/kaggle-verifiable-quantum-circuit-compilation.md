@@ -409,6 +409,31 @@ pure Toffoli (1,646.69 = 1,644.19 + 10 T/4): its angles are all Clifford/T, so i
 pays *no* synthesis. The candidate's 6% gate saving is eaten by that plus the two
 extra qubits, and shipping it would have taken us **down to 33.032**.
 
+**The 30-qubit invsqrt is closed by the reference's own model (`q022`).** The
+target was 30 qubits at `C ≤ 2,031.95`. The platform's reference generator ships a
+*classical* fixed-point model of its own arithmetic, so 21 precision schedules
+were scored over the full 3,133,452-point domain in numpy and the 11 that pass
+were built for exact counts:
+
+| schedule | err/tol | Q | Toffolis | `Q·C` |
+|---|---|---|---|---|
+| reference defaults (14/17/28/28/29) | 0.477 | 260 | 7,735 | 2,011,165 |
+| **best in family** (14/17/28/**27**/29) | 0.920 | **258** | 7,645 | **1,972,475** |
+| square 26 / product 26 / delta 12 / coef 16 | **>1 (fails)** | — | — | — |
+| **our champion** | 0.99947 | **37** | **1,553** | **60,927.58** |
+
+The family is **32.4× worse at its best point**, and every width is within one
+bit of failing — so there is no over-provisioned precision to trade for qubits.
+The reason is structural: the pipeline holds `x` (22) + a unary leading-zero
+register (10) + `y0` (17) + `y0²` (28) + `M·y0²` (28) + the result (29) at once.
+
+Reading the champion's 60,789 instructions explains the 37 qubits: **1,278 `HMR`
+sites and 2,271 condition blocks**. Measurement-based uncomputation replaces the
+reference's full reverse pass, which is what lets registers be reused instead of
+held. Its 15 scratch qubits are live through ~98% of the circuit and `peak_live`
+is exactly 37, so there is no scheduling slack — the 37 is an algorithmic
+achievement, 32× cheaper in qubits *and* 5× cheaper in gates than the reference.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official

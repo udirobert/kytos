@@ -1,0 +1,49 @@
+{
+  "run_id": "q022-invsqrt-lattice",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "The 30-qubit invsqrt is out of reach with the only starting point we have: the platform's reference algorithm, swept over 21 precision schedules on its own classical fixed-point model, bottoms out at Q=258 / Q*C = 1,972,474 - 32.4x worse than the 37-qubit champion's 60,927.58. Accuracy is already within one bit of its floor, and the family materialises a square, a product and a result register simultaneously (85 bits) on top of the 22-qubit input and a 10-bit exponent. The champion's 37 qubits come from measurement-based uncomputation, not from a tighter precision schedule.",
+  "question": "invsqrt is the highest-value task (one qubit = +0.30 geomean, 22 mandatory, 37 used). Breakeven for a 30-qubit design is C <= 2,031.95. Can the reference algorithm's precision schedule be tuned to reach the 22-36 qubit band, using its own classical model as a free search instrument?",
+  "method": {
+    "instrument": "invsqrt/nr_reference_circuit.py carries fixed_point_model() and relative_error(), which reproduce the circuit's arithmetic exactly in numpy, so a schedule's accuracy is scored over the full 3,133,452-point domain with no circuit build.",
+    "schedules": "21 points: one-at-a-time sweeps of coef_bits (15-18), square_bits (26-29), product_bits (26-29), result_bits (27-30), delta_bits (12-15), plus five cheap corners; 11 passed accuracy and were built with kickmix for exact Q and Toffoli counts.",
+    "cost": "Q * (toffolis + t_like/4), the verifier's own formula, against the champion's verified 60,927.58 (37 qubits, C = 1,646.69)."
+  },
+  "observed": {
+    "champion": {"qubits": 37, "static_toffoli": 1553, "verified_cost": 60927.5774},
+    "best_in_family": {"delta_bits": 14, "coef_bits": 17, "square_bits": 28,
+      "product_bits": 27, "result_bits": 29, "err_over_tol": 0.920,
+      "qubits": 258, "toffoli": 7645, "static_cost": 1972474.5,
+      "ratio_vs_champion": 32.4},
+    "reference_defaults": {"delta_bits": 14, "coef_bits": 17, "square_bits": 28,
+      "product_bits": 28, "result_bits": 29, "err_over_tol": 0.477,
+      "qubits": 260, "toffoli": 7735, "static_cost": 2011165.0},
+    "accuracy_floor": "square_bits 27 -> err/tol 0.882, 26 -> 1.545 (fails); product_bits 27 -> 0.920, 26 -> 1.779 (fails); delta_bits 13 -> 0.602, 12 -> 1.012 (fails); coef_bits 16 -> 1.258 (fails), 18 -> 0.566. Every width is within one bit of failing, so the reference is not over-provisioned - there is no free precision to trade for qubits.",
+    "why_258_qubits": "the pipeline holds x (22) + a unary leading-zero register (10) + y0/coefficients (17) + y0^2 (28) + M*y0^2 (28) + the result (29) at once, plus flags.",
+    "champion_structure": {
+      "opcodes": {"CX": 29974, "CZ": 11881, "Z": 5166, "SWAP": 3119, "X": 2404,
+                  "PUSH_CONDITION": 2271, "POP_CONDITION": 2271, "CCX": 1470,
+                  "HMR": 1278, "BIT_STORE0": 443, "BIT_INVERT": 245, "NEG": 106,
+                  "Z_POW": 55, "CSWAP": 42, "CCZ": 41},
+      "charged": 1553,
+      "scratch_liveness": "all 15 scratch qubits are live from instruction ~23-364 to ~59,600-60,780 of 60,789, i.e. through ~98% of the circuit; peak_live == 37, so there is no scheduling slack to reclaim",
+      "how_37_is_achieved": "1278 HMR sites and 2271 condition blocks: measurement-based uncomputation replaces the reference's full reverse pass, which is what lets registers be reused instead of held"
+    }
+  },
+  "interpretation": [
+    "The precision axis is a dead end for qubit reduction: every register width sits within one bit of its accuracy floor, and at the floor the family still needs 258 qubits because it materialises three product registers at once. Tuning cannot produce 30 qubits.",
+    "The champion's 37 qubits are an algorithmic achievement (MBUC in-place reuse), not a schedule choice, so reaching 30 qubits means writing that class of circuit from scratch - and the champion is simultaneously 32x cheaper in qubits AND 5x cheaper in gates than the reference, so there is no cheap path to it.",
+    "This closes the last construction route we could name for invsqrt. The task's remaining 8.9% would need a 30-qubit MBUC reciprocal-square-root, which is a multi-week circuit-design project with an unquantified prior, not a parameter search.",
+    "Recorded so the conclusion is auditable rather than asserted: the reference family is not merely worse, it is 32x worse at its best point, which is why nobody ships a reference-derived invsqrt."
+  ],
+  "competing_explanations": [
+    "A better initial guess (higher-order polynomial, or a QROM-based guess) would cut the Newton step and maybe the square register, but the reference already uses a cubic and the square is needed for exactness of the phase - speculative without a build.",
+    "The 5.9% gap between the champion's static Toffoli count (1,553) and its per-shot mean (1,644.19) is the one lever that needs no new algorithm: removing that inflation alone is worth up to +0.63 geomean. It is unexplored and is the cheapest remaining invsqrt question.",
+    "A radically different algorithm (digit-recurrence reciprocal square root) needs a partial remainder of roughly twice the result precision, i.e. ~48 bits for 24-bit output, which is worse than 37, not better."
+  ],
+  "decision": "No build, no submission. The 30-qubit invsqrt target is closed at our capability: the only starting point available is 32x behind and accuracy-pinned. Portfolio stays 33.17029. The cheapest remaining invsqrt question, recorded for the next block, is the 5.9% mean-vs-static Toffoli inflation in the champion (worth up to +0.63 geomean and needing no new algorithm).",
+  "revisit_evidence": "A 37-qubit-class MBUC reciprocal-square-root construction at <=33 qubits, or a demonstration that the champion's HMR-driven per-shot inflation can be reduced.",
+  "artifacts": ["dump.json", "lattice.json"],
+  "tools": ["tools/modal_quantum_dump_kmx.py", "tools/modal_quantum_invsqrt_lattice.py"],
+  "actual_cost": null
+}
