@@ -1,0 +1,274 @@
+{
+  "champion_static_ref": {
+    "score": 60927.57739905387,
+    "qubits": 37,
+    "cost": 1646.6875
+  },
+  "n_scored": 23,
+  "n_errors": 0,
+  "n_distinct_layouts": 15,
+  "best": [
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_tony_0023/alt_tony_0023/invsqrt.kmb",
+      "bytes": 216408,
+      "qubits": 39,
+      "toffoli": 1452,
+      "t_like": 1,
+      "static_cost": 56637.75,
+      "ratio_vs_champion": 1.0757414868891133,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_maoxin_v55_2024/alt_maoxin_v55_2024/invsqrt.kmb",
+      "bytes": 523327,
+      "qubits": 37,
+      "toffoli": 1553,
+      "t_like": 10,
+      "static_cost": 57553.5,
+      "ratio_vs_champion": 1.058625060144976,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_qc1_v57b/alt_qc1_v57b/invsqrt.kmb",
+      "bytes": 523327,
+      "qubits": 37,
+      "toffoli": 1553,
+      "t_like": 10,
+      "static_cost": 57553.5,
+      "ratio_vs_champion": 1.058625060144976,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v58b/alt_v58b/invsqrt.kmb",
+      "bytes": 523327,
+      "qubits": 37,
+      "toffoli": 1553,
+      "t_like": 10,
+      "static_cost": 57553.5,
+      "ratio_vs_champion": 1.058625060144976,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_leotang_1631/alt_leotang_1631/invsqrt.kmb",
+      "bytes": 523348,
+      "qubits": 37,
+      "toffoli": 1553,
+      "t_like": 13,
+      "static_cost": 57581.25,
+      "ratio_vs_champion": 1.0581148793930988,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_almond_2339/alt_almond_2339/invsqrt.kmb",
+      "bytes": 216636,
+      "qubits": 39,
+      "toffoli": 1492,
+      "t_like": 1,
+      "static_cost": 58197.75,
+      "ratio_vs_champion": 1.0469060642216215,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_almond/alt_almond/portfolio/invsqrt.kmb",
+      "bytes": 216621,
+      "qubits": 39,
+      "toffoli": 1492,
+      "t_like": 3,
+      "static_cost": 58217.25,
+      "ratio_vs_champion": 1.046555400659665,
+      "dupe": false
+    },
+    {
+      "dataset": "asteriospanoras/qcc-circuit-atlas",
+      "path": "frontier/qcc_31_69054_submission/invsqrt.kmb",
+      "bytes": 216621,
+      "qubits": 39,
+      "toffoli": 1492,
+      "t_like": 3,
+      "static_cost": 58217.25,
+      "ratio_vs_champion": 1.046555400659665,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v30/thembones_r46zd20Aa/invsqrt.kmb",
+      "bytes": 216682,
+      "qubits": 39,
+      "toffoli": 1493,
+      "t_like": 3,
+      "static_cost": 58256.25,
+      "ratio_vs_champion": 1.0458547777972986,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v31/mix_r46zd20Aa/invsqrt.kmb",
+      "bytes": 216682,
+      "qubits": 39,
+      "toffoli": 1493,
+      "t_like": 3,
+      "static_cost": 58256.25,
+      "ratio_vs_champion": 1.0458547777972986,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v32/mix_r46zd20Aa/invsqrt.kmb",
+      "bytes": 216682,
+      "qubits": 39,
+      "toffoli": 1493,
+      "t_like": 3,
+      "static_cost": 58256.25,
+      "ratio_vs_champion": 1.0458547777972986,
+      "dupe": true
+    },
+    {
+      "dataset": "asteriospanoras/qcc-circuit-atlas",
+      "path": "frontier/qcc_31_68159_submission/invsqrt.kmb",
+      "bytes": 216682,
+      "qubits": 39,
+      "toffoli": 1493,
+      "t_like": 3,
+      "static_cost": 58256.25,
+      "ratio_vs_champion": 1.0458547777972986,
+      "dupe": true
+    },
+    {
+      "dataset": "asteriospanoras/qcc-circuit-atlas",
+      "path": "best/invsqrt_44q_resolved_angles_090009609ee6.kmb",
+      "bytes": 200369,
+      "qubits": 44,
+      "toffoli": 1533,
+      "t_like": 1,
+      "static_cost": 67463.0,
+      "ratio_vs_champion": 0.9031258230297181,
+      "dupe": false
+    },
+    {
+      "dataset": "asteriospanoras/qcc-circuit-atlas",
+      "path": "frontier/qcc_28_23837_submission/invsqrt.kmb",
+      "bytes": 178981,
+      "qubits": 44,
+      "toffoli": 1547,
+      "t_like": 7,
+      "static_cost": 68145.0,
+      "ratio_vs_champion": 0.8940872756483069,
+      "dupe": false
+    },
+    {
+      "dataset": "asteriospanoras/qcc-circuit-atlas",
+      "path": "frontier/qcc_28_23498_submission/invsqrt.kmb",
+      "bytes": 178891,
+      "qubits": 44,
+      "toffoli": 1548,
+      "t_like": 7,
+      "static_cost": 68189.0,
+      "ratio_vs_champion": 0.8935103520957027,
+      "dupe": false
+    },
+    {
+      "dataset": "syed3000/vqcc-own-circuit-portfolio",
+      "path": "invsqrt.kmb",
+      "bytes": 302417,
+      "qubits": 43,
+      "toffoli": 1622,
+      "t_like": 4,
+      "static_cost": 69789.0,
+      "ratio_vs_champion": 0.8730255111701539,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v29/heliosli_v56/invsqrt.kmb",
+      "bytes": 198631,
+      "qubits": 46,
+      "toffoli": 1550,
+      "t_like": 1,
+      "static_cost": 71311.5,
+      "ratio_vs_champion": 0.854386422933943,
+      "dupe": false
+    },
+    {
+      "dataset": "manwithacat/vqcc-hedge-wizardry",
+      "path": "circuits/invsqrt/1ba197b02771.kmb",
+      "bytes": 198631,
+      "qubits": 46,
+      "toffoli": 1550,
+      "t_like": 1,
+      "static_cost": 71311.5,
+      "ratio_vs_champion": 0.854386422933943,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v25/inv4560ac0c017b_ahoirg/invsqrt.kmb",
+      "bytes": 198590,
+      "qubits": 46,
+      "toffoli": 1552,
+      "t_like": 1,
+      "static_cost": 71403.5,
+      "ratio_vs_champion": 0.8532855868277307,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v28/heliosli_v51/invsqrt.kmb",
+      "bytes": 198590,
+      "qubits": 46,
+      "toffoli": 1552,
+      "t_like": 1,
+      "static_cost": 71403.5,
+      "ratio_vs_champion": 0.8532855868277307,
+      "dupe": true
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v21/inv321aff836362_syed3000/invsqrt.kmb",
+      "bytes": 291626,
+      "qubits": 46,
+      "toffoli": 1599,
+      "t_like": 1,
+      "static_cost": 73565.5,
+      "ratio_vs_champion": 0.828208567862026,
+      "dupe": false
+    },
+    {
+      "dataset": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "path": "alt_v20/inv9c708f7b9abc_asteriospanoras/invsqrt.kmb",
+      "bytes": 379978,
+      "qubits": 62,
+      "toffoli": 1375,
+      "t_like": 1,
+      "static_cost": 85265.5,
+      "ratio_vs_champion": 0.7145630694601436,
+      "dupe": false
+    },
+    {
+      "dataset": "manwithacat/vqcc-hedge-wizardry",
+      "path": "circuits/invsqrt/6c6a734dbcb6.kmb",
+      "bytes": 379348,
+      "qubits": 62,
+      "toffoli": 1380,
+      "t_like": 1,
+      "static_cost": 85575.5,
+      "ratio_vs_champion": 0.7119745417678409,
+      "dupe": false
+    }
+  ],
+  "qubits_histogram": {
+    "39": 8,
+    "46": 5,
+    "37": 4,
+    "44": 3,
+    "62": 2,
+    "43": 1
+  },
+  "errors": []
+}

@@ -362,6 +362,53 @@ is false), so it can only happen if the QR start is already ≤ 3 —
 `error_1` forbids. **The plateau's chemistry point is the verifier's own
 heuristic choice, and it costs every team the same 20%.**
 
+**Then we went looking for inventory instead of engineering — and found the field's
+own ledger (`q017`–`q020`).** The competition publishes *corpora*, not single
+submissions: a keyword sweep finds **40 live VQCC datasets**, and
+`asteriospanoras/qcc-circuit-atlas` ships a complete map —
+
+| table | rows | what it carries |
+|---|---|---|
+| `circuits.csv` | 1,840 | every public circuit, with `qubits`, `toffoli_static`, author, `verified_score` |
+| `public_manifest.csv` | 444 | every submission with `R,B,C,J,brot,KEEP_BITS,error_1,error_2,Λ,E_gap,λ_eff,T_total,T_angles,Q_total` |
+| `families.csv` | 367 | chemistry families with loader sha256s and verified scores |
+
+**Our three files are the cheapest published on every task.**
+
+| task | best public (their own verified numbers) | ours | advantage |
+|---|---|---|---|
+| invsqrt | 78,673.6 (and their own `best/` 44-qubit file at 75,170) | **60,927.58** | 1.29× |
+| dqi | 3.738e11 (`dqi_zero_failure_cost`) | **3.0504e11** | 1.23× |
+| dfthcsos | 2.9498e8 | **2.5109e8** | 1.17× |
+
+Their best assembled submission is **31.69054**; we are at 33.17029. The atlas
+does not even contain a 37-qubit invsqrt (its minimum is 46), which is precisely
+why its frontier sits two points below us. **The leader's 34.1528 is not in the
+public record.**
+
+The ledger also closes `J` from the field's side: 313 of 367 chemistry families
+use 15 loaders, and **all ten families with a verified score use 15 loaders**.
+The alternatives exist (19, 25, 30, 11, 10, 9, 8, 4, 1 loaders) but are
+unverified, and the geometry says why — at `brot`=7 the word registers alone are
+`7J` qubits, so `J`>16 cannot fit the 128-qubit cap, and the 19- and 75-loader
+builds must run at `brot`≤5, which `error_1` forbids.
+
+**And the one candidate that looked like an upgrade lost for a nameable reason.**
+Screening all 23 published invsqrt circuits on `Q·(Toffoli+T/4)` ranked
+`alt_tony_0023` (39 qubits, 1,452 Toffolis) *above* our 37-qubit champion
+(56,637.75 vs 57,553.50 static). Full official verification:
+
+```
+status PASS · score 61,696.23 · num_qubits 39 · worst_error_over_tolerance 0.99982
+toffoli_count 1,339.88 · toffoli_equivalent 1,581.95  ->  242.07 of synthesis T
+```
+
+The 242 C-units are **rotation-synthesis T** (`0.56·log2(1/ε)+5.3` per
+non-Clifford rotation), invisible in `num_t_like`. Our champion's `C` is almost
+pure Toffoli (1,646.69 = 1,644.19 + 10 T/4): its angles are all Clifford/T, so it
+pays *no* synthesis. The candidate's 6% gate saving is eaten by that plus the two
+extra qubits, and shipping it would have taken us **down to 33.032**.
+
 **Revised plan (replaces "search the precision space").**
 
 1. ~~Reproduce the public artifacts and verify them with the unmodified official

@@ -1,0 +1,501 @@
+{
+  "datasets": {
+    "asteriospanoras/qcc-circuit-atlas": {
+      "sec": 32.9,
+      "n_meta": 41,
+      "meta": [
+        {
+          "path": "README.md",
+          "bytes": 55977
+        },
+        {
+          "path": "best/MARCULERA_LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "path": "best/MARCULERA_NOTICE.txt",
+          "bytes": 3408
+        },
+        {
+          "path": "best/README.md",
+          "bytes": 1454
+        },
+        {
+          "path": "best/SYED_LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "path": "best/SYED_NOTICE.txt",
+          "bytes": 1279
+        },
+        {
+          "path": "contributions/README.md",
+          "bytes": 2421
+        },
+        {
+          "path": "contributions/chemistry_refits/README.md",
+          "bytes": 1854
+        },
+        {
+          "path": "contributions/dqi/README.md",
+          "bytes": 2338
+        },
+        {
+          "path": "contributions/invsqrt/README.md",
+          "bytes": 5906
+        },
+        {
+          "path": "contributions/receipts/README.md",
+          "bytes": 4112
+        },
+        {
+          "path": "contributions/receipts/out27__qcc-27-30-public-frontier-free-cz-fix-in-invsq__v1.json",
+          "bytes": 6032
+        },
+        {
+          "path": "contributions/receipts/out29__qcc-27-30-public-frontier-free-cz-fix-in-invsq__v2.json",
+          "bytes": 6031
+        },
+        {
+          "path": "contributions/receipts/out30__qcc-27-30-public-frontier-free-cz-fix-in-invsq__v3.json",
+          "bytes": 6031
+        },
+        {
+          "path": "contributions/receipts/out33__qcc-27-30-public-frontier-free-cz-fix-in-invsq__v5.json",
+          "bytes": 5316
+        },
+        {
+          "path": "contributions/receipts/out34__qcc-27-30-public-frontier-free-cz-fix-in-invsq__v6.json",
+          "bytes": 5315
+        },
+        {
+          "path": "contributions/receipts/out37__qcc-27-3122-frontier-finer-chemistry-refit__v2.json",
+          "bytes": 5306
+        },
+        {
+          "path": "contributions/receipts/out39__qcc-27-3122-frontier-finer-chemistry-refit__v4.json",
+          "bytes": 5305
+        },
+        {
+          "path": "contributions/receipts/out40__qcc-27-3122-frontier-finer-chemistry-refit__v5.json",
+          "bytes": 5308
+        },
+        {
+          "path": "families.csv",
+          "bytes": 241657
+        },
+        {
+          "path": "frontier/licenses/ALMONDLABS_31_69054_CREDITS.txt",
+          "bytes": 594
+        },
+        {
+          "path": "frontier/licenses/BORISTOWN_NOTICE.txt",
+          "bytes": 2490
+        },
+        {
+          "path": "frontier/licenses/GRANTPRATER_DQI_LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "path": "frontier/licenses/GRANTPRATER_DQI_NOTICE.txt",
+          "bytes": 3785
+        },
+        {
+          "path": "frontier/licenses/HAYATOHIKAWA_C8_CREDITS.txt",
+          "bytes": 1331
+        },
+        {
+          "path": "frontier/licenses/KOUSHIKRUDRA_MANVENDER_LEOTANG_CREDITS.txt",
+          "bytes": 645
+        },
+        {
+          "path": "frontier/licenses/LEOTANG_CHEM_CREDITS.txt",
+          "bytes": 2479
+        },
+        {
+          "path": "frontier/licenses/LEO_TANG_NOTICE.txt",
+          "bytes": 1889
+        },
+        {
+          "path": "frontier/licenses/MAOXIN123_CREDITS.txt",
+          "bytes": 1674
+        },
+        {
+          "path": "frontier/licenses/MARCULERA_LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "path": "frontier/licenses/MARCULERA_NOTICE.txt",
+          "bytes": 3408
+        },
+        {
+          "path": "frontier/licenses/OZERTUU_28_23837_CREDITS.txt",
+          "bytes": 733
+        },
+        {
+          "path": "frontier/licenses/SYED_LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "path": "frontier/licenses/SYED_NOTICE.txt",
+          "bytes": 1279
+        },
+        {
+          "path": "frontier/licenses/THEMBONES_ALMONDLABS_31_68159_CREDITS.txt",
+          "bytes": 788
+        },
+        {
+          "path": "frontier/receipt.json",
+          "bytes": 9963
+        },
+        {
+          "path": "public_manifest.csv",
+          "bytes": 498325
+        },
+        {
+          "path": "sources.csv",
+          "bytes": 51334
+        },
+        {
+          "path": "tools/README.md",
+          "bytes": 3049
+        },
+        {
+          "path": "tools/qccscope/README.md",
+          "bytes": 2945
+        },
+        {
+          "path": "tools/refit/README.md",
+          "bytes": 4382
+        }
+      ]
+    },
+    "syed3000/vqcc-own-circuit-portfolio": {
+      "sec": 16.7,
+      "n_meta": 542,
+      "meta": [
+        {
+          "path": "README.md",
+          "bytes": 2860
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/COMPARISON.md",
+          "bytes": 1327
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/manifest.json",
+          "bytes": 4704
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/rebuild_verification.json",
+          "bytes": 3382
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_0.plan.json",
+          "bytes": 37440
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_1.plan.json",
+          "bytes": 33696
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_10.plan.json",
+          "bytes": 29914
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_11.plan.json",
+          "bytes": 30541
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_12.plan.json",
+          "bytes": 29232
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_13.plan.json",
+          "bytes": 30357
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_14.plan.json",
+          "bytes": 28571
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_2.plan.json",
+          "bytes": 33665
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_3.plan.json",
+          "bytes": 33725
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_4.plan.json",
+          "bytes": 30557
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_5.plan.json",
+          "bytes": 30519
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_6.plan.json",
+          "bytes": 30592
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_7.plan.json",
+          "bytes": 30499
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_8.plan.json",
+          "bytes": 29884
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/sources/angle_k_9.plan.json",
+          "bytes": 30486
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/table_chain/README.md",
+          "bytes": 805
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/table_chain/research/chem_codes_20261113/codes_b3/package38/manifest.json",
+          "bytes": 2849
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/table_chain/research/codex_chem_pkg40_20261118/safe_arm/package40/manifest.json",
+          "bytes": 3060
+        },
+        {
+          "path": "dfthcsos_generator/dfthcsos_generator/verification_summary.json",
+          "bytes": 1536
+        },
+        {
+          "path": "dqi_generator/dqi_generator/README.md",
+          "bytes": 4621
+        },
+        {
+          "path": "dqi_generator/dqi_generator/manifest.json",
+          "bytes": 135615
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/README.md",
+          "bytes": 3056
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/carbon_d60/README_DESIGN60.md",
+          "bytes": 5700
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/root_audits/carbon_d60_archive_verification.json",
+          "bytes": 7390
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/blocks/v5/FIRST_TWO_MATCHED_NORM_DEBTS_SOURCES.json",
+          "bytes": 1279
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/blocks/v5/FIRST_TWO_RETAINED_NORM195_SOURCES.json",
+          "bytes": 1095
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/blocks/v5_cubic_phase20/README.md",
+          "bytes": 3601
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/blocks/v6/THIRD_PUBLIC_CHART_SOURCES.json",
+          "bytes": 2133
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v5/README.md",
+          "bytes": 7954
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v5/SOURCE_MANIFEST.json",
+          "bytes": 3795
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v5b/README.md",
+          "bytes": 8713
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v5b/SOURCE_MANIFEST.json",
+          "bytes": 4407
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v6/README.md",
+          "bytes": 8516
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v6/SOURCE_MANIFEST.json",
+          "bytes": 4808
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/integration_v7/README.md",
+          "bytes": 3444
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/k24/v5_transpose14/README.md",
+          "bytes": 9685
+        },
+        {
+          "path": "dqi_generator/dqi_generator/vendor/d70-source/antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/after_v3/k24/v5_transpose14/SOURCE_MANIFEST.json",
+          "bytes": 1876
+        },
+        {
+          "path": "dqi_generator/dqi_generator/verification/d70-base-official.json",
+          "bytes": 1043
+        },
+        {
+          "path": "dqi_generator/dqi_generator/verification/d70-deferred-official.json",
+          "bytes": 1042
+        },
+        {
+          "path": "dqi_generator/dqi_generator/verification/d70-head-official.json",
+          "bytes": 1043
+        },
+        {
+          "path": "dqi_generator/dqi_generator/verification/d70-plain-official.json",
+          "bytes": 1041
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/README.md",
+          "bytes": 2617
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F01/sources/gauge_fit.json",
+          "bytes": 3408
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F02/sources/edits.json",
+          "bytes": 2065
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F03/sources/edits.json",
+          "bytes": 2601
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F04/sources/parent_fit.json",
+          "bytes": 3679
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F12/sources/plan.json",
+          "bytes": 4218
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F12/sources/selected_repair.json",
+          "bytes": 588
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F12/sources/word.json",
+          "bytes": 414
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F13/sources/parent_fit.json",
+          "bytes": 3235
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/lineage/F15/sources/selected.json",
+          "bytes": 5089
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/README.md",
+          "bytes": 768
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/evolve_cuts/q43_campaign/tag_bilinear_best.json",
+          "bytes": 1851
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/evolve_cuts/q43_campaign/tag_piecewise_best.json",
+          "bytes": 1872
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_edge0_fusion_20261117/model_card/Edge0-145B-NVFP4/README.md",
+          "bytes": 40629
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_edge0_fusion_20261117/model_card/Edge0-145B-q3k/README.md",
+          "bytes": 40727
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_gptoss_fusion_20261117/model_card/README.md",
+          "bytes": 7111
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/results/gauge_stack4/summary.json",
+          "bytes": 1951
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/results/stack4/stack4a/summary.json",
+          "bytes": 1949
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/MANIFEST.json",
+          "bytes": 69259
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/README.txt",
+          "bytes": 3809
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/RELEASE.json",
+          "bytes": 2748
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/SOURCE_MANIFEST.json",
+          "bytes": 67050
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/COMPLETE_PARENT_BUILD_1.json",
+          "bytes": 39871
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/COMPLETE_PARENT_BUILD_2.json",
+          "bytes": 39101
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/COMPLETE_RELEASE_BUILD_1.json",
+          "bytes": 3184
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/COMPLETE_RELEASE_BUILD_2.json",
+          "bytes": 3372
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/COMPLETE_SOURCE_BUILD_ROOT_ACCEPTANCE.json",
+          "bytes": 25556
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/NATIVE_QUALIFICATION_ROOT_ACCEPTANCE.json",
+          "bytes": 4531
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/PORTABLE_REPRODUCED_PROOF.json",
+          "bytes": 55110
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/QUALIFIED_PROOF.json",
+          "bytes": 55041
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/QUALIFIED_PROOF_DRIVER_RECEIPT.json",
+          "bytes": 1060
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/RELEASE_PACKAGE_RECEIPT.json",
+          "bytes": 4404
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/WITNESS_ROOT_ACCEPTANCE.json",
+          "bytes": 2339
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/logical_EMISSION_RECEIPT.json",
+          "bytes": 2340
+        },
+        {
+          "path": "invsqrt_generator/invsqrt_generator/search/window_search/llm_scaleup_fusion_20261116/src_unzip/q43_metadata_s2_late_four_and_1465p25_proof_and_sources/evidence/logical_NATIVE_GATE_PLAN.json",
+          "bytes": 2561
+        }
+      ]
+    }
+  },
+  "errors": []
+}

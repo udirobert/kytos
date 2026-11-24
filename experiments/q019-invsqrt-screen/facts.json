@@ -1,0 +1,59 @@
+{
+  "run_id": "q019-invsqrt-screen",
+  "created": "2026-11-24",
+  "track": "VQCC (Kaggle · Google Verifiable Quantum Circuit Compilation)",
+  "headline": "Swept the whole published corpus with the verifier's own cost formula: 40 live datasets, 444 submissions, 1,840 circuits, 367 chemistry families. OUR PORTFOLIO IS THE PUBLIC OPTIMUM ON ALL THREE TASKS - invsqrt 60,928 vs the best public 78,674 (and vs the atlas's own 44-qubit 'best' at 75,170), dqi 3.050e11 vs 3.738e11, chemistry 2.511e8 vs 2.949e8. The atlas's frontier submission scores 31.69 vs our 33.17. The leaderboard leader at 34.1528 is not in the public record, so the remaining 3% sits behind a private artifact, not an unpublished technique.",
+  "question": "Every public VQCC circuit is published somewhere. Has anyone shipped anything cheaper than the three files we hold? And is there an unentered task or an unswept parameter corner the field's own ledger exposes?",
+  "method": {
+    "corpus_enumeration": "kaggle datasets files/list over 8 seed datasets plus keyword searches for 'vqcc' and 'quantum circuit compilation' (40 live datasets found).",
+    "inventory": "downloaded 6 live datasets, hashed every file, deleted payloads: 334 unique circuit files.",
+    "ledger": "asteriospanoras/qcc-circuit-atlas publishes circuits.csv (1,840 rows with qubits/toffoli_static/author/verified_score), public_manifest.csv (444 submissions with R,B,C,J,brot,KEEP_BITS,error_1,error_2,Lambda,E_gap,lambda_eff,T_total,T_angles,Q_total and dqi_zero_failure_cost), families.csv (367 chemistry families with loader shas and verified scores).",
+    "screen": "loaded every published invsqrt .kmb and ranked by the verifier's own formula Q*(Toffoli+T/4).",
+    "verification": "the best candidate was run through the unmodified official invsqrt verifier over the full 3,133,452-point domain."
+  },
+  "observed": {
+    "corpus": {"datasets_listed": 40, "datasets_downloaded": 6, "unique_circuit_files": 334,
+      "most_downloaded": "manwithacat/vqcc-apache-public-circuits (255,074 downloads, updated 2026-11-24, 404s on download now)"},
+    "ledger_best_per_task": {
+      "invsqrt": {"best_verified_public": 78673.6, "ours": 60927.5774, "ratio": 1.291},
+      "dqi": {"best_public_zero_failure_cost": 373844716975.3, "ours": 305041647011.4, "ratio": 1.226},
+      "dfthcsos": {"best_verified_public": 294982853.4, "ours": 251089563.9, "ratio": 1.175},
+      "atlas_frontier_submission": "31.69054 (their own bytes scored 31.69052), vs our 33.17029"
+    },
+    "j_axis_in_the_field": {
+      "loaders_per_family": {"15": 313, "19": 10, "25": 6, "8": 5, "1": 4, "10": 3, "9": 3, "30": 3, "11": 2, "4": 1},
+      "reading": "the field has built J in {1,2,3,4,7,8,9,10,19,75}, but every one of the 10 families with a verified score has 15 loaders (J=5). The non-15-loader families are unverified, and the geometry explains why: at brot=7 the word registers alone are 7J qubits, so J>16 cannot fit the 128-qubit cap, and the 19- and 75-loader builds must use brot<=5, which error_1 forbids."
+    },
+    "invsqrt_screen": {
+      "n_scored": 23, "n_distinct_layouts": 15,
+      "qubits_histogram": {"39": 8, "46": 5, "37": 4, "44": 3, "62": 2, "43": 1},
+      "note": "the atlas never contains a 37-qubit invsqrt - its minimum is 46 - and its own best/ entry is a 44-qubit file at 75,170. The 37-qubit champion we ship is not in the atlas at all."
+    },
+    "the_candidate_that_lost": {
+      "file": "prvsiyan alt_tony_0023/invsqrt.kmb, 216,408 bytes",
+      "static": {"Q": 39, "toffoli": 1452, "t_like": 1, "static_cost": 56637.75,
+                 "our_champion_static": 57553.5, "static_advantage": 1.0162},
+      "verified": {"status": "PASS", "score": 61696.23146663024, "num_qubits": 39,
+                   "toffoli_count": 1339.875, "toffoli_equivalent": 1581.9547, "t_count": 1.0,
+                   "worst_error_over_tolerance": 0.9998178},
+      "why_it_loses": "toffoli_equivalent 1581.95 exceeds toffoli_count 1339.88 by 242.07, which is rotation-synthesis T (968.3 T at the mixed-fallback rate). Our champion's C = 1646.69 is almost pure Toffoli (mean 1644.19, so only ~10 T total): its angles are all Clifford/T, so it pays NO synthesis. The candidate's 6% gate saving is eaten by that 242 and by the two extra qubits: 39*1581.95 = 61,696 > 37*1646.69 = 60,928.",
+      "geomean_if_shipped": 33.032
+    }
+  },
+  "interpretation": [
+    "The public corpus is exhausted for our purposes: across 1,840 catalogued circuits our three files are the cheapest published on every task, and the best public submission the atlas can assemble is 31.69, two full points below us. There is no inventory win available.",
+    "The J axis is now closed by the field's own ledger as well as by our q013 measurement: 313 of 367 chemistry families use 15 loaders, the 10 with verified scores all use 15 loaders, and the alternatives are geometrically forced to brot<=5 which error_1 forbids.",
+    "Static Toffoli counts are NOT a sufficient screen for invsqrt: the verifier's C includes rotation-synthesis T at 0.56*log2(1/eps)+5.3 per non-Clifford rotation, which never appears in num_t_like. A candidate can look 6% cheaper statically and be 1.3% worse. This is the same class of error as q013's flat-T assumption.",
+    "The leader's 34.1528 requires 9.15% off one task term and no public artifact has more than 1% on us in any direction, so the gap is a private construction, not a public trick."
+  ],
+  "competing_explanations": [
+    "The atlas may simply be missing files (it misses the 37-qubit invsqrt entirely, which is why its frontier is 31.69). But that cuts the other way: our inventory of the 1106 'verified best of' bundle plus five live corpora covers 334 files, and the best of them scores 61,696 on invsqrt.",
+    "The atlas's dqi_zero_failure_cost values are computed on the zero-failure assumption; the real leaderboard adds the salt draw. Our dqi is still 18% cheaper, far outside that noise (+/-0.15% geomean).",
+    "A newer dataset than 2026-11-24 09:14 could exist; manwithacat/vqcc-apache-public-circuits was updated the morning of this scan and now 404s on download, so it may be mid-update rather than empty."
+  ],
+  "decision": "No submission. The portfolio stays at 33.17029 because it is the public optimum, and the 39-qubit alternative is measured worse with a named mechanism. Any further gain requires a construction that does not exist publicly: the two quantified targets are invsqrt at 30 qubits with C<=2,031 (breakeven table: Q=36 needs C<1,692, Q=35 <1,741, Q=33 <1,846, Q=30 <2,031) or dqi -28,950 Toffolis/shot.",
+  "revisit_evidence": "A public artifact with Q<37 on invsqrt inside 2^-24, a dqi under 3.0e11, or a chemistry family under 2.5e8. Also reopen if manwithacat/vqcc-apache-public-circuits reappears with new files, since it was updated the same morning and 404s.",
+  "artifacts": ["screen.json"],
+  "tools": ["tools/modal_quantum_corpus.py", "tools/modal_quantum_inventory.py", "tools/modal_quantum_atlas.py", "tools/modal_quantum_screen.py", "tools/modal_quantum_verify_candidate.py"],
+  "actual_cost": null
+}

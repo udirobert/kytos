@@ -1,0 +1,30 @@
+{
+  "download_rc": 0,
+  "member": "alt_tony_0023/alt_tony_0023/invsqrt.kmb",
+  "found": true,
+  "bytes": 216408,
+  "rc": 0,
+  "sec": 45.5,
+  "salt": "",
+  "payload": {
+    "status": "PASS",
+    "score": 61696.23146663024,
+    "toffoli_equivalent": 1581.954652990519,
+    "toffoli_count": 1339.8752813141466,
+    "max_toffoli_count": 1452,
+    "t_count": 1.0,
+    "rotation_count": 33.0,
+    "rotation_eps": 1.2357022033283555e-13,
+    "num_qubits": 39,
+    "reaction_depth": 1231,
+    "num_ops": 24387,
+    "verified_shots": 200540928,
+    "worst_error_over_tolerance": 0.9998178006580166,
+    "worst_x": 70,
+    "circuit_sha256": "68eb8c13ebc75c5e443ed5a8c6357c2c77e6676c499ed1324108bf025faf1489"
+  },
+  "tail": [],
+  "champion": 60927.57739905387,
+  "ratio_vs_champion": 0.9875413125031451,
+  "geomean_if_swapped": 33.03196117525484
+}

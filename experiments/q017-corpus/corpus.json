@@ -1,0 +1,311 @@
+{
+  "datasets": {
+    "prvsiyan/vqcc-verified-best-of-circuits-1106a": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    },
+    "syed3000/vqcc-own-circuit-portfolio": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    },
+    "manwithacat/vqcc-apache-public-circuits": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    },
+    "asteriospanoras/qcc-circuit-atlas": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    },
+    "dmitriigluzdov/vqcc-femoco-public-factorization": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    },
+    "sigmaborov/qcc-frozen-public-v70-portfolio": {
+      "n_files": 4,
+      "n_folders": 1,
+      "folders": {
+        "": 4
+      },
+      "by_task": {}
+    },
+    "malachiwmoody/vqcc-lb-24-7928-public-circuits": {
+      "n_files": 4,
+      "n_folders": 1,
+      "folders": {
+        "": 4
+      },
+      "by_task": {}
+    },
+    "samanyu1808/vqcc-credited-public-circuits-syed": {
+      "n_files": 21,
+      "n_folders": 1,
+      "folders": {
+        "": 21
+      },
+      "by_task": {}
+    }
+  },
+  "search": [
+    {
+      "ref": "syed3000/vqcc-own-circuit-portfolio",
+      "version": null,
+      "lastUpdated": "2026-11-20 22:31:21.850000",
+      "downloads": "60718"
+    },
+    {
+      "ref": "dmitriigluzdov/vqcc-femoco-public-factorization",
+      "version": null,
+      "lastUpdated": "2026-11-07 12:26:12.307000",
+      "downloads": "48575"
+    },
+    {
+      "ref": "manwithacat/vqcc-apache-public-circuits",
+      "version": null,
+      "lastUpdated": "2026-11-24 09:14:44.380000",
+      "downloads": "255074"
+    },
+    {
+      "ref": "asteriospanoras/qcc-circuit-atlas",
+      "version": null,
+      "lastUpdated": "2026-11-20 21:24:45.673000",
+      "downloads": "21980"
+    },
+    {
+      "ref": "manwithacat/vqcc-chemistry-negative-results",
+      "version": null,
+      "lastUpdated": "2026-11-23 17:48:26.597000",
+      "downloads": "6677"
+    },
+    {
+      "ref": "manwithacat/vqcc-hedge-wizardry",
+      "version": null,
+      "lastUpdated": "2026-11-19 20:23:33.417000",
+      "downloads": "26539"
+    },
+    {
+      "ref": "danishlynxthembones/vqcc-thembones-milestone-generators",
+      "version": null,
+      "lastUpdated": "2026-11-20 16:02:13.323000",
+      "downloads": "18649"
+    },
+    {
+      "ref": "manwithacat/vqcc-angle-k-formal-check",
+      "version": null,
+      "lastUpdated": "2026-10-28 08:17:02.967000",
+      "downloads": "593"
+    },
+    {
+      "ref": "victorzhong0110/vqcc-verifier-invariance-atlas",
+      "version": null,
+      "lastUpdated": "2026-11-11 04:11:26.727000",
+      "downloads": "482"
+    },
+    {
+      "ref": "malachiwmoody/vqcc-lb-24-7928-public-circuits",
+      "version": null,
+      "lastUpdated": "2026-11-11 07:36:42.490000",
+      "downloads": "641"
+    },
+    {
+      "ref": "samanyu1808/vqcc-credited-public-circuits-syed",
+      "version": null,
+      "lastUpdated": "2026-11-07 14:42:06.700000",
+      "downloads": "1342"
+    },
+    {
+      "ref": "ahmedberatozer/vqcc-v9-components",
+      "version": null,
+      "lastUpdated": "2026-10-27 10:45:56.857000",
+      "downloads": "8190"
+    },
+    {
+      "ref": "victorzhong0110/vqcc-femoco-public-factorization-audit",
+      "version": null,
+      "lastUpdated": "2026-11-10 12:17:21.330000",
+      "downloads": "341"
+    },
+    {
+      "ref": "ahmedberatozer/vqcc-v8-components",
+      "version": null,
+      "lastUpdated": "2026-10-26 19:38:52.670000",
+      "downloads": "9838"
+    },
+    {
+      "ref": "danishlynxthembones/vqcc-thembones-milestone-set",
+      "version": null,
+      "lastUpdated": "2026-11-20 14:05:07.303000",
+      "downloads": "3017"
+    },
+    {
+      "ref": "ghazarosbarseghyan91/vqcc-combo-candidates",
+      "version": null,
+      "lastUpdated": "2026-11-20 11:23:27.863000",
+      "downloads": "3019"
+    },
+    {
+      "ref": "manwithacat/vqcc-loader-workbench",
+      "version": null,
+      "lastUpdated": "2026-11-22 12:21:53.423000",
+      "downloads": "655"
+    },
+    {
+      "ref": "iwanttorungemma9b/vqcc-team-experiments-condensed",
+      "version": null,
+      "lastUpdated": "2026-11-10 17:57:16.807000",
+      "downloads": "9008"
+    },
+    {
+      "ref": "victorzhong0110/vqcc-givens-tree-angle-budget-atlas",
+      "version": null,
+      "lastUpdated": "2026-11-10 12:17:58.247000",
+      "downloads": "526"
+    },
+    {
+      "ref": "victorzhong0110/vqcc-dfthc-cost-precision-atlas",
+      "version": null,
+      "lastUpdated": "2026-11-10 12:16:49.733000",
+      "downloads": "496"
+    },
+    {
+      "ref": "asteriospanoras/qcc-circuit-atlas",
+      "version": null,
+      "lastUpdated": "2026-11-20 21:24:45.673000",
+      "downloads": "21980"
+    },
+    {
+      "ref": "kozykappa/quantum-ai-dataset",
+      "version": null,
+      "lastUpdated": "2026-10-23 12:12:14.417000",
+      "downloads": "2644"
+    },
+    {
+      "ref": "dmitriigluzdov/vqcc-femoco-public-factorization",
+      "version": null,
+      "lastUpdated": "2026-11-07 12:26:12.307000",
+      "downloads": "48575"
+    },
+    {
+      "ref": "manwithacat/vqcc-apache-public-circuits",
+      "version": null,
+      "lastUpdated": "2026-11-24 09:14:44.380000",
+      "downloads": "255074"
+    },
+    {
+      "ref": "ozertuu/quantum-sim-linalg-cache",
+      "version": null,
+      "lastUpdated": "2026-11-23 16:01:09.537000",
+      "downloads": "7626"
+    },
+    {
+      "ref": "prvsiyan/vqcc-verified-best-of-circuits-1106a",
+      "version": null,
+      "lastUpdated": "2026-11-23 19:41:34.967000",
+      "downloads": "22396"
+    },
+    {
+      "ref": "alexchilton/uncompute-dqi-port",
+      "version": null,
+      "lastUpdated": "2026-10-24 10:46:50.370000",
+      "downloads": "2462"
+    },
+    {
+      "ref": "alexandrepedrosai/azure-deep-space-hardware",
+      "version": null,
+      "lastUpdated": "2026-10-31 04:56:02.667000",
+      "downloads": "360"
+    },
+    {
+      "ref": "manwithacat/kickmix-engine-wheels",
+      "version": null,
+      "lastUpdated": "2026-11-03 13:29:08.500000",
+      "downloads": "562"
+    },
+    {
+      "ref": "zongaobian/quantum-circuits-signed-digits-bmpsi-and-qrom",
+      "version": null,
+      "lastUpdated": "2026-10-28 16:36:02.207000",
+      "downloads": "1786"
+    },
+    {
+      "ref": "somejoint/qcc-ladder-parts",
+      "version": null,
+      "lastUpdated": "2026-11-04 21:34:08.430000",
+      "downloads": "5806"
+    },
+    {
+      "ref": "danishlynxthembones/vqcc-thembones-milestone-generators",
+      "version": null,
+      "lastUpdated": "2026-11-20 16:02:13.323000",
+      "downloads": "18649"
+    },
+    {
+      "ref": "iwanttorungemma9b/vqcc-optimized-submission",
+      "version": null,
+      "lastUpdated": "2026-11-04 15:44:13.817000",
+      "downloads": "667"
+    },
+    {
+      "ref": "ahmedberatozer/df-thc-group-compression-factorization",
+      "version": null,
+      "lastUpdated": "2026-10-26 15:31:57.537000",
+      "downloads": "12817"
+    },
+    {
+      "ref": "somejoint/qcc-our-chemistry-b143-c60-xor2",
+      "version": null,
+      "lastUpdated": "2026-10-28 13:11:51.017000",
+      "downloads": "911"
+    },
+    {
+      "ref": "sigmaborov/qcc-frozen-public-v70-portfolio",
+      "version": null,
+      "lastUpdated": "2026-10-31 09:33:31.083000",
+      "downloads": "340"
+    },
+    {
+      "ref": "ahmedberatozer/vqcc-v9-components",
+      "version": null,
+      "lastUpdated": "2026-10-27 10:45:56.857000",
+      "downloads": "8190"
+    },
+    {
+      "ref": "manwithacat/vqcc-hedge-wizardry",
+      "version": null,
+      "lastUpdated": "2026-11-19 20:23:33.417000",
+      "downloads": "26539"
+    },
+    {
+      "ref": "rithvikredrouthu/qcc-milestone-set",
+      "version": null,
+      "lastUpdated": "2026-11-20 23:39:01.157000",
+      "downloads": "1378"
+    },
+    {
+      "ref": "danishlynxthembones/vqcc-thembones-milestone-set",
+      "version": null,
+      "lastUpdated": "2026-11-20 14:05:07.303000",
+      "downloads": "3017"
+    }
+  ],
+  "errors": []
+}
