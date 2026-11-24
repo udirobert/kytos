@@ -1,9 +1,12 @@
 # Engine v2 — design
 
-Status: **DESIGN** · Written **2026-11-20** · Owner: udingethe ·
-Parent docs: [`vcc-postmortem.md`](vcc-postmortem.md) (why),
+Status: **BUILT L0–L2, L3 MEASURED** · Written **2026-11-20**, revised
+**2026-11-24** (k206 refuted §7's hard zeroing and §5's shrinker — read the
+inline k206 blocks in those sections before implementing either) · Owner:
+udingethe · Parent docs: [`vcc-postmortem.md`](vcc-postmortem.md) (why),
 [`kytos-roadmap.md`](kytos-roadmap.md) (where it fits), build in public —
-run records land on the Observatory as `k2NN-*`.
+run records land on the Observatory as `k2NN-*`. Current milestone state and
+the revised interface live in the §9 table, not here.
 
 This document specifies the engine-v2 stack concretely enough that each
 layer is independently implementable and independently testable. It is
@@ -54,9 +57,11 @@ developed and scored independently:
 
 Interfaces: L0 emits **evidence tables** (§1). L1 consumes them and emits
 **consensus estimates** `(lfc_hat, se_hat, tau2, n_sources)` per
-target×gene (§4). L2 emits **calibrated effects + DE probabilities**
-(§5). L3 consumes `(lfc_cal, de_prob)` per target×gene where the old
-generator consumed a delta vector (§7).
+target×gene (§4). L2 emits **a DE probability + a calibrated effect**
+(§5). L3 consumes `(effect, de_prob)` per target×gene where the old
+generator consumed a delta vector (§7); as measured in k206 the effect is
+`lfc_hat × de_prob` with a per-context amplitude α, **not** the EB-shrunk
+`lfc_cal` this document originally specified.
 
 ## 1. L0 — evidence store schema
 
@@ -250,7 +255,7 @@ masked contexts, both sources, one variable at a time
 | dense `lfc_hat` | 0.151 | 0.099 | 0.206 | 0.187 |
 | **`lfc_hat × de_prob`** | **0.215** | **0.120** | **0.244** | **0.222** |
 | hard gate `de_prob ≥ 0.64` | NaN | NaN | NaN | NaN |
-| top-30 by `\|lfc\|·de_prob` | 0.125 | 0.084 | 0.139 | 0.127 |
+| top-30 set by \|lfc\|·de_prob | 0.125 | 0.084 | 0.139 | 0.127 |
 
 (median per-target Pearson on held-out targets.) So **"non-DE genes get
 zeroed cleanly" is wrong as written** — zeroing at any tested threshold
@@ -259,9 +264,11 @@ top-30 DE precision outright; the top-30 set interface loses 0.03–0.09
 Pearson versus the dense weighted vector. A DE-*set* is not the right
 hand-off between L2 and L3. The interface that ships is
 `effect = lfc_hat × de_prob` (dense, every gene kept, weighted), with a
-per-context amplitude α fit on visible targets (α was 0.02–0.18 in three
-contexts: the pooled consensus *over*-states the measured delta scale by
-5–50×, the opposite of the pre-declared direction).
+per-context amplitude α fit on visible targets. α came out at
+0.022–0.033 in k562 / jurkat / hepg2 (3.6 for rpe1, whose store uses
+different units): the pooled consensus *over*-states the measured delta
+scale by ~30–50×, the opposite of the pre-declared direction, so any
+bundle must carry a fitted amplitude, not a raw consensus.
 
 Note for anyone reusing the harness: cell-eval 0.8.2's
 `discrimination_score_l1` in this delta-space setup is **scale

@@ -372,9 +372,32 @@ enrichment path.
   picks operating threshold 0.64 → covered-target median DE count 29,
   inside the measured 22–44 band (gate met on the median criterion;
   per-target spread is wide — flagged). `lfc_cal` = per-target EB
-  shrinkage (median ratio 0.51, 93.2% finite). Label-regime mismatch
+  shrinkage (median ratio 0.51, 93.2% finite) — **retired 2026-11-24:
+  k206 measured it as a regression; see below.** Label-regime mismatch
   flagged: xatlas calls ~1.8k genes/target DE, k562 ~6 — the 22–44
   band is the eval regime, not the label regime.
+
+- `k206-l3-swap` — **measurement run 2026-11-24, no submission**: the L3
+  interface (design §7) scored on held-out STATE targets in four masked
+  contexts, 12 arms per context, with cell-eval 0.8.2's own metric code
+  plus numpy DE precision/recall against measured q<0.05 sets
+  (`tools/modal_k206_l3_swap.py`). Direction metric = median per-target
+  Pearson vs the same context's measured deltas. **`lfc_hat × de_prob`
+  wins in every context** (0.215 / 0.120 / 0.244 / 0.222 on
+  k562 / rpe1 / jurkat / hepg2) over the L2 slice as shipped
+  (0.100 / 0.059 / 0.156 / 0.142) and over the unshrunk consensus alone
+  (0.151 / 0.099 / 0.206 / 0.187); top-30 DE precision moves with it
+  (+0.11…+0.15 absolute). Two design claims fell: hard DE zeroing loses
+  at every tested threshold (1–2 genes kept, cell-eval returns NaN,
+  top-30 precision drops), and the EB `lfc_cal` shrinker gives back
+  +0.040…+0.051 Pearson versus the `lfc_hat` it shrinks. First
+  out-of-context `de_prob` AUROC: 0.613 / 0.669 / 0.738 / 0.726 vs 0.796
+  in-distribution. Per-context measured DE regime is 69 / 522 / 113 / 183
+  genes per target at q<0.05 — the 22–44 band is a pseudobulk artefact,
+  not a target. Harness caveat: cell-eval's `discrimination_score_l1` is
+  amplitude dependent in delta space, so it cannot compare arms at
+  different scales. Receipts: `experiments/k206-l3-swap/`; next milestone
+  k206b (refit the shipped effect + per-context α).
 
 ## 2026-09-20 validation reset
 

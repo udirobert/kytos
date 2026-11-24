@@ -12,14 +12,19 @@
 - **L1 consensus**: precision-weighted meta-analysis (k204). z pooled
   DerSimonian–Laird across all included stores; LFC pooled
   fixed-effect-IV only within `lfc_kind` groups.
-- **L2 calibration**: GBM DE-set head (k205) producing `lfc_cal`
-  (shrunk effect sizes) and `de_prob`.
+- **L2 calibration**: GBM DE-set head (k205) producing `de_prob`. The
+  effect shipped is `lfc_hat × de_prob` (dense, weighted, every gene kept)
+  with a per-context amplitude alpha fit on visible targets — **not** the
+  EB-shrunk `lfc_cal` the first build used, which k206 measured as a
+  regression against the unshrunk consensus in all four contexts
+  (`experiments/k206-l3-swap/RESULTS.md`). Hard DE zeroing is also
+  falsified: it keeps 1-2 genes per target and collapses the correlation.
 - **Held-out masking**: for each evaluation context, every
   context-matching source store's rows for that context's held-out
   perturbation genes are dropped *before* L1 pooling. The same genes
   remain live in other contexts' stores — exclusions are applied per
   (dataset, context, gene), never globally.
-- `de_genes` = genes ranked by |lfc_cal| × de_prob.
+- `de_genes` = genes ranked by |effect| × de_prob, effect = `lfc_hat × de_prob`.
 - **norman19_combo**: activation/overexpression screen, kept out of the KD
   consensus; `delta(A_B) = lfc(A) + lfc(B) + 0.5·mean(interaction
   residual of A/B with their other partners)` from a combo-aware harvest

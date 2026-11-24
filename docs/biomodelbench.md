@@ -181,8 +181,11 @@ no-op anyway since our store holds only training perts), (c)
 `provider_c_brain` 200 genes — operator-seeded.
 
 **Adapter — drafted at `tools/bmb/final_model/`** (`predict.py` + `method.md`).
-`expr` = context control mean (from shipped `controls.h5ad`) + `lfc_cal`;
-`de_genes` = `de_prob`·|lfc_cal| ranking; reads `BMB_CONTRACT_FILE`/dataset
+`expr` = context control mean (from shipped `controls.h5ad`) + the calibrated
+effect; `de_genes` = `de_prob`·|effect| ranking. **The effect it ships must be
+`lfc_hat × de_prob`, not `lfc_cal`** — k206 measured that swap as +0.06…+0.12
+held-out Pearson in all four contexts and retired the EB shrinker
+(`experiments/k206-l3-swap/RESULTS.md`). Reads `BMB_CONTRACT_FILE`/dataset
 column for context; per-ctx `evidence/<ctx>.npz` tables. TODOs flagged in-file
 where the real contract decides (target_sum, de_genes list length, column
 names). `tools/bmb/build_evidence.py` slices masked-L1 (+ masked-L2
@@ -282,6 +285,6 @@ jobs only.
 - [x] Bundle builder: `evidence/<ctx>.npz` slices + `*.truth.npz`; Norman combo re-harvest (101 singles + 127 combos) + additive/interaction predictor (median r 0.93 self-seeded) — 2026-11-23
 - [x] Local cell-eval 0.8.2 delta-metric scoring on held-out targets (`tools/modal_bmb_devscore.py`) — 2026-11-23
 - [x] `package_bundle.py` + `smoke_predict.py` (predict.py contract check incl. expr≥0 fix) — 2026-11-24
-- [ ] Reslice `evidence/<ctx>.npz` off masked-L2 `lfc_cal`/`de_prob` + re-run devscore for the L2 lift — in flight
+- [x] Reslice `evidence/<ctx>.npz` off the masked L2 store + re-run devscore — 2026-11-24 (k206). Verdict: the `lfc_cal` slice *loses* to the L1 fallback; the shipping arm is `lfc_hat × de_prob` (+0.06…+0.12 held-out Pearson over `lfc_cal`). `build_evidence.py` must be rebuilt on that arm before packaging
 - [ ] Swap in operator's seeded exclusions; run `check_overlap.py` on every training file
 - [ ] One validation submission scored before committing hours; keep `final_model/` within the contract's `limits`

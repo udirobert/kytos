@@ -56,7 +56,7 @@ hard DE-set zeroing §7 specifies.
 | H1 hard gating raises `de_overlap50` | **falsified** | gate@0.64 is below dense on overlap and top-30 precision in all four contexts (k562 0.006 vs 0.016 / 0.176 vs 0.218) |
 | H2 hard gating costs `pearson_delta` | **confirmed, worse than predicted** | thr ≥ 0.64 returns NaN from cell-eval (degenerate vector); thr 0.70/0.80 keep 1–2 nonzero genes per target |
 | H3 `disc` flat-to-up under gating | **untestable here — harness defect** | `disc` is scale-dependent in this delta-space harness (0.655 → 0.500 for the identical ranking after an α rescale), so it cannot arbitrate arms at different amplitudes |
-| H4 α > 1 (consensus under-shoots) | **falsified in direction** | α = 0.02–0.18 for `hat` in k562/jurkat/hepg2 → the consensus is 5–50× *over*-scaled vs measured deltas; only rpe1 (different store units) gives 3.6. The mae half held: −38% (0.0260 → 0.0159) |
+| H4 α > 1 (consensus under-shoots) | **falsified in direction** | α = 0.033 / 0.022 / 0.022 for `hat` in k562 / jurkat / hepg2 → the consensus is ~30–50× *over*-scaled vs measured deltas; only rpe1 (different store units) gives 3.6. The mae half held: −38% (0.0260 → 0.0159) |
 | H5 soft gate is the best compromise | **confirmed, and it is the winner outright** | best arm on Pearson *and* top-30 precision in all four contexts |
 | H6 count calibration lands 22–44 | **predicate was wrong, not the arm** | measured regime on these held-out targets is 69 / 522 / 113 / 183 DE genes per target at q<0.05. The 22–44 band is the 400-cell VCC pseudobulk regime, not this one |
 

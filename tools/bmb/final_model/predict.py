@@ -12,9 +12,14 @@ Output: one row per input row, same order; columns per contract —
 `expr` (full expression vector, normalized space) and `de_genes`
 (ranked list of predicted DE gene names).
 
-Model: control mean + context-masked L1 consensus delta, DE ranking
-from the L2 calibrated table. All weights/tables ship inside the
-bundle; no network, CPU-only, numpy+pandas(+anndata for controls).
+Model: control mean + context-masked L1 consensus delta weighted by the L2
+DE head (`lfc_hat * de_prob`, k206), DE ranking from the same product. All
+weights/tables ship inside the bundle; no network, CPU-only,
+numpy+pandas(+anndata for controls).
+
+NOTE: evidence npz built before 2026-11-24 carried `lfc_cal`, which k206
+measured as a regression against the unshrunk consensus; rebuild the slices
+off `lfc_hat * de_prob` before packaging (see experiments/k206-l3-swap).
 """
 
 from __future__ import annotations

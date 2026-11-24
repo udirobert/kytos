@@ -50,7 +50,13 @@ independently useful beyond VCC scoring.
    predictor and effect sizes shrunk toward a 400-cell pseudobulk noise
    floor — where jac/reach/fid/nmae (2/3 of the VCC score) live. Winners
    themselves over-called DE by 3–20×, so this is an open problem, not a
-   solved one.
+   solved one. *(Status 2026-11-24: both halves are now measured. The
+   predictor transfers out-of-context weakly — AUROC 0.61–0.74 vs 0.80
+   in-distribution — and it is useful as a multiplicative weight, not as
+   a DE-set gate; the noise-floor shrinker as first built was a
+   regression and is retired. The revised interface is in
+   [`engine-v2-design.md`](engine-v2-design.md) §5/§7; milestone state in
+   its §9 table.)*
 5. **Context adaptation.** Small correction layer on top (SVD+ridge, or
    per-gene heads on one L40S). Organizers measured everyone's
    context-specific slope at 0.02–0.13 — a tiebreaker, not the ticket.

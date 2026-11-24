@@ -1,5 +1,10 @@
 """BMB bundle evidence builder — slice masked-L1 + L2 rows into per-ctx npz.
 
+TODO(k206b): the shipped effect must become ``lfc_hat * de_prob`` with a
+per-context alpha. k206 (experiments/k206-l3-swap/RESULTS.md) measured the
+current L2 ``lfc_cal`` slice as 0.040-0.051 median Pearson *worse* than the
+raw consensus, and the weighted consensus as 0.022-0.063 better than either.
+
 For each BMB context, pulls the masked L1 store (bmb-<ctx>-<date>) and the
 masked L2 store, extracts the held-out targets' lfc_cal/de_prob rows (plus
 lfc_hat fallback), and writes final_model/evidence/<ctx>.npz consumed by
@@ -98,11 +103,14 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
         if (l2_path / "stats.npz").exists():
             l2 = np.load(l2_path / "stats.npz")
             t_l2 = {t: i for i, t in enumerate(l2["targets"].astype(str))}
+            # decompress once — NpzFile.__getitem__ re-inflates per access
+            lfc2, dep2 = l2["lfc_cal"], l2["de_prob"]
             for k, t in enumerate(kept_targets):
                 j = t_l2.get(t)
                 if j is not None:
-                    lfc_cal[k] = l2["lfc_cal"][j]
-                    de_prob[k] = l2["de_prob"][j]
+                    lfc_cal[k] = lfc2[j]
+                    de_prob[k] = dep2[j]
+            del lfc2, dep2
 
         OUT_ROOT.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(
