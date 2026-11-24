@@ -265,7 +265,7 @@ not promise.
 
 | # | Action | Track |
 |---|---|---|
-| 1 | Retrieve k043 final score — snapflip-vultr is **decommissioned**; path is re-authing the `vcc` CLI locally with the virtualcellchallenge.org account, or the final board going public | housekeeping |
+| 1 | ~~Retrieve k043 final score~~ **done 2026-11-24: +0.13801, rank 312/805.** The September token was still in the local keyring; no re-auth or VPS needed | housekeeping |
 | 2 | ~~`docs/engine-v2-design.md`~~ **done** (2026-11-20) — DE-table schema, corpus inventory, LOLO fitting plan | A |
 | 3 | Re-extract Replogle + X-Atlas per-sample LFC/SE stores on Modal | A.1 |
 | 4 | cell-eval2 pinned install + audit harness port | D |
@@ -275,3 +275,12 @@ not promise.
 | 8 | Bookmark OpenChallenges.io; set a quarterly venue scan | housekeeping |
 | 9 | Emergent Ventures — applied 2026-11, awaiting decision | funding |
 | 10 | Watch Innovate UK IFS for frontier-AI / life-sciences calls (Smart Grants paused); EIC Accelerator needs a for-profit entity decision | funding |
+
+---
+
+## Active external venue: BioModelBench
+
+`docs/biomodelbench.md` — VCC-style perturbation suite scored through a remote eval
+hub (no prize; public auditable score, repeatable on validation halves). A natural
+packaging target for engine-v2 outputs. The RTX6000 grant box is dev-useful for small
+jobs but is not representative of the stated H100×8 task budget.

@@ -1,0 +1,33 @@
+{
+  "entry": "Ov4qNbLHMb1dRRyqxDn8",
+  "model": "kytos-k043-final-sagr-dm",
+  "status": "published",
+  "mode": "FINAL",
+  "submitted": "2026-10-22T11:03:09.420596Z",
+  "retrieved": "2026-11-24",
+  "rank": 312,
+  "final_entries": 805,
+  "overall": 0.13801358894962568,
+  "components": {
+    "pds": 0.5999935188870001,
+    "mse": 0.014739450388263187,
+    "nmae": 0.1045848861744999,
+    "fid": 0.03547004462762399,
+    "reach": 0.07175763496292371,
+    "jac": 0.0015359986574430956
+  },
+  "partition": "test",
+  "panel": "vcc2026-test-1",
+  "anchor_set": "vcc2026-testD-r1+vcc2026-testE-r1+vcc2026-testF-r1",
+  "validation_comparison": {
+    "avg": 0.12617,
+    "pds": 0.6032,
+    "mse": 0.0148,
+    "nmae": 0.0882,
+    "fid": -0.0188,
+    "reach": 0.0686,
+    "jac": 0.00106
+  },
+  "winner": 0.4399,
+  "note": "Ship recipe beat its validation score on the held-out panel. fid flipped sign, the only component that changed materially."
+}

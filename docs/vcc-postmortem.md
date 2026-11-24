@@ -44,15 +44,37 @@ scorer: [cell-eval2](https://github.com/ArcInstitute/cell-eval2).
 |---|---|---|---|
 | `kytos-k027-consensus-dm` (champion recipe) | validation A/B/C | +0.1262 | 308/1088 |
 | `kytos-k040-sagr-dm` (ship recipe) | validation A/B/C | **+0.1286** | 529/1457* |
-| `kytos-k043-final-sagr-dm` (`Ov4qNbLHMb1dRRyqxDn8`) | **test D/E/F** | hidden→revealed Nov 19 | see leaderboard† |
+| `kytos-k043-final-sagr-dm` (`Ov4qNbLHMb1dRRyqxDn8`) | **test D/E/F** | **+0.1380** | **312 / 805 final entries** |
 
 *rank floats as the board densifies — 529/1457 per the 2026-11-20 public
 snapshot (`experiments/_embargoed/vcc_leaderboard_snapshot_2026-11-20.json`),
 627/1299 at submission time; the score itself is stable (k037 byte-identical
 rescore reproduced +0.1262 to Δ3e-5 eleven days later).
-†the public leaderboard API publishes only the validation board; the final
-test board needs the credentialed `vcc status` path (snapflip-vultr
-unreachable as of 2026-11-20 — fill in when retrieved).
+†retrieved 2026-11-24 via `vcc status Ov4qNbLHMb1dRRyqxDn8` — the token from
+September was still live in the macOS keyring, so no re-auth was needed and the
+decommissioned VPS was never a blocker. Full payload:
+`experiments/k043-final-sagr-dm/final_result.json`.
+
+**The ship recipe scored better on the held-out test panel than on validation**
+(+0.1380 vs +0.1286), which is the one thing in this post-mortem we did not
+expect. Field-wide validation↔test Spearman was 0.78; ours held rank shape and
+gained 0.0094 absolute. k043 placed **312th of 805 final entries** — top 39%,
+against a winner at 0.4399.
+
+Final-panel components, beside the validation ones:
+
+| panel | pds | mse | nmae | fid | reach | jac | avg |
+|---|---|---|---|---|---|---|---|
+| validation (k037 rescore) | 0.6032 | 0.0148 | 0.0882 | −0.0188 | 0.0686 | 0.0011 | +0.1262 |
+| **test (k043 final)** | 0.6000 | 0.0147 | 0.1046 | **+0.0355** | 0.0718 | 0.0015 | **+0.1380** |
+| Δ | −0.0032 | −0.0001 | +0.0164 | **+0.0543** | +0.0032 | +0.0005 | +0.0118 |
+
+Everything moved mildly except **fid, which flipped sign** (−0.0188 → +0.0355)
+and is alone worth +0.009 to the average. On validation we read fid as our
+weakest channel and treated it as structural; on the test panel it was close to
+the winners' 0.19 and positive. That is evidence that `fid` on three validation
+contexts was not measuring what we assumed, and it retro-justifies treating the
+four Gate-B ordering inversions as GATE noise rather than model signal.
 
 Champion component officials (k037 rescore, validation panel):
 

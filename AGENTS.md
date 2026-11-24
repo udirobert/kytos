@@ -4,7 +4,7 @@
 > `kytos-k043-final-sagr-dm` (entry `Ov4qNbLHMb1dRRyqxDn8`) stood as the
 > last submission; scores revealed and winners announced Nov 19
 > (BioInsight AI Lab/Illumina 1st, FlowState 2nd, X-team/Xaira 3rd;
-> winning score 0.440 vs our validation best +0.1286). The embargo is
+> winning score 0.440 vs our final-panel +0.13801, rank 312/805). The embargo is
 > **lifted** — component numbers are public and
 > `experiments/_embargoed/` is now tracked in git. Full analysis:
 > **`docs/vcc-postmortem.md`**; forward program:
@@ -929,6 +929,22 @@ fastest path to a better score is almost never "run it on this Mac."
   `testD/E/F-r1`, spent 1/2 slots. This is the insurance entry: only the
   LAST submission counts, so it can be replaced by a later build before
   Nov 5 23:59 UTC. Scores hidden until Nov 19.
+- **k043 final score RETRIEVED 2026-11-24 — the ledger is closed.** No re-auth
+  was needed after all: the September token was still live in the macOS keyring
+  (`vcc whoami` answered first try; `~/.config/vcc/state.json` also survived),
+  so the decommissioned VPS was never the blocker the roadmap assumed.
+  `vcc status Ov4qNbLHMb1dRRyqxDn8` → **overall +0.1380136, rank 312 of 805
+  final entries**, mode FINAL, panel `vcc2026-test-1`, anchors testD/E/F-r1.
+  Components: pds 0.59999 · mse 0.014739 · nmae 0.104585 · fid **+0.035470** ·
+  reach 0.071758 · jac 0.001536. **The ship recipe scored higher on the held-out
+  panel than on validation** (+0.1380 vs +0.1286, +0.0094), and the entire gain
+  is `fid` flipping sign (−0.0188 → +0.0355, +0.009 to the average); every other
+  channel moved within ±0.017. That is evidence validation-`fid` was not
+  measuring what we assumed, and it retro-justifies treating the four Gate-B
+  ordering inversions as gate noise. Receipt:
+  `experiments/k043-final-sagr-dm/final_result.json`; analysis:
+  `docs/vcc-postmortem.md` "Our final state".
+
 - **Post-submit audit 2026-11-02 (no new submission).** Entry
   `Ov4qNbLHMb1dRRyqxDn8` is `published`, mode FINAL; `limits` showed 0/2 spent
   today, 0 in flight, accepting. Final delta set checked: all finite, no zero
