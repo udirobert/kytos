@@ -70,12 +70,18 @@ def main() -> None:
         e0 = np.asarray(out["expr"].iloc[0], dtype=np.float32)
         assert e0.shape == (G,), f"expr len {e0.shape} != {G}"
         assert np.isfinite(e0).all() and (e0 >= 0).all(), "expr non-finite/negative"
+        # de_genes is a list-typed output: contract.yaml declares
+        # {type: list, items: [{name: gene}], max_items: 50}, and the shape
+        # was verified against a real bmb-hub validation loop on 2026-11-24,
+        # so each cell is a dict of named scalar arrays, padded to exactly 50.
         for dl in out["de_genes"]:
-            assert len(dl) == 50, f"de_genes len {len(dl)}"
+            assert isinstance(dl, dict) and "gene" in dl, f"de_genes shape {type(dl)}"
+            assert len(dl["gene"]) == 50, f"de_genes len {len(dl['gene'])}"
+            assert all(isinstance(g, str) for g in dl["gene"]), "de_genes non-str"
         hit = out["expr"].iloc[0]
         print(
             f"OK ctx={args.ctx}: {len(out)} rows, expr[{G}] >=0, "
-            f"de_genes[0][:5]={out['de_genes'].iloc[0][:5]}, "
+            f"de_genes[0][:5]={out['de_genes'].iloc[0]['gene'][:5]}, "
             f"expr[0].max={float(np.max(hit)):.3f}"
         )
 
