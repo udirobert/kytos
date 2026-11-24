@@ -133,9 +133,19 @@ scored with the **unmodified official verifiers**:
 | dfthcsos | **2.5109e8** · λ_eff 46.918, T_tot 13,214, Q_tot 405 | 3.3556e9 | **13.36×** |
 | **geomean** | | | **33.148** |
 
-The leaderboard plateau is 33.17067; the 0.02 difference is the dqi shot-draw
-lottery, not technique. So the gap between our 1.02274 and the field is exactly
-these three files, and dqi alone is 80× of it.
+**Submitted and scored 33.17029** (entry `58802070`, 2026-11-24 00:22 UTC;
+Kaggle rejects the upload unless the file is literally named `submission.zip`).
+The 0.022 gap between prediction and outcome has a clean explanation: q001's
+locally measured invsqrt baseline (2,072,622.89) sits **0.200% below the
+competition's published reference** (2,076,774.23). Redo the same arithmetic with
+the published baselines and it gives **33.17033** — a 0.0001% match. The cost
+model and the verification pipeline are sound; one baseline constant was stale.
+
+Standing: 106 teams tie at 33.17067 and the visible top 200 are all above us, so
+this ranks just outside — by **0.00038**, which is exactly what the plateau
+notebook's v12 release bought by deleting nine Toffolis per shot. Our portfolio
+*is* its v11. The gap between 1.02274 and the plateau was three files; the gap
+between us and the plateau is one documented gate rewrite.
 
 Two measured caveats. The public invsqrt sits at
 `worst_error_over_tolerance` **0.99947** — 99.95% of its budget, designed to the
