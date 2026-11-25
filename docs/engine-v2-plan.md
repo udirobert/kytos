@@ -150,7 +150,9 @@ sink a week.
 
 | run | question | state | gate met |
 |---|---|---|---|
-| k207 | real cell-level six-metric score on k562 | **starting** | — |
+| k207 | real cell-level six-metric score on k562 | **done** — pds 0.689 shipped / 0.735 dense on 40 targets; DE family median ≈ 0 | met: six metrics reported |
+| k207b | is the shipped amplitude right? | **done** — no: α=0.0414 was ~2 orders too small; `s≈2–4` weighted is the operating point, `de_prob` weighting confirmed better than dense | met: amplitude sweep |
+| k207c | do the numbers survive a random sample + second context? | **next** | — |
 | k208 | is the Norman combo r=0.93 leakage? | queued | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |

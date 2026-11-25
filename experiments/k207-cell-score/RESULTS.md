@@ -1,0 +1,100 @@
+# k207 / k207b — the first real score, and what the amplitude sweep did to k206
+
+Run **2026-11-24**. Tool: `tools/modal_k207_cell_score.py`. Pre-declaration:
+[`PREDECLARED.md`](PREDECLARED.md) (written before each stage).
+Raw aggregates: [`agg-shipped-40.csv`](agg-shipped-40.csv),
+[`agg-dense-40.csv`](agg-dense-40.csv), 16 sweep arms in [`sweep/`](sweep/) and
+[`sweep-facts.json`](sweep-facts.json).
+
+Scorer: pinned cell-eval2 `5e648335…` + `pdex==0.3.0`, `vcc2026` preset,
+**CPU DE backend** (the container has no CUDA, so cell-eval2 logs the gpudge
+fallback). Data: Replogle22 K562 **essential** screen
+(`ReplogleWeissman2022_K562_essential.h5ad`, 310,385 × 8,563 — a 1.55 GB file
+that contains **968/968** of the held-out STATE genes, unlike the 65.8 GB GWPS
+raw). Predictions: `src/kytos/models/dual_moment.py` unchanged, 400 cells per
+target, seeded. Controls: 500 real `non-targeting` cells, shared by the real
+and predicted matrices.
+
+**Sample caveat:** the 40 targets are the first 40 *alphabetically* from the
+STATE list (AAAS…ASF1B), not a random draw. Nothing here should be quoted as a
+population estimate until re-run on a random sample.
+
+## k207 — six metrics, shipped vs dense (mean over 40 targets)
+
+| metric | shipped (`α·lfc_hat×de_prob`, α=0.0414) | dense (`lfc_hat`) |
+|---|---|---|
+| `pds_cosine` | 0.6885 | 0.7346 |
+| `expr_mse_unbiased` | **0.0053** | 0.0222 |
+| `de_wilcoxon_lfc_nmae` | 0.9979 | 0.9226 |
+| `de_wilcoxon_direction_fidelity_yield_raw` | 0.0187 | 0.3645 |
+| `de_wilcoxon_direction_reach_raw` | 0.1894 | 0.3725 |
+| `de_wilcoxon_sig_jaccard` | 0.2750 | 0.0446 |
+
+Pre-declared outcomes: **P1 held** (all six metrics, after fixing the control
+label — the preset requires exactly `non-targeting` — and dropping a manual
+`anndata` pin that conflicts with `pdex`). **P2 falsified upward**: `pds` 0.688,
+above my 0.45–0.65 band and above our VCC 2026 final (0.600). **P3 and P4
+falsified**: the dense arm wins `pds`, `fid`, `reach`, `nmae`; the shipped arm
+wins `mse` and `jaccard`. **P5 held**, sharply — `jaccard` mean 0.275 with
+median 0.000, `reach` mean 0.189 with median 0.0008, `nmae` ≈ 1.
+
+## k207b — amplitude sweep (mean over the same 40 targets)
+
+`s` = generator amplitude on `effect = s · lfc_hat [· de_prob]`.
+
+| arm | pds | fid | reach | jac | nmae | mse |
+|---|---|---|---|---|---|---|
+| u-0.0625 | 0.731 | 0.019 | 0.183 | **0.275** | 0.995 | 0.0116 |
+| u-0.25 | 0.733 | 0.023 | 0.277 | 0.279 | 0.979 | 0.0152 |
+| u-0.5 | 0.731 | 0.136 | 0.321 | 0.192 | 0.958 | 0.0179 |
+| u-1 | 0.735 | 0.364 | 0.373 | 0.045 | **0.923** | 0.0222 |
+| u-2 | 0.737 | 0.520 | **0.425** | 0.049 | 0.926 | 0.0319 |
+| u-4 | **0.738** | **0.541** | 0.411 | 0.037 | 1.270 | 0.0623 |
+| u-8 | 0.726 | 0.528 | 0.405 | 0.030 | 3.093 | 0.1614 |
+| u-16 | 0.699 | 0.520 | 0.377 | 0.028 | 7.874 | 0.4149 |
+| w-0.0625 | 0.731 | 0.019 | 0.184 | 0.275 | 0.996 | **0.0070** |
+| w-0.25 | 0.751 | 0.020 | 0.241 | 0.276 | 0.991 | 0.0127 |
+| w-0.5 | 0.756 | 0.066 | 0.237 | 0.257 | 0.981 | 0.0141 |
+| w-1 | 0.750 | 0.147 | 0.267 | 0.239 | 0.963 | 0.0162 |
+| w-2 | 0.753 | 0.269 | 0.341 | 0.214 | 0.935 | 0.0188 |
+| w-4 | 0.753 | 0.430 | 0.349 | 0.150 | 1.019 | 0.0232 |
+| w-8 | **0.758** | 0.539 | 0.391 | 0.068 | 1.239 | 0.0325 |
+| w-16 | **0.758** | 0.531 | 0.408 | 0.047 | 2.283 | 0.0559 |
+
+(`u` = unweighted, `w` = `× de_prob`. The "shipped" point is `w-0.0414`,
+between the first two rows; the "dense" point is `u-1`.)
+
+## What this settles
+
+1. **My k206-derived amplitude was wrong by ~2 orders of magnitude.** The
+   delta-space fit (α = 0.0414) put the generator almost at control: excellent
+   `mse`, no recoverable DE. In the count domain the operating point for
+   direction work is `s ≈ 2–8`, not `0.04`. The fit was in the wrong domain —
+   pseudobulk log-deltas against store units, not counts whose DE calls are what
+   gets scored.
+2. **`de_prob` weighting is not a regression — it is the better interface.**
+   At every amplitude `w` beats `u` on `pds` (0.750–0.758 vs 0.699–0.738) and on
+   `jaccard` at matched reach (e.g. reach ≈0.39: jac 0.068 vs 0.037). k207's
+   "dense wins" reading was an amplitude artefact, exactly as the sweep was
+   designed to detect. Q4 and Q5 held; Q3 was wrong in the same way P2 was.
+3. **No single scalar serves all six metrics, and the trade is steep.** `jaccard`
+   wants `s ≈ 0.06` (0.279), `nmae` wants `s ≈ 1` (0.923), `fid`/`reach` want
+   `s ≈ 2–8` (0.54 / 0.43), `mse` wants `s ≤ 0.06`. A naive equal-weight
+   composite prefers `u-2` (0.462), then `w-4` (0.440) and `w-2` (0.437) — so
+   the practical operating point is **`s ≈ 2–4` weighted**, with `jaccard`
+   conceded to buy `fid`/`reach`.
+4. **Against our own VCC 2026 final** (different panel, different cells —
+   context only): `pds` 0.75 vs 0.60, `fid` 0.27–0.43 vs 0.036, `reach` 0.34 vs
+   0.072, `jaccard` 0.21 vs 0.0015, `mse` 0.019 vs 0.0147, `nmae` 0.935 vs
+   0.105 (not comparable — CPU `pdex`, and the panel differs). On four of the
+   six, the engine we built after the challenge beats the one we shipped during
+   it, on held-out genes with same-context evidence masked out.
+
+## Next
+
+- **k207c**: repeat `w ∈ {2, 4, 8}` on a **random** 150–200 target sample, and
+  on a second context (rpe1), before any of these numbers leave the repo.
+- Then refit the shipped store's α in the count domain and re-run the store
+  acceptance, so `k205-deset/bmb-*` stops shipping the 0.04 slice.
+- The operator letter's delta-space paragraph should be corrected if she
+  replies; the honest claim is now stronger than the one we sent.

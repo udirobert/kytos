@@ -35,6 +35,15 @@
 > plan for the next four runs (k207 real cell-level score → k208 Norman
 > leave-partner-out → k209 control-expression feature → k210 one bulk source):
 > **`docs/engine-v2-plan.md`** — gates, kill criteria and the status board.
+> **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
+> `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
+> real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,
+> DE family median ≈0. The amplitude sweep then showed the k206b α (0.0414,
+> fitted in delta space) is ~2 orders of magnitude too small for the count
+> domain: `s≈2–4` weighted is the operating point (pds 0.753, fid 0.27–0.43,
+> reach 0.34), and `de_prob` weighting beats dense at matched reach — k206's
+> interface survives with a refit amplitude. Sample is alphabetical, not
+> random: do not quote until k207c. Receipts `experiments/k207-cell-score/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

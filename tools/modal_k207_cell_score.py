@@ -41,7 +41,15 @@ OUT_ROOT = Path("/kytos-vol/k207-cell-score")
 L1_ROOT = Path("/kytos-vol/k204-meta")
 L2_ROOT = Path("/kytos-vol/k205-deset")
 STORE_DATE = "20261124"
-K562_URL = "https://ndownloader.figshare.com/files/35775507"
+SOURCES = {
+    # essential-screen raw single cell (~2 GB): 2,393 targets, the cheap path
+    "essential": "https://zenodo.org/records/10044268/files/"
+    "ReplogleWeissman2022_K562_essential.h5ad?download=1",
+    # GWPS raw single cell: every target, but 65.8 GB — download once, subset,
+    # then delete the raw copy
+    "gwps": "https://ndownloader.figshare.com/files/35775507",
+}
+K562_URL = SOURCES["essential"]
 EXCL_LOCAL = Path(__file__).resolve().parent.parent / "data" / "exclusions" / "bmb"
 EXCL_REMOTE = Path("/root/excl")
 REPO = Path(__file__).resolve().parent.parent
@@ -53,7 +61,10 @@ N_CELLS_REAL_CAP = 400
 SEED = 0
 CELL_EVAL2_PIN = "5e64833518a6603a0301cbe28185d49c30f4a986"
 PRESET = "vcc2026"
-MAX_DOWNLOAD_GB = 12.0
+# the preset resolves its control label itself; predictions must carry that exact
+# string or validate_pair refuses the pair
+CONTROL_LABEL = "non-targeting"
+MAX_DOWNLOAD_GB = 80.0  # gwps raw is 65.8 GB; subset then delete
 
 
 def _excl_dir() -> Path:
@@ -80,7 +91,7 @@ vol = modal.Volume.from_name("kytos-vcc", create_if_missing=True)
 
 
 @app.function(volumes={"/kytos-vol": vol}, timeout=7200, cpu=(8.0, 8.0), memory=(49152, 49152))
-def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, url: str = K562_URL) -> dict:
+def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "essential") -> dict:
     """Pull the raw K562 GWPS file and cut it down to what scoring needs."""
     import anndata as ad
     import numpy as np
@@ -88,9 +99,10 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, url: str = K562
     import urllib.request
 
     rng = np.random.default_rng(SEED)
+    url = SOURCES[source]
     out = OUT_ROOT / "data"
     out.mkdir(parents=True, exist_ok=True)
-    raw = out / "k562_gwps_raw.h5ad"
+    raw = out / f"k562_{source}_raw.h5ad"
 
     if not raw.exists():
         print(f"downloading {url} ...", flush=True)
@@ -109,7 +121,10 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, url: str = K562
         print(f"downloaded {total / 1e9:.2f} GB", flush=True)
     else:
         print("raw file cached", flush=True)
+    # persist the download before anything can abort — losing it costs an hour
+    vol.commit()
     size_gb = raw.stat().st_size / 1e9
+    print(f"raw file on volume: {size_gb:.2f} GB", flush=True)
     if size_gb > MAX_DOWNLOAD_GB:
         return {"status": "abort", "reason": "raw file larger than budget", "size_gb": size_gb}
 
@@ -175,30 +190,48 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, url: str = K562
     return rep
 
 
-def _shipped_effect(target: str, arm: str):
-    """Per-gene effect for one target, on the union axis, from the shipped store."""
+def _effect(target: str, amp: float = 1.0, weighted: bool = False, arm: str = ""):
+    """Per-gene effect for one target on the union axis, at a given amplitude.
+
+    arm="shipped" reproduces the store slice (alpha * lfc_hat * de_prob);
+    arm="dense" reproduces the pre-k206 interface (lfc_hat);
+    otherwise the effect is amp * lfc_hat [* de_prob].
+    """
     import numpy as np
+
+    alpha_store = 0.04144575074315071  # k206b visible-target fit, k562
+    if arm == "shipped":
+        weighted, amp = True, alpha_store
+    elif arm == "dense":
+        weighted, amp = False, 1.0
 
     l1 = np.load(L1_ROOT / "bmb-k562-20261123" / "stats.npz")
     l2 = np.load(L2_ROOT / f"bmb-k562-{STORE_DATE}" / "stats.npz")
-    t_idx = {t: i for i, t in enumerate(l2["targets"].astype(str))}
-    j = t_idx.get(target)
-    if j is None:
-        return None
     genes = l2["genes"].astype(str)
-    if arm == "shipped":
-        v = np.asarray(l2["lfc_cal"][j], dtype=np.float64)
-    else:  # dense = pre-k206 interface
-        l1_idx = {t: i for i, t in enumerate(l1["targets"].astype(str))}
-        k = l1_idx.get(target)
-        if k is None:
+    l1_idx = {t: i for i, t in enumerate(l1["targets"].astype(str))}
+    k = l1_idx.get(target)
+    if k is None:
+        return None
+    v = np.asarray(l1["lfc_hat"][k], dtype=np.float64).copy()
+    if weighted:
+        t2 = {t: i for i, t in enumerate(l2["targets"].astype(str))}
+        j = t2.get(target)
+        if j is None:
             return None
-        v = np.asarray(l1["lfc_hat"][k], dtype=np.float64)
-    return genes, v
+        dp = np.asarray(l2["de_prob"][j], dtype=np.float64)
+        dp = np.where(np.isfinite(dp), np.clip(dp, 0.0, 1.0), 0.0)
+        v = v * dp
+    return genes, amp * v
 
 
 @app.function(volumes={"/kytos-vol": vol}, timeout=10800, cpu=(8.0, 8.0), memory=(32768, 32768))
-def score(n_targets: int = N_TARGETS, arm: str = "shipped") -> dict:
+def score(
+    n_targets: int = N_TARGETS,
+    arm: str = "shipped",
+    amp: float = 1.0,
+    weighted: bool = False,
+    tag: str = "",
+) -> dict:
     """Generate predicted cells for the held-out targets and score them."""
     import subprocess
 
@@ -228,7 +261,7 @@ def score(n_targets: int = N_TARGETS, arm: str = "shipped") -> dict:
     pred_blocks, real_blocks, pred_labels, real_labels = [], [], [], []
     used = []
     for t in targets:
-        eff = _shipped_effect(t, arm)
+        eff = _effect(t, amp=amp, weighted=weighted, arm=arm)
         if eff is None:
             continue
         e_genes, vec = eff
@@ -266,14 +299,16 @@ def score(n_targets: int = N_TARGETS, arm: str = "shipped") -> dict:
     def mk(blocks, labels, ctrl_block):
         X_ = np.vstack([ctrl_block.astype(np.float32)] + blocks)
         obs_ = {
-            "target": np.concatenate([np.full(ctrl_block.shape[0], "NTC"), np.concatenate(labels)])
+            "target": np.concatenate(
+                [np.full(ctrl_block.shape[0], CONTROL_LABEL), np.concatenate(labels)]
+            )
         }
         b = ad.AnnData(X=X_, obs=obs_, var={"gene": genes})
         b.obs.index = [f"c{i}" for i in range(b.n_obs)]
         b.var.index = genes
         return b
 
-    workdir = OUT_ROOT / f"score-{arm}"
+    workdir = OUT_ROOT / f"score-{tag or arm}"
     workdir.mkdir(parents=True, exist_ok=True)
     pred_path = workdir / "pred.h5ad"
     real_path = workdir / "real.h5ad"
@@ -299,6 +334,9 @@ def score(n_targets: int = N_TARGETS, arm: str = "shipped") -> dict:
     rep = {
         "status": "ok" if proc.returncode == 0 else "scorer-failed",
         "arm": arm,
+        "amp": amp,
+        "weighted": weighted,
+        "tag": tag or arm,
         "n_targets": len(used),
         "targets": used,
         "returncode": proc.returncode,
@@ -319,8 +357,33 @@ def score(n_targets: int = N_TARGETS, arm: str = "shipped") -> dict:
 
 
 @app.local_entrypoint()
-def main(stage: str = "prep", n_targets: int = N_TARGETS, arm: str = "shipped") -> None:
+def main(
+    stage: str = "prep",
+    n_targets: int = N_TARGETS,
+    arm: str = "shipped",
+    source: str = "essential",
+) -> None:
     if stage == "prep":
-        print(json.dumps(prep.remote(n_targets), indent=2, default=str))
+        print(json.dumps(prep.remote(n_targets, N_CONTROL, source), indent=2, default=str))
+        return
+    if stage == "sweep":
+        grid = [0.0625, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+        calls = []
+        for w in (False, True):
+            for a in grid:
+                tag = f"sweep-{'w' if w else 'u'}-{str(a).replace('.', 'p')}"
+                calls.append((tag, score.spawn(n_targets, "", a, w, tag)))
+        for tag, fc in calls:
+            r = fc.get()
+            met = r.get("metrics") or {}
+            line = {
+                "pds": met.get("pds_cosine"),
+                "fid": met.get("de_wilcoxon_direction_fidelity_yield_raw"),
+                "reach": met.get("de_wilcoxon_direction_reach_raw"),
+                "jac": met.get("de_wilcoxon_sig_jaccard"),
+                "nmae": met.get("de_wilcoxon_lfc_nmae"),
+                "mse": met.get("expr_mse_unbiased"),
+            }
+            print(f"{tag}: {json.dumps(line)}", flush=True)
         return
     print(json.dumps(score.remote(n_targets, arm), indent=2, default=str))

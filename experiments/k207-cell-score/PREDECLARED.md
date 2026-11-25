@@ -53,3 +53,32 @@ contexts to look for a friendlier one.
   0.105, fid 0.035, reach 0.072, jac 0.0015) is the comparison we actually
   have; different panel and different cells, so treat it as a band, not a
   target.
+
+---
+
+# k207b — amplitude sweep (pre-declared 2026-11-24, before the run)
+
+k207's dense arm beat the shipped arm on the real scorer, and the prime
+suspect is scale: the shipped slice is `α · lfc_hat · de_prob` with α = 0.0414,
+a ~24× shrink fitted in delta space. Sweep the generator amplitude directly,
+on the same 40 targets, same cells, same seeds:
+
+    effect = s · lfc_hat            (unweighted)
+    effect = s · lfc_hat · de_prob  (weighted)
+    s ∈ {0.0625, 0.25, 0.5, 1, 2, 4, 8, 16}
+
+Reference points already measured: `s=1` unweighted = dense; `s≈0.0414`
+weighted = shipped.
+
+| # | claim | falsified if |
+|---|---|---|
+| Q1 | fidelity and reach rise with `s` up to ~4–8, then fall (over-calling) | monotone through 16, or peak at s ≤ 1 |
+| Q2 | `expr_mse_unbiased` rises monotonically with `s` | no trend |
+| Q3 | `pds_cosine` peaks around s ≈ 1–2 | peak at s ≤ 0.25 or ≥ 8 |
+| Q4 | at comparable DE-call volume, weighted beats unweighted on `jaccard` | unweighted ≥ weighted at matched reach |
+| Q5 | the shipped point is dominated by some `s ∈ [1, 8]` weighted point on pds+fidelity together | shipped is on the frontier |
+
+If Q5 holds, the fix is to re-fit the amplitude in the count domain (a
+one-parameter refit against this harness), and k206's interface survives with
+a different α. If Q4 fails, `de_prob` gets demoted to a ranking prior only —
+it stays useful for the `de_genes` column and stops scaling `expr`.
