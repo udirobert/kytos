@@ -78,7 +78,7 @@ def score_ctx(ctx: str) -> dict:
     D_real = np.zeros((n, G), np.float32)
     D_real[:, tgt_cols] = tr["lfc_true"][e_rows][:, col_map].astype(np.float32)
     D_pred = np.zeros((n, G), np.float32)
-    pred_key = "lfc_cal" if "lfc_cal" in ev.files else "lfc_hat"
+    pred_key = next(k for k in ("delta", "lfc_cal", "lfc_hat") if k in ev.files)
     D_pred[:] = ev[pred_key][p_rows].astype(np.float32)
     D_pred[~np.isfinite(D_pred)] = 0.0
     D_real[~np.isfinite(D_real)] = 0.0

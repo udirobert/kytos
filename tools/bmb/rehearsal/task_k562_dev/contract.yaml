@@ -1,0 +1,32 @@
+# Kytos rehearsal task: k562 held-out delta prediction (dev slice).
+# Mirrors the published perturbation-suite shape: one row per query, the
+# model returns a normalized-expression vector plus a ranked DE list.
+id: kytos_dev_k562
+version: 1
+title: K562 held-out perturbation deltas (rehearsal)
+description: Predict normalized expression after CRISPRi knockdown of each listed target in K562.
+key: [query_id]
+data:
+  samples: samples.parquet
+  include:
+    - {path: controls.h5ad, description: "control cells, normalized space"}
+    - {path: contract.json, description: "task metadata (dataset id)"}
+  private:
+    - answers.parquet
+    - control_mean.npy
+inputs:
+  - {name: query_id, type: string}
+  - {name: perturbation, type: string}
+  - {name: dataset, type: string}
+outputs:
+  - {name: expr, type: vector, labels: genes.txt, min: 0, description: predicted normalized expression}
+  - {name: de_genes, type: list, items: [{name: gene, type: string}], max_items: 50, description: top-50 predicted DE genes}
+answers:
+  - {name: query_id, type: string}
+  - {name: delta_true, type: vector, labels: genes.txt}
+metrics:
+  - {name: pearson_mean, type: float, nullable: true, min: -1, max: 1, goal: max}
+  - {name: mae, type: float, min: 0, max: 50, goal: min}
+headline: pearson_mean
+export: {decimals: 3}
+limits: {submissions_per_day: 10, submissions_total: 100, memory: "16g", tmpfs_mb: 8192}

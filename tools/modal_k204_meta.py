@@ -423,12 +423,41 @@ def bmb_meta(ctx: str, run_id: str) -> dict:
     return meta.local(run_id=run_id, exclude_targets=exclude_targets)
 
 
+@app.function(
+    cpu=(4.0, 4.0),
+    memory=(49152, 49152),
+    timeout=7200,
+    volumes={"/kytos-vol": vol},
+)
+def dev_meta(ctx: str, run_id: str, dev_genes: list[str]) -> dict:
+    """Like bmb_meta but the mask also drops a self-seeded dev-visible set —
+    visible (non-excluded) targets with same-context coverage, whose measured
+    deltas are legal scoring truth. Used by modal_bmb_visible_eval.py."""
+    if ctx not in BMB_CTX_EXCL:
+        raise ValueError(f"unknown ctx {ctx}; expected {sorted(BMB_CTX_EXCL)}")
+    genes = {
+        ln.strip()
+        for ln in (BMB_EXCL_ROOT / BMB_CTX_EXCL[ctx]).read_text().splitlines()
+        if ln.strip()
+    }
+    genes |= {g.strip() for g in dev_genes if g.strip()}
+    exclude_targets = {}
+    for e in _discover():
+        ds = e["manifest"]["_dataset"]
+        context = str(e["manifest"].get("context", "")).lower()
+        if ctx in context:
+            exclude_targets[ds] = sorted(genes)
+    print(f"dev ctx={ctx}: masking {len(genes)} genes in {exclude_targets}", flush=True)
+    return meta.local(run_id=run_id, exclude_targets=exclude_targets)
+
+
 @app.local_entrypoint()
 def main(
     run_id: str = RUN_ID,
     detach: bool = False,
     do_audit: bool = False,
     bmb: str = "",
+    bmbdev: str = "",
     date: str = "",
 ) -> None:
     if do_audit:
@@ -444,6 +473,24 @@ def main(
             else:
                 print(json.dumps(bmb_meta.remote(ctx, rid), indent=2))
         # gather inside the entrypoint — spawned calls die with the app
+        for rid, fc in calls:
+            print(json.dumps({"run_id": rid, "result": fc.get()}), flush=True)
+        return
+    if bmbdev:
+        import modal as _m
+
+        _vol = _m.Volume.from_name("kytos-vcc")
+        ctxs = sorted(BMB_CTX_EXCL) if bmbdev == "all" else [bmbdev]
+        calls = []
+        for ctx in ctxs:
+            rid = f"bmbdev-{ctx}-{date or 'dev'}"
+            raw = b"".join(_vol.read_file(f"bmb-visible-eval/devpicks_{ctx}.txt")).decode()
+            dev_genes = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+            print(f"dev ctx={ctx}: {len(dev_genes)} dev picks -> {rid}", flush=True)
+            if detach:
+                calls.append((rid, dev_meta.spawn(ctx, rid, dev_genes)))
+            else:
+                print(json.dumps(dev_meta.remote(ctx, rid, dev_genes), indent=2))
         for rid, fc in calls:
             print(json.dumps({"run_id": rid, "result": fc.get()}), flush=True)
         return

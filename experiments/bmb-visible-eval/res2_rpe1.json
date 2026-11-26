@@ -1,0 +1,12 @@
+{
+ "ctx": "rpe1",
+ "n_picks": 0,
+ "arms": {
+  "lfc_hat": {
+   "pearson_med": null,
+   "des50_mean": null,
+   "pds_mean": null,
+   "mae_med": null
+  }
+ }
+}

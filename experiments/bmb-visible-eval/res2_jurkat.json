@@ -1,0 +1,2132 @@
+{
+ "ctx": "jurkat",
+ "n_picks": 150,
+ "arms": {
+  "lfc_hat": {
+   "pearson_med": 0.15724946805327994,
+   "des50_mean": 0.2546666666666667,
+   "pds_mean": 0.6041610738255033,
+   "mae_med": 0.05185653090652769,
+   "pearson_med_zstrong": 0.15724946805327994,
+   "n_zstrong": 150,
+   "pearson_med_strong_half": 0.31110561428580386,
+   "pearson_med_weak_half": 0.06163640903412033
+  },
+  "delta": {
+   "pearson_med": 0.1596374580102336,
+   "des50_mean": 0.2597333333333333,
+   "pds_mean": 0.6011185682326622,
+   "mae_med": 0.05133493769670138,
+   "pearson_med_zstrong": 0.1596374580102336,
+   "n_zstrong": 150,
+   "pearson_med_strong_half": 0.31367272617416175,
+   "pearson_med_weak_half": 0.06297065582765535
+  }
+ },
+ "per_target": {
+  "lfc_hat": [
+   {
+    "target": "ACSS2",
+    "pearson": 0.3462277314086334,
+    "truth_nsig": 718,
+    "pred_norm": 6.135625722939777,
+    "truth_norm": 5.985577450949868
+   },
+   {
+    "target": "ARL4D",
+    "pearson": 0.10448332144143353,
+    "truth_nsig": 592,
+    "pred_norm": 3.617982051604608,
+    "truth_norm": 3.8582234024230297
+   },
+   {
+    "target": "BCAR1",
+    "pearson": 0.024690840871278995,
+    "truth_nsig": 424,
+    "pred_norm": 1.4863702058214314,
+    "truth_norm": 1.3378736212651328
+   },
+   {
+    "target": "BOP1",
+    "pearson": 0.26075997012398944,
+    "truth_nsig": 1643,
+    "pred_norm": 1.8907086209637916,
+    "truth_norm": 4.476265233923616
+   },
+   {
+    "target": "C1QTNF4",
+    "pearson": 0.029899462653278117,
+    "truth_nsig": 517,
+    "pred_norm": 1.69021385673443,
+    "truth_norm": 4.107094252007999
+   },
+   {
+    "target": "CBFA2T3",
+    "pearson": -0.03436035628999469,
+    "truth_nsig": 507,
+    "pred_norm": 2.229992392569961,
+    "truth_norm": 3.7109086104808005
+   },
+   {
+    "target": "CCDC78",
+    "pearson": 0.20305806587365086,
+    "truth_nsig": 1443,
+    "pred_norm": 3.506273267472773,
+    "truth_norm": 3.3578666239208643
+   },
+   {
+    "target": "CCP110",
+    "pearson": 0.0551202246704057,
+    "truth_nsig": 602,
+    "pred_norm": 2.1939013698963192,
+    "truth_norm": 5.523126957990268
+   },
+   {
+    "target": "CCT4",
+    "pearson": 0.3387612412253628,
+    "truth_nsig": 879,
+    "pred_norm": 5.0234158839783065,
+    "truth_norm": 6.541186369931234
+   },
+   {
+    "target": "CFL1",
+    "pearson": 0.20322417964765666,
+    "truth_nsig": 1258,
+    "pred_norm": 3.815015934841642,
+    "truth_norm": 11.601661153247488
+   },
+   {
+    "target": "CHCHD2",
+    "pearson": 0.22786121213838867,
+    "truth_nsig": 543,
+    "pred_norm": 2.8236981083830273,
+    "truth_norm": 4.038768613002168
+   },
+   {
+    "target": "CHEK1",
+    "pearson": 0.10339372370026816,
+    "truth_nsig": 601,
+    "pred_norm": 4.813878894633351,
+    "truth_norm": 6.530157605945351
+   },
+   {
+    "target": "CIAO1",
+    "pearson": 0.12216529235655127,
+    "truth_nsig": 601,
+    "pred_norm": 2.246632521037503,
+    "truth_norm": 3.6261554338225874
+   },
+   {
+    "target": "CKAP5",
+    "pearson": -0.028164319761457314,
+    "truth_nsig": 505,
+    "pred_norm": 2.442820736707436,
+    "truth_norm": 3.5838980979667396
+   },
+   {
+    "target": "COG3",
+    "pearson": 0.13058989267739604,
+    "truth_nsig": 693,
+    "pred_norm": 3.7533446617131805,
+    "truth_norm": 6.2716447365494945
+   },
+   {
+    "target": "COQ5",
+    "pearson": -0.044804941388952316,
+    "truth_nsig": 605,
+    "pred_norm": 2.5515512106740843,
+    "truth_norm": 5.211323955177245
+   },
+   {
+    "target": "CTBP2",
+    "pearson": 0.0004062436328111343,
+    "truth_nsig": 880,
+    "pred_norm": 2.4458458488554684,
+    "truth_norm": 6.871902251867317
+   },
+   {
+    "target": "DCTN1",
+    "pearson": 0.05345986255993678,
+    "truth_nsig": 537,
+    "pred_norm": 1.825532116602162,
+    "truth_norm": 4.619787962227149
+   },
+   {
+    "target": "DDB1",
+    "pearson": 0.19942714765296793,
+    "truth_nsig": 828,
+    "pred_norm": 1.6843263638568224,
+    "truth_norm": 4.420312673237982
+   },
+   {
+    "target": "DDX18",
+    "pearson": 0.5466309655010699,
+    "truth_nsig": 1890,
+    "pred_norm": 6.268652928756538,
+    "truth_norm": 10.252588193564193
+   },
+   {
+    "target": "DDX19B",
+    "pearson": -0.003977893765814752,
+    "truth_nsig": 475,
+    "pred_norm": 1.5456206671094765,
+    "truth_norm": 2.255592149551932
+   },
+   {
+    "target": "DDX23",
+    "pearson": 0.42214243146601765,
+    "truth_nsig": 910,
+    "pred_norm": 5.860959190582278,
+    "truth_norm": 6.361992003335349
+   },
+   {
+    "target": "DNAJC17",
+    "pearson": 0.5228488967213278,
+    "truth_nsig": 2196,
+    "pred_norm": 7.697589220218461,
+    "truth_norm": 10.091481872741104
+   },
+   {
+    "target": "DOLK",
+    "pearson": 0.06546630031158449,
+    "truth_nsig": 612,
+    "pred_norm": 2.630427304811549,
+    "truth_norm": 4.629948381037345
+   },
+   {
+    "target": "EEF2",
+    "pearson": 0.38707918777220257,
+    "truth_nsig": 1266,
+    "pred_norm": 2.274880365976884,
+    "truth_norm": 4.901258441227489
+   },
+   {
+    "target": "EIF1",
+    "pearson": 0.36144018126996774,
+    "truth_nsig": 821,
+    "pred_norm": 3.0920383656417214,
+    "truth_norm": 5.054995036479163
+   },
+   {
+    "target": "EIF3E",
+    "pearson": 0.26637200709918957,
+    "truth_nsig": 1827,
+    "pred_norm": 7.746387001094269,
+    "truth_norm": 9.808653101269567
+   },
+   {
+    "target": "ELOF1",
+    "pearson": 0.4163328663856581,
+    "truth_nsig": 1388,
+    "pred_norm": 3.499712122183499,
+    "truth_norm": 5.081064879506919
+   },
+   {
+    "target": "EPS8L1",
+    "pearson": 0.14188202313589254,
+    "truth_nsig": 1025,
+    "pred_norm": 3.9272593945486416,
+    "truth_norm": 2.6281295147489403
+   },
+   {
+    "target": "ETV4",
+    "pearson": 0.4071918080654469,
+    "truth_nsig": 1335,
+    "pred_norm": 4.876728073321608,
+    "truth_norm": 10.920122188442935
+   },
+   {
+    "target": "EXOSC7",
+    "pearson": 0.5405210801076838,
+    "truth_nsig": 1874,
+    "pred_norm": 4.892744960285095,
+    "truth_norm": 11.215730693320296
+   },
+   {
+    "target": "GARS",
+    "pearson": 0.2067364050979961,
+    "truth_nsig": 1235,
+    "pred_norm": 62.89025396266339,
+    "truth_norm": 6.147602349147328
+   },
+   {
+    "target": "GCLC",
+    "pearson": 0.026087083790941688,
+    "truth_nsig": 552,
+    "pred_norm": 2.4627512863807164,
+    "truth_norm": 3.301111031825539
+   },
+   {
+    "target": "GOLT1B",
+    "pearson": 0.09007305142777539,
+    "truth_nsig": 505,
+    "pred_norm": 5.234978790851812,
+    "truth_norm": 3.2268272828057474
+   },
+   {
+    "target": "GTF2H4",
+    "pearson": 0.4603419393714445,
+    "truth_nsig": 1722,
+    "pred_norm": 7.314207647760487,
+    "truth_norm": 7.255467868395217
+   },
+   {
+    "target": "GUCD1",
+    "pearson": 0.44519977927562354,
+    "truth_nsig": 1389,
+    "pred_norm": 4.96545508844229,
+    "truth_norm": 10.646984047336067
+   },
+   {
+    "target": "HARS2",
+    "pearson": 0.42348172288241104,
+    "truth_nsig": 1361,
+    "pred_norm": 4.973754733986868,
+    "truth_norm": 11.107941083985985
+   },
+   {
+    "target": "HIRA",
+    "pearson": 0.09728648711734322,
+    "truth_nsig": 925,
+    "pred_norm": 2.6200911457183427,
+    "truth_norm": 3.5891607879014638
+   },
+   {
+    "target": "HNRNPH1",
+    "pearson": 0.3681164111004356,
+    "truth_nsig": 1027,
+    "pred_norm": 3.418405813332965,
+    "truth_norm": 6.331490429874888
+   },
+   {
+    "target": "HNRNPK",
+    "pearson": 0.373960865089987,
+    "truth_nsig": 986,
+    "pred_norm": 5.574861245073323,
+    "truth_norm": 7.452572785491741
+   },
+   {
+    "target": "HYOU1",
+    "pearson": 0.24846227189202513,
+    "truth_nsig": 1557,
+    "pred_norm": 1.8969356211290382,
+    "truth_norm": 9.079621835380355
+   },
+   {
+    "target": "HYPK",
+    "pearson": 0.192566871905295,
+    "truth_nsig": 735,
+    "pred_norm": 4.18799409152177,
+    "truth_norm": 4.721866856246878
+   },
+   {
+    "target": "KAT8",
+    "pearson": 0.385128940104029,
+    "truth_nsig": 1467,
+    "pred_norm": 2.9298240221655365,
+    "truth_norm": 5.768923292153281
+   },
+   {
+    "target": "KLHL11",
+    "pearson": -0.0006920223675634756,
+    "truth_nsig": 533,
+    "pred_norm": 2.333641166750733,
+    "truth_norm": 4.072975575615784
+   },
+   {
+    "target": "LCE1E",
+    "pearson": -0.01694478225933022,
+    "truth_nsig": 465,
+    "pred_norm": 2.0530800419372803,
+    "truth_norm": 3.511697315904842
+   },
+   {
+    "target": "LIMS1",
+    "pearson": 0.015369263774627547,
+    "truth_nsig": 481,
+    "pred_norm": 3.4872507152466246,
+    "truth_norm": 3.5163447850484433
+   },
+   {
+    "target": "LPIN1",
+    "pearson": 0.06710616798177041,
+    "truth_nsig": 533,
+    "pred_norm": 3.512621057179736,
+    "truth_norm": 3.1951482931690642
+   },
+   {
+    "target": "MCM7",
+    "pearson": 0.18050027003186803,
+    "truth_nsig": 611,
+    "pred_norm": 1.9775274877459783,
+    "truth_norm": 4.082502926251188
+   },
+   {
+    "target": "MED16",
+    "pearson": 0.19202527777271797,
+    "truth_nsig": 733,
+    "pred_norm": 3.5596256682565564,
+    "truth_norm": 6.33271597632125
+   },
+   {
+    "target": "MEMO1",
+    "pearson": 0.107153073794473,
+    "truth_nsig": 1079,
+    "pred_norm": 3.2588745158632975,
+    "truth_norm": 7.293272561023865
+   },
+   {
+    "target": "METTL1",
+    "pearson": 0.15192916622759162,
+    "truth_nsig": 494,
+    "pred_norm": 2.0858931450753038,
+    "truth_norm": 4.141361770231487
+   },
+   {
+    "target": "MKRN1",
+    "pearson": 0.03207305426389427,
+    "truth_nsig": 488,
+    "pred_norm": 2.4581338230453373,
+    "truth_norm": 3.0342217513828498
+   },
+   {
+    "target": "MRPL28",
+    "pearson": 0.07491799888879898,
+    "truth_nsig": 701,
+    "pred_norm": 3.656748944897745,
+    "truth_norm": 4.615301689512014
+   },
+   {
+    "target": "MRPS14",
+    "pearson": 0.3577838234494598,
+    "truth_nsig": 1161,
+    "pred_norm": 4.818950834396334,
+    "truth_norm": 10.059317739412652
+   },
+   {
+    "target": "MRPS18B",
+    "pearson": 0.17419043673606868,
+    "truth_nsig": 1005,
+    "pred_norm": 3.3799183106081836,
+    "truth_norm": 10.142087231943231
+   },
+   {
+    "target": "MRPS35",
+    "pearson": 0.1551876492714188,
+    "truth_nsig": 579,
+    "pred_norm": 2.6984053289271506,
+    "truth_norm": 4.274016929050716
+   },
+   {
+    "target": "MRPS7",
+    "pearson": 0.026234196307790256,
+    "truth_nsig": 574,
+    "pred_norm": 2.959697410389797,
+    "truth_norm": 4.490586346320955
+   },
+   {
+    "target": "MYBL2",
+    "pearson": 0.05727468469404991,
+    "truth_nsig": 527,
+    "pred_norm": 4.987924086022251,
+    "truth_norm": 5.3441298576607545
+   },
+   {
+    "target": "NANOG",
+    "pearson": 0.004452363993872051,
+    "truth_nsig": 543,
+    "pred_norm": 2.241122937647071,
+    "truth_norm": 3.945679689643808
+   },
+   {
+    "target": "NARS2",
+    "pearson": 0.060283001900975325,
+    "truth_nsig": 619,
+    "pred_norm": 2.872706143332303,
+    "truth_norm": 2.9395841892619443
+   },
+   {
+    "target": "NCAPH",
+    "pearson": 0.1251173789958114,
+    "truth_nsig": 590,
+    "pred_norm": 2.843192843618287,
+    "truth_norm": 6.856980979113418
+   },
+   {
+    "target": "NCKAP1",
+    "pearson": -0.002569743630296266,
+    "truth_nsig": 850,
+    "pred_norm": 3.5484377722434592,
+    "truth_norm": 4.830514713784722
+   },
+   {
+    "target": "NDUFS3",
+    "pearson": 0.12233077620829651,
+    "truth_nsig": 779,
+    "pred_norm": 2.307208700430832,
+    "truth_norm": 5.009540310775442
+   },
+   {
+    "target": "NDUFS5",
+    "pearson": 0.18175691144888872,
+    "truth_nsig": 515,
+    "pred_norm": 1.742751519855176,
+    "truth_norm": 4.396741999311153
+   },
+   {
+    "target": "NEDD8-MDP1",
+    "pearson": 0.1416609292121577,
+    "truth_nsig": 1193,
+    "pred_norm": 467.80941757235524,
+    "truth_norm": 8.800767050039237
+   },
+   {
+    "target": "NFYC",
+    "pearson": 0.12894773462532774,
+    "truth_nsig": 709,
+    "pred_norm": 8.631452796797204,
+    "truth_norm": 8.642332987997678
+   },
+   {
+    "target": "NOMO1",
+    "pearson": -0.024065508312297455,
+    "truth_nsig": 734,
+    "pred_norm": 130.97422942385936,
+    "truth_norm": 4.600545632638721
+   },
+   {
+    "target": "NOP56",
+    "pearson": 0.010711541449536748,
+    "truth_nsig": 575,
+    "pred_norm": 2.195283203194883,
+    "truth_norm": 4.898304926096258
+   },
+   {
+    "target": "NPAT",
+    "pearson": 0.10252629798349357,
+    "truth_nsig": 814,
+    "pred_norm": 5.791295368102528,
+    "truth_norm": 9.478076574347032
+   },
+   {
+    "target": "NXF1",
+    "pearson": -0.016060974218515562,
+    "truth_nsig": 487,
+    "pred_norm": 1.691929338130179,
+    "truth_norm": 3.6925518969971867
+   },
+   {
+    "target": "OR4N2",
+    "pearson": -0.0009641329336189217,
+    "truth_nsig": 561,
+    "pred_norm": 2.2045510266311603,
+    "truth_norm": 4.769563544394752
+   },
+   {
+    "target": "OR7A17",
+    "pearson": -0.007560363173331593,
+    "truth_nsig": 458,
+    "pred_norm": 1.762189745362802,
+    "truth_norm": 4.166643071176056
+   },
+   {
+    "target": "OTX1",
+    "pearson": 0.05704529981894325,
+    "truth_nsig": 555,
+    "pred_norm": 2.3527367700809334,
+    "truth_norm": 4.725103333629048
+   },
+   {
+    "target": "OVCA2",
+    "pearson": -0.02369593088361396,
+    "truth_nsig": 495,
+    "pred_norm": 1.7412389895841738,
+    "truth_norm": 4.41600093723609
+   },
+   {
+    "target": "PAFAH1B1",
+    "pearson": 0.030519222316011976,
+    "truth_nsig": 486,
+    "pred_norm": 2.4407133446908116,
+    "truth_norm": 4.6688705121533065
+   },
+   {
+    "target": "PCBP1",
+    "pearson": 0.43087311209646834,
+    "truth_nsig": 2027,
+    "pred_norm": 4.165414729205082,
+    "truth_norm": 6.0948340922563355
+   },
+   {
+    "target": "PCF11",
+    "pearson": 0.32165407439245375,
+    "truth_nsig": 1369,
+    "pred_norm": 10.238238337903827,
+    "truth_norm": 10.198011637554274
+   },
+   {
+    "target": "PEF1",
+    "pearson": -0.015122647106338207,
+    "truth_nsig": 611,
+    "pred_norm": 3.2656928003461334,
+    "truth_norm": 5.256330776840704
+   },
+   {
+    "target": "PES1",
+    "pearson": 0.33215444766741725,
+    "truth_nsig": 1516,
+    "pred_norm": 6.0281688793856185,
+    "truth_norm": 6.526172676435739
+   },
+   {
+    "target": "PFDN2",
+    "pearson": 0.5541147949399614,
+    "truth_nsig": 1731,
+    "pred_norm": 9.282025776770034,
+    "truth_norm": 11.244304138846626
+   },
+   {
+    "target": "PGAM1",
+    "pearson": 0.35161125513572156,
+    "truth_nsig": 969,
+    "pred_norm": 2.9290951719044727,
+    "truth_norm": 4.647749152401553
+   },
+   {
+    "target": "PIAS4",
+    "pearson": 0.11341140101339446,
+    "truth_nsig": 725,
+    "pred_norm": 5.606406839279519,
+    "truth_norm": 7.3487466518012905
+   },
+   {
+    "target": "POLA2",
+    "pearson": 0.0800029316035626,
+    "truth_nsig": 646,
+    "pred_norm": 5.29366810369019,
+    "truth_norm": 6.7779825911347125
+   },
+   {
+    "target": "POLD1",
+    "pearson": 0.14509431045744992,
+    "truth_nsig": 652,
+    "pred_norm": 7.428526420287222,
+    "truth_norm": 6.320182436214563
+   },
+   {
+    "target": "POLD2",
+    "pearson": 0.12474529665960916,
+    "truth_nsig": 933,
+    "pred_norm": 4.733079794404645,
+    "truth_norm": 5.802301546999442
+   },
+   {
+    "target": "POLR2D",
+    "pearson": 0.2877904523035089,
+    "truth_nsig": 701,
+    "pred_norm": 2.773763341493912,
+    "truth_norm": 4.823715710209825
+   },
+   {
+    "target": "POLR2K",
+    "pearson": 0.27116505594725204,
+    "truth_nsig": 943,
+    "pred_norm": 13.371628305535395,
+    "truth_norm": 8.328238264548824
+   },
+   {
+    "target": "POLR3K",
+    "pearson": 0.1714773296002534,
+    "truth_nsig": 734,
+    "pred_norm": 4.313988841715083,
+    "truth_norm": 8.148577056649085
+   },
+   {
+    "target": "PPP1R15B",
+    "pearson": 0.20900809722721572,
+    "truth_nsig": 817,
+    "pred_norm": 2.7004163783148085,
+    "truth_norm": 6.975358519706585
+   },
+   {
+    "target": "PPP1R2",
+    "pearson": 0.09049707516038066,
+    "truth_nsig": 671,
+    "pred_norm": 2.4649900673710303,
+    "truth_norm": 4.602085284329302
+   },
+   {
+    "target": "PRKCA",
+    "pearson": 0.26547381928241187,
+    "truth_nsig": 1348,
+    "pred_norm": 5.202153441441347,
+    "truth_norm": 9.558743054318485
+   },
+   {
+    "target": "PRPF6",
+    "pearson": 0.2707330707993346,
+    "truth_nsig": 895,
+    "pred_norm": 9.114734642099032,
+    "truth_norm": 7.477882160562161
+   },
+   {
+    "target": "PSMD12",
+    "pearson": 0.15513938220422432,
+    "truth_nsig": 611,
+    "pred_norm": 5.184660041604103,
+    "truth_norm": 7.539678578347441
+   },
+   {
+    "target": "PSMD14",
+    "pearson": 0.15931128683514106,
+    "truth_nsig": 674,
+    "pred_norm": 9.177277051332332,
+    "truth_norm": 5.807454029117924
+   },
+   {
+    "target": "PSMD6",
+    "pearson": 0.1454777121567165,
+    "truth_nsig": 607,
+    "pred_norm": 7.945917709756371,
+    "truth_norm": 6.920647109236707
+   },
+   {
+    "target": "PWP2",
+    "pearson": 0.4758657464017128,
+    "truth_nsig": 1311,
+    "pred_norm": 5.446209326321338,
+    "truth_norm": 7.153310407878363
+   },
+   {
+    "target": "RAD17",
+    "pearson": 0.06890533475888047,
+    "truth_nsig": 575,
+    "pred_norm": 1.9755576895989038,
+    "truth_norm": 6.718275183651283
+   },
+   {
+    "target": "RAD21",
+    "pearson": 0.3319564602172563,
+    "truth_nsig": 1367,
+    "pred_norm": 4.939056205956425,
+    "truth_norm": 11.025679726456124
+   },
+   {
+    "target": "RELL2",
+    "pearson": 0.1497373752824999,
+    "truth_nsig": 860,
+    "pred_norm": 3.6821150179601676,
+    "truth_norm": 7.389886359328217
+   },
+   {
+    "target": "REV3L",
+    "pearson": -0.00245699352188071,
+    "truth_nsig": 527,
+    "pred_norm": 2.621270351760499,
+    "truth_norm": 4.104920633554901
+   },
+   {
+    "target": "RFC1",
+    "pearson": 0.09200107242848563,
+    "truth_nsig": 567,
+    "pred_norm": 3.9543773394559647,
+    "truth_norm": 7.213433540187315
+   },
+   {
+    "target": "RNF20",
+    "pearson": 0.4579386222773443,
+    "truth_nsig": 1929,
+    "pred_norm": 6.364353110817787,
+    "truth_norm": 7.313819810002577
+   },
+   {
+    "target": "RNPC3",
+    "pearson": 0.2899307829738325,
+    "truth_nsig": 891,
+    "pred_norm": 3.6717786793649636,
+    "truth_norm": 7.974684831343918
+   },
+   {
+    "target": "RPL11",
+    "pearson": 0.3416490268988225,
+    "truth_nsig": 944,
+    "pred_norm": 6.138200082596235,
+    "truth_norm": 8.529332651255697
+   },
+   {
+    "target": "RPL13A",
+    "pearson": 0.08003349397651685,
+    "truth_nsig": 924,
+    "pred_norm": 2.6916291650477384,
+    "truth_norm": 5.70355909724702
+   },
+   {
+    "target": "RPL15",
+    "pearson": 0.3002663683554451,
+    "truth_nsig": 812,
+    "pred_norm": 6.436293147413394,
+    "truth_norm": 9.346524683109369
+   },
+   {
+    "target": "RPL18",
+    "pearson": 0.3818918396893574,
+    "truth_nsig": 1276,
+    "pred_norm": 7.571171389488242,
+    "truth_norm": 8.081687965445594
+   },
+   {
+    "target": "RPL34",
+    "pearson": 0.3540397271366559,
+    "truth_nsig": 1280,
+    "pred_norm": 8.240604524529335,
+    "truth_norm": 8.703867307716683
+   },
+   {
+    "target": "RPL35A",
+    "pearson": 0.31152391111560324,
+    "truth_nsig": 1643,
+    "pred_norm": 5.510937536653583,
+    "truth_norm": 7.204551093654147
+   },
+   {
+    "target": "RPL9",
+    "pearson": 0.36289909614951243,
+    "truth_nsig": 957,
+    "pred_norm": 6.29054009076548,
+    "truth_norm": 8.292549500752406
+   },
+   {
+    "target": "RPLP2",
+    "pearson": 0.2371161700363284,
+    "truth_nsig": 1082,
+    "pred_norm": 5.154633185890819,
+    "truth_norm": 6.908248702450712
+   },
+   {
+    "target": "RPS17",
+    "pearson": 0.39424766907068215,
+    "truth_nsig": 1010,
+    "pred_norm": 4.508974617765809,
+    "truth_norm": 7.463027985215869
+   },
+   {
+    "target": "RPS29",
+    "pearson": 0.37548891586410255,
+    "truth_nsig": 1354,
+    "pred_norm": 2.2597140288442703,
+    "truth_norm": 5.828683657880226
+   },
+   {
+    "target": "RPS8",
+    "pearson": 0.40729659035358,
+    "truth_nsig": 1616,
+    "pred_norm": 7.919896566720652,
+    "truth_norm": 7.784023999046121
+   },
+   {
+    "target": "RPSA",
+    "pearson": 0.4454989648024927,
+    "truth_nsig": 1574,
+    "pred_norm": 2.582748577301216,
+    "truth_norm": 10.013839264572141
+   },
+   {
+    "target": "RRP12",
+    "pearson": 0.5124469424106275,
+    "truth_nsig": 1663,
+    "pred_norm": 5.073629002572367,
+    "truth_norm": 7.6911125424856035
+   },
+   {
+    "target": "SARS",
+    "pearson": 0.1359705433921526,
+    "truth_nsig": 1273,
+    "pred_norm": 133.12493368879083,
+    "truth_norm": 10.965080790239483
+   },
+   {
+    "target": "SARS2",
+    "pearson": 0.11333015077326282,
+    "truth_nsig": 709,
+    "pred_norm": 2.2468009486273264,
+    "truth_norm": 4.916997079325944
+   },
+   {
+    "target": "SART1",
+    "pearson": 0.36242099781721415,
+    "truth_nsig": 904,
+    "pred_norm": 5.167845844411383,
+    "truth_norm": 5.711397115238577
+   },
+   {
+    "target": "SDHAF2",
+    "pearson": 0.1498667068168165,
+    "truth_nsig": 578,
+    "pred_norm": 2.321349543295175,
+    "truth_norm": 3.2947700724420517
+   },
+   {
+    "target": "SETD2",
+    "pearson": 0.061890648173058255,
+    "truth_nsig": 923,
+    "pred_norm": 2.577702975002037,
+    "truth_norm": 6.046795859762886
+   },
+   {
+    "target": "SF3B5",
+    "pearson": 0.32985869140589574,
+    "truth_nsig": 934,
+    "pred_norm": 8.624272515166467,
+    "truth_norm": 9.304127418964251
+   },
+   {
+    "target": "SFPQ",
+    "pearson": 0.33492042735453287,
+    "truth_nsig": 871,
+    "pred_norm": 9.708783091916631,
+    "truth_norm": 7.00711862783113
+   },
+   {
+    "target": "SLC4A5",
+    "pearson": 0.06163640903412033,
+    "truth_nsig": 513,
+    "pred_norm": 1.5060818786244863,
+    "truth_norm": 4.192378567845881
+   },
+   {
+    "target": "SMNDC1",
+    "pearson": 0.31110561428580386,
+    "truth_nsig": 942,
+    "pred_norm": 4.684155255516044,
+    "truth_norm": 7.985681179055583
+   },
+   {
+    "target": "SNRPD2",
+    "pearson": 0.4286142356164721,
+    "truth_nsig": 1172,
+    "pred_norm": 16.24920483575229,
+    "truth_norm": 8.504773062440966
+   },
+   {
+    "target": "SRP68",
+    "pearson": 0.5388512123243243,
+    "truth_nsig": 2288,
+    "pred_norm": 6.292738410216825,
+    "truth_norm": 6.893919545788355
+   },
+   {
+    "target": "SSRP1",
+    "pearson": 0.42014413425827535,
+    "truth_nsig": 1328,
+    "pred_norm": 9.109359913673751,
+    "truth_norm": 11.59385367334833
+   },
+   {
+    "target": "TBC1D28",
+    "pearson": -0.02862573617175702,
+    "truth_nsig": 528,
+    "pred_norm": 2.2510555488488353,
+    "truth_norm": 3.235268092185359
+   },
+   {
+    "target": "TBRG4",
+    "pearson": 0.2733203741344852,
+    "truth_nsig": 1170,
+    "pred_norm": 3.378868877633059,
+    "truth_norm": 11.088047870878823
+   },
+   {
+    "target": "TELO2",
+    "pearson": 0.3117796700080233,
+    "truth_nsig": 1371,
+    "pred_norm": 2.815058869825822,
+    "truth_norm": 7.431048399504047
+   },
+   {
+    "target": "TNNT2",
+    "pearson": -0.024896189285009872,
+    "truth_nsig": 603,
+    "pred_norm": 2.4746630619575236,
+    "truth_norm": 2.936855013768624
+   },
+   {
+    "target": "TOMM40",
+    "pearson": 0.45902654096583106,
+    "truth_nsig": 888,
+    "pred_norm": 4.131419631346785,
+    "truth_norm": 5.784929033934957
+   },
+   {
+    "target": "TREX2",
+    "pearson": 0.029563028565944376,
+    "truth_nsig": 562,
+    "pred_norm": 108.55104504825529,
+    "truth_norm": 4.4027743754411555
+   },
+   {
+    "target": "TRNP1",
+    "pearson": -0.03843265152764238,
+    "truth_nsig": 525,
+    "pred_norm": 2.1022101970842435,
+    "truth_norm": 4.5775992001595
+   },
+   {
+    "target": "TSR1",
+    "pearson": 0.32872052220252396,
+    "truth_nsig": 1625,
+    "pred_norm": 2.3356007679339608,
+    "truth_norm": 4.1152617878331315
+   },
+   {
+    "target": "TTC27",
+    "pearson": 0.2584674131608665,
+    "truth_nsig": 895,
+    "pred_norm": 5.802652597227301,
+    "truth_norm": 8.743862731879974
+   },
+   {
+    "target": "TUBA3D",
+    "pearson": -0.020567902493001815,
+    "truth_nsig": 514,
+    "pred_norm": 2.3295559414415568,
+    "truth_norm": 4.5554220057625585
+   },
+   {
+    "target": "TUBG1",
+    "pearson": -0.010119040831159552,
+    "truth_nsig": 513,
+    "pred_norm": 4.330307369357661,
+    "truth_norm": 6.293458648182376
+   },
+   {
+    "target": "TUT1",
+    "pearson": 0.08101842455873166,
+    "truth_nsig": 715,
+    "pred_norm": 1.883411839834882,
+    "truth_norm": 4.028419979141928
+   },
+   {
+    "target": "TVP23C",
+    "pearson": -0.012344468503924106,
+    "truth_nsig": 497,
+    "pred_norm": 2.268500931314287,
+    "truth_norm": 4.238442055272039
+   },
+   {
+    "target": "TXNL4A",
+    "pearson": 0.2650940556042577,
+    "truth_nsig": 863,
+    "pred_norm": 3.5250064811929933,
+    "truth_norm": 8.024277200210667
+   },
+   {
+    "target": "TXNL4B",
+    "pearson": 0.004977592170828347,
+    "truth_nsig": 1178,
+    "pred_norm": 2.5975885130263365,
+    "truth_norm": 5.447189661617031
+   },
+   {
+    "target": "UBE2D3",
+    "pearson": 0.17767686391320192,
+    "truth_nsig": 613,
+    "pred_norm": 2.4666692856104753,
+    "truth_norm": 4.307208118386763
+   },
+   {
+    "target": "VMP1",
+    "pearson": 0.24347685308925696,
+    "truth_nsig": 1100,
+    "pred_norm": 2.9926361414884743,
+    "truth_norm": 8.009831350646174
+   },
+   {
+    "target": "WDR44",
+    "pearson": 0.03612712393593908,
+    "truth_nsig": 566,
+    "pred_norm": 3.928133843739743,
+    "truth_norm": 4.297823730518071
+   },
+   {
+    "target": "WDTC1",
+    "pearson": 0.35983945851980687,
+    "truth_nsig": 1619,
+    "pred_norm": 4.593434953546227,
+    "truth_norm": 9.130802900591776
+   },
+   {
+    "target": "YPEL5",
+    "pearson": 0.09859752891454782,
+    "truth_nsig": 863,
+    "pred_norm": 2.634287744671705,
+    "truth_norm": 5.768022773889127
+   },
+   {
+    "target": "ZNF407",
+    "pearson": -0.05235277997602958,
+    "truth_nsig": 583,
+    "pred_norm": 1.990507531552171,
+    "truth_norm": 4.837652834376673
+   },
+   {
+    "target": "ZNHIT6",
+    "pearson": 0.40136021315503206,
+    "truth_nsig": 936,
+    "pred_norm": 5.4278754963950435,
+    "truth_norm": 6.240666578879043
+   }
+  ],
+  "delta": [
+   {
+    "target": "ACSS2",
+    "pearson": 0.35224708556010836,
+    "truth_nsig": 718,
+    "pred_norm": 5.910904098778364,
+    "truth_norm": 5.985577450949868
+   },
+   {
+    "target": "ARL4D",
+    "pearson": 0.10606249566938673,
+    "truth_nsig": 592,
+    "pred_norm": 3.455646864771596,
+    "truth_norm": 3.8582234024230297
+   },
+   {
+    "target": "BCAR1",
+    "pearson": 0.025482266875638166,
+    "truth_nsig": 424,
+    "pred_norm": 1.4103897435416515,
+    "truth_norm": 1.3378736212651328
+   },
+   {
+    "target": "BOP1",
+    "pearson": 0.2637819231947631,
+    "truth_nsig": 1643,
+    "pred_norm": 1.8122241549811862,
+    "truth_norm": 4.476265233923616
+   },
+   {
+    "target": "C1QTNF4",
+    "pearson": 0.030460939438928466,
+    "truth_nsig": 517,
+    "pred_norm": 1.5985891563581007,
+    "truth_norm": 4.107094252007999
+   },
+   {
+    "target": "CBFA2T3",
+    "pearson": -0.03424010926555266,
+    "truth_nsig": 507,
+    "pred_norm": 2.121920577740405,
+    "truth_norm": 3.7109086104808005
+   },
+   {
+    "target": "CCDC78",
+    "pearson": 0.20551982020684703,
+    "truth_nsig": 1443,
+    "pred_norm": 3.344997141069006,
+    "truth_norm": 3.3578666239208643
+   },
+   {
+    "target": "CCP110",
+    "pearson": 0.05577130063193909,
+    "truth_nsig": 602,
+    "pred_norm": 2.0826984241348816,
+    "truth_norm": 5.523126957990268
+   },
+   {
+    "target": "CCT4",
+    "pearson": 0.34188241079127907,
+    "truth_nsig": 879,
+    "pred_norm": 4.894234303052438,
+    "truth_norm": 6.541186369931234
+   },
+   {
+    "target": "CFL1",
+    "pearson": 0.20635013309462896,
+    "truth_nsig": 1258,
+    "pred_norm": 3.672587958811688,
+    "truth_norm": 11.601661153247488
+   },
+   {
+    "target": "CHCHD2",
+    "pearson": 0.2334839162483885,
+    "truth_nsig": 543,
+    "pred_norm": 2.7058523403501984,
+    "truth_norm": 4.038768613002168
+   },
+   {
+    "target": "CHEK1",
+    "pearson": 0.10516717833046486,
+    "truth_nsig": 601,
+    "pred_norm": 4.644977791514698,
+    "truth_norm": 6.530157605945351
+   },
+   {
+    "target": "CIAO1",
+    "pearson": 0.12481265200256955,
+    "truth_nsig": 601,
+    "pred_norm": 2.1561247032981514,
+    "truth_norm": 3.6261554338225874
+   },
+   {
+    "target": "CKAP5",
+    "pearson": -0.027050998362756824,
+    "truth_nsig": 505,
+    "pred_norm": 2.332475979882548,
+    "truth_norm": 3.5838980979667396
+   },
+   {
+    "target": "COG3",
+    "pearson": 0.13220003363749247,
+    "truth_nsig": 693,
+    "pred_norm": 3.606134037862021,
+    "truth_norm": 6.2716447365494945
+   },
+   {
+    "target": "COQ5",
+    "pearson": -0.044352773893440556,
+    "truth_nsig": 605,
+    "pred_norm": 2.4322814327136797,
+    "truth_norm": 5.211323955177245
+   },
+   {
+    "target": "CTBP2",
+    "pearson": 0.001218981210138669,
+    "truth_nsig": 880,
+    "pred_norm": 2.3369236877987585,
+    "truth_norm": 6.871902251867317
+   },
+   {
+    "target": "DCTN1",
+    "pearson": 0.05437696920670912,
+    "truth_nsig": 537,
+    "pred_norm": 1.7359478045001022,
+    "truth_norm": 4.619787962227149
+   },
+   {
+    "target": "DDB1",
+    "pearson": 0.20078313091840996,
+    "truth_nsig": 828,
+    "pred_norm": 1.6030554676249096,
+    "truth_norm": 4.420312673237982
+   },
+   {
+    "target": "DDX18",
+    "pearson": 0.5499250290200536,
+    "truth_nsig": 1890,
+    "pred_norm": 6.102409199151297,
+    "truth_norm": 10.252588193564193
+   },
+   {
+    "target": "DDX19B",
+    "pearson": -0.004058120099235832,
+    "truth_nsig": 475,
+    "pred_norm": 1.468811232524916,
+    "truth_norm": 2.255592149551932
+   },
+   {
+    "target": "DDX23",
+    "pearson": 0.42492711683218976,
+    "truth_nsig": 910,
+    "pred_norm": 5.741602599740773,
+    "truth_norm": 6.361992003335349
+   },
+   {
+    "target": "DNAJC17",
+    "pearson": 0.526618213517708,
+    "truth_nsig": 2196,
+    "pred_norm": 7.508415427130051,
+    "truth_norm": 10.091481872741104
+   },
+   {
+    "target": "DOLK",
+    "pearson": 0.06681674259799934,
+    "truth_nsig": 612,
+    "pred_norm": 2.5080597461449408,
+    "truth_norm": 4.629948381037345
+   },
+   {
+    "target": "EEF2",
+    "pearson": 0.390722633627169,
+    "truth_nsig": 1266,
+    "pred_norm": 2.197331457735588,
+    "truth_norm": 4.901258441227489
+   },
+   {
+    "target": "EIF1",
+    "pearson": 0.3695512284499479,
+    "truth_nsig": 821,
+    "pred_norm": 2.991677978167024,
+    "truth_norm": 5.054995036479163
+   },
+   {
+    "target": "EIF3E",
+    "pearson": 0.26882716170678533,
+    "truth_nsig": 1827,
+    "pred_norm": 7.517421913005527,
+    "truth_norm": 9.808653101269567
+   },
+   {
+    "target": "ELOF1",
+    "pearson": 0.4201319842169675,
+    "truth_nsig": 1388,
+    "pred_norm": 3.398898348824644,
+    "truth_norm": 5.081064879506919
+   },
+   {
+    "target": "EPS8L1",
+    "pearson": 0.14485919198420538,
+    "truth_nsig": 1025,
+    "pred_norm": 3.7495449606115168,
+    "truth_norm": 2.6281295147489403
+   },
+   {
+    "target": "ETV4",
+    "pearson": 0.4099836023545701,
+    "truth_nsig": 1335,
+    "pred_norm": 4.738049751283642,
+    "truth_norm": 10.920122188442935
+   },
+   {
+    "target": "EXOSC7",
+    "pearson": 0.5448174436279909,
+    "truth_nsig": 1874,
+    "pred_norm": 4.73964076336853,
+    "truth_norm": 11.215730693320296
+   },
+   {
+    "target": "GARS",
+    "pearson": 0.20730253877626786,
+    "truth_nsig": 1235,
+    "pred_norm": 61.644095903800505,
+    "truth_norm": 6.147602349147328
+   },
+   {
+    "target": "GCLC",
+    "pearson": 0.027434501871934296,
+    "truth_nsig": 552,
+    "pred_norm": 2.3442245953143583,
+    "truth_norm": 3.301111031825539
+   },
+   {
+    "target": "GOLT1B",
+    "pearson": 0.09130870615482674,
+    "truth_nsig": 505,
+    "pred_norm": 5.042077065151286,
+    "truth_norm": 3.2268272828057474
+   },
+   {
+    "target": "GTF2H4",
+    "pearson": 0.46438264849007105,
+    "truth_nsig": 1722,
+    "pred_norm": 7.171759065396938,
+    "truth_norm": 7.255467868395217
+   },
+   {
+    "target": "GUCD1",
+    "pearson": 0.448832713198611,
+    "truth_nsig": 1389,
+    "pred_norm": 4.8118745248726364,
+    "truth_norm": 10.646984047336067
+   },
+   {
+    "target": "HARS2",
+    "pearson": 0.42848228238134417,
+    "truth_nsig": 1361,
+    "pred_norm": 4.826757825320624,
+    "truth_norm": 11.107941083985985
+   },
+   {
+    "target": "HIRA",
+    "pearson": 0.09783554394630015,
+    "truth_nsig": 925,
+    "pred_norm": 2.550613724453332,
+    "truth_norm": 3.5891607879014638
+   },
+   {
+    "target": "HNRNPH1",
+    "pearson": 0.37233741282001864,
+    "truth_nsig": 1027,
+    "pred_norm": 3.2843527697543338,
+    "truth_norm": 6.331490429874888
+   },
+   {
+    "target": "HNRNPK",
+    "pearson": 0.3770148905475292,
+    "truth_nsig": 986,
+    "pred_norm": 5.420860684317183,
+    "truth_norm": 7.452572785491741
+   },
+   {
+    "target": "HYOU1",
+    "pearson": 0.25258811076205495,
+    "truth_nsig": 1557,
+    "pred_norm": 1.8213237416094277,
+    "truth_norm": 9.079621835380355
+   },
+   {
+    "target": "HYPK",
+    "pearson": 0.1954600300148803,
+    "truth_nsig": 735,
+    "pred_norm": 4.030681623003666,
+    "truth_norm": 4.721866856246878
+   },
+   {
+    "target": "KAT8",
+    "pearson": 0.3880352394164936,
+    "truth_nsig": 1467,
+    "pred_norm": 2.8323502803991225,
+    "truth_norm": 5.768923292153281
+   },
+   {
+    "target": "KLHL11",
+    "pearson": -1.6138749563230024e-05,
+    "truth_nsig": 533,
+    "pred_norm": 2.219610136291793,
+    "truth_norm": 4.072975575615784
+   },
+   {
+    "target": "LCE1E",
+    "pearson": -0.01632479647388085,
+    "truth_nsig": 465,
+    "pred_norm": 1.9528781777116258,
+    "truth_norm": 3.511697315904842
+   },
+   {
+    "target": "LIMS1",
+    "pearson": 0.0157930828804417,
+    "truth_nsig": 481,
+    "pred_norm": 3.3363643129283007,
+    "truth_norm": 3.5163447850484433
+   },
+   {
+    "target": "LPIN1",
+    "pearson": 0.06901493325646381,
+    "truth_nsig": 533,
+    "pred_norm": 3.3692590530263087,
+    "truth_norm": 3.1951482931690642
+   },
+   {
+    "target": "MCM7",
+    "pearson": 0.184511225524725,
+    "truth_nsig": 611,
+    "pred_norm": 1.892456911203374,
+    "truth_norm": 4.082502926251188
+   },
+   {
+    "target": "MED16",
+    "pearson": 0.19424416713144008,
+    "truth_nsig": 733,
+    "pred_norm": 3.4110509576442505,
+    "truth_norm": 6.33271597632125
+   },
+   {
+    "target": "MEMO1",
+    "pearson": 0.10878579367035143,
+    "truth_nsig": 1079,
+    "pred_norm": 3.1128286403639893,
+    "truth_norm": 7.293272561023865
+   },
+   {
+    "target": "METTL1",
+    "pearson": 0.15706766937690214,
+    "truth_nsig": 494,
+    "pred_norm": 2.0013053787192367,
+    "truth_norm": 4.141361770231487
+   },
+   {
+    "target": "MKRN1",
+    "pearson": 0.03231831637429762,
+    "truth_nsig": 488,
+    "pred_norm": 2.33908563540272,
+    "truth_norm": 3.0342217513828498
+   },
+   {
+    "target": "MRPL28",
+    "pearson": 0.0761382175502194,
+    "truth_nsig": 701,
+    "pred_norm": 3.499699805373048,
+    "truth_norm": 4.615301689512014
+   },
+   {
+    "target": "MRPS14",
+    "pearson": 0.3594763370118534,
+    "truth_nsig": 1161,
+    "pred_norm": 4.668094957099464,
+    "truth_norm": 10.059317739412652
+   },
+   {
+    "target": "MRPS18B",
+    "pearson": 0.17691404831535107,
+    "truth_nsig": 1005,
+    "pred_norm": 3.2556482378931864,
+    "truth_norm": 10.142087231943231
+   },
+   {
+    "target": "MRPS35",
+    "pearson": 0.15810720249957724,
+    "truth_nsig": 579,
+    "pred_norm": 2.5910519377829293,
+    "truth_norm": 4.274016929050716
+   },
+   {
+    "target": "MRPS7",
+    "pearson": 0.02826486053472886,
+    "truth_nsig": 574,
+    "pred_norm": 2.8318891699805535,
+    "truth_norm": 4.490586346320955
+   },
+   {
+    "target": "MYBL2",
+    "pearson": 0.05833445874588537,
+    "truth_nsig": 527,
+    "pred_norm": 4.782588297413819,
+    "truth_norm": 5.3441298576607545
+   },
+   {
+    "target": "NANOG",
+    "pearson": 0.004583378886040607,
+    "truth_nsig": 543,
+    "pred_norm": 2.115007910946698,
+    "truth_norm": 3.945679689643808
+   },
+   {
+    "target": "NARS2",
+    "pearson": 0.06297065582765535,
+    "truth_nsig": 619,
+    "pred_norm": 2.7394054503994036,
+    "truth_norm": 2.9395841892619443
+   },
+   {
+    "target": "NCAPH",
+    "pearson": 0.126707787909983,
+    "truth_nsig": 590,
+    "pred_norm": 2.729957549776628,
+    "truth_norm": 6.856980979113418
+   },
+   {
+    "target": "NCKAP1",
+    "pearson": -0.0003586833866935283,
+    "truth_nsig": 850,
+    "pred_norm": 3.4177511081274807,
+    "truth_norm": 4.830514713784722
+   },
+   {
+    "target": "NDUFS3",
+    "pearson": 0.12504678630514177,
+    "truth_nsig": 779,
+    "pred_norm": 2.202524300658107,
+    "truth_norm": 5.009540310775442
+   },
+   {
+    "target": "NDUFS5",
+    "pearson": 0.18634272814021724,
+    "truth_nsig": 515,
+    "pred_norm": 1.6881602171265664,
+    "truth_norm": 4.396741999311153
+   },
+   {
+    "target": "NEDD8-MDP1",
+    "pearson": 0.14314870253323125,
+    "truth_nsig": 1193,
+    "pred_norm": 461.33361533450864,
+    "truth_norm": 8.800767050039237
+   },
+   {
+    "target": "NFYC",
+    "pearson": 0.1304014952168401,
+    "truth_nsig": 709,
+    "pred_norm": 8.355981383007762,
+    "truth_norm": 8.642332987997678
+   },
+   {
+    "target": "NOMO1",
+    "pearson": -0.02419619044142588,
+    "truth_nsig": 734,
+    "pred_norm": 128.53770302058535,
+    "truth_norm": 4.600545632638721
+   },
+   {
+    "target": "NOP56",
+    "pearson": 0.011667610203634078,
+    "truth_nsig": 575,
+    "pred_norm": 2.09080717460655,
+    "truth_norm": 4.898304926096258
+   },
+   {
+    "target": "NPAT",
+    "pearson": 0.10336543749482324,
+    "truth_nsig": 814,
+    "pred_norm": 5.577840410426009,
+    "truth_norm": 9.478076574347032
+   },
+   {
+    "target": "NXF1",
+    "pearson": -0.015781351983511004,
+    "truth_nsig": 487,
+    "pred_norm": 1.6088565618536728,
+    "truth_norm": 3.6925518969971867
+   },
+   {
+    "target": "OR4N2",
+    "pearson": -0.0008952203122843128,
+    "truth_nsig": 561,
+    "pred_norm": 2.0827205961590067,
+    "truth_norm": 4.769563544394752
+   },
+   {
+    "target": "OR7A17",
+    "pearson": -0.00717795490165563,
+    "truth_nsig": 458,
+    "pred_norm": 1.6643443136055307,
+    "truth_norm": 4.166643071176056
+   },
+   {
+    "target": "OTX1",
+    "pearson": 0.05779781864969983,
+    "truth_nsig": 555,
+    "pred_norm": 2.2382143778778665,
+    "truth_norm": 4.725103333629048
+   },
+   {
+    "target": "OVCA2",
+    "pearson": -0.023446780157693334,
+    "truth_nsig": 495,
+    "pred_norm": 1.644216532357192,
+    "truth_norm": 4.41600093723609
+   },
+   {
+    "target": "PAFAH1B1",
+    "pearson": 0.03172486128576123,
+    "truth_nsig": 486,
+    "pred_norm": 2.3353807162014455,
+    "truth_norm": 4.6688705121533065
+   },
+   {
+    "target": "PCBP1",
+    "pearson": 0.43559514741029554,
+    "truth_nsig": 2027,
+    "pred_norm": 4.043433594326016,
+    "truth_norm": 6.0948340922563355
+   },
+   {
+    "target": "PCF11",
+    "pearson": 0.3252493546105484,
+    "truth_nsig": 1369,
+    "pred_norm": 9.914556603549652,
+    "truth_norm": 10.198011637554274
+   },
+   {
+    "target": "PEF1",
+    "pearson": -0.014382357607328106,
+    "truth_nsig": 611,
+    "pred_norm": 3.125266426713634,
+    "truth_norm": 5.256330776840704
+   },
+   {
+    "target": "PES1",
+    "pearson": 0.3337936246115052,
+    "truth_nsig": 1516,
+    "pred_norm": 5.849207833406884,
+    "truth_norm": 6.526172676435739
+   },
+   {
+    "target": "PFDN2",
+    "pearson": 0.5575740958900481,
+    "truth_nsig": 1731,
+    "pred_norm": 9.110934803209755,
+    "truth_norm": 11.244304138846626
+   },
+   {
+    "target": "PGAM1",
+    "pearson": 0.356070258086874,
+    "truth_nsig": 969,
+    "pred_norm": 2.8148990872458097,
+    "truth_norm": 4.647749152401553
+   },
+   {
+    "target": "PIAS4",
+    "pearson": 0.11559471167101326,
+    "truth_nsig": 725,
+    "pred_norm": 5.459870044647705,
+    "truth_norm": 7.3487466518012905
+   },
+   {
+    "target": "POLA2",
+    "pearson": 0.08042424367348441,
+    "truth_nsig": 646,
+    "pred_norm": 5.093464944367225,
+    "truth_norm": 6.7779825911347125
+   },
+   {
+    "target": "POLD1",
+    "pearson": 0.14598590643867138,
+    "truth_nsig": 652,
+    "pred_norm": 7.213946672025154,
+    "truth_norm": 6.320182436214563
+   },
+   {
+    "target": "POLD2",
+    "pearson": 0.12642330932279014,
+    "truth_nsig": 933,
+    "pred_norm": 4.581635065646174,
+    "truth_norm": 5.802301546999442
+   },
+   {
+    "target": "POLR2D",
+    "pearson": 0.29122488415015507,
+    "truth_nsig": 701,
+    "pred_norm": 2.659772641235831,
+    "truth_norm": 4.823715710209825
+   },
+   {
+    "target": "POLR2K",
+    "pearson": 0.2741079870885348,
+    "truth_nsig": 943,
+    "pred_norm": 13.02444146984889,
+    "truth_norm": 8.328238264548824
+   },
+   {
+    "target": "POLR3K",
+    "pearson": 0.17435044424401908,
+    "truth_nsig": 734,
+    "pred_norm": 4.161662770666693,
+    "truth_norm": 8.148577056649085
+   },
+   {
+    "target": "PPP1R15B",
+    "pearson": 0.21218857646419048,
+    "truth_nsig": 817,
+    "pred_norm": 2.5902434646180086,
+    "truth_norm": 6.975358519706585
+   },
+   {
+    "target": "PPP1R2",
+    "pearson": 0.09210806274433447,
+    "truth_nsig": 671,
+    "pred_norm": 2.350196361218411,
+    "truth_norm": 4.602085284329302
+   },
+   {
+    "target": "PRKCA",
+    "pearson": 0.2681838101295506,
+    "truth_nsig": 1348,
+    "pred_norm": 5.014273168575899,
+    "truth_norm": 9.558743054318485
+   },
+   {
+    "target": "PRPF6",
+    "pearson": 0.27287234450307646,
+    "truth_nsig": 895,
+    "pred_norm": 8.880014832921312,
+    "truth_norm": 7.477882160562161
+   },
+   {
+    "target": "PSMD12",
+    "pearson": 0.1572572043215948,
+    "truth_nsig": 611,
+    "pred_norm": 5.067924630807859,
+    "truth_norm": 7.539678578347441
+   },
+   {
+    "target": "PSMD14",
+    "pearson": 0.16116771352088996,
+    "truth_nsig": 674,
+    "pred_norm": 8.907929884512049,
+    "truth_norm": 5.807454029117924
+   },
+   {
+    "target": "PSMD6",
+    "pearson": 0.14684059087401602,
+    "truth_nsig": 607,
+    "pred_norm": 7.748753692690372,
+    "truth_norm": 6.920647109236707
+   },
+   {
+    "target": "PWP2",
+    "pearson": 0.47954897965889115,
+    "truth_nsig": 1311,
+    "pred_norm": 5.277087350313351,
+    "truth_norm": 7.153310407878363
+   },
+   {
+    "target": "RAD17",
+    "pearson": 0.07124111740258451,
+    "truth_nsig": 575,
+    "pred_norm": 1.887490904042498,
+    "truth_norm": 6.718275183651283
+   },
+   {
+    "target": "RAD21",
+    "pearson": 0.33422622132131197,
+    "truth_nsig": 1367,
+    "pred_norm": 4.765132955316261,
+    "truth_norm": 11.025679726456124
+   },
+   {
+    "target": "RELL2",
+    "pearson": 0.15426124227513305,
+    "truth_nsig": 860,
+    "pred_norm": 3.542009159100467,
+    "truth_norm": 7.389886359328217
+   },
+   {
+    "target": "REV3L",
+    "pearson": -0.0018140700082577136,
+    "truth_nsig": 527,
+    "pred_norm": 2.4943879642797517,
+    "truth_norm": 4.104920633554901
+   },
+   {
+    "target": "RFC1",
+    "pearson": 0.09263910256033908,
+    "truth_nsig": 567,
+    "pred_norm": 3.794340152868916,
+    "truth_norm": 7.213433540187315
+   },
+   {
+    "target": "RNF20",
+    "pearson": 0.4607717499577743,
+    "truth_nsig": 1929,
+    "pred_norm": 6.182879050426205,
+    "truth_norm": 7.313819810002577
+   },
+   {
+    "target": "RNPC3",
+    "pearson": 0.29394486932508157,
+    "truth_nsig": 891,
+    "pred_norm": 3.532441023747606,
+    "truth_norm": 7.974684831343918
+   },
+   {
+    "target": "RPL11",
+    "pearson": 0.3435731576545583,
+    "truth_nsig": 944,
+    "pred_norm": 5.95903309395979,
+    "truth_norm": 8.529332651255697
+   },
+   {
+    "target": "RPL13A",
+    "pearson": 0.08087770828622531,
+    "truth_nsig": 924,
+    "pred_norm": 2.577656869922086,
+    "truth_norm": 5.70355909724702
+   },
+   {
+    "target": "RPL15",
+    "pearson": 0.3017745331083518,
+    "truth_nsig": 812,
+    "pred_norm": 6.242666812316903,
+    "truth_norm": 9.346524683109369
+   },
+   {
+    "target": "RPL18",
+    "pearson": 0.38356505311344047,
+    "truth_nsig": 1276,
+    "pred_norm": 7.368777798121666,
+    "truth_norm": 8.081687965445594
+   },
+   {
+    "target": "RPL34",
+    "pearson": 0.35616873548572947,
+    "truth_nsig": 1280,
+    "pred_norm": 8.007511889904979,
+    "truth_norm": 8.703867307716683
+   },
+   {
+    "target": "RPL35A",
+    "pearson": 0.31367272617416175,
+    "truth_nsig": 1643,
+    "pred_norm": 5.343336618848362,
+    "truth_norm": 7.204551093654147
+   },
+   {
+    "target": "RPL9",
+    "pearson": 0.3645117076448904,
+    "truth_nsig": 957,
+    "pred_norm": 6.088878439697041,
+    "truth_norm": 8.292549500752406
+   },
+   {
+    "target": "RPLP2",
+    "pearson": 0.23870583955737973,
+    "truth_nsig": 1082,
+    "pred_norm": 4.987299463876526,
+    "truth_norm": 6.908248702450712
+   },
+   {
+    "target": "RPS17",
+    "pearson": 0.3963917121839961,
+    "truth_nsig": 1010,
+    "pred_norm": 4.345934843736548,
+    "truth_norm": 7.463027985215869
+   },
+   {
+    "target": "RPS29",
+    "pearson": 0.3781621033096691,
+    "truth_nsig": 1354,
+    "pred_norm": 2.165370981274684,
+    "truth_norm": 5.828683657880226
+   },
+   {
+    "target": "RPS8",
+    "pearson": 0.41168175907437254,
+    "truth_nsig": 1616,
+    "pred_norm": 7.704679806551068,
+    "truth_norm": 7.784023999046121
+   },
+   {
+    "target": "RPSA",
+    "pearson": 0.44822517509313525,
+    "truth_nsig": 1574,
+    "pred_norm": 2.501102561278455,
+    "truth_norm": 10.013839264572141
+   },
+   {
+    "target": "RRP12",
+    "pearson": 0.5159249516379429,
+    "truth_nsig": 1663,
+    "pred_norm": 4.957915947770238,
+    "truth_norm": 7.6911125424856035
+   },
+   {
+    "target": "SARS",
+    "pearson": 0.13649381213300196,
+    "truth_nsig": 1273,
+    "pred_norm": 131.89840834119568,
+    "truth_norm": 10.965080790239483
+   },
+   {
+    "target": "SARS2",
+    "pearson": 0.11527289947130406,
+    "truth_nsig": 709,
+    "pred_norm": 2.141548511121623,
+    "truth_norm": 4.916997079325944
+   },
+   {
+    "target": "SART1",
+    "pearson": 0.3657443948555801,
+    "truth_nsig": 904,
+    "pred_norm": 5.025419905508664,
+    "truth_norm": 5.711397115238577
+   },
+   {
+    "target": "SDHAF2",
+    "pearson": 0.15365264958746258,
+    "truth_nsig": 578,
+    "pred_norm": 2.2104396348453017,
+    "truth_norm": 3.2947700724420517
+   },
+   {
+    "target": "SETD2",
+    "pearson": 0.06323780654670635,
+    "truth_nsig": 923,
+    "pred_norm": 2.463018306451214,
+    "truth_norm": 6.046795859762886
+   },
+   {
+    "target": "SF3B5",
+    "pearson": 0.33289809163307954,
+    "truth_nsig": 934,
+    "pred_norm": 8.387946420197625,
+    "truth_norm": 9.304127418964251
+   },
+   {
+    "target": "SFPQ",
+    "pearson": 0.3375910539427631,
+    "truth_nsig": 871,
+    "pred_norm": 9.564691655489561,
+    "truth_norm": 7.00711862783113
+   },
+   {
+    "target": "SLC4A5",
+    "pearson": 0.06234865452707013,
+    "truth_nsig": 513,
+    "pred_norm": 1.4285238453998244,
+    "truth_norm": 4.192378567845881
+   },
+   {
+    "target": "SMNDC1",
+    "pearson": 0.3145204644503277,
+    "truth_nsig": 942,
+    "pred_norm": 4.551909951589949,
+    "truth_norm": 7.985681179055583
+   },
+   {
+    "target": "SNRPD2",
+    "pearson": 0.4323680486416059,
+    "truth_nsig": 1172,
+    "pred_norm": 15.80876158010454,
+    "truth_norm": 8.504773062440966
+   },
+   {
+    "target": "SRP68",
+    "pearson": 0.5416792003249277,
+    "truth_nsig": 2288,
+    "pred_norm": 6.183942342629292,
+    "truth_norm": 6.893919545788355
+   },
+   {
+    "target": "SSRP1",
+    "pearson": 0.42242842657007723,
+    "truth_nsig": 1328,
+    "pred_norm": 8.988514805140092,
+    "truth_norm": 11.59385367334833
+   },
+   {
+    "target": "TBC1D28",
+    "pearson": -0.02765783855855028,
+    "truth_nsig": 528,
+    "pred_norm": 2.1256773253958854,
+    "truth_norm": 3.235268092185359
+   },
+   {
+    "target": "TBRG4",
+    "pearson": 0.27675046094812505,
+    "truth_nsig": 1170,
+    "pred_norm": 3.2889447922750357,
+    "truth_norm": 11.088047870878823
+   },
+   {
+    "target": "TELO2",
+    "pearson": 0.314101246649696,
+    "truth_nsig": 1371,
+    "pred_norm": 2.7204102091965425,
+    "truth_norm": 7.431048399504047
+   },
+   {
+    "target": "TNNT2",
+    "pearson": -0.024414042711222838,
+    "truth_nsig": 603,
+    "pred_norm": 2.338750612715965,
+    "truth_norm": 2.936855013768624
+   },
+   {
+    "target": "TOMM40",
+    "pearson": 0.465095972412936,
+    "truth_nsig": 888,
+    "pred_norm": 4.006262346821532,
+    "truth_norm": 5.784929033934957
+   },
+   {
+    "target": "TREX2",
+    "pearson": 0.02996822282378461,
+    "truth_nsig": 562,
+    "pred_norm": 107.11729276937945,
+    "truth_norm": 4.4027743754411555
+   },
+   {
+    "target": "TRNP1",
+    "pearson": -0.03720809528006644,
+    "truth_nsig": 525,
+    "pred_norm": 2.0011247227335818,
+    "truth_norm": 4.5775992001595
+   },
+   {
+    "target": "TSR1",
+    "pearson": 0.33383500078107575,
+    "truth_nsig": 1625,
+    "pred_norm": 2.2483157121638406,
+    "truth_norm": 4.1152617878331315
+   },
+   {
+    "target": "TTC27",
+    "pearson": 0.2597774524838599,
+    "truth_nsig": 895,
+    "pred_norm": 5.610229307062648,
+    "truth_norm": 8.743862731879974
+   },
+   {
+    "target": "TUBA3D",
+    "pearson": -0.01948047405780833,
+    "truth_nsig": 514,
+    "pred_norm": 2.2147521222966566,
+    "truth_norm": 4.5554220057625585
+   },
+   {
+    "target": "TUBG1",
+    "pearson": -0.010053216004797264,
+    "truth_nsig": 513,
+    "pred_norm": 4.16830504494692,
+    "truth_norm": 6.293458648182376
+   },
+   {
+    "target": "TUT1",
+    "pearson": 0.08154489011994485,
+    "truth_nsig": 715,
+    "pred_norm": 1.7882532331186873,
+    "truth_norm": 4.028419979141928
+   },
+   {
+    "target": "TVP23C",
+    "pearson": -0.010945377818791742,
+    "truth_nsig": 497,
+    "pred_norm": 2.1595084237731026,
+    "truth_norm": 4.238442055272039
+   },
+   {
+    "target": "TXNL4A",
+    "pearson": 0.2674447015431942,
+    "truth_nsig": 863,
+    "pred_norm": 3.3963332059140994,
+    "truth_norm": 8.024277200210667
+   },
+   {
+    "target": "TXNL4B",
+    "pearson": 0.005900800845267693,
+    "truth_nsig": 1178,
+    "pred_norm": 2.4817257418158296,
+    "truth_norm": 5.447189661617031
+   },
+   {
+    "target": "UBE2D3",
+    "pearson": 0.18143216698324674,
+    "truth_nsig": 613,
+    "pred_norm": 2.3661989857103034,
+    "truth_norm": 4.307208118386763
+   },
+   {
+    "target": "VMP1",
+    "pearson": 0.2455298618886403,
+    "truth_nsig": 1100,
+    "pred_norm": 2.8630946374569093,
+    "truth_norm": 8.009831350646174
+   },
+   {
+    "target": "WDR44",
+    "pearson": 0.03774289095449094,
+    "truth_nsig": 566,
+    "pred_norm": 3.7601421066900462,
+    "truth_norm": 4.297823730518071
+   },
+   {
+    "target": "WDTC1",
+    "pearson": 0.36306308348230515,
+    "truth_nsig": 1619,
+    "pred_norm": 4.443946823520626,
+    "truth_norm": 9.130802900591776
+   },
+   {
+    "target": "YPEL5",
+    "pearson": 0.09956260694352304,
+    "truth_nsig": 863,
+    "pred_norm": 2.5125182176647054,
+    "truth_norm": 5.768022773889127
+   },
+   {
+    "target": "ZNF407",
+    "pearson": -0.052182004355145355,
+    "truth_nsig": 583,
+    "pred_norm": 1.8905860835412494,
+    "truth_norm": 4.837652834376673
+   },
+   {
+    "target": "ZNHIT6",
+    "pearson": 0.40444406029646873,
+    "truth_nsig": 936,
+    "pred_norm": 5.255095061866128,
+    "truth_norm": 6.240666578879043
+   }
+  ]
+ }
+}

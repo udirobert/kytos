@@ -1,0 +1,64 @@
+{
+ "model": "kytos-engine-v2 perturbation-suite bundle (bmb)",
+ "generated": "2026-11-24",
+ "data_sources": [
+  {
+   "id": "kytos k201/k202 L0 evidence corpus",
+   "desc": "25 public knockdown Perturb-seq datasets harvested to per-(target,gene) LFC/SE/z stores; see docs/evidence-corpus-inventory.md and each store's manifest.json (source file, units, se_kind, assay). Sources include Replogle 2022 (figshare 20029387), Nadig 2024/2025 (GEO GSE264667), scPerturb (Zenodo 10044268), Adamson 2016, Datlinger 2021, VCC2025 adata_Training.h5ad (150 training perts only), Norman 2019 (PerturBench/altoslabs HF).",
+   "version": "k201-evidence / k204-meta / k205-deset run ids 2026-11-21..24"
+  },
+  {
+   "id": "bmb-norman combo harvest",
+   "desc": "Norman 2019 K562 CRISPRa re-harvested keeping two-gene labels on the target axis (101 singles + 127 combos)",
+   "version": "bmb-norman/combo-20261123"
+  },
+  {
+   "id": "STRING v12.0 human protein links (9606)",
+   "desc": "stringdb-downloads.org protein.links.v12.0 + protein.info.v12.0; edges filtered combined_score>=700; used only to pick functional partners for the neighbor-transfer layer (no labels, no perturbation data)",
+   "version": "v12.0, pulled 2026-11-24"
+  }
+ ],
+ "filtering": [
+  "Per-(dataset, context, gene) masking at evidence-build time: each evaluation context's held-out target rows are dropped from every context-matching source store BEFORE L1 pooling (modal_k204_meta.py exclude_targets; bmb_meta orchestrator). A gene held out in K562 still votes in RPE1/Jurkat/HepG2 contexts \u2014 the allowed transfer path.",
+  "Masked-L2 retrain (tools/modal_k205_deset.py --bmb): LOSO L1s rebuilt with ctx masks; k562 ctx additionally dropped its 968 held-out targets' label rows (only ctx with a same-context label store).",
+  "Norman combos: self-seeded split for development; operator's seeded 66-combo list to be swapped in pre-submission.",
+  "Neighbor-transfer + self-KD prior added 2026-11-24: neighbor_delta = STRING-score-weighted mean of partners' masked-L1 lfc_hat rows (partners are not excluded, so their same-context rows legally persist); self_kd_med = median self-effect over covered targets of the ctx's masked store. Blend weight BMB_NEIGHBOR_W=0.85 is a fixed prior \u2014 the dev-fitted sweep (w* 0.70-1.00 on held-out truth) was diagnostic only and is NOT the shipped value."
+ ],
+ "exclusion_lists": {
+  "state_test_hepg2.txt": {
+   "sha256": "8b8408c05febadf7eacb2bb01a047cb0d0bc67382e038467c9581ae2c4c4aa7c",
+   "n_items": 945
+  },
+  "state_test_jurkat.txt": {
+   "sha256": "1f0a25038eeb2e8921f557602f5c78b1490fce6bcda883edb7c5d57021eaca34",
+   "n_items": 1084
+  },
+  "state_test_k562.txt": {
+   "sha256": "eca8729e2dd96087d5226b2a28461b4c12d5d82e396cc1fc585c61ffb5066d31",
+   "n_items": 968
+  },
+  "state_test_rpe1.txt": {
+   "sha256": "d13393bbb1128e4596dea036fb14428cabdce6b23033f479a4f66af200a64d8d",
+   "n_items": 1061
+  },
+  "vcc2025_validation.txt": {
+   "sha256": "bb031fe0faa7a5463a7d892ea2db52be43fea20e35ffd8ce500b1a470ff707fd",
+   "n_items": 50
+  }
+ },
+ "exclusions_pending": "BMB-seeded splits (val-half picks per dataset, norman19_combo 66 combos, provider_c_brain 200 genes, lincs compounds) \u2014 to be replaced by the operator's bundle/exclusions/ and re-checked with integrity/check_overlap.py before submission.",
+ "shipped_files_sha256": {
+  "BMB_BATCHABLE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bundle_manifest.json": "943cec511602e6ee0c8e6e7029e3f7041e2900fe980027aba32015a87e43df66",
+  "evidence/h1.npz": "7f8007286eade75b0606af15c5cc65a7a5b230d33159e72f8d97312a4fc33d1b",
+  "evidence/hepg2.npz": "1307d7e6dfcebf9d049e171638a762ff91f869db63b0931a2a46eeb398b5b4bc",
+  "evidence/jurkat.npz": "871b7ed4d057aea9ab78085022e39ef404c8db16a158f5b2848c78fc59ee069d",
+  "evidence/k562.npz": "cab53872e3c247ea06d1f95776b70811a56a47c732d60c67c33d8a332fcdd16a",
+  "evidence/norman.npz": "b26600af85349f4e06f94ad0c0115bb13c83893bfa2ca04bad8cb445a5a0a0f2",
+  "evidence/rpe1.npz": "1b70217ac2dc3ba5fe471041524863e098efb2d17025c0d506f553f1fe4e8b0a",
+  "method.md": "87e379068b7eb4eee1cb50433b7e3801a31d5a9923f79d37d4e49f18679248a8",
+  "predict.py": "7ca8701d1cb6c825b7c7b3d7afeb612d790418c2254491b42461b8c600d0717a",
+  "training_manifest.json": "ffcf8e7301621a118ee42b71c0d3829147698bad0344f77068120423316794cd"
+ },
+ "forbidden_models": "none used \u2014 no STATE ST checkpoints, GEARS, PIE, scGPT-perturbation, xTrimoSCPerturb, or any perturbation-fine-tuned weights; inference is table lookup over our own harvested evidence."
+}

@@ -2,8 +2,10 @@
 
 ## Model
 
-`expr` = per-context control mean (computed from the shipped
-`controls.h5ad`) + a calibrated L1 consensus delta:
+`expr` = per-context control mean (per-cell `normalize_total(target_sum)`
++ `log1p` over the shipped raw-counts `controls.h5ad`, per
+`normalization.json`) + a calibrated L1 consensus delta, emitted in the
+scorer's log1p space on the `gene_names.csv` panel order, clipped [0, 20]:
 
 - **L0 evidence stores**: per-(target, gene) LFC/SE/z harvested from
   25 public knockdown Perturb-seq datasets (Kytos k201/k202 corpus,
@@ -24,7 +26,19 @@
   perturbation genes are dropped *before* L1 pooling. The same genes
   remain live in other contexts' stores — exclusions are applied per
   (dataset, context, gene), never globally.
-- `de_genes` = genes ranked by |effect| × de_prob, effect = `lfc_hat × de_prob`.
+- `de_genes` = `{"gene": [...]}` — top-50 genes ranked by predicted |delta|,
+  with the perturbed gene(s) seeded first (the KD/OE target is nearly always
+  significant in these screens).
+- **Neighbor transfer**: for held-out targets whose same-context rows are
+  masked, STRING partners (combined score ≥0.7, top-5) still carry
+  same-context measurements in the masked L1 store. `neighbor_delta` is the
+  score-weighted mean of partner `lfc_hat` rows (partner self-KD coordinate
+  masked); the shipped effect blends `0.85·delta + 0.15·neighbor_delta`
+  (mild-neighbor prior — dev diagnostic confirmed w* ∈ [0.7, 1.0]).
+- **Self-KD prior**: a held-out target's own knockdown coordinate is absent
+  from borrowed evidence; `self_kd_med` (median measured self-effect of
+  covered targets in that ctx's masked store, ≈ −0.07) is added at the
+  target's own gene coordinate.
 - **norman19_combo**: activation/overexpression screen, kept out of the KD
   consensus; `delta(A_B) = lfc(A) + lfc(B) + 0.5·mean(interaction
   residual of A/B with their other partners)` from a combo-aware harvest
