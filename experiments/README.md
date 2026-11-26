@@ -458,6 +458,20 @@ enrichment path.
   has a baseline/dispersion mismatch worth its own run. Receipts:
   `sweep-random-rpe1-low/`.
 
+- `k208-norman-lpo` — **2026-11-26, no submission**: the Norman combo
+  `r ≈ 0.93` is not leakage, it is a shared response. Leave-partner-out (test
+  combos' partners excluded from every training combo, 5 seeds, 127 combos over
+  70 genes) leaves additive at **0.9396** — the same as a random holdout
+  (0.9329) — while the interaction term contributes **+0.0048** at best and is
+  **bit-identically additive** once partners are unseen (`max |diff| = 0.0`).
+  The number that matters is the null: the training **mean delta** predicts
+  every held-out combo at **0.871**, one partner alone 0.851, a shuffled
+  partner 0.813. Additive is therefore worth **+0.069 over its own null**, the
+  interaction flavour is worth nothing, and the published 0.598 row is not on
+  this axis. Rule adopted: **no delta-space Pearson ships without its mean-delta
+  null**; the BMB bundle numbers (0.212/0.118/0.240/0.215) are unanchored until
+  k208b. Receipts: `experiments/k208-norman-lpo/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

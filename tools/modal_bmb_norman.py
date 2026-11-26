@@ -293,8 +293,178 @@ def seeded_eval(run_id: str = "combo-20261123", holdout_frac: float = 0.25, seed
     return out
 
 
+@app.function(
+    cpu=(4.0, 4.0),
+    memory=(16384, 16384),
+    timeout=3600,
+    volumes={"/kytos-vol": volume},
+)
+def lpo_eval(
+    run_id: str = "combo-20261123",
+    holdout_frac: float = 0.25,
+    n_seeds: int = 5,
+    seed0: int = 7,
+) -> dict:
+    """k208 — leave-partner-out eval: no training combo shares a partner with
+    any test combo, so the interaction term has no residual evidence to read.
+
+    Three predictions per test combo:
+      additive        d_A + d_B (split-independent)
+      interaction_lpo residuals from the partner-disjoint training set
+      interaction_leaky residuals from all non-test combos (the k-claim)
+    """
+    import numpy as np
+
+    npz = np.load(OUT_ROOT / run_id / "stats.npz")
+    targets = npz["targets"].astype(str)
+    lfc = npz["lfc"]
+    covered = npz["covered"].astype(bool)
+    t_idx = {t: i for i, t in enumerate(targets)}
+
+    def parts(lab):
+        return _split_label(lab)
+
+    # every combo must have both partners measured as singles, else `additive`
+    # is undefined and the comparison is not about the split
+    combos = [
+        t
+        for t in targets
+        if parts(t) and covered[t_idx[t]].any() and all(x in t_idx for x in parts(t))
+    ]
+
+    def row(t):
+        return np.nan_to_num(lfc[t_idx[t]])
+
+    def build_res(train):
+        res_a, res_b = {}, {}
+        for c in train:
+            a, b = parts(c)
+            r = row(c) - row(a) - row(b)
+            res_a.setdefault(a, []).append(r)
+            res_b.setdefault(b, []).append(r)
+        return res_a, res_b
+
+    def predict(c, res=None):
+        a, b = parts(c)
+        pred = row(a) + row(b)
+        if res is not None:
+            rs = [np.nanmean(x, axis=0) for x in (res[0].get(a), res[1].get(b)) if x]
+            if rs:
+                pred = pred + 0.5 * np.mean(rs, axis=0)
+        return pred
+
+    def corr(pred, true):
+        m = np.isfinite(pred) & np.isfinite(true)
+        if m.sum() < 10 or pred[m].std() == 0 or true[m].std() == 0:
+            return np.nan
+        return float(np.corrcoef(pred[m], true[m])[0, 1])
+
+    per_seed = []
+    for s in range(n_seeds):
+        rng = np.random.default_rng(seed0 + s)
+        order = [combos[i] for i in rng.permutation(len(combos))]
+        n_test = max(1, int(len(combos) * holdout_frac))
+        test, reserved = [], set()
+        for c in order:
+            if len(test) >= n_test:
+                break
+            test.append(c)
+            reserved.update(parts(c))
+        test_set = set(test)
+        train_lpo = [c for c in combos if c not in test_set and not set(parts(c)) & reserved]
+        train_leaky = [c for c in combos if c not in test_set]
+
+        res_lpo = build_res(train_lpo)
+        res_leaky = build_res(train_leaky)
+
+        # null arms: is an r of ~0.94 actually discriminative, or is every
+        # prediction dominated by the response that all perturbations share?
+        if train_leaky:
+            mean_train = np.mean([row(x) for x in train_leaky], axis=0)
+        else:
+            mean_train = np.zeros(lfc.shape[1])
+        single_genes = [g for g in t_idx if not parts(g)]
+
+        add, lpo, leaky, nullmean, nullshuf, onlya, maxdiff = [], [], [], [], [], [], 0.0
+        for c in test:
+            true = row(c)
+            a, b = parts(c)
+            p_add = predict(c, None)
+            p_lpo = predict(c, res_lpo)
+            p_leak = predict(c, res_leaky)
+            maxdiff = max(maxdiff, float(np.max(np.abs(p_lpo - p_add))))
+            add.append(corr(p_add, true))
+            lpo.append(corr(p_lpo, true))
+            leaky.append(corr(p_leak, true))
+            nullmean.append(corr(mean_train, true))
+            # a random partner instead of the real second gene
+            other = single_genes[int(rng.integers(len(single_genes)))]
+            nullshuf.append(corr(row(a) + row(other), true))
+            onlya.append(corr(row(a), true))
+
+        # P1's control: the same number under a plain random holdout, where
+        # partners recur in training
+        rt_order = [combos[i] for i in rng.permutation(len(combos))]
+        rand_test = rt_order[: len(test)]
+        rand_add = [corr(predict(c, None), row(c)) for c in rand_test]
+
+        per_seed.append(
+            {
+                "seed": seed0 + s,
+                "n_combos": len(combos),
+                "n_test": len(test),
+                "additive_random_holdout_median": float(np.nanmedian(rand_add)),
+                "n_train_lpo": len(train_lpo),
+                "n_train_leaky": len(train_leaky),
+                "train_retained_frac": round(len(train_lpo) / max(1, len(train_leaky)), 4),
+                "n_reserved_genes": len(reserved),
+                "additive_median": float(np.nanmedian(add)),
+                "interaction_lpo_median": float(np.nanmedian(lpo)),
+                "interaction_leaky_median": float(np.nanmedian(leaky)),
+                "leaky_gain_over_additive": float(np.nanmedian(leaky) - np.nanmedian(add)),
+                "mean_delta_null_median": float(np.nanmedian(nullmean)),
+                "shuffled_partner_null_median": float(np.nanmedian(nullshuf)),
+                "single_partner_only_median": float(np.nanmedian(onlya)),
+                "max_abs_pred_diff_lpo_vs_additive": maxdiff,
+                "n_scored": int(np.isfinite(add).sum()),
+            }
+        )
+
+    def agg(key):
+        v = [x[key] for x in per_seed if np.isfinite(x[key])]
+        return {"median": float(np.median(v)), "min": float(np.min(v)), "max": float(np.max(v))}
+
+    out = {
+        "status": "ok",
+        "run_id": run_id,
+        "holdout_frac": holdout_frac,
+        "design": "leave-partner-out: test combos' partners excluded from all training combos",
+        "per_seed": per_seed,
+        "additive": agg("additive_median"),
+        "interaction_lpo": agg("interaction_lpo_median"),
+        "interaction_leaky": agg("interaction_leaky_median"),
+        "leaky_gain_over_additive": agg("leaky_gain_over_additive"),
+        "additive_random_holdout": agg("additive_random_holdout_median"),
+        "mean_delta_null": agg("mean_delta_null_median"),
+        "shuffled_partner_null": agg("shuffled_partner_null_median"),
+        "single_partner_only": agg("single_partner_only_median"),
+        "max_abs_pred_diff_lpo_vs_additive": max(
+            x["max_abs_pred_diff_lpo_vs_additive"] for x in per_seed
+        ),
+        "train_retained_frac": agg("train_retained_frac"),
+    }
+    path = OUT_ROOT / run_id / "lpo_eval.json"
+    path.write_text(json.dumps(out, indent=2, default=str))
+    volume.commit()
+    print(json.dumps({k: v for k, v in out.items() if k != "per_seed"}, indent=2, default=str))
+    return out
+
+
 @app.local_entrypoint()
-def main(run_id: str = "combo-20261123", eval_only: bool = False) -> None:
+def main(run_id: str = "combo-20261123", eval_only: bool = False, stage: str = "all") -> None:
+    if stage == "lpo":
+        print(json.dumps(lpo_eval.remote(run_id), indent=2, default=str))
+        return
     if not eval_only:
         print(json.dumps(harvest.remote(run_id), indent=2))
     print(json.dumps(seeded_eval.remote(run_id), indent=2))

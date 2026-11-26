@@ -1,0 +1,152 @@
+✓ Initialized. View run at https://modal.com/apps/thepapajams/main/ap-YJOXOPyUo5ZuSXeurHlMQQ
+✓ Created objects.
+├── ✓ Uploaded /Users/udingethe/Dev/kytos/tools/modal_bmb_norman.py
+├── ✓ Uploaded /Users/udingethe/Dev/kytos/tools/consensus_deltas.py
+├── ✓ Uploaded /Users/udingethe/Dev/kytos/tools/evidence_l0.py
+├── ✓ Uploaded /Users/udingethe/Dev/kytos/data/raw/vcc2026/gene_names.csv
+├── ✓ Created Function harvest.
+├── ✓ Created Function seeded_eval.
+└── ✓ Created Function lpo_eval.
+{
+  "status": "ok",
+  "run_id": "combo-20261123",
+  "holdout_frac": 0.25,
+  "design": "leave-partner-out: test combos' partners excluded from all training combos",
+  "additive": {
+    "median": 0.9395613274381144,
+    "min": 0.9191623127334623,
+    "max": 0.9415092273499321
+  },
+  "interaction_lpo": {
+    "median": 0.9395613274381144,
+    "min": 0.9191623127334623,
+    "max": 0.9415092273499321
+  },
+  "interaction_leaky": {
+    "median": 0.9373123181264231,
+    "min": 0.9302678587845239,
+    "max": 0.9463022242659825
+  },
+  "leaky_gain_over_additive": {
+    "median": 0.004792996916050396,
+    "min": -0.002487657933566645,
+    "max": 0.015877677769543186
+  },
+  "max_abs_pred_diff_lpo_vs_additive": 0.0,
+  "train_retained_frac": {
+    "median": 0.125,
+    "min": 0.1042,
+    "max": 0.1771
+  }
+}
+{
+  "status": "ok",
+  "run_id": "combo-20261123",
+  "holdout_frac": 0.25,
+  "design": "leave-partner-out: test combos' partners excluded from all training combos",
+  "per_seed": [
+    {
+      "seed": 7,
+      "n_combos": 127,
+      "n_test": 31,
+      "n_train_lpo": 17,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1771,
+      "n_reserved_genes": 38,
+      "additive_median": 0.9191623127334623,
+      "interaction_lpo_median": 0.9191623127334623,
+      "interaction_leaky_median": 0.9350399905030055,
+      "leaky_gain_over_additive": 0.015877677769543186,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 8,
+      "n_combos": 127,
+      "n_test": 31,
+      "n_train_lpo": 10,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1042,
+      "n_reserved_genes": 41,
+      "additive_median": 0.9238107524369592,
+      "interaction_lpo_median": 0.9238107524369592,
+      "interaction_leaky_median": 0.9302678587845239,
+      "leaky_gain_over_additive": 0.0064571063475646895,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 9,
+      "n_combos": 127,
+      "n_test": 31,
+      "n_train_lpo": 14,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1458,
+      "n_reserved_genes": 38,
+      "additive_median": 0.9415092273499321,
+      "interaction_lpo_median": 0.9415092273499321,
+      "interaction_leaky_median": 0.9463022242659825,
+      "leaky_gain_over_additive": 0.004792996916050396,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 10,
+      "n_combos": 127,
+      "n_test": 31,
+      "n_train_lpo": 10,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1042,
+      "n_reserved_genes": 42,
+      "additive_median": 0.9395613274381144,
+      "interaction_lpo_median": 0.9395613274381144,
+      "interaction_leaky_median": 0.9425655823654364,
+      "leaky_gain_over_additive": 0.0030042549273220365,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 11,
+      "n_combos": 127,
+      "n_test": 31,
+      "n_train_lpo": 12,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.125,
+      "n_reserved_genes": 39,
+      "additive_median": 0.9397999760599898,
+      "interaction_lpo_median": 0.9397999760599898,
+      "interaction_leaky_median": 0.9373123181264231,
+      "leaky_gain_over_additive": -0.002487657933566645,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    }
+  ],
+  "additive": {
+    "median": 0.9395613274381144,
+    "min": 0.9191623127334623,
+    "max": 0.9415092273499321
+  },
+  "interaction_lpo": {
+    "median": 0.9395613274381144,
+    "min": 0.9191623127334623,
+    "max": 0.9415092273499321
+  },
+  "interaction_leaky": {
+    "median": 0.9373123181264231,
+    "min": 0.9302678587845239,
+    "max": 0.9463022242659825
+  },
+  "leaky_gain_over_additive": {
+    "median": 0.004792996916050396,
+    "min": -0.002487657933566645,
+    "max": 0.015877677769543186
+  },
+  "max_abs_pred_diff_lpo_vs_additive": 0.0,
+  "train_retained_frac": {
+    "median": 0.125,
+    "min": 0.1042,
+    "max": 0.1771
+  }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at https://modal.com/apps/thepapajams/main/ap-YJOXOPyUo5ZuSXeurHlMQQ

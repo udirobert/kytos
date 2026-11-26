@@ -177,7 +177,8 @@ sink a week.
 | k207d | second context (rpe1) | **done 2026-11-26** — pds **0.892** at weighted `s=1` (grid low edge); `w` beats `u` by +0.065…+0.087; α does NOT predict the count-domain amplitude (3 of 5 predictions falsified) | met: second context |
 | k207e | rpe1 low grid (bracket the peak) | **done 2026-11-26** — peak is interior at weighted `s ≈ 1` (0.8876/0.8896/**0.8919**/0.8903 at 0.25/0.5/1/2); dense `pds` is amplitude-flat so the +0.06 `w` gap is structural; rpe1 `mse` floor 0.024 is baseline, not effect; 4 overlapping arms reproduced bit-identically | met: bracket |
 | k207f | per-context count-domain α refit into the shipped stores | **next** — k562 `s=4`, rpe1 `s=1`, both with receipts | — |
-| k208 | is the Norman combo r=0.93 leakage? | queued | — |
+| k208 | is the Norman combo r=0.93 leakage? | **done 2026-11-26** — no: additive alone is 0.940, the interaction term adds +0.005 leaky and **exactly 0** with partners held out, and a **target-free constant scores 0.871**. The 0.93 is a shared response, not a combo model | met: leave-partner-out |
+| k208b | mean-delta null floor for every delta-space Pearson we quote | **next** — same harness, one extra arm; the BMB bundle numbers 0.212/0.118/0.240/0.215 are unanchored until this lands | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |
 | BMB | operator token + task package | **outreach sent 2026-11-24**; follow-ups 2026-12-01 / 2026-12-08 | — |

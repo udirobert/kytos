@@ -1,0 +1,149 @@
+{
+  "status": "ok",
+  "run_id": "combo-20261123",
+  "holdout_frac": 0.25,
+  "design": "leave-partner-out: test combos' partners excluded from all training combos",
+  "per_seed": [
+    {
+      "seed": 7,
+      "n_combos": 127,
+      "n_test": 31,
+      "additive_random_holdout_median": 0.9413210157044117,
+      "n_train_lpo": 17,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1771,
+      "n_reserved_genes": 38,
+      "additive_median": 0.9191623127334626,
+      "interaction_lpo_median": 0.9191623127334626,
+      "interaction_leaky_median": 0.9350399905030053,
+      "leaky_gain_over_additive": 0.015877677769542742,
+      "mean_delta_null_median": 0.883085456121836,
+      "shuffled_partner_null_median": 0.8049546985766306,
+      "single_partner_only_median": 0.813716807905959,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 8,
+      "n_combos": 127,
+      "n_test": 31,
+      "additive_random_holdout_median": 0.9422108086789065,
+      "n_train_lpo": 10,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1042,
+      "n_reserved_genes": 41,
+      "additive_median": 0.9238107524369573,
+      "interaction_lpo_median": 0.9238107524369573,
+      "interaction_leaky_median": 0.9302678587845237,
+      "leaky_gain_over_additive": 0.006457106347566355,
+      "mean_delta_null_median": 0.8391584124796025,
+      "shuffled_partner_null_median": 0.7766904507210989,
+      "single_partner_only_median": 0.8512588278404979,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 9,
+      "n_combos": 127,
+      "n_test": 31,
+      "additive_random_holdout_median": 0.9241329383509274,
+      "n_train_lpo": 14,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1458,
+      "n_reserved_genes": 38,
+      "additive_median": 0.9415092273499319,
+      "interaction_lpo_median": 0.9415092273499319,
+      "interaction_leaky_median": 0.9463022242659814,
+      "leaky_gain_over_additive": 0.004792996916049508,
+      "mean_delta_null_median": 0.8750752185930901,
+      "shuffled_partner_null_median": 0.8503315658520144,
+      "single_partner_only_median": 0.8523760846567465,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 10,
+      "n_combos": 127,
+      "n_test": 31,
+      "additive_random_holdout_median": 0.9235120842378736,
+      "n_train_lpo": 10,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.1042,
+      "n_reserved_genes": 42,
+      "additive_median": 0.9395613274381163,
+      "interaction_lpo_median": 0.9395613274381163,
+      "interaction_leaky_median": 0.9425655823654369,
+      "leaky_gain_over_additive": 0.003004254927320593,
+      "mean_delta_null_median": 0.8706299951646936,
+      "shuffled_partner_null_median": 0.8133724820294687,
+      "single_partner_only_median": 0.8512588278404979,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    },
+    {
+      "seed": 11,
+      "n_combos": 127,
+      "n_test": 31,
+      "additive_random_holdout_median": 0.9329030386277686,
+      "n_train_lpo": 12,
+      "n_train_leaky": 96,
+      "train_retained_frac": 0.125,
+      "n_reserved_genes": 39,
+      "additive_median": 0.9397999760599892,
+      "interaction_lpo_median": 0.9397999760599892,
+      "interaction_leaky_median": 0.9373123181264231,
+      "leaky_gain_over_additive": -0.0024876579335660898,
+      "mean_delta_null_median": 0.8227373344140771,
+      "shuffled_partner_null_median": 0.8421306405081224,
+      "single_partner_only_median": 0.8781839614916477,
+      "max_abs_pred_diff_lpo_vs_additive": 0.0,
+      "n_scored": 31
+    }
+  ],
+  "additive": {
+    "median": 0.9395613274381163,
+    "min": 0.9191623127334626,
+    "max": 0.9415092273499319
+  },
+  "interaction_lpo": {
+    "median": 0.9395613274381163,
+    "min": 0.9191623127334626,
+    "max": 0.9415092273499319
+  },
+  "interaction_leaky": {
+    "median": 0.9373123181264231,
+    "min": 0.9302678587845237,
+    "max": 0.9463022242659814
+  },
+  "leaky_gain_over_additive": {
+    "median": 0.004792996916049508,
+    "min": -0.0024876579335660898,
+    "max": 0.015877677769542742
+  },
+  "additive_random_holdout": {
+    "median": 0.9329030386277686,
+    "min": 0.9235120842378736,
+    "max": 0.9422108086789065
+  },
+  "mean_delta_null": {
+    "median": 0.8706299951646936,
+    "min": 0.8227373344140771,
+    "max": 0.883085456121836
+  },
+  "shuffled_partner_null": {
+    "median": 0.8133724820294687,
+    "min": 0.7766904507210989,
+    "max": 0.8503315658520144
+  },
+  "single_partner_only": {
+    "median": 0.8512588278404979,
+    "min": 0.813716807905959,
+    "max": 0.8781839614916477
+  },
+  "max_abs_pred_diff_lpo_vs_additive": 0.0,
+  "train_retained_frac": {
+    "median": 0.125,
+    "min": 0.1042,
+    "max": 0.1771
+  }
+}

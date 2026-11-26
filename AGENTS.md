@@ -78,6 +78,19 @@
 > flat until `s = 8`) — that context's expression cost is a baseline/dispersion
 > mismatch, its own run. Receipts
 > `experiments/k207-cell-score/sweep-random-rpe1-low/`.
+> **k208 (2026-11-26) closed the Norman `r ≈ 0.93` question — and it was the
+> wrong question.** Leave-partner-out (no training combo shares a partner with
+> any test combo; 5 seeds) gives additive **0.9396**, the same as the current
+> split (0.9329 random holdout), the interaction term adds **+0.0048** at best
+> and is **bit-identical to additive** (max diff 0.0) once partners are held
+> out. The real finding is the null: predicting the *training mean delta* for
+> every held-out combo — zero target information — scores **0.871**, one partner
+> alone 0.851, a shuffled partner 0.813. So the 0.93 is mostly the response all
+> perturbations share, additive is worth only **+0.07 over its own null**, the
+> published additive row 0.598 is not on the same scale, and **a delta-space
+> Pearson without its mean-delta null beside it is not a result** — which
+> retroactively flags the BMB bundle numbers (0.212/0.118/0.240/0.215) until
+> k208b anchors them. Receipts `experiments/k208-norman-lpo/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

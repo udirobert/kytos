@@ -1,0 +1,49 @@
+{
+  "run_id": "k208-norman-lpo",
+  "created": "2026-11-26",
+  "headline": "the Norman r 0.93 is the additive baseline, not leakage - a target-free constant already scores 0.87",
+  "metric_family": "delta-space Pearson between predicted and measured combo log-deltas on an 18,533-gene axis (self-built harvest, NOT the operator's split or metric). Read every number against the mean-delta null.",
+  "headline_metrics": {
+    "additive_leaky": 0.9396,
+    "additive_random_holdout": 0.9329,
+    "interaction_partner_disjoint": 0.9396,
+    "interaction_leaky": 0.9373,
+    "mean_delta_null": 0.8706,
+    "single_partner_only": 0.8513,
+    "shuffled_partner_null": 0.8134,
+    "additive_margin_over_null": 0.069,
+    "real_partner_margin_over_shuffled": 0.126,
+    "train_retained_frac_partner_disjoint": 0.125,
+    "published_additive_reference": 0.598
+  },
+  "hypotheses_preregistered": [
+    "additive is split-insensitive (held: 0.9396 vs 0.9329)",
+    "the interaction gain is at least 0.10 with partner evidence (falsified: +0.0048)",
+    "with partners held out the interaction term equals additive bit-identically (held: max diff 0.0)",
+    "a partner-disjoint 25% test set costs at least 40% of the training combos (held: keeps 12.5%)"
+  ],
+  "audit_flags": [
+    {
+      "id": "delta-space-pearson-needs-null",
+      "severity": "warn",
+      "genes": [],
+      "rule": "metric_saturation_unmeasured",
+      "note": "a target-free mean-delta constant scores 0.871 on this axis; every delta-space Pearson in the BMB bundle needs the same null beside it before it is quoted."
+    },
+    {
+      "id": "published-reference-not-comparable",
+      "severity": "warn",
+      "genes": [],
+      "rule": "not_on_the_operator_scale",
+      "note": "our 0.93 and the published 0.598 additive row are not on the same axis/normalization; do not claim to beat it."
+    }
+  ],
+  "provenance": {
+    "commit": "00b7756",
+    "seed": [7, 8, 9, 10, 11],
+    "code_hash": "tools/modal_bmb_norman.py::lpo_eval"
+  },
+  "layer": "L3",
+  "data": "bmb-norman/combo-20261123/stats.npz - 228 targets, 127 combos, 70 partner genes, 18533 genes",
+  "design": "leave-partner-out: test combos' partners excluded from all training combos; 25% holdout; 5 seeds"
+}
