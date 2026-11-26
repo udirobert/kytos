@@ -19,6 +19,7 @@ is worse than an honest ledger.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -45,6 +46,112 @@ def is_measurement_only(run_dir: Path) -> bool:
         return False
 
 
+# Arm names that are unambiguous: run ids are `kNNN` and contexts are `k562` /
+# `rpe1` / ..., so only the gate families are checked. k219 was half-testable
+# because its PREDECLARED named a `k300`-alone arm that SIGN_ARMS does not define;
+# this catches that class of drift before the compute is spent.
+# Only the `a*` gate family is enumerated in an arm table. `w-4` / `u-1` name an
+# interface at a grid amplitude (generated as `sweep-{w,u}-{amp>`, so they cannot
+# be "undeclared"), and `k562` is a context, not an arm.
+ARM_TOKEN = re.compile(r"^(a\d{1,3}(?:k\d{1,4}|n\d{1,2})?)$")
+ADVISORY = "advisory: "
+BACKTICK = re.compile(r"`([^`]+)`")
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+
+
+def arm_tables(tools_dir: Path = TOOLS) -> set[str]:
+    """Every arm name declared in a module-level `*ARMS` table under tools/."""
+    names: set[str] = set()
+
+    def harvest(node) -> None:
+        if isinstance(node, (ast.List, ast.Tuple)):
+            for elt in node.elts:
+                harvest(elt)
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            names.add(node.value)
+        elif isinstance(node, (ast.Tuple, ast.Set)) and node.elts:
+            # (name, ...) rows: the first element is the arm label
+            harvest(node.elts[0])
+
+    for py in sorted(tools_dir.glob("*.py")):
+        try:
+            tree = ast.parse(py.read_text())
+        except (SyntaxError, OSError):
+            continue
+        for node in tree.body:
+            if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+                continue
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            label = ""
+            for t in targets:
+                if isinstance(t, ast.Name):
+                    label = t.id
+            if not label.endswith("ARMS"):
+                continue
+            harvest(node.value)
+    return names
+
+
+def declared_arm_tokens(text: str) -> set[str]:
+    return {t.strip() for t in BACKTICK.findall(text) if ARM_TOKEN.match(t.strip())}
+
+
+def prediction_parity(run_dir: Path, text: str) -> list[str]:
+    """Every declared prediction must have an outcome, and vice versa."""
+    reasons: list[str] = []
+    declared = {
+        m.group(0)
+        for m in re.finditer(
+            r"P\d+", " ".join(line for line in text.splitlines() if line.startswith("**P"))
+        )
+    }
+    facts_p = run_dir / "facts.json"
+    if not facts_p.is_file():
+        return reasons
+    try:
+        facts = json.loads(facts_p.read_text())
+    except (json.JSONDecodeError, OSError):
+        return reasons
+    outcomes = {str(o.get("id", "")) for o in (facts.get("prediction_outcomes") or [])}
+    pending = {str(p) for p in (facts.get("pending") or [])}
+    if not outcomes and not pending:
+        # Runs filed before the outcomes block existed recorded their verdicts in
+        # RESULTS.md. That is a visible ledger gap, not a compliance failure -
+        # rewriting those receipts would launder history.
+        if declared:
+            reasons.append(
+                f"{ADVISORY}{run_dir.name}: {len(declared)} prediction(s) filed, "
+                "no prediction_outcomes block"
+            )
+        return reasons
+    missing = declared - outcomes - pending
+    if missing:
+        reasons.append(
+            f"{run_dir.name}: predictions with no recorded outcome: {', '.join(sorted(missing))}"
+        )
+    invented = (outcomes | pending) - declared
+    if invented:
+        reasons.append(
+            f"{run_dir.name}: outcomes for predictions never declared: "
+            f"{', '.join(sorted(invented))}"
+        )
+    return reasons
+
+
+def check_arms(run_dir: Path, text: str, known: set[str]) -> list[str]:
+    """Warn when a run names an arm the tooling does not define."""
+    used = declared_arm_tokens(text)
+    if not used:
+        return []
+    unknown = sorted(used - known)
+    if not unknown:
+        return []
+    return [
+        f"{ADVISORY}{run_dir.name}: arm(s) not defined in any tools/*ARMS table: "
+        f"{', '.join(unknown)}"
+    ]
+
+
 def check_run(run_dir: Path) -> tuple[bool, list[str]]:
     """Return (ok, reasons) for one run directory."""
     reasons: list[str] = []
@@ -63,6 +170,10 @@ def check_run(run_dir: Path) -> tuple[bool, list[str]]:
 
     if len(blocks) < 2:
         reasons.append(f"{run_dir.name}: {len(blocks)} prediction block(s), need >= 2")
+
+    known_arms = arm_tables()
+    reasons.extend(check_arms(run_dir, text, known_arms))
+    reasons.extend(prediction_parity(run_dir, text))
 
     for i, block in enumerate(blocks, start=1):
         label = block.splitlines()[0][:60]
@@ -91,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("runs", nargs="*", help="run directory names under experiments/")
     ap.add_argument("--all", action="store_true", help="audit every run directory")
     ap.add_argument(
+        "--strict",
+        action="store_true",
+        help="treat undeclared-arm warnings as failures too",
+    )
+    ap.add_argument(
         "--since",
         default="2026-11-26",
         help="ISO date; runs whose directory mtime is older are reported but do not fail",
@@ -115,8 +231,13 @@ def main(argv: list[str] | None = None) -> int:
     stale_failures = []
     for d in targets:
         ok, reasons = check_run(d)
-        if ok:
-            print(f"ok   {d.name}")
+        advisory_only = bool(reasons) and all(r.startswith(ADVISORY) for r in reasons)
+        if ok or (advisory_only and not args.strict):
+            if reasons:
+                cleaned = (r[len(ADVISORY) :] if r.startswith(ADVISORY) else r for r in reasons)
+                print(f"warn {d.name}: {'; '.join(r.split(': ', 1)[-1] for r in cleaned)}")
+            else:
+                print(f"ok   {d.name}")
             continue
         # a run that predates the rule is reported, not rewritten
         import datetime as dt

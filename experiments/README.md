@@ -557,6 +557,28 @@ enrichment path.
   `experiments/anchors/hepg2-cell-vcc2026.json`; receipts:
   `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
 
+- `k222-transfer-matrix` — **2026-11-26, no submission, blocked pre-run.** The
+  audit came first: all four `bmb-<ctx>` L1 stores pool the **same 25 L0 sources**
+  (identical store list, same union axis) and differ only by a 1–9 target mask, so
+  the matrix's source axis cannot come from them — k218–k221 measured the pooled
+  consensus on four cell lines. Donors now come from the L0 layer, IV-pooled per
+  manifest context (k562 7 stores, rpe1 1, jurkat 2, hepg2 1, hct116 1, hek293t 1;
+  140–150 of 150 held-out targets covered). `--stage donor_build` writes a compact
+  `donors/<ctx>.npz` because L0 members are full T×G matrices (the naive
+  per-target read decompressed ~1.4 GB for one row and finished nothing in 25
+  minutes). Filed with 3 predictions; **no arm ran** — the Modal workspace hit its
+  spend limit. Evidence: `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+
+- `k223-execution-rehearsal` — **2026-11-26, no submission**: execution dimension,
+  done without compute. `tools/rehearse_submission.py` drives the shipped generator
+  on a synthetic panel and checks 11 contract properties — integer counts, gene
+  axis, control block, exact library sizes, effect actually applied, and an
+  h5ad round-trip — **byte-identically three times** (`6cc9884b…`). Five tampered
+  artifacts are rejected (float counts, wrong axis, missing control, control-only
+  output, dropped index), so the gate fails closed. It names what it does *not*
+  rehearse: `vcc prep`, scoring, upload, the real panel axis.
+  Receipts: `experiments/k223-execution-rehearsal/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

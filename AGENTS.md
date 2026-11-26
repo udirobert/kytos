@@ -228,6 +228,32 @@
 > `matrix` stages are in place but **unrun**: the Modal workspace hit its spend
 > limit on `donor_build`, so no k222 prediction is compiled. Evidence:
 > `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+> **k223 (2026-11-26) — execution rehearsed, and the gate fails closed.** With
+> Modal capped, the no-compute work went to the two weakest dimensions.
+> `tools/rehearse_submission.py` builds a synthetic panel, drives the shipped
+> generator (`effect` → `dual_moment`), writes the artifact and re-reads it:
+> **11/11 contract checks, byte-identical ×3** (digest `6cc9884b…`). The checks
+> are chosen against failures we have actually had — `artifact_round_trip` would
+> have caught k218's positional-gene-axis bug (0/8,882 overlap), and
+> `effect_actually_applied` rejects a generator that quietly returns controls.
+> Five tampered artifacts are rejected in `tests/test_rehearse_submission.py`.
+> Not rehearsed and stated in the receipt: `vcc prep`, scoring, upload, the real
+> panel axis. Receipts `experiments/k223-execution-rehearsal/`.
+> **The sign head is now specced before any training**:
+> `docs/engine-v2-sign-head.md`. Its target is chosen from measurement, not
+> taste — `reach` has ~0.72 of span unearned in **every** context (0.26–0.28
+> earned) while `pds` is 0.85–0.95 and `nmae`/`mse` sit below their floors, and
+> both live channels read the *sign of the ranking head*. Two gates, cheap then
+> expensive: Gate A delta-space LOSO AUC ≥0.65 in ≥3 folds **and** ≥0.60 with the
+> self-gene excluded (kill if the head only learns the mechanical self effect);
+> Gate B wired `fid` **and** `reach` both +0.05 in ≥2 of 4 contexts, with
+> `jaccard` and the anchored mean reported so k214's channel-reshuffle mistake
+> cannot repeat. Also mechanised the k219 failure: `tools/check_preregistered.py`
+> now verifies (a) every `**Pn` has an outcome — or an explicit `pending` entry —
+> so predictions cannot silently vanish, and (b) every arm token of the `a*`
+> family is defined in a `tools/*ARMS` table, so a design section cannot name an
+> arm the stage does not run. Both are advisory-only for receipts that predate
+> the convention, hard failures otherwise (`--strict` promotes them).
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

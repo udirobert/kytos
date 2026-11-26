@@ -1,0 +1,30 @@
+{
+  "run_id": "k223-execution-rehearsal",
+  "created": "2026-11-26",
+  "measurement_only": true,
+  "measurement_note": "rehearses the artifact contract and determinism; asserts no hypothesis about the engine's accuracy",
+  "headline": "the shipped generator runs the submission contract end to end, byte-identically three times, and the gate fails closed on five tampered artifacts",
+  "headline_metrics": {
+    "digest": "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+    "repeats": 3,
+    "distinct_digests": 1,
+    "artifact_shape": [
+      448,
+      400
+    ],
+    "checks_passing": 11,
+    "checks_total": 11
+  },
+  "not_rehearsed": [
+    "vcc prep packaging (.vcc container) -- needs the CLI and a 29 GB peak",
+    "cell-eval2 scoring -- needs a container and the pinned scorer image",
+    "submission upload -- needs credentials and a daily slot",
+    "real panel gene axis and context count -- synthetic axis here"
+  ],
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "tools/rehearse_submission.py --repeats 3"
+  },
+  "layer": "execution"
+}

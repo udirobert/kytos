@@ -171,7 +171,7 @@ that spends every available slot on a pre-declared probe.
 |---|---|---|---|
 | **P0 instruments** | 2026-12-01 → 2026-12-19 | k214 scaled span; split-half ceilings; `metric-contract.md` + golden-arm CI; pre-registration enforcement + ledger backfilled; k212 ship decision | every arm table span-normalised; golden arm green in CI |
 | **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); full 4×4 transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context |
-| **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | sign-correctness model, LOSO, cross-context eval; per-sample agreement extended to six sources | AUC ≥ 0.65 and held-out `fid` +0.05, or the axis is killed in writing |
+| **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | spec written: **`docs/engine-v2-sign-head.md`** (features, LOSO leakage rules, Gate A delta-space AUC, Gate B wired `fid`+`reach`, kill criteria) | AUC ≥ 0.65 and held-out `fid` +0.05, or the axis is killed in writing |
 | **P3 content** | 2027-01-15 → 2027-06-30 | k210 bulk source; any new cell-level lineage source; consensus rebuild with anchors | each source beats the null on covered targets, measured |
 | **P4 rehearsal** | 2027-07-01 → 2027-08-31 | submission rehearsal ×3, mock panels end to end; runbook rewrite | three clean rehearsals, receipts on disk |
 | **P5 window** | 2027-09-01 → close | pre-declared probes at the daily cadence; final entry chosen on anchored span, not vibes | last submission is the best anchored arm |
@@ -192,7 +192,7 @@ or close the track.
 | pre-registration | **A (going forward)** — enforced by `tools/check_preregistered.py` + a test; ledger published with held/falsified counts; run-level `measurement_only` escape | ≥90% filed, hit rate published, mechanically enforced |
 | transfer | **C+** — all four contexts scored cell-level with anchors, but as **independent** contexts; the 4×4 LOSO matrix (P1) has not run | 2–4 context LOSO matrix, refreshed on every engine change |
 | signal | **C+** — the cross-source sign gate is measured in three contexts and is **not** uniform: it wins where `jaccard` is at its floor (k562, rpe1) and loses where that channel is alive (jurkat); the learned sign head is unstarted | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
-| execution | **D+** — rehearsal still unstarted | rehearsal ×3, constants gated by count-domain receipts |
+| execution | **C** — the artifact contract is rehearsed and fails closed (k223: 11/11 checks, byte-identical ×3, 5 tamper cases rejected); `vcc prep`, scoring and upload are still unrerehearsed | rehearsal ×3, constants gated by count-domain receipts |
 
 ---
 

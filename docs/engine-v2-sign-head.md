@@ -1,0 +1,136 @@
+# Engine v2 — the sign head (program P2)
+
+Status: **spec, pre-compute**. Owner dimension: *signal* (C+ → A target). Written
+2026-11-26, before any head is trained, so that its gates cannot be moved after the
+numbers arrive.
+
+## Why this and not something else
+
+Anchored spans across the four measured contexts say where the room is. `pds` is
+0.85–0.95 of its span everywhere (nearly saturated); `nmae` and `mse` sit **below
+their floors** in most contexts (a dead channel cannot pay); `jaccard` is dead in
+k562 and live elsewhere; and:
+
+| context | `fid` earned | `reach` earned | largest unearned channel |
+|---|---|---|---|
+| k562 (gated) | 0.678 | 0.27 | `reach` ~0.73 |
+| rpe1 (gated) | 0.223 | 0.28 | `fid` 0.78 / `reach` 0.72 |
+| jurkat (ungated) | 0.491 | 0.28 | `reach` 0.72 |
+| hepg2 (dense) | 0.838 | 0.26 | `reach` 0.74 |
+
+Both remaining channels are **read from the sign of the ranking head**, not from
+magnitude (k211 established this from the pinned scorer):
+
+- `fid` = (genes whose predicted-sign DE is correct) ÷ `max(|predicted sig|, N_conf)`.
+  It is a *yield*: it moves when the fraction of correctly-signed significant genes
+  rises, or when fewer genes are called.
+- `reach` = the deepest `p_adj` prefix whose **running directional purity** stays
+  ≥ `REACH_PURITY_FLOOR = 0.9`; below the floor it scores **zero**. It is a
+  *ranking* metric: a prefix is worth more the deeper it stays clean.
+
+Magnitude knobs cannot touch either (k211's 8 arms: γ and top-K both reproduced the
+k038 frontier). What can is a per-gene, per-target estimate of **which way the gene
+moves and how sure we are** — which is what this head is.
+
+## What the head predicts
+
+For a target `t` in a context `C` (unseen at fit time) and gene `g`:
+
+```
+s(t, g) ∈ [-1, 1]     signed confidence that g moves up (+1) or down (-1) in C
+```
+
+Two consumers, deliberately one score:
+
+- **`reach`** ranks genes by `|s|` and walks the prefix, so a well-ordered `s` buys
+  depth. The purity floor means a single confident-but-wrong gene near the top is
+  expensive, so calibration matters more than recall.
+- **`fid`** takes the top-K by `|s|` with `sign(s)` as the call. The existing
+  agreement gate stays as a *feature*, not a competitor: k212/k219 showed it is
+  worth +0.15…+0.21 `fid` where `jaccard` is dead and a net loss where it is live,
+  because it removes genes rather than reordering them. A ranking head can keep the
+  genes and fix their order.
+
+## Features (all available at inference, no internet)
+
+Per (target, gene), from the L1/L2 stores we already ship:
+
+- `lfc_hat` magnitude; `de_prob`; `agree` (cross-source unanimity, source-counted);
+  `n_sig`; `|z_hat|`; heterogeneity `tau2`, `I²`; number of stores covering the gene.
+- **Cross-donor sign consistency**: fraction of donor contexts whose own measured
+  `z` agrees with the pooled sign; the spread of `lfc_hat` across donors (a gene
+  that flips sign between cell lines is where a borrowed donor goes wrong — the
+  k019 OOD-proxy finding, in feature form).
+- `is_self_gene`: the knockdown target's own row (mechanically negative). **Kept as
+  a feature but scored separately** — a head that only learns "the target goes down"
+  would look good on AUC and buy nothing.
+- Basal/context features from the target's own controls, which a submission always
+  has: control mean, expression rank, dropout rate, dispersion.
+- Target-side: is the target expressed in `C`, its expression rank.
+- Interactions: `agree × |lfc_hat|`, `de_prob × agree`.
+
+## Labels and the leakage rules
+
+- Labels are **measured signs** from the L0 evidence layer: `sign(z)` for
+  `|z| > 1.96`, per (context, target, gene), context taken from the store manifest.
+- Sign is used, not magnitude: `lfc` units differ by `lfc_kind`
+  (`log1p-sc`, `log1p-norm-mean`, `norm-mean-diff`), so any magnitude target would
+  need a per-kind rescale we have not validated.
+- **LOSO by context.** Fit on the measured signs of three contexts, score the
+  fourth's held-out targets. A context's own masked rows are never features: the
+  `bmb-<ctx>` mask exists exactly to keep those out.
+- Prevalence is reported with every AUC: most genes are unchanged, so AUC is
+  computed on the significant subset and the base rate is printed next to it.
+
+## Evaluation, in two stages with separate gates
+
+**P2a — delta-space gate (cheap, Modal CPU, no cell scoring).**
+LOSO AUC of `s` against measured sign, per fold. Report AUC on all genes, on the
+significant subset, and **excluding the self-gene**.
+
+> Gate A: AUC ≥ 0.65 in ≥3 of 4 LOSO folds **and** AUC ≥ 0.60 excluding the
+> self-gene row in ≥3 folds.
+> Kill if AUC < 0.60 in ≥2 folds, or if the self-gene-excluded AUC is < 0.55
+> anywhere (the head is then only learning the mechanical self effect).
+
+**P2b — wired downstream gate (the only gate that counts).**
+Wire `s` into the harness as `--stage signhead`, keep everything else identical,
+and run 4 arms × 4 contexts at each context's swept amplitude:
+
+1. base (today's shipped interface),
+2. base + top-K by `|s|`,
+3. base + `reach`-style prefix by `|s|`,
+4. the best of the two, with the agreement gate stacked.
+
+> Gate B: anchored `fid` **and** `reach` each improve by **≥ 0.05** in **≥ 2 of 4**
+> contexts, with no context losing more than 0.02 of anchored mean.
+> Kill the axis in writing if `fid` + `reach` gains do not both appear, or if the
+> gain lives only in the self-gene row.
+
+**Known trap to avoid**: the current recipe already wins `fid` where `jaccard` is
+dead. Any P2b arm must report `jaccard` and the anchored mean, not only `fid`, or
+we will repeat k214's mistake of shipping a channel reshuffle.
+
+## Staging and cost
+
+| stage | work | compute | decision |
+|---|---|---|---|
+| P2a | build features + labels, LOSO AUC | 1 Modal CPU job, ~30–60 min (features are ~18k targets × 18.5k genes × 4 contexts, but only the significant subset is needed) | Gate A |
+| P2b | 16 harness arms | 4 Modal CPU jobs (~10 min each), same footprint as k218 | Gate B |
+| P2c | only if both gates pass: fold into the shipped recipe and re-anchor | as P2b | ship |
+
+If Gate A fails, P2b is not run and the signal dimension stays at C+ with a written
+reason. That is the whole point of splitting them: the expensive step is gated by a
+cheap one.
+
+## Why the axis might still be dead, in advance
+
+- k033's trained State-class models lost to the transplanted consensus at Gate B
+  (proxy wins that did not transfer). A head fitted inside the same corpus inherits
+  that risk; the LOSO split is the mitigation, not a proof.
+- The 2027 panel is *unfamiliar* contexts, so `s` must generalise to a cell line
+  that is in no training fold. LOSO over four lines is the closest test we can run
+  now, and it is weaker than the real thing. Stated here so a Gate A pass is not
+  read as a guarantee.
+- The self-gene effect is mechanical and free. If the head's value concentrates
+  there, the axis is a repackaging of the consensus, not new signal.

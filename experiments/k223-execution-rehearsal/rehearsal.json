@@ -1,0 +1,95 @@
+{
+  "panel": {
+    "contexts": 2,
+    "targets": 3,
+    "genes": 400,
+    "cells": 64,
+    "seed": 0
+  },
+  "digest": "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+  "repeats": 3,
+  "digests": [
+    "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+    "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+    "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09"
+  ],
+  "checks": {
+    "integer_counts": {
+      "ok": true,
+      "dtype": "int64"
+    },
+    "non_negative": {
+      "ok": true,
+      "min": 0
+    },
+    "no_nan": {
+      "ok": true
+    },
+    "gene_axis_exact": {
+      "ok": true,
+      "n_genes": 400
+    },
+    "shape_matches_panel": {
+      "ok": true,
+      "shape": [
+        448,
+        400
+      ],
+      "expected": [
+        448,
+        400
+      ]
+    },
+    "control_block_present": {
+      "ok": true,
+      "n_control_cells": 64
+    },
+    "every_target_present": {
+      "ok": true,
+      "n_labels": 7
+    },
+    "library_sizes_preserved": {
+      "ok": true,
+      "max_row_sum_drift": 0,
+      "min_row_sum": 1200
+    },
+    "effect_actually_applied": {
+      "ok": true,
+      "max_abs_column_shift": 159.875
+    },
+    "byte_identical_repeats": {
+      "ok": true,
+      "n_repeats": 3,
+      "distinct_digests": 1
+    },
+    "artifact_round_trip": {
+      "ok": true,
+      "path": "experiments/k223-execution-rehearsal/rehearsal_pred.h5ad",
+      "shape": [
+        448,
+        400
+      ]
+    }
+  },
+  "blocks": {
+    "0": {
+      "digest": "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+      "sha12": "6cc9884b4218"
+    },
+    "1": {
+      "digest": "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+      "sha12": "6cc9884b4218"
+    },
+    "2": {
+      "digest": "6cc9884b4218c9e9195560af74d3029fea8d900729eab99bbc675c5cf4b26f09",
+      "sha12": "6cc9884b4218"
+    }
+  },
+  "not_rehearsed": [
+    "vcc prep packaging (.vcc container) -- needs the CLI and a 29 GB peak",
+    "cell-eval2 scoring -- needs a container and the pinned scorer image",
+    "submission upload -- needs credentials and a daily slot",
+    "real panel gene axis and context count -- synthetic axis here"
+  ],
+  "ok": true
+}

@@ -35,6 +35,8 @@ after the result.
 | k219-jurkat-sign-gate | before | 3 | 1 | 1 (+1 half) | P1 falsified by 0.005; P2 half-testable (no k300-alone arm); the gate loses 0.031 of anchored mean |
 | k220-hepg2-context | before | 3 | 2 | 1 | P3 falsified: ungated fid 0.4712, so hepg2 is sign-accurate like jurkat |
 | k221-hepg2-anchors | measurement | — | — | — | `measurement_only`: floor and ceiling for the fourth context |
+| k222-transfer-matrix | before | 3 | — | — | filed for the P1 matrix; **blocked** on the Modal spend cap, so no prediction is compiled |
+| k223-execution-rehearsal | measurement | — | — | — | `measurement_only`: rehearses the artifact contract and determinism (11/11 checks, ×3 identical) |
 
 ## What the record says about us
 
