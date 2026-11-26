@@ -29,7 +29,17 @@ clean sweep of the week. Receipts: [`arms/`](arms/).
   the gate (k562 lost 0.007).
 - **P5 (`fid` > 0.10) — HELD:** 0.18294.
 
-## The new finding: `K` is context-sized, not a constant
+## CORRECTED by k216 — `K` is *not* context-sized once anchored
+
+> The raw-`fid` finding below was superseded within the hour by k216's rpe1
+> anchors. Anchored, `a90k300` **0.2675 > a90k150 0.2593** on rpe1 (and 0.2909
+> > 0.2652 on k562), because the smaller cut pushes `nmae`/`mse` below their
+> floors where they contribute nothing while giving up `reach`/`jaccard` span.
+> **`K = 300` is the best measured point in both contexts.** The raw ordering
+> below is real and stays on the record; the shipped conclusion is K = 300.
+> See [`k216-rpe1-anchors/RESULTS.md`](../k216-rpe1-anchors/RESULTS.md).
+
+## The raw finding (superseded): `K` looked context-sized
 
 On k562 the best cut was **300** (`a90k300` 0.5168 > `a90k150` 0.4625). On rpe1
 it is **150** (0.20596 > 0.18294) — the ordering reverses. The mechanism is the

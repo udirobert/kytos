@@ -1,0 +1,46 @@
+{
+  "run_id": "k216-rpe1-anchors",
+  "created": "2026-11-26",
+  "measurement_only": true,
+  "measurement_note": "measures rpe1's floor and ceiling; asserts nothing about the engine",
+  "headline": "rpe1 anchored: a90k300 leads at 0.2675 of the reconstructed average, and two k213 verdicts turn out to be k562-specific",
+  "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 rpe1, 150 random targets, span between context_mean floor and split-half replicate",
+  "headline_metrics": {
+    "floor_pds": 0.47955,
+    "ceiling_pds": 0.92564,
+    "floor_fid": 3e-05,
+    "ceiling_fid": 0.82144,
+    "floor_jaccard": 0.01337,
+    "ceiling_jaccard": 0.36467,
+    "mean_a90k300": 0.2675,
+    "mean_a90k150": 0.2593,
+    "mean_a90": 0.2412,
+    "mean_base": 0.2359,
+    "k562_mean_a90k300": 0.2909,
+    "k562_mean_a90k150": 0.2652
+  },
+  "hypotheses_preregistered": [],
+  "audit_flags": [
+    {
+      "id": "k-not-context-sized",
+      "severity": "resolved",
+      "genes": [],
+      "rule": "rank_only_on_anchored_values",
+      "note": "k215's 'best K is context-sized' came from raw fid; anchored, K=300 wins both contexts (0.2675 vs 0.2593 rpe1, 0.2909 vs 0.2652 k562)."
+    },
+    {
+      "id": "floors-are-context-specific",
+      "severity": "warn",
+      "genes": [],
+      "rule": "no_verdict_without_local_anchors",
+      "note": "jaccard floor 0.1467 k562 vs 0.0134 rpe1; mse span -0.515 k562 vs +0.042 rpe1. k213's dead-channel and below-floor verdicts are k562 facts."
+    }
+  ],
+  "provenance": {
+    "commit": "77cb156",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage score --arm {null,replicate} --context rpe1"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/rpe1-cell-vcc2026.json"
+}

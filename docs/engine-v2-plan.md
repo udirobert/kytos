@@ -183,8 +183,8 @@ sink a week.
 | k213 | the `context_mean` floor for every cell-level metric | **done 2026-11-26** — we have **two live channels, not six**: `pds` 0.875 vs floor 0.526, `fid` 0.434→0.517 vs floor **0.0**, `reach` 0.294 vs 0.086; `jaccard` is **at the floor** (0.14712 vs 0.14667 null), `nmae` at no-skill (1.012 vs 1.003), `mse` **worse than the floor** (0.0093 vs 0.0060) | met: floor measured |
 | k214 | the scaled span (floor → replicate) | **done 2026-11-26** — ceiling measured (replicate: `fid` 0.7625, `reach` 0.9452, `pds` 0.9301). **`a90k300` ships**: `fid` span 0.678 vs base 0.569, reconstructed vcc2026 average **0.2909 vs 0.2796**, because `score_agg_metrics` clamps each channel at ≥ 0 so its below-floor jaccard/nmae/mse cost nothing | met: anchors tracked |
 | k215 | the same recipe on rpe1 (its own amplitude) | **done 2026-11-26** — 5/5 predictions held: `fid` **0.071 → 0.183** (+156%), `pds` +0.007, `reach` +0.027. The gate replicates. **Best `K` is context-sized** (300 k562 / 150 rpe1), matching each context's DE count | met: second context |
-| k216 | rpe1 anchors (`context_mean` floor + replicate ceiling) | **running** — measurement only | — |
-| k217 | `K` as a function of the context's DE-count estimate | **next** — a fixed K is a fitted constant shipped blind | — |
+| k216 | rpe1 anchors (`context_mean` floor + replicate ceiling) | **done 2026-11-26** — `jaccard` floor 0.0134 (not 0.147: the k562 floor was a k562 fact), `mse` above floor here. **Corrected k215: `K = 300` wins both contexts once anchored** (rpe1 0.2675 vs 0.2593; k562 0.2909 vs 0.2652) | met: second anchor set |
+| k217 | the sign head (program P2) — the only large addressable gap | **next** — `fid` is 0.678/0.223 of span with 0.32/0.60 left; `pds` is nearly saturated | — |
 | k208b | mean-delta null floor for every delta-space Pearson we quote | **next** — same harness, one extra arm; the BMB bundle numbers 0.212/0.118/0.240/0.215 are unanchored until this lands | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |

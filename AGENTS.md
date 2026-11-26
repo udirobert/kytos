@@ -156,6 +156,22 @@
 > falsifiable predictions or be marked `measurement_only`), with the honest
 > record in `experiments/_ledger.md`: 7/10 runs filed before launch, 32
 > predictions, 15 held / 15 falsified.
+> **k216 (2026-11-26) anchored rpe1 and corrected two of this week's own
+> conclusions.** rpe1 floor/ceiling: `pds` 0.480/0.926, `fid` 0.00003/0.821,
+> `reach` 0.091/0.985, `jaccard` **0.0134**/0.365, `nmae` 0.976/0.493, `mse`
+> 0.0260/−0.0011. Self-corrections, both recorded in place:
+> (1) **`K` is not context-sized** — k215's raw-`fid` reading (150 better on
+> rpe1) reverses when anchored: `a90k300` **0.2675 > a90k150 0.2593** on rpe1,
+> and 0.2909 > 0.2652 on k562, so **`K = 300` ships for both**;
+> (2) **floors are context-specific** — `jaccard` sits at chance on k562 (floor
+> 0.147) but is live on rpe1 (**0.211 of span**, floor 0.013), and `mse` is
+> below floor on k562 (−0.515) yet above it on rpe1 (+0.042). k213's
+> "dead channel / below floor" verdicts are **k562 facts, not metric
+> properties**. Headroom now: `pds` is 0.85–0.94 of span (nearly saturated),
+> **`fid` is the only large addressable gap in both contexts** (0.678 k562 /
+> 0.223 rpe1), which is exactly what a sign-correctness head targets. Anchors
+> are tracked per context in `experiments/anchors/<ctx>-cell-vcc2026.json`.
+> Receipts `experiments/k216-rpe1-anchors/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

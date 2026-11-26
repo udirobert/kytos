@@ -33,14 +33,6 @@
     "expr_mse_unbiased": 0.00637
   },
   "spans": {
-    "null": {
-      "pds_cosine": 0.0,
-      "de_wilcoxon_direction_fidelity_yield_raw": 0.0,
-      "de_wilcoxon_direction_reach_raw": 0.0,
-      "de_wilcoxon_sig_jaccard": 0.0,
-      "de_wilcoxon_lfc_nmae": 0.0,
-      "expr_mse_unbiased": 0.0
-    },
     "base": {
       "pds_cosine": 0.8642,
       "de_wilcoxon_direction_fidelity_yield_raw": 0.5688,
@@ -57,20 +49,37 @@
       "de_wilcoxon_lfc_nmae": -1.524,
       "expr_mse_unbiased": -3.8807
     },
-    "replicate": {
-      "pds_cosine": 1.0,
-      "de_wilcoxon_direction_fidelity_yield_raw": 1.0,
-      "de_wilcoxon_direction_reach_raw": 1.0,
-      "de_wilcoxon_sig_jaccard": 1.0,
-      "de_wilcoxon_lfc_nmae": 1.0,
-      "expr_mse_unbiased": 1.0
+    "a90k150": {
+      "pds_cosine": 0.8026,
+      "de_wilcoxon_direction_fidelity_yield_raw": 0.6066,
+      "de_wilcoxon_direction_reach_raw": 0.1818,
+      "de_wilcoxon_sig_jaccard": -0.5721,
+      "de_wilcoxon_lfc_nmae": -2.1268,
+      "expr_mse_unbiased": -4.7567
+    },
+    "a90": {
+      "pds_cosine": 0.8909,
+      "de_wilcoxon_direction_fidelity_yield_raw": 0.5579,
+      "de_wilcoxon_direction_reach_raw": 0.2528,
+      "de_wilcoxon_sig_jaccard": -0.0149,
+      "de_wilcoxon_lfc_nmae": -0.0233,
+      "expr_mse_unbiased": -0.4914
+    },
+    "a75": {
+      "pds_cosine": 0.8908,
+      "de_wilcoxon_direction_fidelity_yield_raw": 0.5447,
+      "de_wilcoxon_direction_reach_raw": 0.2654,
+      "de_wilcoxon_sig_jaccard": -0.0458,
+      "de_wilcoxon_lfc_nmae": -0.0227,
+      "expr_mse_unbiased": -0.5024
     }
   },
   "reconstructed_vcc2026_average": {
-    "null": 0.0,
     "base": 0.2796,
     "a90k300": 0.2909,
-    "replicate": 1.0
+    "a90k150": 0.2652,
+    "a90": 0.2836,
+    "a75": 0.2835
   },
   "caveats": [
     "the replicate half is ~200 cells, thinner than the operator's replicate anchor, so ceilings may be understated and spans overstated",

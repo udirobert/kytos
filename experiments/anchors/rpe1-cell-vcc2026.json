@@ -1,0 +1,84 @@
+{
+  "harness": "rpe1 cell-level, Replogle22, 150 random held-out STATE targets",
+  "scorer": "cell-eval2 5e64833518a6603a0301cbe28185d49c30f4a986 + pdex 0.3.0, preset vcc2026, CPU",
+  "date": "2026-11-26",
+  "floor_arm": "context_mean (null)",
+  "ceiling_arm": "split-half replicate",
+  "floor": {
+    "pds_cosine": 0.47955,
+    "de_wilcoxon_direction_fidelity_yield_raw": 3e-05,
+    "de_wilcoxon_direction_reach_raw": 0.09146,
+    "de_wilcoxon_sig_jaccard": 0.01337,
+    "de_wilcoxon_lfc_nmae": 0.97623,
+    "expr_mse_unbiased": 0.02598
+  },
+  "ceiling": {
+    "pds_cosine": 0.92564,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.82144,
+    "de_wilcoxon_direction_reach_raw": 0.98544,
+    "de_wilcoxon_sig_jaccard": 0.36467,
+    "de_wilcoxon_lfc_nmae": 0.49314,
+    "expr_mse_unbiased": -0.00113
+  },
+  "lower_is_better": [
+    "de_wilcoxon_lfc_nmae",
+    "expr_mse_unbiased"
+  ],
+  "spans": {
+    "base": {
+      "span": {
+        "pds_cosine": 0.9245,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.0869,
+        "de_wilcoxon_direction_reach_raw": 0.1423,
+        "de_wilcoxon_sig_jaccard": 0.1491,
+        "de_wilcoxon_lfc_nmae": 0.0709,
+        "expr_mse_unbiased": 0.0417
+      },
+      "clipped_mean": 0.2359
+    },
+    "a90k300": {
+      "span": {
+        "pds_cosine": 0.9399,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.2227,
+        "de_wilcoxon_direction_reach_raw": 0.173,
+        "de_wilcoxon_sig_jaccard": 0.2107,
+        "de_wilcoxon_lfc_nmae": 0.0589,
+        "expr_mse_unbiased": -0.0184
+      },
+      "clipped_mean": 0.2675
+    },
+    "a90k150": {
+      "span": {
+        "pds_cosine": 0.9415,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.2507,
+        "de_wilcoxon_direction_reach_raw": 0.1597,
+        "de_wilcoxon_sig_jaccard": 0.2036,
+        "de_wilcoxon_lfc_nmae": -0.0588,
+        "expr_mse_unbiased": -0.0981
+      },
+      "clipped_mean": 0.2593
+    },
+    "a90": {
+      "span": {
+        "pds_cosine": 0.9446,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.0873,
+        "de_wilcoxon_direction_reach_raw": 0.1561,
+        "de_wilcoxon_sig_jaccard": 0.145,
+        "de_wilcoxon_lfc_nmae": 0.0715,
+        "expr_mse_unbiased": 0.0424
+      },
+      "clipped_mean": 0.2412
+    },
+    "a75": {
+      "span": {
+        "pds_cosine": 0.9457,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.0871,
+        "de_wilcoxon_direction_reach_raw": 0.1469,
+        "de_wilcoxon_sig_jaccard": 0.1485,
+        "de_wilcoxon_lfc_nmae": 0.071,
+        "expr_mse_unbiased": 0.0417
+      },
+      "clipped_mean": 0.2402
+    }
+  }
+}

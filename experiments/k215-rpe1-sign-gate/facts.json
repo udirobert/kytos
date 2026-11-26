@@ -34,6 +34,13 @@
       "genes": [],
       "rule": "constant_must_scale_with_context",
       "note": "best top-K is 300 on k562 and 150 on rpe1, matching each context's reference-significant DE count; a fixed K is a fitted constant shipped blind."
+    },
+    {
+      "id": "k-context-sized-superseded",
+      "severity": "resolved",
+      "genes": [],
+      "rule": "rank_only_on_anchored_values",
+      "note": "the raw-fid claim that best K differs by context (150 rpe1 / 300 k562) is superseded by k216's anchored comparison: K=300 wins both."
     }
   ],
   "provenance": {
@@ -42,5 +49,5 @@
     "code_hash": "tools/modal_k207_cell_score.py --stage sign --context rpe1"
   },
   "layer": "L3",
-  "decision": "gate ships for both contexts with per-context amplitude and per-context K"
+  "decision": "gate ships for both contexts at per-context amplitude (s=4 k562, s=1 rpe1) with K=300, per k216"
 }
