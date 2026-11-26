@@ -174,7 +174,8 @@ sink a week.
 | k207 | real cell-level six-metric score on k562 | **done** — pds 0.689 shipped / 0.735 dense on 40 targets; DE family median ≈ 0 | met: six metrics reported |
 | k207b | is the shipped amplitude right? | **done** — no: α=0.0414 was ~2 orders too small; `s≈2–4` weighted is the operating point, `de_prob` weighting confirmed better than dense | met: amplitude sweep |
 | k207c | do the numbers survive a random sample? | **done** — yes, and the alphabet cost us 0.10 `pds`: 150 random targets give 0.842 (dense s=2) … **0.875 (weighted s=4)**; `w` beats `u` on `pds` and `jaccard` at every amplitude | met: random sample |
-| k207d | second context (rpe1) | **running 2026-11-26** — prep + the same 8 arms | — |
+| k207d | second context (rpe1) | **done 2026-11-26** — pds **0.892** at weighted `s=1` (grid low edge); `w` beats `u` by +0.065…+0.087; α does NOT predict the count-domain amplitude (3 of 5 predictions falsified) | met: second context |
+| k207e | per-context count-domain α refit into the shipped stores | **next** | — |
 | k208 | is the Norman combo r=0.93 leakage? | queued | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |

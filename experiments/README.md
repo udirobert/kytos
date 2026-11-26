@@ -438,6 +438,16 @@ enrichment path.
   Protocol miss recorded: k207c filed no numeric pre-declaration. Nothing
   quotes outside the repo until the rpe1 leg lands (`k207d`). Receipts:
   `experiments/k207-cell-score/` (`RESULTS.md`, `sweep-random/`).
+- `k207d` (same run dir, 2026-11-26) — **second context, rpe1**, same 8 arms on
+  150 random targets (`ReplogleWeissman2022_rpe1.h5ad`, 1061/1061 held-out
+  genes). **α does not predict the count-domain amplitude**: rpe1's `pds` peak
+  is at or below `s = 1` weighted (**0.892**; fid 0.071, reach 0.219, jac
+  0.066, nmae 0.942, mse 0.0249) even though its δ-space α is 42× k562's, and
+  its `mse` is 2–4× costlier at every amplitude. `w` beats `u` on `pds` here by
+  **+0.065…+0.087**, 2–3× the k562 margin — k206's interface is the most
+  replicated finding the engine has. Three of five filed predictions were
+  falsified (including the α-scale inference); they were filed late, which is
+  recorded in `PREDECLARED.md`. Receipts: `sweep-random-rpe1/`.
 
 ## 2026-09-20 validation reset
 

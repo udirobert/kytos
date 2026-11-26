@@ -54,6 +54,19 @@
 > pre-declaration (gate was a status-board question) — recorded as a protocol
 > miss. rpe1 leg running (`k207d`); no α refit ships until each context has its
 > own sweep. Receipts `experiments/k207-cell-score/sweep-random/`.
+> **k207d (2026-11-26) ran the same 8-arm sweep on the second context (rpe1,
+> 1061/1061 held-out genes, 150 random targets) and killed the α→amplitude
+> inference**: rpe1's optimum sits **at or below `s = 1` weighted** (pds
+> **0.892**, fid 0.071, reach 0.219, jac 0.066, nmae 0.942, mse 0.0249) while
+> its δ-space α is 42× k562's — `mse` is 2–4× costlier at every amplitude, so
+> the store rows hit control *harder*, not softer. `w` beats `u` on `pds` in
+> this context too, by **+0.065…+0.087** (2–3× the k562 margin) — the most
+> replicated finding the engine has. Predicted-vs-observed: P1 (grid too
+> small), P3 (rpe1 below k562) and P5 (mse ≤ 0.02) all **falsified**; the
+> predictions were filed late, flagged in `PREDECLARED.md`. Conclusion:
+> **count-domain amplitude is a per-context fit and is not derivable from α or
+> from k562**; no single shipped constant. Receipts
+> `experiments/k207-cell-score/sweep-random-rpe1/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

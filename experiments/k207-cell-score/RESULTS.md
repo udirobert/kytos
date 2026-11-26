@@ -182,3 +182,88 @@ practical operating point is confirmed at **`s = 4` weighted**: best-or-tied
   1.75), so the per-context sweep is the only trustworthy calibration.
 - Then refit each shipped store's α in the count domain and re-run k206b
   acceptance, so `k205-deset/bmb-*` stops shipping the delta-space slice.
+
+---
+
+# k207d — second context (rpe1): the amplitude does NOT come from α
+
+Run **2026-11-26**. Same tool, same scorer, same generator, same
+`--sample random` 150-target draw, context `rpe1`
+(`ReplogleWeissman2022_rpe1.h5ad`, 1.24 GB, **1061/1061** held-out STATE genes
+present, control label `non-targeting`, 500 controls). Receipts:
+[`sweep-random-rpe1/`](sweep-random-rpe1/).
+Predictions were filed **late** — see
+[`PREDECLARED.md`](PREDECLARED.md) `## k207d`; the verdicts below are against
+that text, not against hindsight.
+
+| arm | `pds_cosine` | `fid` | `reach` | `jaccard` | `nmae` | `mse` |
+|---|---|---|---|---|---|---|
+| u-1 | 0.8268 | 0.1580 | 0.2477 | 0.0693 | 0.9187 | 0.02423 |
+| u-2 | 0.8239 | 0.4054 | 0.2684 | 0.0952 | 0.8895 | 0.02563 |
+| u-4 | 0.8157 | 0.5844 | 0.2599 | 0.1065 | 0.9721 | 0.03844 |
+| u-8 | 0.7956 | 0.5954 | 0.2513 | 0.1002 | 1.7291 | 0.10129 |
+| **w-1** | **0.8919** | 0.0714 | 0.2187 | 0.0658 | 0.9420 | 0.02485 |
+| w-2 | 0.8903 | 0.1350 | 0.2454 | 0.0905 | 0.9209 | 0.02443 |
+| w-4 | 0.8874 | 0.2575 | 0.2734 | 0.1128 | 0.9495 | 0.02571 |
+| w-8 | 0.8823 | 0.4310 | 0.2876 | **0.1262** | 1.2316 | 0.03558 |
+
+## Verdicts
+
+**P1 — "the grid is ~25–50× too small, expect an inconclusive leg with the
+best arm at `s = 8`" — FALSIFIED, in the opposite direction.** `pds` *falls*
+monotonically with amplitude in both arms (`w` 0.892 → 0.882, `u` 0.827 →
+0.796); there is no interior peak and the best point is the grid's **low**
+edge. The inference behind P1 — that the store's α ratio (1.7452 vs 0.0414)
+means rpe1's `lfc_hat` rows are ~42× smaller — is **wrong**. α is a
+least-squares scale against delta-space values of a different nature; it is not
+a magnitude estimate for the count domain. The `mse` floor confirms this: rpe1
+runs 0.0249 even at `s = 1` where k562 ran 0.0055, i.e. rpe1's store rows hit
+the control distribution *harder*, not softer. **The count-domain amplitude
+must be swept per context; it cannot be transferred from either α or from
+k562's `s`.**
+
+**P2 — "`w` beats `u` on `pds` wherever anything moves" — HELD, and much
+harder than on k562:** +0.065 / +0.066 / +0.072 / +0.087. k206's interface is
+the better interface in a *second* context, on a random sample, by a margin
+2–3× the k562 one. This is now the most-replicated finding the engine has.
+
+**P3 — "best rpe1 `pds` below k562's 0.875" — FALSIFIED:** `w-1` reaches
+**0.8919**, above k562. Delta-space Pearson ordering (rpe1 0.118 < k562 0.212)
+does not predict count-level discrimination, the same way delta-space α did
+not predict amplitude. Third independent case of a delta-space proxy
+mis-ordering a count-domain fact.
+
+**P4 — "`fid`, `reach` < 0.30 at the best-`pds` arm" — HELD** (0.0714 /
+0.2187). The cheap-pds arm is cheap on direction; the direction is bought with
+amplitude instead.
+
+**P5 — "`mse` ≤ 0.02 at the best-`pds` arm" — FALSIFIED:** 0.02485. Every
+rpe1 arm is 2–4× costlier on expression than the corresponding k562 arm.
+
+## What this adds up to
+
+1. **`w` = `lfc_hat × de_prob` is the interface, twice replicated.** pds
+   advantage in both contexts, every amplitude, random samples. Nothing else
+   we have tested replicates like this.
+2. **Amplitude is a per-context fit, full stop.** k562 optimum ~4 weighted
+   (with 2 close); rpe1 optimum at or below 1 weighted. A single shipped
+   count-domain constant would have cost ~0.06 `pds` on rpe1 — the α-based
+   guess would have cost more.
+3. **The same six-metric trade reappears, at a different place.** `pds` wants
+   small `s`, `fid`/`jaccard` want large `s`, `nmae` breaks above ~4, and on
+   rpe1 `reach` is almost flat (0.219 → 0.288) — the channels are not equally
+   weighted in the engine's favour, and the ranking of arms depends on which
+   one you care about. `w-1` (best pds) and `w-8` (best jac/fid) are the two
+   ends of the same curve.
+4. **Kept from the k562 leg:** no single scalar; proxy ≠ count domain.
+
+## Next
+
+- **rpe1 low grid** (`{0.25, 0.5, 1, 2}`, `--grid`) launched 2026-11-26 to find
+  the actual peak and floor of the `pds` curve. Without it, "at or below 1" is
+  still an edge, not a bracket.
+- Then: per-context count-domain α refit into `k205-deset/bmb-*` (k207e), with
+  the sweep table as the receipt — and only then can the operator letter quote
+  a rpe1 number.
+- k562's low end deserves the same bracket (its peak at `s = 4` sits between a
+  flat 2 and 4; the curve may also be declining into 1).

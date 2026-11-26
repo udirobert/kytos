@@ -1,8 +1,8 @@
 {
   "run_id": "k207-cell-score",
   "created": "2026-11-24",
-  "headline": "first real cell scores: pds 0.875 weighted on 150 random k562 targets; k206's interface survives a refit amplitude",
-  "metric_family": "held-out cell-level six-metric cell-eval2 vcc2026 preset (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells — a real score on held-out perturbations, but not a leaderboard or panel score",
+  "headline": "real cell scores in two contexts: pds 0.875 (k562, weighted s=4) and 0.892 (rpe1, weighted s=1) on 150 random targets each; amplitude is a per-context fit",
+  "metric_family": "held-out cell-level six-metric cell-eval2 vcc2026 preset (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells \u2014 a real score on held-out perturbations, but not a leaderboard or panel score",
   "headline_metrics": {
     "cell_pds_w4_random150": 0.87517,
     "cell_fid_w4_random150": 0.43373,
@@ -15,14 +15,25 @@
     "cell_pds_shipped_alphabet40": 0.6885,
     "cell_pds_dense_alphabet40": 0.7346,
     "amplitude_operating_point": 4.0,
-    "alpha_delta_space_k562": 0.041446
+    "alpha_delta_space_k562": 0.041446,
+    "cell_pds_w1_rpe1_random150": 0.89195,
+    "cell_fid_w1_rpe1_random150": 0.07144,
+    "cell_reach_w1_rpe1_random150": 0.2187,
+    "cell_jaccard_w1_rpe1_random150": 0.06576,
+    "cell_nmae_w1_rpe1_random150": 0.94197,
+    "cell_mse_w1_rpe1_random150": 0.02485,
+    "cell_pds_w8_rpe1_random150": 0.88233,
+    "cell_pds_dense_u1_rpe1_random150": 0.82676,
+    "amplitude_operating_point_rpe1": 1.0,
+    "alpha_delta_space_rpe1": 1.745165
   },
   "hypotheses_preregistered": [
-    "the shipped interface (lfc_hat x de_prob) reproduces a vcc2026-shaped score on held-out cells",
+    "the shipped interface (lfc_hat x de_prob) reproduces a vcc2026-shaped score on held-out cells (held in both contexts)",
     "pds on the 40 alphabetical targets sits in 0.45-0.65 (falsified upward: 0.689)",
     "the dense pre-k206 interface is not better than the shipped one (falsified by amplitude, restored by the sweep)",
     "the alpha fitted in delta space is the right count-domain amplitude (falsified: ~2 orders too small)",
-    "no single scalar serves all six metrics (held)"
+    "no single scalar serves all six metrics (held)",
+    "rpe1 needs a ~25-50x smaller grid amplitude because its alpha is 42x k562's (falsified: pds falls with amplitude, peak at the grid's low edge)"
   ],
   "audit_flags": [
     {
@@ -51,7 +62,14 @@
       "severity": "info",
       "genes": [],
       "rule": "predicted_de_set_larger_than_real",
-      "note": "predicted DE genes per target ~7400-7900 on the union axis vs 40-350 real — the generator's DE set is not calibrated to the real one."
+      "note": "predicted DE genes per target ~7400-7900 on the union axis vs 40-350 real \u2014 the generator's DE set is not calibrated to the real one."
+    },
+    {
+      "id": "amplitude-not-derivable-from-alpha",
+      "severity": "warn",
+      "genes": [],
+      "rule": "context_fit_constant_not_transferable",
+      "note": "alpha (delta-space least-squares scale) does not predict the count-domain amplitude: k562 peaks ~s=4, rpe1 at or below s=1 while its alpha is 42x larger."
     }
   ],
   "provenance": {
@@ -65,5 +83,23 @@
   "control_label": "non-targeting",
   "generator": "src/kytos/models/dual_moment.py, 400 predicted cells per target, 500 real controls, seeded",
   "arms": "effect = s * lfc_hat [* de_prob]; s in {1,2,4,8}, u=unweighted, w=de_prob weighted",
-  "receipts": "agg-shipped-40.csv, agg-dense-40.csv, sweep/ (alphabetical 40), sweep-random/ (random 150)"
+  "receipts": "agg-shipped-40.csv, agg-dense-40.csv, sweep/ (alphabetical 40), sweep-random/ (random 150)",
+  "contexts": {
+    "k562": {
+      "targets": 150,
+      "sample": "random",
+      "held_out_in_file": 968,
+      "best_arm": "w-4",
+      "pds": 0.87517,
+      "amplitude": 4.0
+    },
+    "rpe1": {
+      "targets": 150,
+      "sample": "random",
+      "held_out_in_file": 1061,
+      "best_arm": "w-1",
+      "pds": 0.89195,
+      "amplitude": 1.0
+    }
+  }
 }

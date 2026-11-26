@@ -20,6 +20,8 @@ Run:
     modal run tools/modal_k207_cell_score.py --stage prep --sample random
     modal run tools/modal_k207_cell_score.py --stage sweep --n-targets 150
     modal run tools/modal_k207_cell_score.py --stage prep --context rpe1
+    modal run tools/modal_k207_cell_score.py --stage sweep --context rpe1 \
+        --grid 25,50,100,200
 
 Design notes:
 - The generator is deliberately NOT the variable under test — it ships as is.
@@ -80,7 +82,10 @@ N_CELLS_PRED = 400
 N_CONTROL = 500
 N_CELLS_REAL_CAP = 400
 SEED = 0
-# k207c: the amplitude band the sweep identified, plus the dense reference
+# k207c: the amplitude band the sweep identified, plus the dense reference.
+# The scalar multiplies store units, which are NOT on a shared scale across
+# contexts (delta-space alpha spans 0.041 -> 1.75), so a context that needs a
+# different band must pass --grid rather than inherit this one.
 GRID_FOCUS = [1.0, 2.0, 4.0, 8.0]
 CELL_EVAL2_PIN = "5e64833518a6603a0301cbe28185d49c30f4a986"
 PRESET = "vcc2026"
@@ -339,7 +344,13 @@ def score(
         real_blocks.append(real.astype(np.float32))
         real_labels.append(np.full(real.shape[0], t))
         used.append(t)
-        print(f"  {t}: genes_hit={hit} pred={N_CELLS_PRED} real={real.shape[0]}", flush=True)
+        # the applied L2 norm makes the per-context amplitude scale visible
+        # instead of inferred: store units are not shared across contexts
+        print(
+            f"  {t}: genes_hit={hit} norm={float(np.linalg.norm(e)):.4f} "
+            f"pred={N_CELLS_PRED} real={real.shape[0]}",
+            flush=True,
+        )
     if not used:
         return {"status": "abort", "reason": "no target produced a usable effect"}
 
@@ -414,16 +425,17 @@ def main(
     source: str = "essential",
     sample: str = "random",
     context: str = "k562",
+    grid: str = "",
 ) -> None:
     if stage == "prep":
         rep = prep.remote(n_targets, N_CONTROL, source, sample, context)
         print(json.dumps(rep, indent=2, default=str))
         return
     if stage == "sweep":
-        grid = GRID_FOCUS if stage == "sweep" else GRID_FOCUS
+        amps = [float(x) for x in grid.split(",") if x.strip()] if grid else GRID_FOCUS
         calls = []
         for w in (False, True):
-            for a in grid:
+            for a in amps:
                 tag = f"sweep-{'w' if w else 'u'}-{str(a).replace('.', 'p')}"
                 calls.append((tag, score.spawn(n_targets, "", a, w, tag, context)))
         for tag, fc in calls:
