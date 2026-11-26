@@ -65,3 +65,11 @@ Two things this table says that no single-context run could:
   for the challenge's own run.
 - hepg2's `u` win is 0.0016 — treat it as a tie and prefer `w` (it wins on three
   channels: pds, reach, jaccard) unless a later run separates them.
+
+## Correction (2026-11-26, from the k222 store audit)
+
+The source used here was **one pooled donor**, not a per-context delta store: all
+four `bmb-<ctx>` L1 stores pool the same 25 L0 sources and differ only by a 1-9
+target mask (`experiments/k222-transfer-matrix/STORES-AUDIT.md`). So these numbers
+are "the pooled public consensus predicts this cell line's held-out cells", which
+is the challenge-relevant question, and **not** evidence of in-context transfer.

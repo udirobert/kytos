@@ -66,6 +66,14 @@ axis meets the store at **9,024/9,624** genes. Its amplitude is still the
 placeholder `1.0` -- k207b/e and k218 have each found a different operating point,
 so it must be swept before any hepg2 arm is quoted.
 
+## Correction (2026-11-26, from the k222 store audit)
+
+The source used here was **one pooled donor**, not a per-context delta store: all
+four `bmb-<ctx>` L1 stores pool the same 25 L0 sources and differ only by a 1-9
+target mask (`experiments/k222-transfer-matrix/STORES-AUDIT.md`). So these numbers
+are "the pooled public consensus predicts this cell line's held-out cells", which
+is the challenge-relevant question, and **not** evidence of in-context transfer.
+
 ## Cost
 
 One prep (volume-local read, 1.3 GB, no download), 10 sweep arms, 2 anchor arms,

@@ -41,6 +41,9 @@ from pathlib import Path
 import modal
 
 APP_NAME = "kytos-k207-cell-score"
+# P1 matrix donors: the four panel-side contexts plus two unrelated lines that act
+# as negative controls (a donor that also transfers would say transfer is generic).
+DONORS = ["k562", "rpe1", "jurkat", "hepg2", "hek293t", "hct116"]
 OUT_ROOT = Path("/kytos-vol/k207-cell-score")
 L1_ROOT = Path("/kytos-vol/k204-meta")
 L2_ROOT = Path("/kytos-vol/k205-deset")
@@ -126,6 +129,13 @@ DE_ARMS = [
 # placeholder. alpha is a delta-space constant and does not give the count
 # amplitude, so every context needs its own grid.
 DE_AMP = {"k562": 4.0, "rpe1": 1.0, "jurkat": 4.0, "hepg2": 1.0}
+# P1 donors come from the L0 evidence layer, not from the pooled L1 stores: the
+# four `bmb-<ctx>` stores differ only in a 1-9 target mask over the SAME 25-source
+# pool (verified 2026-11-26), so they carry no context identity and cannot be
+# used as a transfer matrix's source axis.
+EVIDENCE_ROOT = Path("/kytos-vol/k201-evidence")
+EXCLUDE_ASSAY_TOKENS = {"bulk", "bulk-rna", "array", "microarray", "l1000"}
+EXCLUDE_ASSAY_SUBSTR = ("bulk-crnispri", "mixes-crispri")
 # k212: leave the amplitude and the weight alone; only the *set of asserted
 # genes* moves, gated on cross-source sign agreement.
 # (name, agreement floor, top-k, min significant sources)
@@ -335,6 +345,91 @@ def prep(
 _STORE_CACHE: dict[str, dict] = {}
 
 
+def _discover_l0() -> list[dict]:
+    """Every complete L0 store under EVIDENCE_ROOT, newest run per dataset."""
+    import json as _json
+
+    newest: dict[str, dict] = {}
+    for ds_dir in sorted(EVIDENCE_ROOT.iterdir()):
+        if not ds_dir.is_dir():
+            continue
+        for run_dir in sorted(ds_dir.iterdir()):
+            stats, man_p = run_dir / "stats.npz", run_dir / "manifest.json"
+            if not (stats.exists() and man_p.exists()):
+                continue
+            man = _json.loads(man_p.read_text())
+            man["_dataset"] = ds_dir.name
+            man["_run"] = run_dir.name
+            prev = newest.get(ds_dir.name)
+            if prev is None or man["_run"] > prev["manifest"]["_run"]:
+                newest[ds_dir.name] = {"dir": run_dir, "manifest": man}
+    return list(newest.values())
+
+
+def _l0_usable(man: dict) -> bool:
+    """Drop bulk assays: a bulk log-FC is not the same estimand as sc log1p means."""
+    assay = str(man.get("assay", "")).lower()
+    toks = set(re.split(r"[-_ ]+", assay))
+    if toks & EXCLUDE_ASSAY_TOKENS:
+        return False
+    return not any(s in assay for s in EXCLUDE_ASSAY_SUBSTR)
+
+
+def _donor_index() -> dict[str, list[dict]]:
+    """context -> usable L0 stores for that context (its own measured deltas)."""
+    out: dict[str, list[dict]] = {}
+    for e in _discover_l0():
+        man = e["manifest"]
+        if not _l0_usable(man):
+            continue
+        ctx = str(man.get("context", "")).lower()
+        if not ctx:
+            continue
+        out.setdefault(ctx, []).append(e)
+    return out
+
+
+DONOR_ROOT = OUT_ROOT / "donors"
+# Cached compact donor pools: (ctx) -> {target: vector}. Built once by
+# `--stage donor_build`; the L0 npz members are full T x G matrices, so reading
+# them per target decompresses ~1.4 GB for a single row (measured: the first
+# matrix attempt spent >25 min without finishing an arm).
+_DONOR_CACHE: dict[str, dict] = {}
+
+
+def _donor_pool(donor_ctx: str) -> dict:
+    """{target: (genes, pooled_vec)} for one donor context, from the compact store."""
+    import numpy as np
+
+    key = donor_ctx.lower()
+    hit = _DONOR_CACHE.get(key)
+    if hit is not None:
+        return hit
+    path = DONOR_ROOT / f"{key}.npz"
+    if not path.exists():
+        _DONOR_CACHE[key] = {}
+        return {}
+    z = np.load(path)
+    targets = z["targets"].astype(str)
+    genes = z["genes"].astype(str)
+    lfc = np.asarray(z["lfc"], dtype=np.float32)
+    out = {t: (genes, np.asarray(lfc[i], dtype=np.float64)) for i, t in enumerate(targets)}
+    _DONOR_CACHE[key] = out
+    return out
+
+
+def _donor_effect(target: str, donor_ctx: str):
+    import numpy as np
+
+    got = _donor_pool(donor_ctx).get(target)
+    if got is None:
+        return None
+    genes, vec = got
+    if vec.size == 0 or not np.isfinite(vec).any():
+        return None
+    return genes, vec
+
+
 def _l1_arrays(spec: dict) -> dict:
     """Load one L1 slice once per container.
 
@@ -475,8 +570,13 @@ def score(
     agr_min: float = 0.0,
     rank_by_agr: bool = False,
     min_sig: int = 1,
+    donor: str = "",
 ) -> dict:
-    """Generate predicted cells for the held-out targets and score them."""
+    """Generate predicted cells for the held-out targets and score them.
+
+    `donor` switches the source from the pooled L1 store to one cell line's OWN
+    measured deltas (L0 evidence), which is what a transfer matrix needs.
+    """
     import subprocess
 
     import anndata as ad
@@ -522,18 +622,25 @@ def score(
             used.append(t)
             print(f"  {t}: replicate halves {half}/{half}", flush=True)
             continue
-        eff = _effect(
-            t,
-            amp=amp,
-            weighted=weighted,
-            arm=arm,
-            context=context,
-            gamma=gamma,
-            top_k=top_k,
-            agr_min=agr_min,
-            rank_by_agr=rank_by_agr,
-            min_sig=min_sig,
-        )
+        if donor:
+            got = _donor_effect(t, donor)
+            if got is not None:
+                d_genes, d_vec = got
+                got = (d_genes, np.asarray(d_vec, dtype=np.float64) * amp)
+            eff = got
+        else:
+            eff = _effect(
+                t,
+                amp=amp,
+                weighted=weighted,
+                arm=arm,
+                context=context,
+                gamma=gamma,
+                top_k=top_k,
+                agr_min=agr_min,
+                rank_by_agr=rank_by_agr,
+                min_sig=min_sig,
+            )
         if eff is None:
             print(f"  {t}: skip (target not in the store)", flush=True)
             continue
@@ -588,7 +695,7 @@ def score(
         b.var.index = genes
         return b
 
-    label = tag or arm
+    label = tag or (f"x-{donor}" if donor else arm)
     if not tag:  # an explicit tag is already unique per arm
         if gamma != 1.0:
             label += f"-g{str(gamma).replace('.', 'p')}"
@@ -650,6 +757,129 @@ def score(
     vol.commit()
     print(json.dumps({k: rep[k] for k in ("status", "arm", "n_targets", "returncode")}, indent=2))
     return rep
+
+
+@app.function(volumes={"/kytos-vol": vol}, timeout=7200, cpu=(8.0, 8.0), memory=(40960, 40960))
+def donor_build(contexts: str = "", n_targets: int = 150) -> dict:
+    """Write one compact donor store per cell line: IV-pooled OWN deltas for the
+    union of the four target contexts' held-out targets.
+
+    Reads each L0 member once (full T x G matrices are ~1.4 GB each), so the arms
+    later read a ~40 MB file instead of paying that cost per target.
+    """
+    import anndata as ad
+    import numpy as np
+
+    want = [c.strip() for c in contexts.split(",") if c.strip()] or [
+        "k562",
+        "rpe1",
+        "jurkat",
+        "hepg2",
+    ]
+    held: dict[str, list[str]] = {}
+    for ctx in want:
+        ev = OUT_ROOT / "data" / f"{ctx}_heldout_cells.h5ad"
+        if not ev.exists():
+            return {"status": "abort", "reason": f"no prepared file for {ctx}"}
+        a = ad.read_h5ad(ev, backed="r")
+        held[ctx] = sorted({str(t) for t in a.obs["pert"].unique() if str(t) != "non-targeting"})
+    union = sorted({t for ts in held.values() for t in ts})
+    print(f"union of held-out targets: {len(union)}", flush=True)
+
+    DONOR_ROOT.mkdir(parents=True, exist_ok=True)
+    idx = _donor_index()
+    rep = {"status": "ok", "union_targets": len(union), "donors": {}}
+    for ctx, stores in sorted(idx.items()):
+        num = None
+        den = None
+        genes = None
+        per_store = 0
+        for e in stores:
+            z = np.load(e["dir"] / "stats.npz")
+            tg = z["targets"].astype(str)
+            cov = z["covered"].astype(bool)
+            rows = [i for i, t in enumerate(tg.tolist()) if t in set(union)]
+            rows = [i for i in rows if cov[i]]
+            if not rows:
+                continue
+            if genes is None:
+                genes = z["genes"].astype(str)
+                num = np.zeros((len(union), genes.size), dtype=np.float64)
+                den = np.zeros((len(union), genes.size), dtype=np.float64)
+            tmap = {t: j for j, t in enumerate(union)}
+            lfc_all = np.asarray(z["lfc"], dtype=np.float32)
+            se_all = np.asarray(z["se"], dtype=np.float32)
+            for i in rows:
+                j = tmap.get(str(tg[i]))
+                if j is None:
+                    continue
+                lfc = np.asarray(lfc_all[i], dtype=np.float64)
+                se = np.asarray(se_all[i], dtype=np.float64)
+                w = np.where(np.isfinite(se) & (se > 1e-6), 1.0 / np.maximum(se, 1e-6) ** 2, 0.0)
+                ok = np.isfinite(lfc) & (w > 0)
+                num[j] += np.where(ok, lfc * w, 0.0)
+                den[j] += np.where(ok, w, 0.0)
+            per_store += 1
+            del lfc_all, se_all
+        if genes is None:
+            rep["donors"][ctx] = {"n_stores_used": 0}
+            continue
+        vec = np.where(den > 0, num / np.maximum(den, 1e-12), np.nan).astype(np.float32)
+        covered_targets = [t for j, t in enumerate(union) if np.isfinite(vec[j]).any()]
+        np.savez_compressed(
+            DONOR_ROOT / f"{ctx}.npz",
+            targets=np.array(covered_targets, dtype="U"),
+            genes=genes,
+            lfc=(
+                np.stack([vec[union.index(t)] for t in covered_targets]) if covered_targets else vec
+            ),
+            kinds=np.array(
+                sorted({str(x["manifest"].get("lfc_kind", "?")) for x in stores}), dtype="U"
+            ),
+        )
+        rep["donors"][ctx] = {
+            "n_stores_used": per_store,
+            "n_targets": len(covered_targets),
+            "n_genes": int(genes.size),
+        }
+        print(f"{ctx}: {per_store} stores -> {len(covered_targets)} targets", flush=True)
+    vol.commit()
+    return rep
+
+
+@app.function(volumes={"/kytos-vol": vol}, timeout=1800, cpu=(4.0, 4.0), memory=(32768, 32768))
+def donor_audit(context: str = "k562") -> dict:
+    """Which cell lines can donate, with how many stores, and how many of this
+    context's held-out targets each one actually covers."""
+    import anndata as ad
+    import numpy as np
+
+    idx = _donor_index()
+    ev = OUT_ROOT / "data" / f"{context}_heldout_cells.h5ad"
+    held: list[str] = []
+    if ev.exists():
+        a = ad.read_h5ad(ev, backed="r")
+        obs = a.obs
+        held = sorted({str(t) for t in obs["pert"].unique() if str(t) != "non-targeting"})
+    out = {"target_context": context, "n_heldout": len(held), "donors": []}
+    for ctx, stores in sorted(idx.items()):
+        covered = set()
+        for e in stores:
+            z = np.load(e["dir"] / "stats.npz")
+            tg = z["targets"].astype(str)
+            cov = z["covered"].astype(bool)
+            covered |= set(tg[cov].tolist())
+        out["donors"].append(
+            {
+                "context": ctx,
+                "n_stores": len(stores),
+                "datasets": [e["manifest"]["_dataset"] for e in stores],
+                "kinds": sorted({str(e["manifest"].get("lfc_kind", "?")) for e in stores}),
+                "heldout_covered": int(sum(1 for t in held if t in covered)),
+            }
+        )
+    out["donors"].sort(key=lambda d: -d["heldout_covered"])
+    return out
 
 
 @app.function(volumes={"/kytos-vol": vol}, timeout=1800, cpu=(4.0, 4.0), memory=(32768, 32768))
@@ -755,6 +985,58 @@ def main(
     if stage == "prep":
         rep = prep.remote(n_targets, N_CONTROL, source, sample, context)
         print(json.dumps(rep, indent=2, default=str))
+        return
+    if stage == "donor_build":
+        print(json.dumps(donor_build.remote(grid, n_targets), indent=2), flush=True)
+        return
+    if stage == "donors":
+        print(json.dumps(donor_audit.remote(context), indent=2), flush=True)
+        return
+    if stage == "matrix":
+        donors = [d for d in (grid.split(",") if grid else DONORS) if d.strip()]
+        calls = []
+        for tgt in ("k562", "rpe1", "jurkat", "hepg2"):
+            for d in donors:
+                if d.strip() == tgt:  # in-context borrowing would be leakage
+                    continue
+                tag = f"x-{d}"
+                calls.append(
+                    (
+                        f"{tgt}<-{d}",
+                        score.spawn(
+                            n_targets,
+                            "",
+                            DE_AMP[tgt],
+                            False,
+                            "",
+                            tgt,
+                            1.0,
+                            0,
+                            0.0,
+                            False,
+                            1,
+                            tag and d,
+                        ),
+                    )
+                )
+        for name, fc in calls:
+            r = fc.get()
+            mean_row = next((x for x in (r.get("agg") or []) if x.get("statistic") == "mean"), {})
+            print(
+                f"x {name}: "
+                + json.dumps(
+                    {
+                        "pds": mean_row.get("pds_cosine"),
+                        "fid": mean_row.get("de_wilcoxon_direction_fidelity_yield_raw"),
+                        "reach": mean_row.get("de_wilcoxon_direction_reach_raw"),
+                        "jac": mean_row.get("de_wilcoxon_sig_jaccard"),
+                        "nmae": mean_row.get("de_wilcoxon_lfc_nmae"),
+                        "mse": mean_row.get("expr_mse_unbiased"),
+                        "n": r.get("n_scored"),
+                    }
+                ),
+                flush=True,
+            )
         return
     if stage == "diag":
         print(json.dumps(diag.remote(context, n_targets), indent=2, default=str))

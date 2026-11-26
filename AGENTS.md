@@ -212,6 +212,22 @@
 > 0.3382 (ungated), hepg2 0.3282 (dense/tied). Anchors
 > `experiments/anchors/{k562,rpe1,jurkat,hepg2}-cell-vcc2026.json`; receipts
 > `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
+> **k222 (2026-11-26) — store audit: the four `bmb-<ctx>` L1 stores are one
+> pooled donor.** All four pool the same 25 L0 sources (identical store list,
+> same 18,853 × 18,533 union axis) and differ only by a **1–9 target mask**, so
+> k207c/e and k218–k221 measured *the pooled public consensus applied to four
+> different cell lines* — the challenge-relevant number, but **not** in-context
+> transfer, and the stores cannot serve as a transfer matrix's source axis. The
+> matrix therefore draws donors from the L0 layer
+> (`/kytos-vol/k201-evidence`), IV-pooling only stores whose manifest `context`
+> matches: k562 7 stores, rpe1 1, jurkat 2, hepg2 1, hct116 1, hek293t 1, all
+> covering 140–150 of 150 held-out k562 targets. Also learned the hard way: L0
+> npz members are **full T×G matrices**, so reading `z["lfc"][i]` per target
+> decompresses ~1.4 GB per row — `--stage donor_build` now writes a compact
+> `donors/<ctx>.npz` first. Pre-registration and the `donors`/`donor_build`/
+> `matrix` stages are in place but **unrun**: the Modal workspace hit its spend
+> limit on `donor_build`, so no k222 prediction is compiled. Evidence:
+> `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`
