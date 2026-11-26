@@ -124,6 +124,23 @@
 > floor-level channels to buy +0.083 `fid`, so it is a gain, not a trade —
 > pending k214's scaled-span arithmetic, which is what decides shipping.
 > Receipts `experiments/k213-cell-anchors/`.
+> **k214 (2026-11-26) closed the anchors and shipped a recipe.** Ceiling measured
+> as a split-half replicate on the same 150 targets: `fid` **0.7625**, `reach`
+> 0.9452, `pds` 0.9301 (so `pds` is 0.86 of span, `fid` 0.68). Spans:
+> `a90k300` **`fid` 0.678 vs base 0.569**, `pds` 0.847 vs 0.864. The decision
+> turns on an aggregation detail read from the pinned spec: **`score_agg_metrics`
+> clamps every channel at ≥ 0**, so below-floor channels contribute exactly zero
+> rather than a penalty — which makes `a90k300`'s jaccard/nmae/mse losses free
+> and nets it **+0.0113** on the reconstructed six-member average
+> (**0.2909 vs 0.2796**; null 0.0, replicate 1.0). **`a90k300` is the DE recipe**
+> (unanimity `agree ≥ 0.9` + top-300 by `agree·|lfc_hat|` + mass-preserving
+> rescale) — pending the rpe1 replication in k215, since k207e showed amplitude
+> does not transfer and the gate has not been shown to either. `k213`'s "dead
+> channel" wording should be read as **no-op** channel. Anchors are now a tracked
+> artefact (`experiments/anchors/k562-cell-vcc2026.json`) and the effect recipe
+> lives in `src/kytos/models/effect.py` with a golden digest test
+> (`tests/test_effect.py`, 11 tests) so a numeric regression fails in CI.
+> Receipts `experiments/k214-scaled-span/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

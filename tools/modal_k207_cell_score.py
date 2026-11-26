@@ -136,6 +136,9 @@ image = (
     .add_local_file(
         str(REPO / "src" / "kytos" / "models" / "dual_moment.py"), "/root/dual_moment.py"
     )
+    # the effect recipe lives in the library so it can be golden-tested in CI;
+    # the runner mounts the same file rather than keeping a second copy
+    .add_local_file(str(REPO / "src" / "kytos" / "models" / "effect.py"), "/root/effect.py")
 )
 
 app = modal.App(APP_NAME, image=image)
@@ -289,8 +292,9 @@ def _l1_arrays(spec: dict) -> dict:
     # each source's *sample* count, so dividing by it is a units error (it made
     # agreement read ~0.002 everywhere). Agreement is unanimity among the
     # sources that actually called the gene significant.
-    n_sig = pos + neg
-    agree = np.where(n_sig > 0, np.maximum(pos, neg) / np.maximum(n_sig, 1.0), 0.0)
+    import effect as effect_mod
+
+    agree, n_sig = effect_mod.sign_agreement(pos, neg)
     out = {
         "targets": targets_arr,
         "idx": {t: i for i, t in enumerate(targets_arr)},
@@ -350,11 +354,13 @@ def _effect(
 
     spec = CTX[context]
     alpha_store = spec["alpha"]  # k206b visible-target fit, delta space
+    import effect as effect_mod
+
     if arm == "null":
         # k213: the operator's floor arm -- predict the control distribution for
         # every target, i.e. no target information at all
         l2 = _l2_arrays(spec)
-        return l2["genes"], np.zeros(l2["genes"].size, dtype=np.float64)
+        return l2["genes"], effect_mod.null_effect(l2["genes"].size)
     if arm == "shipped":
         weighted, amp = True, alpha_store
     elif arm == "dense":
@@ -366,39 +372,27 @@ def _effect(
     k = l1["idx"].get(target)
     if k is None:
         return None
-    v = np.asarray(l1["lfc"][k], dtype=np.float64)
-    agree = np.asarray(l1["agree"][k], dtype=np.float64)
+    dp = None
     if weighted:
         j = l2["idx"].get(target)
         if j is None:
             return None
         dp = np.asarray(l2["de_prob"][j], dtype=np.float64)
-        v = v * (dp**gamma)
-    # k212: assert only genes whose significant sources agree on the sign
-    if agr_min > 0.0 or min_sig > 1:
-        n_sig = np.asarray(l1["n_sig"][k], dtype=np.float64)
-        contested = (agree < agr_min) | (n_sig < min_sig)
-        if contested.all():
-            return None
-        v = np.where(contested, 0.0, v)
-    if weighted and (top_k or agr_min > 0.0):
-        # NaN denotes an uncovered (target, gene), not a zero effect: it must be
-        # excluded from the keep set and from the mass, or it poisons everything
-        finite = np.isfinite(v)
-        mass = np.abs(np.where(finite, v, 0.0)).sum()
-        if mass <= 0:
-            return None
-        keep = np.flatnonzero(finite & (v != 0.0))
-        if top_k and top_k < keep.size:
-            weight = np.abs(v[keep]) * (agree[keep] if rank_by_agr else 1.0)
-            keep = keep[np.argsort(-weight)[:top_k]]
-        sparse = np.zeros_like(v)
-        sparse[keep] = v[keep]
-        kept = np.abs(sparse).sum()
-        if kept > 0:
-            sparse *= mass / kept
-        v = sparse
-    return genes, amp * v
+    eff = effect_mod.build_effect(
+        l1["lfc"][k],
+        de_prob=dp,
+        agree=l1["agree"][k] if weighted else None,
+        n_sig=l1["n_sig"][k] if weighted else None,
+        amplitude=amp,
+        gamma=gamma,
+        top_k=top_k if weighted else 0,
+        agr_min=agr_min if weighted else 0.0,
+        min_sig=min_sig if weighted else 1,
+        rank_by_agr=rank_by_agr,
+    )
+    if eff is None:
+        return None
+    return genes, eff
 
 
 @app.function(volumes={"/kytos-vol": vol}, timeout=10800, cpu=(8.0, 8.0), memory=(32768, 32768))
@@ -444,6 +438,23 @@ def score(
     pred_blocks, real_blocks, pred_labels, real_labels = [], [], [], []
     used = []
     for t in targets:
+        if arm == "replicate":
+            # k214: the measured-replicate ceiling -- split the real cells in two
+            # and let one half stand in for the prediction. Same control block on
+            # both sides, so this is the best the metric family can score at this
+            # cell count, not a model.
+            real_all = X[obs["pert"].values == t]
+            if real_all.shape[0] < 20:
+                continue
+            order = rng.permutation(real_all.shape[0])
+            half = real_all.shape[0] // 2
+            pred_blocks.append(np.asarray(real_all[order[:half]], dtype=np.float32))
+            real_blocks.append(np.asarray(real_all[order[half : 2 * half]], dtype=np.float32))
+            pred_labels.append(np.full(half, t))
+            real_labels.append(np.full(half, t))
+            used.append(t)
+            print(f"  {t}: replicate halves {half}/{half}", flush=True)
+            continue
         eff = _effect(
             t,
             amp=amp,

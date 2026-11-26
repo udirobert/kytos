@@ -500,6 +500,18 @@ enrichment path.
   which is a gain rather than a swap — subject to k214's scaled-span arithmetic.
   Receipts: `experiments/k213-cell-anchors/`.
 
+- `k214-scaled-span` — **2026-11-26, no submission**: the anchors are complete and
+  a recipe ships. Ceiling = split-half replicate on the same 150 k562 targets:
+  `fid` **0.7625**, `reach` 0.9452, `pds` 0.9301. On span, `a90k300` gives
+  `fid` **0.678 vs 0.569** (base) and `pds` 0.847 vs 0.864; because
+  `score_agg_metrics` clamps each channel at ≥ 0, its below-floor
+  jaccard/nmae/mse cost nothing, so the reconstructed six-member average is
+  **0.2909 vs 0.2796** (null 0.0, replicate 1.0). **`a90k300` becomes the DE
+  recipe**, pending rpe1 replication (k215). Anchors tracked at
+  `experiments/anchors/k562-cell-vcc2026.json`; the effect recipe moved to
+  `src/kytos/models/effect.py` with a golden digest test.
+  Receipts: `experiments/k214-scaled-span/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

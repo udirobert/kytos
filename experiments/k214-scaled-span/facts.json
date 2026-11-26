@@ -1,0 +1,54 @@
+{
+  "run_id": "k214-scaled-span",
+  "created": "2026-11-26",
+  "headline": "with floor and ceiling anchored, a90k300 ships: fid span 0.678 vs 0.569, reconstructed vcc2026 average 0.2909 vs 0.2796",
+  "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 k562 essential, 150 random targets, expressed as span between the measured context_mean floor and a split-half replicate ceiling",
+  "headline_metrics": {
+    "floor_pds": 0.52582,
+    "ceiling_pds": 0.93007,
+    "floor_fid": 0.0,
+    "ceiling_fid": 0.76248,
+    "floor_reach": 0.0864,
+    "ceiling_reach": 0.94518,
+    "span_fid_base": 0.5688,
+    "span_fid_a90k300": 0.6777,
+    "span_pds_base": 0.8642,
+    "span_pds_a90k300": 0.8467,
+    "span_reach_base": 0.2417,
+    "span_reach_a90k300": 0.2209,
+    "reconstructed_avg_base": 0.2796,
+    "reconstructed_avg_a90k300": 0.2909,
+    "reconstructed_avg_null": 0.0,
+    "reconstructed_avg_replicate": 1.0
+  },
+  "hypotheses_preregistered": [
+    "the replicate ceiling is not saturated (fid below 0.95) - held at 0.7625",
+    "pds ceiling at least 0.95 - falsified at 0.9301",
+    "a90k300 is a gain on the span (fid +0.10, pds -0.05) - held at +0.109 / -0.017",
+    "floor-level channels stay within 0.10 of zero - falsified for a90k300, harmless because score_agg_metrics clamps at >= 0"
+  ],
+  "audit_flags": [
+    {
+      "id": "clamp-decides-ship",
+      "severity": "info",
+      "genes": [],
+      "rule": "aggregation_must_be_read_before_trading_channels",
+      "note": "score_agg_metrics clamps each channel at >= 0, so below-floor channels add nothing and cost nothing. That is what makes the a90k300 trade free."
+    },
+    {
+      "id": "replicate-not-a-pure-ceiling",
+      "severity": "warn",
+      "genes": [],
+      "rule": "anchor_thinness",
+      "note": "split-half of the same cells shares library-size structure; pds ceiling reads 0.930 where a true independent replicate would be higher."
+    }
+  ],
+  "provenance": {
+    "commit": "f68fa72",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage score --arm replicate"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/k562-cell-vcc2026.json",
+  "decision": "ship a90k300 (agree>=0.9, top-300 by agree*|lfc_hat|, mass-preserving) at the calibrated amplitude"
+}
