@@ -8,6 +8,8 @@
 > **lifted** — component numbers are public and
 > `experiments/_embargoed/` is now tracked in git. Full analysis:
 > **`docs/vcc-postmortem.md`**; forward program:
+> **2027 readiness program (per-dimension A criteria, gates, kill criteria,
+> dates): `docs/vcc-2027-program.md`.** Forward program:
 > **`docs/kytos-roadmap.md`** (engine v2, VCC 2027 readiness, standing
 > benchmarks, audit layer); engine spec:
 > **`docs/engine-v2-design.md`** (evidence schema, meta-analysis,
