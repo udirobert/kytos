@@ -7,11 +7,10 @@
 > winning score 0.440 vs our final-panel +0.13801, rank 312/805). The embargo is
 > **lifted** — component numbers are public and
 > `experiments/_embargoed/` is now tracked in git. Full analysis:
-> **`docs/vcc-postmortem.md`**; forward program:
-> **2027 readiness program (per-dimension A criteria, gates, kill criteria,
-> dates): `docs/vcc-2027-program.md`.** Forward program:
-> **`docs/kytos-roadmap.md`** (engine v2, VCC 2027 readiness, standing
-> benchmarks, audit layer); engine spec:
+> **`docs/vcc-postmortem.md`**. Forward program: the **2027 readiness program**
+> (per-dimension **A criteria**, phases, gates, kill criteria, dates) is
+> **`docs/vcc-2027-program.md`**; the engine work it sequences is
+> **`docs/kytos-roadmap.md`** (engine v2, standing benchmarks, audit layer); engine spec:
 > **`docs/engine-v2-design.md`** (evidence schema, meta-analysis,
 > DE-set layer, eval harness, k2NN run plan). Engine v2 progress:
 > **k201–k203** landed a 28-dataset L0 corpus on `kytos-vcc` under
