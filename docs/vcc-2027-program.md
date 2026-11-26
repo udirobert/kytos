@@ -88,6 +88,12 @@ and the ledger shows a recorded hit rate we are willing to publish.
   reported, never rewritten; `--strict` promotes them to failures.
   Mechanical, because intent alone failed twice in one week (k207c: none;
   k207d: late).
+- **Sealed pre-registration for unshipped mechanisms**
+  (`tools/seal_preregistration.py`, policy `docs/publication-policy.md`): the text
+  stays in gitignored `experiments/_private/` while its digest and UTC timestamp
+  go into the tracked `experiments/_seals.jsonl`. Filing order is provable, the
+  mechanism is not published, and the checker enforces that a private run is
+  sealed and unmodified. Reveal after the 2027 window closes.
 - Publish the hit rate in the observatory. A low hit rate is fine and
   informative; an unstated one is not.
 

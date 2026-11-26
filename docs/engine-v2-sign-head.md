@@ -4,6 +4,16 @@ Status: **spec, pre-compute**. Owner dimension: *signal* (C+ → A target). Writ
 2026-11-26, before any head is trained, so that its gates cannot be moved after the
 numbers arrive.
 
+**Disclosure (policy: `docs/publication-policy.md`).** What is public here is the
+*contract*: what the head must predict, why it targets those channels, the
+leakage rules, and the gates it must pass. What is **not** public is how we would
+build it — feature engineering, model family, fold construction, wiring and cost
+live in a sealed design note whose digest is committed in
+`experiments/_seals.jsonl` (`run_id: sign-head`, sealed 2026-11-26T15:07Z). The
+first version of this document, published earlier the same day, described more;
+git history keeps it, and that is stated rather than hidden. Everything below is
+the part we are willing to defend in public before running it.
+
 ## Why this and not something else
 
 Anchored spans across the four measured contexts say where the room is. `pds` is
@@ -51,23 +61,19 @@ Two consumers, deliberately one score:
   because it removes genes rather than reordering them. A ranking head can keep the
   genes and fix their order.
 
-## Features (all available at inference, no internet)
+## Features, in outline
 
-Per (target, gene), from the L1/L2 stores we already ship:
+Only what a submission can compute at inference time from things we already hold:
+per-gene evidence statistics from the L1/L2 stores, **cross-donor sign
+consistency** (the k019 finding in feature form — a gene whose sign flips between
+cell lines is exactly where a borrowed donor fails), basal statistics from the
+target context's own control block, a small number of target-side flags, and a
+**self-gene indicator that is always reported separately**.
 
-- `lfc_hat` magnitude; `de_prob`; `agree` (cross-source unanimity, source-counted);
-  `n_sig`; `|z_hat|`; heterogeneity `tau2`, `I²`; number of stores covering the gene.
-- **Cross-donor sign consistency**: fraction of donor contexts whose own measured
-  `z` agrees with the pooled sign; the spread of `lfc_hat` across donors (a gene
-  that flips sign between cell lines is where a borrowed donor goes wrong — the
-  k019 OOD-proxy finding, in feature form).
-- `is_self_gene`: the knockdown target's own row (mechanically negative). **Kept as
-  a feature but scored separately** — a head that only learns "the target goes down"
-  would look good on AUC and buy nothing.
-- Basal/context features from the target's own controls, which a submission always
-  has: control mean, expression rank, dropout rate, dispersion.
-- Target-side: is the target expressed in `C`, its expression rank.
-- Interactions: `agree × |lfc_hat|`, `de_prob × agree`.
+The specific columns, transformations, interactions and model choice are in the
+sealed design note. The public commitment is the category list above: if a
+proposed feature needs anything beyond stores, controls and target identity, it is
+out of scope for this head.
 
 ## Labels and the leakage rules
 
@@ -111,17 +117,18 @@ and run 4 arms × 4 contexts at each context's swept amplitude:
 dead. Any P2b arm must report `jaccard` and the anchored mean, not only `fid`, or
 we will repeat k214's mistake of shipping a channel reshuffle.
 
-## Staging and cost
+## Staging and gates
 
-| stage | work | compute | decision |
-|---|---|---|---|
-| P2a | build features + labels, LOSO AUC | 1 Modal CPU job, ~30–60 min (features are ~18k targets × 18.5k genes × 4 contexts, but only the significant subset is needed) | Gate A |
-| P2b | 16 harness arms | 4 Modal CPU jobs (~10 min each), same footprint as k218 | Gate B |
-| P2c | only if both gates pass: fold into the shipped recipe and re-anchor | as P2b | ship |
+| stage | work | decision |
+|---|---|---|
+| P2a | build features + labels, four LOSO fits, AUC | **Gate A** |
+| P2b | 16 harness arms, wired | **Gate B** |
+| P2c | only if both pass: fold into the shipped recipe and re-anchor | ship |
 
-If Gate A fails, P2b is not run and the signal dimension stays at C+ with a written
-reason. That is the whole point of splitting them: the expensive step is gated by a
-cheap one.
+If Gate A fails, P2b is not run and the signal dimension stays at C+ with a
+written reason. Splitting them is the point: the expensive step is gated by the
+cheap one. (Effort and cost estimates are in the sealed note; they are not
+competitively sensitive and will be published with the results.)
 
 ## Why the axis might still be dead, in advance
 

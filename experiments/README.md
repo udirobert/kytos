@@ -28,6 +28,11 @@ enrichment path.
   history. The **active** programme is
   [`docs/vcc-2027-program.md`](../docs/vcc-2027-program.md) with its status board
   in [`docs/engine-v2-plan.md`](../docs/engine-v2-plan.md).
+- A run whose **mechanism** is not public yet lives in `experiments/_private/`
+  (gitignored) with a seal: the digest goes into the tracked `_seals.jsonl`, so
+  "filed before the compute" stays provable without disclosure. See
+  [`docs/publication-policy.md`](../docs/publication-policy.md). Unsealed private
+  runs fail `tools/check_preregistered.py`.
 - Cell-level numbers are only comparable through the per-context anchors in
   [`anchors/`](anchors/) (floor = `context_mean`, ceiling = split-half
   replicate). Rank on span, never on a raw metric, and never compare a mean

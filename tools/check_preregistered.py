@@ -27,6 +27,11 @@ from pathlib import Path
 
 EXPERIMENTS = Path(__file__).resolve().parents[1] / "experiments"
 PREREG_NAME = "PREDECLARED.md"
+# Runs whose mechanism must not be public yet live here (gitignored) and carry a
+# digest in the public seal ledger instead. A seal is what keeps "filed before the
+# compute" provable while the text stays closed - see tools/seal_preregistration.py.
+PRIVATE = EXPERIMENTS / "_private"
+SEALS = EXPERIMENTS / "_seals.jsonl"
 # "**P1 (label).** ..." -- a numbered prediction block
 PREDICTION_RE = re.compile(r"^\*\*P\d+\b", re.MULTILINE)
 # every prediction must state what would refute it
@@ -152,9 +157,39 @@ def check_arms(run_dir: Path, text: str, known: set[str]) -> list[str]:
     ]
 
 
+def check_private(run_dir: Path) -> list[str]:
+    """A private run is compliant only if it is sealed, and its content matches."""
+    from seal_preregistration import _digest, seals_for
+
+    recorded = seals_for(run_dir.name, seals=SEALS)
+    if not recorded:
+        return [
+            f"{run_dir.name}: under _private/ but has no seal in {SEALS.name}; "
+            "an unsealed filing cannot be shown to precede the compute"
+        ]
+    prereg = run_dir / PREREG_NAME
+    if not prereg.is_file():
+        return []  # content absent in this clone; the committed seal is the record
+    digest, _ = _digest(prereg)
+    if digest != recorded[-1].get("sha256"):
+        return [
+            f"{run_dir.name}: sealed content does not match the seal "
+            f"(rev {recorded[-1].get('revision')}); re-seal if the edit is intended"
+        ]
+    return []
+
+
 def check_run(run_dir: Path) -> tuple[bool, list[str]]:
     """Return (ok, reasons) for one run directory."""
     reasons: list[str] = []
+    if PRIVATE in run_dir.parents:
+        reasons.extend(check_private(run_dir))
+        if reasons:
+            return False, reasons
+        if not (run_dir / PREREG_NAME).is_file():
+            # sealed, and the text is not in this clone: the committed digest is
+            # the public record, so there is nothing further to check here
+            return True, []
     path = run_dir / PREREG_NAME
     if not path.is_file():
         if is_measurement_only(run_dir):
@@ -189,10 +224,22 @@ def check_run(run_dir: Path) -> tuple[bool, list[str]]:
 def run_dirs() -> list[Path]:
     """Run directories: anything with a facts.json or a RESULTS.md."""
     out = []
+    candidates: list[Path] = []
     for d in sorted(EXPERIMENTS.iterdir()):
-        if not d.is_dir() or d.name.startswith(("_", ".")):
+        if not d.is_dir() or d.name.startswith("."):
             continue
-        if (d / "facts.json").is_file() or (d / "RESULTS.md").is_file():
+        if d.name == PRIVATE.name:
+            candidates.extend(sorted(p for p in d.iterdir() if p.is_dir()))
+            continue
+        if d.name.startswith("_"):
+            continue
+        candidates.append(d)
+    for d in candidates:
+        if (
+            (d / "facts.json").is_file()
+            or (d / "RESULTS.md").is_file()
+            or (d / PREREG_NAME).is_file()
+        ):
             out.append(d)
     return out
 

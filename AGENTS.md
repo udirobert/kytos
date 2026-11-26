@@ -244,6 +244,18 @@
 > `matrix` stages are in place but **unrun**: the Modal workspace hit its spend
 > limit on `donor_build`, so no k222 prediction is compiled. Evidence:
 > `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+> **Publication policy (2026-11-26) — `docs/publication-policy.md`.** The repo
+> stays public, but the *design of a new mechanism before it runs* does not:
+> that goes in the gitignored `experiments/_private/` and carries a **seal** —
+> a sha256 + UTC timestamp appended to the tracked `experiments/_seals.jsonl` by
+> `tools/seal_preregistration.py` (`seal` / `verify` / `list`). Filing order stays
+> provable without disclosure, an edited prediction shows as a `revision` bump,
+> and `tools/check_preregistered.py` refuses a private run with no seal or whose
+> content no longer matches it — the private path is not a loophole. Outcomes stay
+> public even when designs were sealed; sealed text is revealed only after the 2027
+> results publish. First seal: `experiments/_private/sign-head/DESIGN.md`
+> (rev1, 2026-11-26T15:07Z), which is why the public sign-head spec now states the
+> contract and the gates but not the implementation.
 > **k223 (2026-11-26) — execution rehearsed, and the gate fails closed.** With
 > Modal capped, the no-compute work went to the two weakest dimensions.
 > `tools/rehearse_submission.py` builds a synthetic panel, drives the shipped

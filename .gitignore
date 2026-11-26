@@ -80,3 +80,9 @@ experiments/k018-h1-dualmoment/modal_build.pid
 # revision, 2026-09-29). Ignored so a broad `git add` can't sweep them public.
 experiments/k030-ctxlineage/
 logs/
+
+# Pre-registrations and design notes whose mechanism is deliberately not public
+# yet. Their digests go into the TRACKED experiments/_seals.jsonl (see
+# tools/seal_preregistration.py), so filing order stays provable without
+# disclosure. This directory is local-only: back it up outside git.
+experiments/_private/
