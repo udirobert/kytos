@@ -87,6 +87,19 @@ SEED = 0
 # contexts (delta-space alpha spans 0.041 -> 1.75), so a context that needs a
 # different band must pass --grid rather than inherit this one.
 GRID_FOCUS = [1.0, 2.0, 4.0, 8.0]
+# k211: the amplitude is fixed at the calibrated point per context and only the
+# two DE-side knobs move -- evidence exponent gamma and mass-preserving top-k.
+DE_ARMS = [
+    ("base", 1.0, 0),
+    ("g2", 2.0, 0),
+    ("g3", 3.0, 0),
+    ("k500", 1.0, 500),
+    ("k200", 1.0, 200),
+    ("k50", 1.0, 50),
+    ("g3k200", 3.0, 200),
+    ("g3k50", 3.0, 50),
+]
+DE_AMP = {"k562": 4.0, "rpe1": 1.0}
 CELL_EVAL2_PIN = "5e64833518a6603a0301cbe28185d49c30f4a986"
 PRESET = "vcc2026"
 # the preset resolves its control label itself; predictions must carry that exact
@@ -239,13 +252,24 @@ def prep(
 
 
 def _effect(
-    target: str, amp: float = 1.0, weighted: bool = False, arm: str = "", context: str = "k562"
+    target: str,
+    amp: float = 1.0,
+    weighted: bool = False,
+    arm: str = "",
+    context: str = "k562",
+    gamma: float = 1.0,
+    top_k: int = 0,
 ):
     """Per-gene effect for one target on the union axis, at a given amplitude.
 
     arm="shipped" reproduces the store slice (alpha * lfc_hat * de_prob);
     arm="dense" reproduces the pre-k206 interface (lfc_hat);
-    otherwise the effect is amp * lfc_hat [* de_prob].
+    otherwise the effect is amp * lfc_hat [* de_prob**gamma].
+
+    `top_k > 0` keeps only the k best-evidenced genes (by |lfc_hat*de_prob|) and
+    rescales them so sum(|effect|) is unchanged: total perturbation magnitude is
+    held fixed while the number of genes carrying it falls. This is deliberately
+    not the k206 hard-zero interface, which removed the effect entirely.
     """
     import numpy as np
 
@@ -271,7 +295,16 @@ def _effect(
             return None
         dp = np.asarray(l2["de_prob"][j], dtype=np.float64)
         dp = np.where(np.isfinite(dp), np.clip(dp, 0.0, 1.0), 0.0)
-        v = v * dp
+        v = v * (dp**gamma)
+    if weighted and top_k and top_k < v.size:
+        mass = np.abs(v).sum()
+        keep = np.argsort(-np.abs(v))[:top_k]
+        sparse = np.zeros_like(v)
+        sparse[keep] = v[keep]
+        kept = np.abs(sparse).sum()
+        if kept > 0 and mass > 0:
+            sparse *= mass / kept
+        v = sparse
     return genes, amp * v
 
 
@@ -283,6 +316,8 @@ def score(
     weighted: bool = False,
     tag: str = "",
     context: str = "k562",
+    gamma: float = 1.0,
+    top_k: int = 0,
 ) -> dict:
     """Generate predicted cells for the held-out targets and score them."""
     import subprocess
@@ -313,7 +348,9 @@ def score(
     pred_blocks, real_blocks, pred_labels, real_labels = [], [], [], []
     used = []
     for t in targets:
-        eff = _effect(t, amp=amp, weighted=weighted, arm=arm, context=context)
+        eff = _effect(
+            t, amp=amp, weighted=weighted, arm=arm, context=context, gamma=gamma, top_k=top_k
+        )
         if eff is None:
             continue
         e_genes, vec = eff
@@ -366,9 +403,13 @@ def score(
         b.var.index = genes
         return b
 
-    workdir = OUT_ROOT / (
-        f"score-{context}-{tag or arm}" if context != "k562" else f"score-{tag or arm}"
-    )
+    label = tag or arm
+    if not tag:  # an explicit tag is already unique per arm
+        if gamma != 1.0:
+            label += f"-g{str(gamma).replace('.', 'p')}"
+        if top_k:
+            label += f"-k{top_k}"
+    workdir = OUT_ROOT / (f"score-{context}-{label}" if context != "k562" else f"score-{label}")
     workdir.mkdir(parents=True, exist_ok=True)
     pred_path = workdir / "pred.h5ad"
     real_path = workdir / "real.h5ad"
@@ -397,6 +438,8 @@ def score(
         "arm": arm,
         "amp": amp,
         "weighted": weighted,
+        "gamma": gamma,
+        "top_k": top_k,
         "tag": tag or arm,
         "n_targets": len(used),
         "targets": used,
@@ -430,6 +473,30 @@ def main(
     if stage == "prep":
         rep = prep.remote(n_targets, N_CONTROL, source, sample, context)
         print(json.dumps(rep, indent=2, default=str))
+        return
+    if stage == "de":
+        amp = DE_AMP[context]
+        calls = []
+        for name, g, k in DE_ARMS:
+            calls.append((name, score.spawn(n_targets, "", amp, True, f"de-{name}", context, g, k)))
+        for name, fc in calls:
+            r = fc.get()
+            rows = r.get("agg") or []
+            met = next((row for row in rows if row.get("statistic") == "mean"), {})
+            print(
+                f"de-{name}: "
+                + json.dumps(
+                    {
+                        "pds": met.get("pds_cosine"),
+                        "fid": met.get("de_wilcoxon_direction_fidelity_yield_raw"),
+                        "reach": met.get("de_wilcoxon_direction_reach_raw"),
+                        "jac": met.get("de_wilcoxon_sig_jaccard"),
+                        "nmae": met.get("de_wilcoxon_lfc_nmae"),
+                        "mse": met.get("expr_mse_unbiased"),
+                    }
+                ),
+                flush=True,
+            )
         return
     if stage == "sweep":
         amps = [float(x) for x in grid.split(",") if x.strip()] if grid else GRID_FOCUS
