@@ -185,14 +185,14 @@ or close the track.
 
 ## What A would look like, numerically
 
-| dimension | today | A target |
+| dimension | today (2026-11-26) | A target |
 |---|---|---|
-| anchors | k562/rpe1 floors only, raw comparisons | floor **and** ceiling for every metric, every context; span-normalised tables |
-| discipline | 16-digit replay by hand | golden-arm digest in CI; metric contract pinned to the scorer revision |
-| pre-registration | 3 of 5 runs filed | ≥90% filed, hit rate published, mechanically enforced |
-| transfer | never measured cell-level | 2–4 context LOSO matrix, refreshed on every engine change |
-| signal | borrowed consensus only | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
-| execution | ad-hoc, one amplitude bug shipped | rehearsal ×3, constants gated by count-domain receipts |
+| anchors | **A−** — floor **and** ceiling for k562, rpe1, jurkat, hepg2 on six metrics; span-normalised tables; per-context anchors files | every metric, every context, span-normalised (done); refresh automatically on engine change |
+| discipline | **A** — golden-arm digest in the library + test; metric contract pinned to the scorer revision; bit-determinism confirmed three times | golden-arm digest in CI; metric contract pinned to the scorer revision |
+| pre-registration | **A (going forward)** — enforced by `tools/check_preregistered.py` + a test; ledger published with held/falsified counts; run-level `measurement_only` escape | ≥90% filed, hit rate published, mechanically enforced |
+| transfer | **C+** — all four contexts scored cell-level with anchors, but as **independent** contexts; the 4×4 LOSO matrix (P1) has not run | 2–4 context LOSO matrix, refreshed on every engine change |
+| signal | **C+** — the cross-source sign gate is measured in three contexts and is **not** uniform: it wins where `jaccard` is at its floor (k562, rpe1) and loses where that channel is alive (jurkat); the learned sign head is unstarted | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
+| execution | **D+** — rehearsal still unstarted | rehearsal ×3, constants gated by count-domain receipts |
 
 ---
 
