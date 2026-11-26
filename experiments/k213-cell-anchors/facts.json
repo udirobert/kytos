@@ -53,5 +53,7 @@
     "seed": 0,
     "code_hash": "tools/modal_k207_cell_score.py --stage score --arm null"
   },
-  "layer": "L3"
+  "layer": "L3",
+  "measurement_only": true,
+  "measurement_note": "no prediction was filed for k213 because it asserts nothing: it measures the operator's floor arm on a fixed sample. The arms it anchors are judged in k214."
 }

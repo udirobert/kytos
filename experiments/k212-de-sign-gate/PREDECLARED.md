@@ -58,9 +58,12 @@ of metrics is a size trade, not a size win, and the ship point must be chosen
 against whichever the operator weights.
 *Falsified if either inequality reverses.*
 
-**P5 (secondary, conceded).** `jaccard` may fall; it is not a target here, since
-k211 showed it moves opposite to `fid`/`reach` and contributed 0.0015 on the
-2026 panel.
+**Note, not a prediction (secondary, conceded).** `jaccard` may fall; it is not a
+target here, since k211 showed it moves opposite to `fid`/`reach` and
+contributed 0.0015 on the 2026 panel. This was originally filed as "P5" and
+carried no falsifier — `tools/check_preregistered.py` flagged it on 2026-11-26,
+after the run, and it is demoted here rather than given an invented refutation
+criterion. The four predictions above are the ones that were tested.
 
 ## Decision rule
 
