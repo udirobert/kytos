@@ -56,8 +56,28 @@ python tools/seal_preregistration.py verify   # local content vs seals (post-rev
 - Reveal schedule: sealed text moves to its public run directory after the 2027
   results are published, and only then. Nothing is deleted — the seal is the
   promise that the text exists.
-- `experiments/_private/` is local-only: **back it up outside git** (it is small
-  text). A lost private note is unverifiable, unlike a public one.
+- `experiments/_private/` is local-only, so it is **backed up outside git** — a
+  lost private note is unverifiable, unlike a public one. On this workstation the
+  snapshots live under `~/.local/share/kytos-private/<UTC-timestamp>/` with a
+  `MANIFEST.txt` of digests:
+
+  ```bash
+  # snapshot (what was done 2026-11-26T15:13Z)
+  TS=$(date -u +%Y%m%dT%H%M%SZ); DEST="$HOME/.local/share/kytos-private/$TS"
+  mkdir -p "$DEST" && cp -R experiments/_private/. "$DEST/"
+  (cd "$DEST" && find . -type f ! -name MANIFEST.txt -print0 \
+     | xargs -0 shasum -a 256 | sort -k2 > MANIFEST.txt)
+
+  # a snapshot is trustworthy when its digests equal the public ledger
+  python tools/seal_preregistration.py list
+  # restore
+  cp -R "$HOME/.local/share/kytos-private/<timestamp>/." experiments/_private/
+  python tools/seal_preregistration.py verify      # expect: ok
+  ```
+
+  The first snapshot (`20261126T151359Z`) hashes to
+  `ad679a837253e62ab54c7761d0639a41b58db3917068427e2a6d388af7e2b519`, matching the
+  `sign-head` seal, so the backup is provably the sealed content.
 - Git history is not rewritten. Where a document was published before this policy
   (the sign-head spec's first version, 2026-11-26), history keeps it; the policy
   governs what we add from here, and the documents say so rather than pretending
