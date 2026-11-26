@@ -1,0 +1,57 @@
+{
+  "run_id": "k213-cell-anchors",
+  "created": "2026-11-26",
+  "headline": "the context-mean floor shows two live channels: pds and DE direction; jaccard and nmae sit exactly at no-skill and mse is below it",
+  "metric_family": "held-out cell-level cell-eval2 vcc2026 metrics (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells, 150 random targets; operator's floor arm (context_mean) measured on the same targets",
+  "headline_metrics": {
+    "null_pds": 0.52582,
+    "null_fid": 0.0,
+    "null_reach": 0.0864,
+    "null_jaccard": 0.14667,
+    "null_nmae": 1.00277,
+    "null_mse": 0.00603,
+    "base_pds": 0.87517,
+    "base_fid": 0.43373,
+    "base_reach": 0.294,
+    "base_jaccard": 0.14712,
+    "base_nmae": 1.01214,
+    "base_mse": 0.00931,
+    "a90k300_fid": 0.51676,
+    "jaccard_margin_over_floor": 0.00045,
+    "nmae_margin_over_no_skill": 0.00937,
+    "mse_delta_vs_floor": -0.00328
+  },
+  "hypotheses_preregistered": [
+    "the context_mean arm establishes a floor for every DE-family metric",
+    "arms whose raw values cannot be judged without that floor can be ranked once it exists"
+  ],
+  "audit_flags": [
+    {
+      "id": "jaccard-at-floor",
+      "severity": "warn",
+      "genes": [],
+      "rule": "metric_carries_no_signal",
+      "note": "null 0.14667 vs ours 0.14712: jaccard measures chance overlap of Wilcoxon calls, not our DE sets. Stop tuning it."
+    },
+    {
+      "id": "nmae-at-no-skill",
+      "severity": "warn",
+      "genes": [],
+      "rule": "metric_carries_no_signal",
+      "note": "1.0 is no-skill by definition; base 1.0121, a90k300 1.8976 is worse than predicting nothing. Effect magnitudes are uncalibrated."
+    },
+    {
+      "id": "mse-below-floor",
+      "severity": "warn",
+      "genes": [],
+      "rule": "worse_than_null",
+      "note": "context_mean 0.00603 beats base 0.00931 and a90k300 0.03075: the generator's expression fit is costing us against the null."
+    }
+  ],
+  "provenance": {
+    "commit": "dbc9e18",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage score --arm null"
+  },
+  "layer": "L3"
+}

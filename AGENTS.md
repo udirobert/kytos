@@ -111,6 +111,18 @@
 > target). Nothing here is quotable until k213 anchors the metrics against the
 > `context_mean` floor. Receipts `experiments/k211-de-concentration/`,
 > `experiments/k212-de-sign-gate/`.
+> **k213 (2026-11-26) measured the `context_mean` floor on the same 150 targets
+> and reduced the six channels to two live ones.** `pds` 0.875 vs floor 0.526,
+> `fid` 0.434 (base) / **0.517** (`a90k300`) vs a hard floor of **0.0**, `reach`
+> 0.294 vs 0.086 — those carry every bit of signal we have. `jaccard` is **at
+> the floor** (0.14712 vs null 0.14667, a 0.0004 margin: it measures chance
+> Wilcoxon overlap, not our DE sets — stop tuning it), `nmae` is at no-skill
+> (1.012 vs 1.003; `a90k300`'s 1.898 is worse than predicting nothing), and
+> `mse` is **below the floor** (0.0093 vs 0.0060 — predicting controls beats us
+> on expression). This **inverts k212's verdict**: `a90k300` gives up three
+> floor-level channels to buy +0.083 `fid`, so it is a gain, not a trade —
+> pending k214's scaled-span arithmetic, which is what decides shipping.
+> Receipts `experiments/k213-cell-anchors/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

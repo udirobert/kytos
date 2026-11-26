@@ -350,6 +350,11 @@ def _effect(
 
     spec = CTX[context]
     alpha_store = spec["alpha"]  # k206b visible-target fit, delta space
+    if arm == "null":
+        # k213: the operator's floor arm -- predict the control distribution for
+        # every target, i.e. no target information at all
+        l2 = _l2_arrays(spec)
+        return l2["genes"], np.zeros(l2["genes"].size, dtype=np.float64)
     if arm == "shipped":
         weighted, amp = True, alpha_store
     elif arm == "dense":

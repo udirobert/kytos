@@ -491,6 +491,15 @@ enrichment path.
   k213 anchors the metrics to the operator's `context_mean` floor. Receipts:
   `experiments/k212-de-sign-gate/`.
 
+- `k213-cell-anchors` — **2026-11-26, no submission**: the `context_mean` floor
+  on the same 150 targets shows **two live channels, not six**. `pds` 0.875 vs
+  floor 0.526; `fid` 0.434/0.517 vs a hard floor of **0.0**; `reach` 0.294 vs
+  0.086. `jaccard` sits **at** the floor (0.14712 vs 0.14667), `nmae` at
+  no-skill (1.012 vs 1.003), and `mse` **below** it (0.0093 vs 0.0060). That
+  inverts k212: `a90k300` trades three floor-level components for +0.083 `fid`,
+  which is a gain rather than a swap — subject to k214's scaled-span arithmetic.
+  Receipts: `experiments/k213-cell-anchors/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:
