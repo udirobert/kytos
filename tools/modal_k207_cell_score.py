@@ -100,6 +100,17 @@ DE_ARMS = [
     ("g3k50", 3.0, 50),
 ]
 DE_AMP = {"k562": 4.0, "rpe1": 1.0}
+# k212: leave the amplitude and the weight alone; only the *set of asserted
+# genes* moves, gated on cross-source sign agreement.
+# (name, agreement floor, top-k, min significant sources)
+SIGN_ARMS = [
+    ("base", 0.0, 0, 1),
+    ("a75", 0.75, 0, 1),
+    ("a90", 0.90, 0, 1),
+    ("a90n2", 0.90, 0, 2),
+    ("a90k300", 0.90, 300, 1),
+    ("a90k150", 0.90, 150, 1),
+]
 CELL_EVAL2_PIN = "5e64833518a6603a0301cbe28185d49c30f4a986"
 PRESET = "vcc2026"
 # the preset resolves its control label itself; predictions must carry that exact
@@ -251,6 +262,67 @@ def prep(
     return rep
 
 
+_STORE_CACHE: dict[str, dict] = {}
+
+
+def _l1_arrays(spec: dict) -> dict:
+    """Load one L1 slice once per container.
+
+    `npz[name]` re-decompresses the whole member on every access, so a per-target
+    load of `lfc_hat` plus three vote arrays is ~4x the work for identical data.
+    `agree` is the cross-source sign agreement max(pos,neg)/n_voting: 1.0 when
+    every source votes the same way, ~0.5 when they split.
+    """
+    import numpy as np
+
+    key = str(spec["l1"])
+    hit = _STORE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    z = np.load(spec["l1"] / "stats.npz")
+    targets_arr = z["targets"].astype(str)
+    lfc = np.asarray(z["lfc_hat"], dtype=np.float32)
+    nv = np.asarray(z["n_voting"], dtype=np.float32)
+    pos = np.asarray(z["votes_pos"], dtype=np.float32)
+    neg = np.asarray(z["votes_neg"], dtype=np.float32)
+    # votes_pos/votes_neg count *sources* with a significant z; n_voting sums
+    # each source's *sample* count, so dividing by it is a units error (it made
+    # agreement read ~0.002 everywhere). Agreement is unanimity among the
+    # sources that actually called the gene significant.
+    n_sig = pos + neg
+    agree = np.where(n_sig > 0, np.maximum(pos, neg) / np.maximum(n_sig, 1.0), 0.0)
+    out = {
+        "targets": targets_arr,
+        "idx": {t: i for i, t in enumerate(targets_arr)},
+        "lfc": lfc,
+        "agree": agree,
+        "n_sig": n_sig,
+        "n_voting": nv,
+    }
+    _STORE_CACHE[key] = out
+    return out
+
+
+def _l2_arrays(spec: dict) -> dict:
+    import numpy as np
+
+    key = str(spec["l2"])
+    hit = _STORE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    z = np.load(spec["l2"] / "stats.npz")
+    de_prob = np.asarray(z["de_prob"], dtype=np.float32)
+    de_prob = np.where(np.isfinite(de_prob), np.clip(de_prob, 0.0, 1.0), 0.0)
+    out = {
+        "targets": z["targets"].astype(str),
+        "idx": {t: i for i, t in enumerate(z["targets"].astype(str))},
+        "genes": z["genes"].astype(str),
+        "de_prob": de_prob,
+    }
+    _STORE_CACHE[key] = out
+    return out
+
+
 def _effect(
     target: str,
     amp: float = 1.0,
@@ -259,6 +331,9 @@ def _effect(
     context: str = "k562",
     gamma: float = 1.0,
     top_k: int = 0,
+    agr_min: float = 0.0,
+    rank_by_agr: bool = False,
+    min_sig: int = 1,
 ):
     """Per-gene effect for one target on the union axis, at a given amplitude.
 
@@ -280,29 +355,42 @@ def _effect(
     elif arm == "dense":
         weighted, amp = False, 1.0
 
-    l1 = np.load(spec["l1"] / "stats.npz")
-    l2 = np.load(spec["l2"] / "stats.npz")
-    genes = l2["genes"].astype(str)
-    l1_idx = {t: i for i, t in enumerate(l1["targets"].astype(str))}
-    k = l1_idx.get(target)
+    l1 = _l1_arrays(spec)
+    l2 = _l2_arrays(spec)
+    genes = l2["genes"]
+    k = l1["idx"].get(target)
     if k is None:
         return None
-    v = np.asarray(l1["lfc_hat"][k], dtype=np.float64).copy()
+    v = np.asarray(l1["lfc"][k], dtype=np.float64)
+    agree = np.asarray(l1["agree"][k], dtype=np.float64)
     if weighted:
-        t2 = {t: i for i, t in enumerate(l2["targets"].astype(str))}
-        j = t2.get(target)
+        j = l2["idx"].get(target)
         if j is None:
             return None
         dp = np.asarray(l2["de_prob"][j], dtype=np.float64)
-        dp = np.where(np.isfinite(dp), np.clip(dp, 0.0, 1.0), 0.0)
         v = v * (dp**gamma)
-    if weighted and top_k and top_k < v.size:
-        mass = np.abs(v).sum()
-        keep = np.argsort(-np.abs(v))[:top_k]
+    # k212: assert only genes whose significant sources agree on the sign
+    if agr_min > 0.0 or min_sig > 1:
+        n_sig = np.asarray(l1["n_sig"][k], dtype=np.float64)
+        contested = (agree < agr_min) | (n_sig < min_sig)
+        if contested.all():
+            return None
+        v = np.where(contested, 0.0, v)
+    if weighted and (top_k or agr_min > 0.0):
+        # NaN denotes an uncovered (target, gene), not a zero effect: it must be
+        # excluded from the keep set and from the mass, or it poisons everything
+        finite = np.isfinite(v)
+        mass = np.abs(np.where(finite, v, 0.0)).sum()
+        if mass <= 0:
+            return None
+        keep = np.flatnonzero(finite & (v != 0.0))
+        if top_k and top_k < keep.size:
+            weight = np.abs(v[keep]) * (agree[keep] if rank_by_agr else 1.0)
+            keep = keep[np.argsort(-weight)[:top_k]]
         sparse = np.zeros_like(v)
         sparse[keep] = v[keep]
         kept = np.abs(sparse).sum()
-        if kept > 0 and mass > 0:
+        if kept > 0:
             sparse *= mass / kept
         v = sparse
     return genes, amp * v
@@ -318,6 +406,9 @@ def score(
     context: str = "k562",
     gamma: float = 1.0,
     top_k: int = 0,
+    agr_min: float = 0.0,
+    rank_by_agr: bool = False,
+    min_sig: int = 1,
 ) -> dict:
     """Generate predicted cells for the held-out targets and score them."""
     import subprocess
@@ -349,7 +440,16 @@ def score(
     used = []
     for t in targets:
         eff = _effect(
-            t, amp=amp, weighted=weighted, arm=arm, context=context, gamma=gamma, top_k=top_k
+            t,
+            amp=amp,
+            weighted=weighted,
+            arm=arm,
+            context=context,
+            gamma=gamma,
+            top_k=top_k,
+            agr_min=agr_min,
+            rank_by_agr=rank_by_agr,
+            min_sig=min_sig,
         )
         if eff is None:
             continue
@@ -409,6 +509,10 @@ def score(
             label += f"-g{str(gamma).replace('.', 'p')}"
         if top_k:
             label += f"-k{top_k}"
+        if agr_min:
+            label += f"-a{str(agr_min).replace('.', 'p')}"
+        if min_sig > 1:
+            label += f"-n{min_sig}"
     workdir = OUT_ROOT / (f"score-{context}-{label}" if context != "k562" else f"score-{label}")
     workdir.mkdir(parents=True, exist_ok=True)
     pred_path = workdir / "pred.h5ad"
@@ -440,6 +544,9 @@ def score(
         "weighted": weighted,
         "gamma": gamma,
         "top_k": top_k,
+        "agr_min": agr_min,
+        "rank_by_agr": rank_by_agr,
+        "min_sig": min_sig,
         "tag": tag or arm,
         "n_targets": len(used),
         "targets": used,
@@ -460,6 +567,79 @@ def score(
     return rep
 
 
+@app.function(volumes={"/kytos-vol": vol}, timeout=1800, cpu=(4.0, 4.0), memory=(32768, 32768))
+def diag(context: str = "k562", n_targets: int = 3) -> dict:
+    """Inspect the L1/L2 slices: how usable are the vote arrays and the effect?"""
+    import numpy as np
+
+    spec = CTX[context]
+    l1 = _l1_arrays(spec)
+    l2 = _l2_arrays(spec)
+    out = {
+        "context": context,
+        "l1_targets": int(l1["targets"].size),
+        "n_genes": int(l1["lfc"].shape[1]),
+        "lfc_nonfinite_frac": float((~np.isfinite(l1["lfc"])).mean()),
+        "agree_nonfinite_frac": float((~np.isfinite(l1["agree"])).mean()),
+        "agree_quantiles_all": [
+            float(np.nanquantile(l1["agree"], q)) for q in (0.0, 0.25, 0.5, 0.75, 0.99, 1.0)
+        ],
+        "n_voting_quantiles": [
+            float(np.nanquantile(l1["n_voting"], q)) for q in (0.0, 0.5, 0.99, 1.0)
+        ],
+        "frac_voting_zero_or_nan": float(
+            ((l1["n_voting"] <= 0) | ~np.isfinite(l1["n_voting"])).mean()
+        ),
+        "de_prob_nonfinite_frac": float((~np.isfinite(l2["de_prob"])).mean()),
+        "per_target": [],
+    }
+    finite = np.isfinite(l1["lfc"]).sum(axis=1)
+    best = np.argsort(-finite)[: int(n_targets)]
+    out["targets_with_most_coverage"] = [
+        {"target": str(l1["targets"][i]), "n_finite": int(finite[i])} for i in best
+    ]
+    for t in [l1["targets"][i] for i in best]:
+        k = l1["idx"].get(str(t))
+        j = l2["idx"].get(str(t))
+        agree = np.asarray(l1["agree"][k], dtype=np.float64)
+        cov = np.isfinite(np.asarray(l1["lfc"][k], dtype=np.float64))
+        if cov.any():
+            a_cov = agree[cov]
+            out.setdefault("covered_stats", []).append(
+                {
+                    "target": str(t),
+                    "n_covered": int(cov.sum()),
+                    "agree_min": float(np.min(a_cov)),
+                    "agree_median": float(np.median(a_cov)),
+                    "agree_max": float(np.max(a_cov)),
+                    "frac_ge_0p75": float((a_cov >= 0.75).mean()),
+                    "frac_ge_0p9": float((a_cov >= 0.9).mean()),
+                    "frac_exactly_1": float((a_cov >= 0.999).mean()),
+                    "n_voting_median": float(np.median(l1["n_voting"][k][cov])),
+                }
+            )
+        eff = _effect(str(t), amp=DE_AMP[context], weighted=True, context=context, agr_min=0.9)
+        plain = _effect(str(t), amp=DE_AMP[context], weighted=True, context=context)
+        kept = plain_kept = None
+        if eff is not None and plain is not None:
+            kept = float((np.asarray(eff[1]) != 0).mean())
+            plain_kept = float((np.asarray(plain[1]) != 0).mean())
+        out["per_target"].append(
+            {
+                "target": str(t),
+                "has_l2": j is not None,
+                "agree_ge_0p9_frac": float(np.nanmean(agree >= 0.9)),
+                "agree_ge_0p75_frac": float(np.nanmean(agree >= 0.75)),
+                "agree_median": float(np.nanmedian(agree)),
+                "effect_kept_frac_at_a90": (
+                    None if kept is None or not plain_kept else kept / max(1e-12, plain_kept)
+                ),
+                "effect_nan_frac_at_a90": None if eff is None else float(np.isnan(eff[1]).mean()),
+            }
+        )
+    return out
+
+
 @app.local_entrypoint()
 def main(
     stage: str = "prep",
@@ -473,6 +653,50 @@ def main(
     if stage == "prep":
         rep = prep.remote(n_targets, N_CONTROL, source, sample, context)
         print(json.dumps(rep, indent=2, default=str))
+        return
+    if stage == "diag":
+        print(json.dumps(diag.remote(context, n_targets), indent=2, default=str))
+        return
+    if stage == "sign":
+        amp = DE_AMP[context]
+        calls = []
+        for name, a, k, n in SIGN_ARMS:
+            calls.append(
+                (
+                    name,
+                    score.spawn(
+                        n_targets,
+                        "",
+                        amp,
+                        True,
+                        f"sign-{name}",
+                        context,
+                        1.0,
+                        k,
+                        a,
+                        bool(k),
+                        n,
+                    ),
+                )
+            )
+        for name, fc in calls:
+            r = fc.get()
+            rows = r.get("agg") or []
+            met = next((row for row in rows if row.get("statistic") == "mean"), {})
+            print(
+                f"sign-{name}: "
+                + json.dumps(
+                    {
+                        "pds": met.get("pds_cosine"),
+                        "fid": met.get("de_wilcoxon_direction_fidelity_yield_raw"),
+                        "reach": met.get("de_wilcoxon_direction_reach_raw"),
+                        "jac": met.get("de_wilcoxon_sig_jaccard"),
+                        "nmae": met.get("de_wilcoxon_lfc_nmae"),
+                        "mse": met.get("expr_mse_unbiased"),
+                    }
+                ),
+                flush=True,
+            )
         return
     if stage == "de":
         amp = DE_AMP[context]

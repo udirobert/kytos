@@ -472,6 +472,25 @@ enrichment path.
   null**; the BMB bundle numbers (0.212/0.118/0.240/0.215) are unanchored until
   k208b. Receipts: `experiments/k208-norman-lpo/`.
 
+- `k211-de-concentration` — **2026-11-26, no submission**: the DE family is not
+  a shaping problem. At fixed amplitude (k562, s=4, 150 random targets), the
+  evidence exponent γ and a mass-preserving top-K reproduce the k038 frontier
+  and nothing more: γ2 buys jaccard +0.028 for fid −0.148, K200/K50 lose
+  jaccard outright. Read from the pinned scorer's `docs/metrics.md`, `fid` is a
+  correct-sign **yield** over `max(|pred|, N_conf)` and `reach` is the deepest
+  `p_adj` prefix whose running directional purity holds ≥ 0.9 — so both are
+  won on the **sign of the ranking's head**, which magnitude redistribution
+  cannot move. Receipts: `experiments/k211-de-concentration/`.
+- `k212-de-sign-gate` — **2026-11-26, no submission**: gating on cross-source
+  **sign unanimity** plus a 300-gene cut posts **`fid` 0.5168**, the best
+  DE-direction number this project has (+0.083 over base 0.4337), as an
+  interaction — unanimity alone (0.4254) or the cut alone (0.3930) does
+  nothing. Cost: `nmae` 1.90, `mse` 0.031, `jaccard` 0.066, `reach` −0.018.
+  Two data-contract bugs fixed en route: votes count *sources* while `n_voting`
+  sums *samples*; and uncovered genes are NaN, not zero. Not quotable until
+  k213 anchors the metrics to the operator's `context_mean` floor. Receipts:
+  `experiments/k212-de-sign-gate/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

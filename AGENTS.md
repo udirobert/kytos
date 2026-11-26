@@ -91,6 +91,26 @@
 > Pearson without its mean-delta null beside it is not a result** — which
 > retroactively flags the BMB bundle numbers (0.212/0.118/0.240/0.215) until
 > k208b anchors them. Receipts `experiments/k208-norman-lpo/`.
+> **k211/k212 (2026-11-26) attacked the DE family directly and moved the
+> blocker one level up.** From the pinned scorer's own `docs/metrics.md`:
+> `de_wilcoxon_direction_fidelity_yield_raw` = correct-sign count ÷
+> `max(|pred significant|, N_conf)`, and `de_wilcoxon_direction_reach_raw` =
+> the deepest `p_adj` prefix whose **running directional purity stays ≥
+> `REACH_PURITY_FLOOR = 0.9`** (zero below it). Both read the **sign of the
+> head of the ranking**, so k211's shaping knobs (evidence exponent γ,
+> mass-preserving top-K) could not work — measured, both falsified, 8 arms.
+> k212 then gated genes on **cross-source sign unanimity**
+> (`agree = max(votes_pos, votes_neg)/(votes_pos+votes_neg)`) **plus** a
+> 300-gene cut and posted **`fid` 0.5168 — the best DE-direction number we have**
+> (+0.083 over base 0.4337) — but with `nmae` 1.90, `mse` 0.031 and `jaccard`
+> 0.066. It is an **interaction**: unanimity alone or the cut alone does
+> nothing. Two data-contract bugs found and fixed on the way: `votes_pos`/
+> `votes_neg` count *sources* while `n_voting` sums *samples* (dividing them read
+> ~0.002 everywhere), and an effect vector's uncovered genes are **NaN, not
+> zero** (NaN in the keep set poisons the mass rescale and silently skips every
+> target). Nothing here is quotable until k213 anchors the metrics against the
+> `context_mean` floor. Receipts `experiments/k211-de-concentration/`,
+> `experiments/k212-de-sign-gate/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

@@ -1,0 +1,56 @@
+{
+  "run_id": "k212-de-sign-gate",
+  "created": "2026-11-26",
+  "headline": "cross-source sign unanimity plus a 300-gene cut posts the best DE-direction number yet (fid 0.517) at a cost on nmae/mse/jaccard",
+  "metric_family": "held-out cell-level cell-eval2 vcc2026 metrics (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells, 150 random targets; raw values, not yet on the operator's scaled span",
+  "headline_metrics": {
+    "cell_fid_a90k300": 0.51676,
+    "cell_reach_a90k300": 0.27608,
+    "cell_jaccard_a90k300": 0.06564,
+    "cell_nmae_a90k300": 1.8976,
+    "cell_mse_a90k300": 0.030748,
+    "cell_pds_a90k300": 0.8681,
+    "cell_fid_base": 0.43373,
+    "cell_reach_base": 0.294,
+    "cell_pds_base": 0.87517,
+    "cell_fid_a90": 0.42536,
+    "cell_reach_a75_best": 0.31431,
+    "agreement_unanimous_frac_covered": 0.6267
+  },
+  "hypotheses_preregistered": [
+    "agreement gating raises fid and reach by at least 0.02 each (falsified: fid -0.008, reach +0.010)",
+    "the gate is selective and cheap (held: keeps ~63%, mse moves -0.0002)",
+    "fid prefers a smaller kept set than reach (half falsified: fid is better at K=300 than K=150)",
+    "jaccard is conceded as secondary (as expected, and the K arms halve it)"
+  ],
+  "audit_flags": [
+    {
+      "id": "votes-units-error",
+      "severity": "resolved",
+      "genes": [],
+      "rule": "store_field_units_must_match",
+      "note": "votes_pos/votes_neg count sources while n_voting sums samples; dividing one by the other read ~0.002 and aborted every gated arm. Correct agreement is max(pos,neg)/(pos+neg)."
+    },
+    {
+      "id": "nan-in-keep-set",
+      "severity": "resolved",
+      "genes": [],
+      "rule": "uncovered_is_nan_not_zero",
+      "note": "np.flatnonzero admitted NaN entries, poisons the mass rescale and skips every target. Exclude non-finite from keep set and mass."
+    },
+    {
+      "id": "raw-metrics-not-on-scored-span",
+      "severity": "warn",
+      "genes": [],
+      "rule": "anchor_before_quoting_trade",
+      "note": "fid 0.517 vs 0.434 cannot be judged net-positive without the context_mean floor and replicate ceiling; k213 measures both."
+    }
+  ],
+  "provenance": {
+    "commit": "3ae98ef",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage sign"
+  },
+  "layer": "L3",
+  "gate_definition": "agree = max(votes_pos, votes_neg)/(votes_pos+votes_neg) over sources that called the gene significant; keep agree>=agr_min and n_sig>=min_sig, rescale to preserve sum|effect|"
+}

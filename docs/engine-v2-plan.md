@@ -178,6 +178,9 @@ sink a week.
 | k207e | rpe1 low grid (bracket the peak) | **done 2026-11-26** — peak is interior at weighted `s ≈ 1` (0.8876/0.8896/**0.8919**/0.8903 at 0.25/0.5/1/2); dense `pds` is amplitude-flat so the +0.06 `w` gap is structural; rpe1 `mse` floor 0.024 is baseline, not effect; 4 overlapping arms reproduced bit-identically | met: bracket |
 | k207f | per-context count-domain α refit into the shipped stores | **next** — k562 `s=4`, rpe1 `s=1`, both with receipts | — |
 | k208 | is the Norman combo r=0.93 leakage? | **done 2026-11-26** — no: additive alone is 0.940, the interaction term adds +0.005 leaky and **exactly 0** with partners held out, and a **target-free constant scores 0.871**. The 0.93 is a shared response, not a combo model | met: leave-partner-out |
+| k211 | can the DE family be bought with shaping knobs? | **done 2026-11-26** — no: γ and top-K reproduce the k038 frontier, both structural predictions falsified. Read from the pinned scorer's `docs/metrics.md`: `fid` is a correct-sign **yield** over `max(|pred|, N_conf)` and `reach` is the deepest p_adj prefix with running directional purity ≥ 0.9 (zero below it) — both read the **sign of the head**, which magnitude cannot move | met: 8 arms |
+| k212 | does cross-source sign unanimity buy head purity? | **done 2026-11-26** — partially, and only in combination: **unanimity + a 300-gene cut posts `fid` 0.5168** (best ever, +0.083) but costs nmae 1.90, mse 0.031, jaccard 0.066 | met: 6 arms |
+| k213 | anchors for the cell-level DE family (`context_mean` floor, replicate ceiling) | **next** — until it lands, the k212 trade cannot be called net-positive | — |
 | k208b | mean-delta null floor for every delta-space Pearson we quote | **next** — same harness, one extra arm; the BMB bundle numbers 0.212/0.118/0.240/0.215 are unanchored until this lands | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |
