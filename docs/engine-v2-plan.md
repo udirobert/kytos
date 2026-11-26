@@ -61,6 +61,27 @@ per-cell extraction, scorer contract, or memory — rather than widening scope.
 **Receipts.** `experiments/k207-cell-score/`; runner
 `tools/modal_k207_cell_score.py`.
 
+## k207c — the random sample (done 2026-11-26)
+
+**Question.** Do k207's six-metric numbers survive a sample that is not the
+alphabet?
+
+**Gate (recorded as a status-board question, not a numeric pre-declaration —
+thinner than the standing rule allows).** Same scorer, same generator, only the
+sample changes, and the k207b ordering (`w` > `u` on `pds`) must survive for the
+interface claim to stand.
+
+**Outcome.** Sample: 150 random (seeded) held-out k562 targets. `pds` 0.842
+(`u`, s=2) … **0.875** (`w`, s=4) — up ~0.10 from the alphabetical 40, so every
+k207/k207b `pds` was an understatement. `w` beats `u` on `pds` (+0.022…+0.053)
+and `jaccard` (+0.028…+0.103) at every amplitude; `u` keeps `fid`/`reach` below
+s=8 and converges there. Operating point confirmed at **s ≈ 4 weighted**.
+Receipts: `experiments/k207-cell-score/sweep-random/`.
+
+**Still open.** The second context. A count-domain amplitude does not transfer
+across contexts (delta-space α spans 0.041 → 1.75), so each context needs its
+own sweep before any α is refit into a shipped store.
+
 ## k208 — Norman combo split, leave-partner-out
 
 **Question.** Is the combo predictor's r ≈ 0.93 an artefact of partner
@@ -152,7 +173,8 @@ sink a week.
 |---|---|---|---|
 | k207 | real cell-level six-metric score on k562 | **done** — pds 0.689 shipped / 0.735 dense on 40 targets; DE family median ≈ 0 | met: six metrics reported |
 | k207b | is the shipped amplitude right? | **done** — no: α=0.0414 was ~2 orders too small; `s≈2–4` weighted is the operating point, `de_prob` weighting confirmed better than dense | met: amplitude sweep |
-| k207c | do the numbers survive a random sample + second context? | **next** | — |
+| k207c | do the numbers survive a random sample? | **done** — yes, and the alphabet cost us 0.10 `pds`: 150 random targets give 0.842 (dense s=2) … **0.875 (weighted s=4)**; `w` beats `u` on `pds` and `jaccard` at every amplitude | met: random sample |
+| k207d | second context (rpe1) | **running 2026-11-26** — prep + the same 8 arms | — |
 | k208 | is the Norman combo r=0.93 leakage? | queued | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |

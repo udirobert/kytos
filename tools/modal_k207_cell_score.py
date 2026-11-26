@@ -17,8 +17,9 @@ Stages (each idempotent, volume-backed under /kytos-vol/k207-cell-score/):
            parse the aggregate metrics; repeat for a dense (unweighted) arm
 
 Run:
-    modal run tools/modal_k207_cell_score.py --stage prep
-    modal run tools/modal_k207_cell_score.py --stage score --n-targets 40
+    modal run tools/modal_k207_cell_score.py --stage prep --sample random
+    modal run tools/modal_k207_cell_score.py --stage sweep --n-targets 150
+    modal run tools/modal_k207_cell_score.py --stage prep --context rpe1
 
 Design notes:
 - The generator is deliberately NOT the variable under test — it ships as is.
@@ -49,7 +50,27 @@ SOURCES = {
     # then delete the raw copy
     "gwps": "https://ndownloader.figshare.com/files/35775507",
 }
-K562_URL = SOURCES["essential"]
+ZENODO = SOURCES["essential"].rsplit("files/", 1)[0] + "files/"
+# per-context wiring: the L1 consensus store, the shipped L2 store, the STATE
+# held-out list and the raw single-cell source. `alpha` is the k206b store
+# constant — a *delta-space* fit, which k207b showed is ~2 orders too small in
+# the count domain, so the sweeps not alpha set the operating amplitude.
+CTX: dict[str, dict] = {
+    "k562": {
+        "l1": L1_ROOT / "bmb-k562-20261123",
+        "l2": L2_ROOT / f"bmb-k562-{STORE_DATE}",
+        "excl": "state_test_k562.txt",
+        "url": SOURCES["essential"],
+        "alpha": 0.04144575074315071,
+    },
+    "rpe1": {
+        "l1": L1_ROOT / "bmb-rpe1-20261123",
+        "l2": L2_ROOT / f"bmb-rpe1-{STORE_DATE}",
+        "excl": "state_test_rpe1.txt",
+        "url": ZENODO + "ReplogleWeissman2022_rpe1.h5ad?download=1",
+        "alpha": 1.7452,
+    },
+}
 EXCL_LOCAL = Path(__file__).resolve().parent.parent / "data" / "exclusions" / "bmb"
 EXCL_REMOTE = Path("/root/excl")
 REPO = Path(__file__).resolve().parent.parent
@@ -59,6 +80,8 @@ N_CELLS_PRED = 400
 N_CONTROL = 500
 N_CELLS_REAL_CAP = 400
 SEED = 0
+# k207c: the amplitude band the sweep identified, plus the dense reference
+GRID_FOCUS = [1.0, 2.0, 4.0, 8.0]
 CELL_EVAL2_PIN = "5e64833518a6603a0301cbe28185d49c30f4a986"
 PRESET = "vcc2026"
 # the preset resolves its control label itself; predictions must carry that exact
@@ -91,18 +114,30 @@ vol = modal.Volume.from_name("kytos-vcc", create_if_missing=True)
 
 
 @app.function(volumes={"/kytos-vol": vol}, timeout=7200, cpu=(8.0, 8.0), memory=(49152, 49152))
-def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "essential") -> dict:
-    """Pull the raw K562 GWPS file and cut it down to what scoring needs."""
+def prep(
+    n_targets: int = N_TARGETS,
+    n_control: int = N_CONTROL,
+    source: str = "essential",
+    sample: str = "random",
+    context: str = "k562",
+) -> dict:
+    """Pull the raw single-cell file for `context` and cut it to what scoring needs."""
     import anndata as ad
     import numpy as np
     import pandas as pd
     import urllib.request
 
     rng = np.random.default_rng(SEED)
-    url = SOURCES[source]
+    spec = CTX[context]
+    if context == "k562":
+        url = SOURCES[source]
+    elif source != "essential":
+        raise ValueError(f"source={source!r} is only wired for k562, not {context}")
+    else:
+        url = spec["url"]
     out = OUT_ROOT / "data"
     out.mkdir(parents=True, exist_ok=True)
-    raw = out / f"k562_{source}_raw.h5ad"
+    raw = out / f"{context}_{source}_raw.h5ad"
 
     if not raw.exists():
         print(f"downloading {url} ...", flush=True)
@@ -151,9 +186,15 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "
     ctrl_label = ctrl_candidates[0] if ctrl_candidates else str(uniq.index[0])
     print(f"pert col={tcol} control={ctrl_label} n_labels={len(uniq)}", flush=True)
 
-    held = [ln.strip() for ln in (_excl_dir() / "state_test_k562.txt").read_text().splitlines()]
+    held = [ln.strip() for ln in (_excl_dir() / spec["excl"]).read_text().splitlines()]
     held_present = [g for g in held if g in uniq.index]
-    chosen = held_present[:n_targets]
+    if sample == "random":
+        # a seeded draw, not the alphabet: the head of the list is biased
+        # toward early-alphabet (and largely essential) genes
+        idx = rng.choice(len(held_present), min(n_targets, len(held_present)), replace=False)
+        chosen = sorted(held_present[i] for i in idx)
+    else:
+        chosen = held_present[:n_targets]
 
     ctrl_idx = np.flatnonzero(labels == ctrl_label)
     if ctrl_idx.size > n_control:
@@ -169,11 +210,12 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "
     sub.obs["is_control"] = (sub.obs[tcol].astype(str) == ctrl_label).values
     sub.obs["pert"] = sub.obs[tcol].astype(str).values
 
-    ev = out / "k562_heldout_cells.h5ad"
+    ev = out / f"{context}_heldout_cells.h5ad"
     sub.write_h5ad(ev)
     vol.commit()
     rep = {
         "status": "ok",
+        "context": context,
         "raw_shape": list(a.shape),
         "subset_shape": list(sub.shape),
         "pert_col": tcol,
@@ -181,6 +223,7 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "
         "n_control_cells": int((sub.obs["is_control"]).sum()),
         "held_out_in_file": len(held_present),
         "targets_kept": len(chosen),
+        "sample": sample,
         "targets": chosen,
         "path": str(ev),
         "raw_gb": round(size_gb, 3),
@@ -190,7 +233,9 @@ def prep(n_targets: int = N_TARGETS, n_control: int = N_CONTROL, source: str = "
     return rep
 
 
-def _effect(target: str, amp: float = 1.0, weighted: bool = False, arm: str = ""):
+def _effect(
+    target: str, amp: float = 1.0, weighted: bool = False, arm: str = "", context: str = "k562"
+):
     """Per-gene effect for one target on the union axis, at a given amplitude.
 
     arm="shipped" reproduces the store slice (alpha * lfc_hat * de_prob);
@@ -199,14 +244,15 @@ def _effect(target: str, amp: float = 1.0, weighted: bool = False, arm: str = ""
     """
     import numpy as np
 
-    alpha_store = 0.04144575074315071  # k206b visible-target fit, k562
+    spec = CTX[context]
+    alpha_store = spec["alpha"]  # k206b visible-target fit, delta space
     if arm == "shipped":
         weighted, amp = True, alpha_store
     elif arm == "dense":
         weighted, amp = False, 1.0
 
-    l1 = np.load(L1_ROOT / "bmb-k562-20261123" / "stats.npz")
-    l2 = np.load(L2_ROOT / f"bmb-k562-{STORE_DATE}" / "stats.npz")
+    l1 = np.load(spec["l1"] / "stats.npz")
+    l2 = np.load(spec["l2"] / "stats.npz")
     genes = l2["genes"].astype(str)
     l1_idx = {t: i for i, t in enumerate(l1["targets"].astype(str))}
     k = l1_idx.get(target)
@@ -231,6 +277,7 @@ def score(
     amp: float = 1.0,
     weighted: bool = False,
     tag: str = "",
+    context: str = "k562",
 ) -> dict:
     """Generate predicted cells for the held-out targets and score them."""
     import subprocess
@@ -240,7 +287,7 @@ def score(
 
     import dual_moment as dm
 
-    ev = OUT_ROOT / "data" / "k562_heldout_cells.h5ad"
+    ev = OUT_ROOT / "data" / f"{context}_heldout_cells.h5ad"
     a = ad.read_h5ad(ev)
     obs = a.obs
     targets = [
@@ -261,7 +308,7 @@ def score(
     pred_blocks, real_blocks, pred_labels, real_labels = [], [], [], []
     used = []
     for t in targets:
-        eff = _effect(t, amp=amp, weighted=weighted, arm=arm)
+        eff = _effect(t, amp=amp, weighted=weighted, arm=arm, context=context)
         if eff is None:
             continue
         e_genes, vec = eff
@@ -308,7 +355,9 @@ def score(
         b.var.index = genes
         return b
 
-    workdir = OUT_ROOT / f"score-{tag or arm}"
+    workdir = OUT_ROOT / (
+        f"score-{context}-{tag or arm}" if context != "k562" else f"score-{tag or arm}"
+    )
     workdir.mkdir(parents=True, exist_ok=True)
     pred_path = workdir / "pred.h5ad"
     real_path = workdir / "real.h5ad"
@@ -333,6 +382,7 @@ def score(
     (workdir / "cell_eval2.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
     rep = {
         "status": "ok" if proc.returncode == 0 else "scorer-failed",
+        "context": context,
         "arm": arm,
         "amp": amp,
         "weighted": weighted,
@@ -349,7 +399,7 @@ def score(
         with open(agg) as f:
             rows = list(csv.DictReader(f))
         rep["agg"] = rows
-        rep["metrics"] = {k: v for k, v in rows[0].items()} if rows else {}
+        rep["metrics"] = next((row for row in rows if row.get("statistic") == "mean"), {})
     (workdir / "result.json").write_text(json.dumps(rep, indent=2, default=str))
     vol.commit()
     print(json.dumps({k: rep[k] for k in ("status", "arm", "n_targets", "returncode")}, indent=2))
@@ -362,20 +412,26 @@ def main(
     n_targets: int = N_TARGETS,
     arm: str = "shipped",
     source: str = "essential",
+    sample: str = "random",
+    context: str = "k562",
 ) -> None:
     if stage == "prep":
-        print(json.dumps(prep.remote(n_targets, N_CONTROL, source), indent=2, default=str))
+        rep = prep.remote(n_targets, N_CONTROL, source, sample, context)
+        print(json.dumps(rep, indent=2, default=str))
         return
     if stage == "sweep":
-        grid = [0.0625, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+        grid = GRID_FOCUS if stage == "sweep" else GRID_FOCUS
         calls = []
         for w in (False, True):
             for a in grid:
                 tag = f"sweep-{'w' if w else 'u'}-{str(a).replace('.', 'p')}"
-                calls.append((tag, score.spawn(n_targets, "", a, w, tag)))
+                calls.append((tag, score.spawn(n_targets, "", a, w, tag, context)))
         for tag, fc in calls:
             r = fc.get()
-            met = r.get("metrics") or {}
+            # agg_results.csv is one row per statistic; the first row is `count`,
+            # not a metric — the per-target average lives in the `mean` row
+            rows = r.get("agg") or []
+            met = next((row for row in rows if row.get("statistic") == "mean"), {})
             line = {
                 "pds": met.get("pds_cosine"),
                 "fid": met.get("de_wilcoxon_direction_fidelity_yield_raw"),
@@ -386,4 +442,4 @@ def main(
             }
             print(f"{tag}: {json.dumps(line)}", flush=True)
         return
-    print(json.dumps(score.remote(n_targets, arm), indent=2, default=str))
+    print(json.dumps(score.remote(n_targets, arm, context=context), indent=2, default=str))

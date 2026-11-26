@@ -417,6 +417,28 @@ enrichment path.
   after α scaling because it is amplitude-dependent, not because the slice
   regressed. Receipts: `experiments/k206b-l3-store/`.
 
+- `k207-cell-score` — **score run 2026-11-24 (k207/k207b), extended
+  2026-11-26 (k207c)**: the first numbers that are not delta-space proxies.
+  Pinned cell-eval2 `5e648335` + `pdex==0.3.0`, `vcc2026` preset, CPU DE
+  backend, on real Replogle22 K562 essential cells (310,385 × 8,563; 968/968
+  held-out STATE genes present). Generator unchanged
+  (`src/kytos/models/dual_moment.py`, 400 cells/target), effect
+  `s · lfc_hat [· de_prob]`. Two findings, in order:
+  (1) the k206b α (0.0414, **delta-space** fit) is ~2 orders of magnitude too
+  small in the count domain — the shipped slice runs nearly at control, which
+  is why k207's "dense wins" reading was an amplitude artefact;
+  (2) on **150 random** held-out targets `pds` is 0.842 (dense `s=2`) …
+  **0.875** (`lfc_hat×de_prob`, `s=4`), i.e. the alphabetical 40-target
+  sample that k207/k207b used was ~0.10 `pds` harder than the population, so
+  those numbers were understatements rather than estimates. `w` beats `u` on
+  `pds` (+0.022…+0.053) and `jaccard` (+0.028…+0.103) at every amplitude;
+  `u` keeps `fid`/`reach` below `s=8`. Operating point: **`s ≈ 4` weighted**
+  (fid 0.434, reach 0.294, jaccard 0.147, nmae 1.01, mse 0.0093). No single
+  scalar serves all six — `jaccard` wants `s≈0.06`, `nmae` breaks above 4.
+  Protocol miss recorded: k207c filed no numeric pre-declaration. Nothing
+  quotes outside the repo until the rpe1 leg lands (`k207d`). Receipts:
+  `experiments/k207-cell-score/` (`RESULTS.md`, `sweep-random/`).
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

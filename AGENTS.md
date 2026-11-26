@@ -44,6 +44,16 @@
 > reach 0.34), and `de_prob` weighting beats dense at matched reach — k206's
 > interface survives with a refit amplitude. Sample is alphabetical, not
 > random: do not quote until k207c. Receipts `experiments/k207-cell-score/`.
+> **k207c (2026-11-26) re-ran that sweep on 150 random held-out k562 targets and
+> the sample mattered ~0.10 `pds`**: 0.842 (dense `s=2`) … **0.875**
+> (`lfc_hat×de_prob`, `s=4`) — so every alphabetical-sample `pds` was an
+> understatement, and the population number for the shipped interface is
+> ~0.86–0.88, not ~0.69. `w` beats `u` on `pds` (+0.022…+0.053) and `jaccard`
+> (+0.028…+0.103) at every amplitude; `u` keeps `fid`/`reach` below `s=8`.
+> Operating point confirmed at **`s ≈ 4` weighted**. k207c filed no numeric
+> pre-declaration (gate was a status-board question) — recorded as a protocol
+> miss. rpe1 leg running (`k207d`); no α refit ships until each context has its
+> own sweep. Receipts `experiments/k207-cell-score/sweep-random/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

@@ -98,3 +98,87 @@ between the first two rows; the "dense" point is `u-1`.)
   acceptance, so `k205-deset/bmb-*` stops shipping the 0.04 slice.
 - The operator letter's delta-space paragraph should be corrected if she
   replies; the honest claim is now stronger than the one we sent.
+
+---
+
+# k207c — the random sample, and what the alphabetical one cost us
+
+Run **2026-11-26**. Same tool, same pinned scorer, same generator. Only the
+sample changed: **150 targets drawn at random** (`--sample random`, `SEED=0`,
+`rng.choice` over the 968 held-out STATE genes present in the essential screen)
+instead of the first 40 alphabetically. 8 arms: `s ∈ {1, 2, 4, 8}` ×
+{`u` = dense `lfc_hat`, `w` = `lfc_hat × de_prob`}.
+
+**Pre-declaration honesty.** k207c had **no separate numeric pre-declaration**.
+Its gate existed only as a status-board question in
+[`docs/engine-v2-plan.md`](../../docs/engine-v2-plan.md) ("do the numbers
+survive a random sample + second context?"). That is thinner than the standing
+rule asks for, and the k207b ordering claims below are therefore *post hoc*
+until the rpe1 leg lands. Recorded, not glossed.
+
+Receipts: [`sweep-random/`](sweep-random/) (`result-<arm>.json` per arm, the
+scorer's own `agg_results.csv` rows, `agg-random-150.csv`,
+`sweep-random-facts.json`).
+
+## The sample mattered more than expected
+
+| arm | `pds_cosine` | `fid` | `reach` | `jaccard` | `nmae` | `mse` |
+|---|---|---|---|---|---|---|
+| u-1 (dense) | 0.8414 | 0.3398 | 0.3075 | 0.0644 | 0.9060 | 0.00717 |
+| u-2 | 0.8434 | 0.5502 | 0.3451 | 0.0726 | 0.9195 | 0.01579 |
+| u-4 | 0.8394 | 0.5619 | 0.3662 | 0.0632 | 1.4432 | 0.05463 |
+| u-8 | 0.8218 | 0.5402 | 0.3750 | 0.0568 | 3.5375 | 0.18764 |
+| w-1 | 0.8638 | 0.1173 | 0.2207 | **0.1672** | 0.9569 | **0.00554** |
+| w-2 | 0.8695 | 0.2689 | 0.2740 | 0.1605 | 0.9349 | 0.00592 |
+| **w-4** | **0.8752** | 0.4337 | 0.2940 | 0.1471 | 1.0121 | 0.00931 |
+| w-8 | 0.8751 | 0.5414 | 0.3487 | 0.0847 | 1.4785 | 0.02390 |
+
+(150 targets, mean row of `cell-eval2`'s `agg_results.csv`, CPU `pdex`.)
+
+**`pds` moved from 0.69–0.76 to 0.82–0.88 on the same code path.** The
+alphabetical head of the STATE list is not a random subset of it — those are
+early-alphabet, largely essential genes whose measured responses are harder for
+a borrowed consensus to hit. Every k207/k207b `pds` number is an
+*understatement of the population value*, and the size of the understatement
+(~0.10 absolute) is bigger than any single mechanism we tested this week. This
+is exactly why the caveat existed; it is now measured rather than suspected.
+
+## Direction, at matched amplitude (`w − u`)
+
+| s | Δ`pds` | Δ`fid` | Δ`reach` | Δ`jaccard` | Δ`mse` |
+|---|---|---|---|---|---|
+| 1 | **+0.0224** | −0.2225 | −0.0868 | **+0.1029** | −0.00164 |
+| 2 | **+0.0260** | −0.2812 | −0.0712 | **+0.0879** | −0.00987 |
+| 4 | **+0.0358** | −0.1282 | −0.0722 | **+0.0839** | −0.04532 |
+| 8 | **+0.0533** | +0.0012 | −0.0263 | **+0.0279** | −0.16375 |
+
+`de_prob` weighting wins `pds` at every amplitude on the random sample too, and
+wins `jaccard` at every amplitude, and is cheaper on `mse` at s ≤ 4. It loses
+`fid`/`reach` below s ≈ 8 and converges there. **k206's L3 interface survives
+the random sample**; the k207 "dense wins" reading was amplitude, not
+interface, exactly as k207b found.
+
+Rank-sum over the six columns (lower is better, `nmae`/`mse` flipped): `u-2`
+23, `w-2` 24, **`w-4` 24**, `w-8` 25, `w-1` 26, `u-1` 27, `u-4` 30, `u-8` 37.
+Still a near-tie at the top and still the same structural trade — but the
+practical operating point is confirmed at **`s = 4` weighted**: best-or-tied
+`pds`, third-best `jaccard`, `nmae` still ≈ 1.0 and `mse` under 0.01.
+
+## What changed in the plan
+
+1. **The operating point stands: `s ≈ 2–4` weighted**, now on a random sample.
+2. **`w` (the k206 interface) is not a regression** at any amplitude — the
+   claim k207b made on 40 alphabetical targets holds on 150 random ones.
+3. **No single scalar serves all six metrics** — confirmed; `jaccard` still
+   wants `s ≈ 0.06` and `nmae` still breaks above `s ≈ 4` in the dense arm.
+4. **Population `pds` for the shipped interface is ~0.86–0.88, not ~0.69.**
+   The honest headline for the operator letter, once rpe1 lands.
+5. Still missing before any number leaves the repo: **the second context**.
+
+## Next
+
+- **k207d** (rpe1): prep + the same 8 arms, launched 2026-11-26. The count
+  domain has no shared scalar across contexts (α in delta space spans 0.041 →
+  1.75), so the per-context sweep is the only trustworthy calibration.
+- Then refit each shipped store's α in the count domain and re-run k206b
+  acceptance, so `k205-deset/bmb-*` stops shipping the delta-space slice.
