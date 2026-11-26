@@ -23,8 +23,15 @@ enrichment path.
   official 2026 scores.
 - The leaderboard `fid` component is **DE direction fidelity**, not a
   Fréchet distance or direct covariance diagnostic.
-- The active plan is [`docs/vcc-two-track-strategy.md`](../docs/vcc-two-track-strategy.md)
-  (“VCC strategy — validation first”).
+- The 2026 competition plan is closed; see
+  [`docs/vcc-two-track-strategy.md`](../docs/vcc-two-track-strategy.md) for the
+  history. The **active** programme is
+  [`docs/vcc-2027-program.md`](../docs/vcc-2027-program.md) with its status board
+  in [`docs/engine-v2-plan.md`](../docs/engine-v2-plan.md).
+- Cell-level numbers are only comparable through the per-context anchors in
+  [`anchors/`](anchors/) (floor = `context_mean`, ceiling = split-half
+  replicate). Rank on span, never on a raw metric, and never compare a mean
+  across contexts whose live channels differ.
 
 ## Run registry
 

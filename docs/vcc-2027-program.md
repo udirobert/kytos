@@ -77,10 +77,17 @@ and the ledger shows a recorded hit rate we are willing to publish.
 **How.**
 - `experiments/_ledger.md`: one row per run — date, predictions, verdicts,
   hit/miss.
-- `tools/check_preregistered.py` wired into the Modal entrypoints: refuse to
-  spawn if `experiments/<run>/PREDECLARED.md` does not exist with ≥2 numeric
-  predictions newer than the last commit touching the tool. Mechanical, because
-  intent alone failed twice in one week (k207c: none; k207d: late).
+- `tools/check_preregistered.py` + `tests/test_preregistered.py`: a run needs
+  `experiments/<run>/PREDECLARED.md` with ≥2 numeric, falsifiable predictions (or
+  an explicit `measurement_only` flag), and it is checked twice more so the
+  record cannot drift — every declared `**Pn` must have an entry in
+  `facts.json.prediction_outcomes` (or an explicit `pending`), and any `a*` arm
+  the document names must exist in a `tools/*ARMS` table. That last check exists
+  because k219's second prediction named an arm the stage never defined and was
+  only half-testable as a result. Receipts that predate the convention are
+  reported, never rewritten; `--strict` promotes them to failures.
+  Mechanical, because intent alone failed twice in one week (k207c: none;
+  k207d: late).
 - Publish the hit rate in the observatory. A low hit rate is fine and
   informative; an unstated one is not.
 
@@ -105,6 +112,12 @@ is the competition, and we have never measured it in a controlled way.
   | hepg2 | `refs/hepg2.h5ad` (0.87 GB) | 145,473 × 9,624 | same schema |
   | k562 | `ReplogleWeissman2022_K562_essential` | 310,385 × 8,563 | `gene`, `non-targeting` |
   | rpe1 | `ReplogleWeissman2022_rpe1` | (prep on volume) | `gene`, `non-targeting` |
+
+  **Caveat established 2026-11-26:** the four `bmb-<ctx>` L1 stores are *not*
+  per-context — they pool the same 25 L0 sources and differ only by a 1–9 target
+  mask (`experiments/k222-transfer-matrix/STORES-AUDIT.md`). The matrix's donor
+  axis therefore comes from the L0 corpus, pooled per manifest context, and the
+  in-context numbers already measured are the pooled-consensus arms.
 
   These are the same four contexts as the L1/L2 stores, so the transfer matrix
   is **4 × 4 = 12 cross-context cells plus 4 in-context controls**, all
@@ -155,9 +168,16 @@ panels, with no manual steps and a verified receipt; and a cadence discipline
 that spends every available slot on a pre-declared probe.
 
 **How.**
-- `tools/rehearse_submission.py`: build → prep (`--dry-run`) → limits check →
-  submit → poll to terminal → record components — automated, idempotent,
-  rehearsed ≥3× before the window opens.
+- `tools/rehearse_submission.py` — **built 2026-11-26 (k223) for the half we
+  control:** it builds a synthetic panel, drives the shipped generator, writes
+  the submission artifact, reads it back, and checks 11 contract properties
+  (integer counts, gene axis, control block, exact library sizes, effect actually
+  applied, h5ad round-trip), byte-identically across three repeats. It fails
+  closed — five tampered artifacts are rejected — and its receipt names what it
+  does **not** rehearse (`vcc prep`, scoring, upload, the real panel axis).
+- Still to build for the A criterion: the same harness driving `vcc prep
+  --dry-run` → `limits` → submit → poll → component capture, on a machine with
+  the CLI. Until that exists, execution is C, not A.
 - Hard check: any shipped amplitude/constant must have a count-domain sweep
   receipt (this one rule would have caught the 2026 bug).
 - Slot discipline: one in flight, probes pre-declared, `limits` checked before

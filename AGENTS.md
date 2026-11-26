@@ -1,6 +1,6 @@
 # Kytos — Agent Operating Rules
 
-> Last updated **2026-11-21** — **VCC 2026 is concluded.** Final entry
+> Last updated **2026-11-26** — **VCC 2026 is concluded.** Final entry
 > `kytos-k043-final-sagr-dm` (entry `Ov4qNbLHMb1dRRyqxDn8`) stood as the
 > last submission; scores revealed and winners announced Nov 19
 > (BioInsight AI Lab/Illumina 1st, FlowState 2nd, X-team/Xaira 3rd;
@@ -32,10 +32,26 @@
 > `experiments/k206b-l3-store/`. BioModelBench outreach **sent 2026-11-24**
 > to `melissa@altera.al` (verified: GitHub `dryingpaint` = melissa du), asking
 > for an agent-or-baseline token plus the task package; follow-ups 2026-12-01
-> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`. Active
-> plan for the next four runs (k207 real cell-level score → k208 Norman
-> leave-partner-out → k209 control-expression feature → k210 one bulk source):
-> **`docs/engine-v2-plan.md`** — gates, kill criteria and the status board.
+> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`. Status board
+> (what ran, what it settled, what is next) is **`docs/engine-v2-plan.md`**;
+> the forward grades are the table in **`docs/vcc-2027-program.md`**.
+> **Current state (2026-11-26, engine v2).** All four contexts are anchored on the
+> pinned cell-eval2 `vcc2026` preset — k562/rpe1/jurkat/hepg2 each have a floor
+> (`context_mean`), a ceiling (split-half replicate) and a span table under
+> `experiments/anchors/`. Best anchored means: jurkat 0.3382, hepg2 0.3282,
+> k562 0.2909, rpe1 0.2675. Three things are established and should be quoted as
+> such: (a) **`s = 4` weighted is the operating amplitude in 3 of 4 contexts**
+> (rpe1 is the `s = 1` outlier and must be detected, never assumed), (b) **`pds`
+> does not move with amplitude** (eight independent readings), (c) **no single
+> recipe is right for every context** — the k212 sign gate wins where `jaccard`
+> sits at its floor (k562, rpe1) and loses where that channel is live (jurkat),
+> so the recipe must be selected on the measured channel state. `reach` is the
+> largest unearned channel everywhere (~0.72 of span), which is what the specced
+> sign head targets (`docs/engine-v2-sign-head.md`). Execution has a rehearsal
+> harness that fails closed (`tools/rehearse_submission.py`, k223). The P1
+> transfer matrix is **built and blocked**: the source axis moved to the L0
+> corpus because the four `bmb-<ctx>` stores turned out to be one pooled donor
+> (k222's store audit), and the run needs the Modal spend cap raised.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,
