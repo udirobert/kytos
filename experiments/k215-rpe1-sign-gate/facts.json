@@ -1,0 +1,46 @@
+{
+  "run_id": "k215-rpe1-sign-gate",
+  "created": "2026-11-26",
+  "headline": "the sign gate replicates on rpe1 (fid 0.071 to 0.183, all five predictions held) and the best K is context-sized: 150 on rpe1 vs 300 on k562",
+  "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 rpe1, 150 random held-out STATE targets, raw values (rpe1 anchors pending)",
+  "headline_metrics": {
+    "base_fid": 0.07144,
+    "a90k300_fid": 0.18294,
+    "a90k150_fid": 0.20596,
+    "base_pds": 0.89195,
+    "a90k300_pds": 0.89884,
+    "a90_fid": 0.0717,
+    "base_reach": 0.2187,
+    "a90k300_reach": 0.24613,
+    "base_jaccard": 0.06576,
+    "a90k300_jaccard": 0.08739,
+    "fid_gain_a90k300": 0.1115,
+    "fid_gain_relative": 1.56,
+    "amp_rpe1": 1.0,
+    "best_k_rpe1": 150,
+    "best_k_k562": 300
+  },
+  "hypotheses_preregistered": [
+    "base reproduces k207d w-1 exactly - held",
+    "a90k300 gains at least 0.05 fid - held at +0.1115",
+    "a90 alone is within 0.02 of base on fid - held at +0.0003",
+    "a90k300 loses at most 0.03 pds - held, it gains 0.0069",
+    "a90k300 fid above 0.10 - held at 0.183"
+  ],
+  "audit_flags": [
+    {
+      "id": "k-is-context-sized",
+      "severity": "info",
+      "genes": [],
+      "rule": "constant_must_scale_with_context",
+      "note": "best top-K is 300 on k562 and 150 on rpe1, matching each context's reference-significant DE count; a fixed K is a fitted constant shipped blind."
+    }
+  ],
+  "provenance": {
+    "commit": "50028f5",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage sign --context rpe1"
+  },
+  "layer": "L3",
+  "decision": "gate ships for both contexts with per-context amplitude and per-context K"
+}

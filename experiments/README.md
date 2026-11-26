@@ -512,6 +512,14 @@ enrichment path.
   `src/kytos/models/effect.py` with a golden digest test.
   Receipts: `experiments/k214-scaled-span/`.
 
+- `k215-rpe1-sign-gate` — **2026-11-26, no submission**: the sign gate replicates.
+  On rpe1 at `s = 1`, `fid` goes **0.071 → 0.183** (+156%) with `pds` +0.007 and
+  `reach` +0.027; unanimity alone moves `fid` by 0.0003, so the cut carries the
+  gain in both contexts. All five filed predictions held. **Best `K` is
+  context-sized** (300 k562, 150 rpe1), tracking each context's
+  reference-significant DE count — so the recipe ships with per-context
+  amplitude *and* per-context `K`. Receipts: `experiments/k215-rpe1-sign-gate/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

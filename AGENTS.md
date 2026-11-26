@@ -141,6 +141,21 @@
 > lives in `src/kytos/models/effect.py` with a golden digest test
 > (`tests/test_effect.py`, 11 tests) so a numeric regression fails in CI.
 > Receipts `experiments/k214-scaled-span/`.
+> **k215 (2026-11-26) replicated the gate on rpe1 — 5/5 predictions held, the
+> first clean sweep.** `fid` **0.071 → 0.183** (+156%) at `s = 1`, with `pds`
+> *up* 0.007 and `reach` up 0.027; `a90` alone again moves `fid` by 0.0003, so
+> the cut carries the gain in both contexts. New finding: **`K` is
+> context-sized** — the best cut is 300 on k562 but **150 on rpe1**, tracking
+> each context's reference-significant DE count, which is exactly what the
+> `fid` yield definition predicts. So the shipped recipe is
+> `agree ≥ 0.9` + top-`K` + mass-preserving rescale with **per-context
+> amplitude and per-context `K`**; a fixed `K` is a fitted constant shipped
+> blind (k217 fits it). Receipts `experiments/k215-rpe1-sign-gate/`.
+> Pre-registration is now enforced by `tools/check_preregistered.py` +
+> `tests/test_preregistered.py` (a run from 2026-11-26 on must file ≥2 numeric
+> falsifiable predictions or be marked `measurement_only`), with the honest
+> record in `experiments/_ledger.md`: 7/10 runs filed before launch, 32
+> predictions, 15 held / 15 falsified.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

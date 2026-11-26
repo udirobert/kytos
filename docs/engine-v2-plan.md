@@ -182,7 +182,9 @@ sink a week.
 | k212 | does cross-source sign unanimity buy head purity? | **done 2026-11-26** — partially, and only in combination: **unanimity + a 300-gene cut posts `fid` 0.5168** (best ever, +0.083) but costs nmae 1.90, mse 0.031, jaccard 0.066 | met: 6 arms |
 | k213 | the `context_mean` floor for every cell-level metric | **done 2026-11-26** — we have **two live channels, not six**: `pds` 0.875 vs floor 0.526, `fid` 0.434→0.517 vs floor **0.0**, `reach` 0.294 vs 0.086; `jaccard` is **at the floor** (0.14712 vs 0.14667 null), `nmae` at no-skill (1.012 vs 1.003), `mse` **worse than the floor** (0.0093 vs 0.0060) | met: floor measured |
 | k214 | the scaled span (floor → replicate) | **done 2026-11-26** — ceiling measured (replicate: `fid` 0.7625, `reach` 0.9452, `pds` 0.9301). **`a90k300` ships**: `fid` span 0.678 vs base 0.569, reconstructed vcc2026 average **0.2909 vs 0.2796**, because `score_agg_metrics` clamps each channel at ≥ 0 so its below-floor jaccard/nmae/mse cost nothing | met: anchors tracked |
-| k215 | the same recipe on rpe1 (its own amplitude) before it enters the store | **next** | — |
+| k215 | the same recipe on rpe1 (its own amplitude) | **done 2026-11-26** — 5/5 predictions held: `fid` **0.071 → 0.183** (+156%), `pds` +0.007, `reach` +0.027. The gate replicates. **Best `K` is context-sized** (300 k562 / 150 rpe1), matching each context's DE count | met: second context |
+| k216 | rpe1 anchors (`context_mean` floor + replicate ceiling) | **running** — measurement only | — |
+| k217 | `K` as a function of the context's DE-count estimate | **next** — a fixed K is a fitted constant shipped blind | — |
 | k208b | mean-delta null floor for every delta-space Pearson we quote | **next** — same harness, one extra arm; the BMB bundle numbers 0.212/0.118/0.240/0.215 are unanchored until this lands | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |
