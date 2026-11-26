@@ -267,3 +267,59 @@ rpe1 arm is 2–4× costlier on expression than the corresponding k562 arm.
   a rpe1 number.
 - k562's low end deserves the same bracket (its peak at `s = 4` sits between a
   flat 2 and 4; the curve may also be declining into 1).
+
+---
+
+# k207e — rpe1 low grid: the `pds` peak is bracketed at `s ≈ 1`
+
+Run **2026-11-26**. Same 150 random rpe1 targets, `--grid 0.25,0.5,1,2`. This is
+the bracket the k207d leg left open ("at or below 1" was an edge, not a peak).
+Receipts: [`sweep-random-rpe1-low/`](sweep-random-rpe1-low/).
+
+| s (weighted) | `pds` **w** | `pds` u | `fid` w | `reach` w | `jac` w | `mse` w |
+|---|---|---|---|---|---|---|
+| 0.25 | 0.8876 | 0.8275 | 0.0054 | 0.1541 | 0.0184 | 0.02563 |
+| 0.5 | 0.8896 | 0.8273 | 0.0238 | 0.1829 | 0.0328 | 0.02533 |
+| **1** | **0.8919** | 0.8268 | 0.0714 | 0.2187 | 0.0658 | 0.02485 |
+| 2 | 0.8903 | 0.8239 | 0.1350 | 0.2454 | 0.0905 | 0.02443 |
+| *(4, from k207d)* | *0.8874* | *0.8157* | *0.2575* | *0.2734* | *0.1128* | *0.02571* |
+| *(8, from k207d)* | *0.8823* | *0.7956* | *0.4310* | *0.2876* | *0.1262* | *0.03558* |
+
+**rpe1's `pds` peak is interior and bracketed: `s ≈ 1` weighted**, 0.8919, with
+both neighbours lower (0.8876 and 0.8903) and a monotone decline above it. The
+dense arm's `pds` is **amplitude-flat** (0.8275 → 0.8239 across a 4× range) — so
+the `w` advantage, **+0.060 … +0.066**, is not something amplitude tuning buys or
+erases. That is now the strongest single claim the engine has: it survives two
+contexts, two samples, and a 32× amplitude range.
+
+**One free reproducibility check.** The four arms at `s ∈ {1, 2}` ran in both
+sweeps. `pds` came back **bit-identical** in all four (`u-1` 0.8267561521252796,
+`u-2` 0.8238926174496645, `w-1` 0.8919463087248323, `w-2` 0.8903355704697986).
+The generation path (seeded template draw + dual-moment solve + scorer) is
+deterministic across separate containers and separate calendar runs. That makes
+future single-arm probes comparable without re-running a grid.
+
+**A new mechanical finding: rpe1's `mse` is not amplitude-driven.** Across
+`s ∈ {0.25 … 8}` rpe1's `mse` stays at 0.0242–0.0257 until `s = 8` breaks to
+0.0356 (`w`) / 0.1013 (`u`). k562's `mse` moves 0.0055 → 0.0239 over the same
+range. So rpe1's expression cost is **baseline/dispersion mismatch in the
+generator for that context, not effect amplitude** — the amplitude knob cannot
+fix it, and the fix (if any) lives in the control template or the dual-moment
+fit for rpe1. Worth its own run before any rpe1 number is quoted.
+
+**Trade, unchanged:** `pds` peaks at `s ≈ 1` while `fid` (0.005 → 0.431),
+`jaccard` (0.018 → 0.126) and `reach` (0.154 → 0.288) all rise monotonically
+across the whole 32× range. Any single shipped amplitude is a position on this
+curve, and the position should be chosen against the metric that carries the
+score, not by proximity to another context's.
+
+## Next
+
+1. **k207f — per-context count-domain α.** `k205-deset/bmb-*` still ships the
+   delta-space α. Each context now has a measured pds-optimal amplitude
+   (k562 `s = 4`, rpe1 `s = 1`), so the refit has a receipt instead of a guess.
+2. **rpe1 baseline/dispersion.** Diagnose the 0.024 `mse` floor: control
+   template, library-size spine, or dual-moment convergence. It is 4.5× k562's
+   and it is not the effect.
+3. Still not quotable outside the repo: any number stated as a population
+   estimate without a second random seed.

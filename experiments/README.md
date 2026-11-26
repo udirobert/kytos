@@ -448,6 +448,15 @@ enrichment path.
   replicated finding the engine has. Three of five filed predictions were
   falsified (including the α-scale inference); they were filed late, which is
   recorded in `PREDECLARED.md`. Receipts: `sweep-random-rpe1/`.
+- `k207e` (2026-11-26) — **rpe1 low grid**, `s ∈ {0.25, 0.5, 1, 2}`: pds 0.8876
+  / 0.8896 / **0.8919** / 0.8903, so the peak is interior at `s ≈ 1` weighted;
+  dense pds is amplitude-flat (0.8275 → 0.8239), which makes the +0.060…+0.066
+  `w` gap structural rather than a tuning artefact. Two byproducts: the
+  generation path is **bit-deterministic** across containers (four arms re-run
+  reproduced pds to every printed digit), and **rpe1's mse ≈ 0.024 floor is not
+  amplitude** (k562 moves 0.0055 → 0.0239 over the same range) — that context
+  has a baseline/dispersion mismatch worth its own run. Receipts:
+  `sweep-random-rpe1-low/`.
 
 ## 2026-09-20 validation reset
 

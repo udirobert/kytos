@@ -67,6 +67,17 @@
 > **count-domain amplitude is a per-context fit and is not derivable from α or
 > from k562**; no single shipped constant. Receipts
 > `experiments/k207-cell-score/sweep-random-rpe1/`.
+> **k207e (2026-11-26) bracketed rpe1's peak**: pds 0.8876 / 0.8896 / **0.8919**
+> / 0.8903 at weighted `s = 0.25/0.5/1/2`, so the optimum is interior at
+> **`s ≈ 1`**, and the dense arm's pds is amplitude-flat (0.8275 → 0.8239) — the
+> `w` gap (+0.060…+0.066) is structural, not an amplitude artefact, and now
+> survives two contexts, two samples and a 32× range. Two extras worth keeping:
+> **the pipeline is bit-deterministic** (four arms re-run in the low grid
+> reproduced `pds` to all printed digits), and **rpe1's `mse` ≈ 0.024 is not
+> amplitude-driven** (k562 moves 0.0055 → 0.0239 over the same range; rpe1 sits
+> flat until `s = 8`) — that context's expression cost is a baseline/dispersion
+> mismatch, its own run. Receipts
+> `experiments/k207-cell-score/sweep-random-rpe1-low/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`

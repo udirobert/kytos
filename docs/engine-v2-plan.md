@@ -175,7 +175,8 @@ sink a week.
 | k207b | is the shipped amplitude right? | **done** — no: α=0.0414 was ~2 orders too small; `s≈2–4` weighted is the operating point, `de_prob` weighting confirmed better than dense | met: amplitude sweep |
 | k207c | do the numbers survive a random sample? | **done** — yes, and the alphabet cost us 0.10 `pds`: 150 random targets give 0.842 (dense s=2) … **0.875 (weighted s=4)**; `w` beats `u` on `pds` and `jaccard` at every amplitude | met: random sample |
 | k207d | second context (rpe1) | **done 2026-11-26** — pds **0.892** at weighted `s=1` (grid low edge); `w` beats `u` by +0.065…+0.087; α does NOT predict the count-domain amplitude (3 of 5 predictions falsified) | met: second context |
-| k207e | per-context count-domain α refit into the shipped stores | **next** | — |
+| k207e | rpe1 low grid (bracket the peak) | **done 2026-11-26** — peak is interior at weighted `s ≈ 1` (0.8876/0.8896/**0.8919**/0.8903 at 0.25/0.5/1/2); dense `pds` is amplitude-flat so the +0.06 `w` gap is structural; rpe1 `mse` floor 0.024 is baseline, not effect; 4 overlapping arms reproduced bit-identically | met: bracket |
+| k207f | per-context count-domain α refit into the shipped stores | **next** — k562 `s=4`, rpe1 `s=1`, both with receipts | — |
 | k208 | is the Norman combo r=0.93 leakage? | queued | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |

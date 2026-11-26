@@ -1,7 +1,7 @@
 {
   "run_id": "k207-cell-score",
   "created": "2026-11-24",
-  "headline": "real cell scores in two contexts: pds 0.875 (k562, weighted s=4) and 0.892 (rpe1, weighted s=1) on 150 random targets each; amplitude is a per-context fit",
+  "headline": "real cell scores, two contexts, amplitude swept: pds 0.875 (k562, weighted s=4) and 0.892 (rpe1, weighted s=1, bracketed) on 150 random targets each; weighted effect beats dense by +0.06 in both",
   "metric_family": "held-out cell-level six-metric cell-eval2 vcc2026 preset (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells \u2014 a real score on held-out perturbations, but not a leaderboard or panel score",
   "headline_metrics": {
     "cell_pds_w4_random150": 0.87517,
@@ -25,7 +25,13 @@
     "cell_pds_w8_rpe1_random150": 0.88233,
     "cell_pds_dense_u1_rpe1_random150": 0.82676,
     "amplitude_operating_point_rpe1": 1.0,
-    "alpha_delta_space_rpe1": 1.745165
+    "alpha_delta_space_rpe1": 1.745165,
+    "cell_pds_best_rpe1": 0.89195,
+    "cell_pds_peak_s_rpe1": 1.0,
+    "cell_mse_floor_rpe1": 0.02423,
+    "cell_mse_floor_k562": 0.00554,
+    "interface_pds_gap_rpe1": 0.0652,
+    "interface_pds_gap_k562": 0.0358
   },
   "hypotheses_preregistered": [
     "the shipped interface (lfc_hat x de_prob) reproduces a vcc2026-shaped score on held-out cells (held in both contexts)",
@@ -33,7 +39,8 @@
     "the dense pre-k206 interface is not better than the shipped one (falsified by amplitude, restored by the sweep)",
     "the alpha fitted in delta space is the right count-domain amplitude (falsified: ~2 orders too small)",
     "no single scalar serves all six metrics (held)",
-    "rpe1 needs a ~25-50x smaller grid amplitude because its alpha is 42x k562's (falsified: pds falls with amplitude, peak at the grid's low edge)"
+    "rpe1 needs a ~25-50x smaller grid amplitude because its alpha is 42x k562's (falsified: pds falls with amplitude, peak at the grid's low edge)",
+    "the rpe1 pds peak is interior once the grid extends below s=1 (held: 0.8876 / 0.8896 / 0.8919 / 0.8903 at 0.25/0.5/1/2)"
   ],
   "audit_flags": [
     {
@@ -70,6 +77,13 @@
       "genes": [],
       "rule": "context_fit_constant_not_transferable",
       "note": "alpha (delta-space least-squares scale) does not predict the count-domain amplitude: k562 peaks ~s=4, rpe1 at or below s=1 while its alpha is 42x larger."
+    },
+    {
+      "id": "rpe1-mse-not-amplitude",
+      "severity": "info",
+      "genes": [],
+      "rule": "expression_cost_source_unidentified",
+      "note": "rpe1 mse stays 0.0242-0.0257 across s 0.25-4 (k562 moves 0.0055->0.0239): baseline/dispersion mismatch for that context, not effect amplitude."
     }
   ],
   "provenance": {
@@ -91,7 +105,8 @@
       "held_out_in_file": 968,
       "best_arm": "w-4",
       "pds": 0.87517,
-      "amplitude": 4.0
+      "amplitude": 4.0,
+      "amplitude_bracketed": false
     },
     "rpe1": {
       "targets": 150,
@@ -99,7 +114,16 @@
       "held_out_in_file": 1061,
       "best_arm": "w-1",
       "pds": 0.89195,
-      "amplitude": 1.0
+      "amplitude": 1.0,
+      "amplitude_bracketed": true,
+      "pds_by_s": {
+        "0.25": 0.8876,
+        "0.5": 0.8896,
+        "1": 0.8919,
+        "2": 0.8903,
+        "4": 0.8874,
+        "8": 0.8823
+      }
     }
   }
 }

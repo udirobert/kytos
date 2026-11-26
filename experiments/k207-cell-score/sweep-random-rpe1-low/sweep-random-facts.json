@@ -1,0 +1,98 @@
+{
+  "u-0p25": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.0066139146601499705,
+    "de_wilcoxon_direction_reach_raw": 0.18267602581252315,
+    "de_wilcoxon_lfc_nmae": 0.9608114982563207,
+    "de_wilcoxon_sig_jaccard": 0.019426045230294276,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.025250426948068158,
+    "expr_mse_unbiased_capped": 0.028529194364293797,
+    "expr_mse_unbiased_capped_norm": 1.0309546984554387,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.82751677852349
+  },
+  "u-0p5": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.04784424758685182,
+    "de_wilcoxon_direction_reach_raw": 0.21356521512083096,
+    "de_wilcoxon_lfc_nmae": 0.9456002759153321,
+    "de_wilcoxon_sig_jaccard": 0.04448349795396776,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.024717204187021457,
+    "expr_mse_unbiased_capped": 0.027709178522812822,
+    "expr_mse_unbiased_capped_norm": 1.0013219239092086,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8272930648769575
+  },
+  "u-1p0": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.15803553942793988,
+    "de_wilcoxon_direction_reach_raw": 0.24767128713724212,
+    "de_wilcoxon_lfc_nmae": 0.9187195304727488,
+    "de_wilcoxon_sig_jaccard": 0.06928101202683425,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.024229713023342425,
+    "expr_mse_unbiased_capped": 0.026070586162813752,
+    "expr_mse_unbiased_capped_norm": 0.9421083873885798,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8267561521252796
+  },
+  "u-2p0": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.4053523575844128,
+    "de_wilcoxon_direction_reach_raw": 0.2684413558732091,
+    "de_wilcoxon_lfc_nmae": 0.8894880439338968,
+    "de_wilcoxon_sig_jaccard": 0.09515619130228602,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.02562914085500512,
+    "expr_mse_unbiased_capped": 0.025665025820362976,
+    "expr_mse_unbiased_capped_norm": 0.9274527215040878,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8238926174496645
+  },
+  "w-0p25": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.005415201770433545,
+    "de_wilcoxon_direction_reach_raw": 0.15412121234341383,
+    "de_wilcoxon_lfc_nmae": 0.9670524238209515,
+    "de_wilcoxon_sig_jaccard": 0.018414837999129095,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.025627794698099317,
+    "expr_mse_unbiased_capped": 0.028978871174450038,
+    "expr_mse_unbiased_capped_norm": 1.0472045937135135,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8875615212527964
+  },
+  "w-0p5": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.023828898909683906,
+    "de_wilcoxon_direction_reach_raw": 0.18286317444335046,
+    "de_wilcoxon_lfc_nmae": 0.957924080140669,
+    "de_wilcoxon_sig_jaccard": 0.03276740174538058,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.025326077614118717,
+    "expr_mse_unbiased_capped": 0.028605443478567843,
+    "expr_mse_unbiased_capped_norm": 1.0337100998737234,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8896196868008948
+  },
+  "w-1p0": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.07144210634857867,
+    "de_wilcoxon_direction_reach_raw": 0.21869735516469319,
+    "de_wilcoxon_lfc_nmae": 0.9419745957830815,
+    "de_wilcoxon_sig_jaccard": 0.06576133470877243,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.024853960077513938,
+    "expr_mse_unbiased_capped": 0.027847254079935244,
+    "expr_mse_unbiased_capped_norm": 1.0063115370941982,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8919463087248323
+  },
+  "w-2p0": {
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.13500667122027943,
+    "de_wilcoxon_direction_reach_raw": 0.24535142391273737,
+    "de_wilcoxon_lfc_nmae": 0.9209344485614084,
+    "de_wilcoxon_sig_jaccard": 0.09048293950033973,
+    "expr_distance_unbiased": 0.027672597454607675,
+    "expr_mse_unbiased": 0.02442644108059565,
+    "expr_mse_unbiased_capped": 0.026311739218683045,
+    "expr_mse_unbiased_capped_norm": 0.9508228948093185,
+    "expr_real_mass_ratio": 1.0,
+    "pds_cosine": 0.8903355704697986
+  }
+}
