@@ -35,6 +35,7 @@ Design notes:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import modal
@@ -72,6 +73,28 @@ CTX: dict[str, dict] = {
         "url": ZENODO + "ReplogleWeissman2022_rpe1.h5ad?download=1",
         "alpha": 1.7452,
     },
+    # jurkat/hepg2 come from the perturbation-labelled single-cell refs already
+    # on the volume (X-Atlas style schema: gene_name + is_control). Their
+    # count-domain amplitude is NOT known -- alpha here is the delta-space store
+    # constant and must be swept (k207b/k207e showed alpha does not give it).
+    "jurkat": {
+        "l1": L1_ROOT / "bmb-jurkat-20261123",
+        "l2": L2_ROOT / f"bmb-jurkat-{STORE_DATE}",
+        "excl": "state_test_jurkat.txt",
+        "raw_path": "/kytos-vol/refs/jurkat.h5ad",
+        "pert_col": "gene_name",
+        "control_col": "is_control",
+        "alpha": 0.020529,
+    },
+    "hepg2": {
+        "l1": L1_ROOT / "bmb-hepg2-20261123",
+        "l2": L2_ROOT / f"bmb-hepg2-{STORE_DATE}",
+        "excl": "state_test_hepg2.txt",
+        "raw_path": "/kytos-vol/refs/hepg2.h5ad",
+        "pert_col": "gene_name",
+        "control_col": "is_control",
+        "alpha": 0.023965,
+    },
 }
 EXCL_LOCAL = Path(__file__).resolve().parent.parent / "data" / "exclusions" / "bmb"
 EXCL_REMOTE = Path("/root/excl")
@@ -99,7 +122,10 @@ DE_ARMS = [
     ("g3k200", 3.0, 200),
     ("g3k50", 3.0, 50),
 ]
-DE_AMP = {"k562": 4.0, "rpe1": 1.0}
+# k562 (k207b/c) and rpe1 (k207e) and jurkat (k218) are swept; hepg2 is still a
+# placeholder. alpha is a delta-space constant and does not give the count
+# amplitude, so every context needs its own grid.
+DE_AMP = {"k562": 4.0, "rpe1": 1.0, "jurkat": 4.0, "hepg2": 1.0}
 # k212: leave the amplitude and the weight alone; only the *set of asserted
 # genes* moves, gated on cross-source sign agreement.
 # (name, agreement floor, top-k, min significant sources)
@@ -161,7 +187,9 @@ def prep(
 
     rng = np.random.default_rng(SEED)
     spec = CTX[context]
-    if context == "k562":
+    if "raw_path" in spec:
+        url = spec["raw_path"]
+    elif context == "k562":
         url = SOURCES[source]
     elif source != "essential":
         raise ValueError(f"source={source!r} is only wired for k562, not {context}")
@@ -171,7 +199,13 @@ def prep(
     out.mkdir(parents=True, exist_ok=True)
     raw = out / f"{context}_{source}_raw.h5ad"
 
-    if not raw.exists():
+    if url.startswith("/"):
+        # already on the volume: read it in place, never buffer a multi-GB file
+        raw = Path(url)
+        if not raw.exists():
+            return {"status": "abort", "reason": f"volume path missing: {url}"}
+        print(f"volume-local raw: {raw}", flush=True)
+    elif not raw.exists():
         print(f"downloading {url} ...", flush=True)
         with urllib.request.urlopen(url, timeout=600) as r, open(raw, "wb") as f:
             total = 0
@@ -199,11 +233,13 @@ def prep(
     print(f"raw shape {a.shape}", flush=True)
     obs = a.obs
     # find the perturbation column and the control label
-    tcol = None
-    for c in ("gene", "target", "perturbation", "perturbation_name", "gene_id"):
-        if c in obs.columns:
-            tcol = c
-            break
+    tcol = spec.get("pert_col")
+    if tcol is None or tcol not in obs.columns:
+        tcol = None
+        for c in ("gene", "target", "perturbation", "perturbation_name", "gene_id"):
+            if c in obs.columns:
+                tcol = c
+                break
     if tcol is None:
         return {
             "status": "abort",
@@ -212,10 +248,18 @@ def prep(
         }
     labels = obs[tcol].astype(str).values
     uniq = pd.Series(labels).value_counts()
-    ctrl_candidates = [
-        c for c in uniq.index if str(c).upper() in {"NTC", "CONTROL", "CTRL", "NT", "NON-TARGETING"}
-    ]
-    ctrl_label = ctrl_candidates[0] if ctrl_candidates else str(uniq.index[0])
+    ctrl_mask_col = spec.get("control_col")
+    if ctrl_mask_col and ctrl_mask_col in obs.columns:
+        # X-Atlas style: an explicit boolean beats sniffing label strings
+        is_ctrl = obs[ctrl_mask_col].astype(bool).values
+        if not is_ctrl.any():
+            return {"status": "abort", "reason": "control column has no control cells"}
+        ctrl_label = str(pd.Series(labels[is_ctrl]).value_counts().index[0])
+        labels = np.where(is_ctrl, ctrl_label, labels)
+    else:
+        known = {"NTC", "CONTROL", "CTRL", "NT", "NON-TARGETING"}
+        ctrl_candidates = [c for c in uniq.index if str(c).upper() in known]
+        ctrl_label = ctrl_candidates[0] if ctrl_candidates else str(uniq.index[0])
     print(f"pert col={tcol} control={ctrl_label} n_labels={len(uniq)}", flush=True)
 
     held = [ln.strip() for ln in (_excl_dir() / spec["excl"]).read_text().splitlines()]
@@ -241,6 +285,26 @@ def prep(
     sub = a[keep_idx].copy()
     sub.obs["is_control"] = (sub.obs[tcol].astype(str) == ctrl_label).values
     sub.obs["pert"] = sub.obs[tcol].astype(str).values
+    # X-Atlas refs index genes by Ensembl ID with the symbol in a var column; the
+    # stores are symbol-keyed, so promoting the symbol here (not patching a lookup
+    # downstream) is what makes the two axes meet -- a silent zero overlap
+    # aborted every target before this was found
+    # The refs carry symbols in `gene_name` but index genes by position ("0",
+    # "1", ...) or by Ensembl ID, while the stores are symbol-keyed. Promote the
+    # symbol when the current index is not symbol-like; an unpatched mismatch is
+    # a silent zero gene-axis overlap.
+    promoted = False
+    current = [str(g) for g in sub.var_names]
+    positional = all(re.fullmatch(r"\d+", g) for g in current[:200])
+    ensembl = bool(current) and current[0].upper().startswith("ENS")
+    n_dup = 0
+    if "gene_name" in sub.var.columns and (positional or ensembl):
+        names = [str(v) for v in sub.var["gene_name"]]
+        n_dup = len(names) - len(set(names))
+        # duplicate symbols are resolved the same way the atlas axis resolves them
+        # (`TBCE-1` alongside `TBCE`); the suffixed row simply never matches a store
+        sub.var_names = ad.utils.make_index_unique(pd.Index(names)).astype(str)
+        promoted = True
 
     ev = out / f"{context}_heldout_cells.h5ad"
     sub.write_h5ad(ev)
@@ -256,6 +320,9 @@ def prep(
         "held_out_in_file": len(held_present),
         "targets_kept": len(chosen),
         "sample": sample,
+        "gene_axis_promoted": promoted,
+        "gene_name_duplicates": n_dup,
+        "n_genes": int(sub.shape[1]),
         "targets": chosen,
         "path": str(ev),
         "raw_gb": round(size_gb, 3),
@@ -468,6 +535,7 @@ def score(
             min_sig=min_sig,
         )
         if eff is None:
+            print(f"  {t}: skip (target not in the store)", flush=True)
             continue
         e_genes, vec = eff
         # map the store's union axis onto the raw file's gene axis
@@ -480,6 +548,7 @@ def score(
                 e[i] = vec[k]
                 hit += 1
         if hit < 1000:
+            print(f"  {t}: skip (gene-axis overlap {hit} < 1000)", flush=True)
             continue
         prob = dm.desired_mean_from_effects(ctrl_prob, e, space="bulk_delta", amplitude=1.0)
         tmpl_idx = rng.choice(ctrl.shape[0], N_CELLS_PRED, replace=True)
@@ -609,6 +678,23 @@ def diag(context: str = "k562", n_targets: int = 3) -> dict:
         "de_prob_nonfinite_frac": float((~np.isfinite(l2["de_prob"])).mean()),
         "per_target": [],
     }
+    # the prepared file's axis must be readable: a symbol-vs-ID mismatch shows up
+    # as a zero gene-axis overlap and aborts every target downstream
+    ev = OUT_ROOT / "data" / f"{context}_heldout_cells.h5ad"
+    if ev.exists():
+        import anndata as ad
+
+        a_backed = ad.read_h5ad(ev, backed="r")
+        out["file_genes_sample"] = [str(g) for g in a_backed.var_names[:5]]
+        out["file_var_cols"] = [str(c) for c in a_backed.var.columns]
+        out["file_var_index_dtype"] = str(a_backed.var_names.dtype)
+        out["file_gene_name_vals"] = (
+            [str(v) for v in a_backed.var["gene_name"][:5]] if "gene_name" in a_backed.var else []
+        )
+        out["store_genes_sample"] = [str(g) for g in l2["genes"][:5]]
+        out["gene_axis_overlap"] = int(
+            len(set(map(str, a_backed.var_names)) & set(map(str, l2["genes"])))
+        )
     finite = np.isfinite(l1["lfc"]).sum(axis=1)
     best = np.argsort(-finite)[: int(n_targets)]
     out["targets_with_most_coverage"] = [

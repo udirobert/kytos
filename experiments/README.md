@@ -520,6 +520,43 @@ enrichment path.
   reference-significant DE count — so the recipe ships with per-context
   amplitude *and* per-context `K`. Receipts: `experiments/k215-rpe1-sign-gate/`.
 
+- `k218-jurkat-context` — **2026-11-26, no submission**: jurkat joins the
+  cell-level harness and is the **best context so far**. The refs index genes
+  positionally (`"0"`, `"1"`, …) with symbols in `var['gene_name']`, so the first
+  prep wrote a gene axis overlapping the store in **0 of 8,882 genes** and every
+  arm aborted silently; prep now promotes the symbol (one duplicate resolved) and
+  `--stage diag` reports the overlap (now **8,284**). Amplitude grid 0.25–4 gives
+  **`s = 4` weighted at 0.3382 anchored** — k562's operating point, not rpe1's —
+  above k562 (0.2909) and rpe1 (0.2675). Two of three predictions falsified: the
+  pds optimum sits at the grid edge, and jurkat's ungated `fid` already reaches
+  **0.5996 unweighted / 0.3586 weighted**, far above k562's 0.434 base, so this
+  context's signal is much more sign-accurate and the k212 gate has less to
+  remove. `nmae`/`mse` are below floor at every amplitude, so its mean is over
+  four live channels, not six. Anchors:
+  `experiments/anchors/jurkat-cell-vcc2026.json`; receipts:
+  `experiments/k218-jurkat-context/`.
+
+- `k219-jurkat-sign-gate` — **2026-11-26, no submission**: **the k212 sign gate loses
+  in jurkat** (base 0.3382 vs `a90k300` 0.3074 anchored) even though it lifts `fid`
+  0.359→0.513 (+43%). The mechanism is new: jurkat's `jaccard` channel is **live**
+  (0.176 raw, 0.338 of span) and the top-300 cut drives it **below its floor**, where
+  the clamp makes it worthless. In k562 the same channel sits at its floor, so the
+  cut was free there — **k214's ship verdict is context-shaped, not universal.** P1
+  was falsified by 0.005, P3 held, P2 was only half-testable (the stage defines no
+  `k300`-alone arm; the mis-declaration is recorded in `facts.json`). Receipts:
+  `experiments/k219-jurkat-sign-gate/`.
+
+- `k220-hepg2-context` / `k221-hepg2-anchors` — **2026-11-26, no submission**: the
+  fourth context. hepg2 anchors at **`s = 4`** (`u-4.0` 0.3282, `w-4.0` 0.3266 — a
+  0.0016 tie), making `s = 4` the operating point in **three of four contexts**
+  (rpe1 is the outlier at `s = 1`). `pds` spans 0.0126 weighted / 0.0023 dense: the
+  eighth independent reading that amplitude does not move the direction channel.
+  P3 falsified — ungated `w-4.0` `fid` is **0.4712** (0.678 of span) and dense is
+  0.5821 (0.838), so hepg2 is sign-accurate like jurkat, not weak like k562, and any
+  Gate-style recipe cut has a real jaccard cost here. Anchors:
+  `experiments/anchors/hepg2-cell-vcc2026.json`; receipts:
+  `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
+
 ## 2026-09-20 validation reset
 
 Implemented safeguards now verified on synthetic fixtures:

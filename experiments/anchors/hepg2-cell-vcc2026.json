@@ -1,0 +1,152 @@
+{
+  "harness": "hepg2 cell-level, perturbation-labelled ref, 150 random held-out targets",
+  "scorer": "cell-eval2 5e64833518a6603a0301cbe28185d49c30f4a986 + pdex 0.3.0, preset vcc2026, CPU",
+  "date": "2026-11-26",
+  "floor_arm": "context_mean (null)",
+  "ceiling_arm": "split-half replicate",
+  "floor": {
+    "pds": 0.5010290827740491,
+    "fid": 0.0,
+    "reach": 0.14028883573898093,
+    "jac": 0.07333333333333333,
+    "nmae": 1.0106352698018555,
+    "mse": 0.016805486047719833
+  },
+  "ceiling": {
+    "pds": 0.8863982102908277,
+    "fid": 0.6947463685005739,
+    "reach": 0.9411467247640674,
+    "jac": 0.33772769040851497,
+    "nmae": 0.5086427031439994,
+    "mse": -0.001522804095372936
+  },
+  "lower_is_better": [
+    "nmae",
+    "mse"
+  ],
+  "column_map": {
+    "pds": "pds_cosine",
+    "fid": "de_wilcoxon_direction_fidelity_yield_raw",
+    "reach": "de_wilcoxon_direction_reach_raw",
+    "jac": "de_wilcoxon_sig_jaccard",
+    "nmae": "de_wilcoxon_lfc_nmae",
+    "mse": "expr_mse_unbiased"
+  },
+  "spans": {
+    "u-4p0": {
+      "span": {
+        "pds": 0.8533611981887845,
+        "fid": 0.837903766594221,
+        "reach": 0.25910603284505107,
+        "jac": 0.018892852474311373,
+        "nmae": 0.0,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.328210641683728
+    },
+    "w-4p0": {
+      "span": {
+        "pds": 0.9445024962266343,
+        "fid": 0.6782662709820684,
+        "reach": 0.22654144871402018,
+        "jac": 0.11048334879632757,
+        "nmae": 0.0,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.3266322607865084
+    },
+    "u-2p0": {
+      "span": {
+        "pds": 0.8592824799721356,
+        "fid": 0.762595795673056,
+        "reach": 0.24590875533877996,
+        "jac": 0.024026102488200446,
+        "nmae": 0.0,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.31530218891202866
+    },
+    "w-2p0": {
+      "span": {
+        "pds": 0.9449669104841524,
+        "fid": 0.4743415371617366,
+        "reach": 0.19219992130241265,
+        "jac": 0.12025489975637559,
+        "nmae": 0.0,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.2886272114507795
+    },
+    "u-1p0": {
+      "span": {
+        "pds": 0.8590502728433761,
+        "fid": 0.5067082687243503,
+        "reach": 0.2050817162483452,
+        "jac": 0.09112655683957507,
+        "nmae": 0.0560051337894579,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.2863286580741841
+    },
+    "w-1p0": {
+      "span": {
+        "pds": 0.937420178799489,
+        "fid": 0.2149977785007203,
+        "reach": 0.12707179351547623,
+        "jac": 0.062459029210354934,
+        "nmae": 0.030427898108324455,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.22872944635572748
+    },
+    "u-0p5": {
+      "span": {
+        "pds": 0.8570765122489261,
+        "fid": 0.15429598363775116,
+        "reach": 0.15977535835782922,
+        "jac": 0.0,
+        "nmae": 0.04316982854211687,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.2023862804644372
+    },
+    "w-0p5": {
+      "span": {
+        "pds": 0.9312666898873797,
+        "fid": 0.06930521997610135,
+        "reach": 0.07462103985288926,
+        "jac": 0.014576880829284369,
+        "nmae": 0.020136910911114282,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.1849844569094615
+    },
+    "w-0p25": {
+      "span": {
+        "pds": 0.912341808893533,
+        "fid": 0.02697357742042098,
+        "reach": 0.05828700600899985,
+        "jac": 0.02071941356395731,
+        "nmae": 0.008440682709455739,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.1711270814327278
+    },
+    "u-0p25": {
+      "span": {
+        "pds": 0.8570765122489264,
+        "fid": 0.04447328311603059,
+        "reach": 0.07831127395978148,
+        "jac": 0.022930654470685798,
+        "nmae": 0.02090810067476457,
+        "mse": 0.0
+      },
+      "clipped_mean": 0.17061663741169816
+    }
+  },
+  "notes": [
+    "hepg2's var axis is already symbol-keyed, so prep needed no promotion; the file meets the store at 9,024/9,624 genes.",
+    "nmae and expr_mse are below floor at every arm except the lowest amplitudes: four live channels again.",
+    "jaccard is live here (floor 0.073, ceiling 0.338) unlike k562, so any recipe that cuts DE genes has a real cost in this context too."
+  ]
+}

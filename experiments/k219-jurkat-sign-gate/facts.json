@@ -1,0 +1,68 @@
+{
+  "run_id": "k219-jurkat-sign-gate",
+  "created": "2026-11-26",
+  "measurement_only": false,
+  "headline": "the k212 sign gate LOSES in jurkat (0.3074 vs base 0.3382) because the top-K cut drops a LIVE jaccard channel below its floor — k214's ship verdict was k562-shaped",
+  "metric_family": "cell-level cell-eval2 vcc2026 on jurkat at s=4 weighted, 150 random targets, span between context_mean floor and split-half replicate",
+  "headline_metrics": {
+    "base_mean": 0.3382,
+    "a90k300_mean": 0.3074,
+    "a90k150_mean": 0.2879,
+    "a90_mean": 0.3252,
+    "a75_mean": 0.3329,
+    "a90n2_mean": 0.3319,
+    "base_fid": 0.3586,
+    "a90k300_fid": 0.5132,
+    "fid_gain": 0.1546,
+    "base_jaccard": 0.176,
+    "a90k300_jaccard": 0.094,
+    "jaccard_floor": 0.106667,
+    "jaccard_ceiling": 0.312113,
+    "base_pds": 0.8973,
+    "a90k300_pds": 0.8811
+  },
+  "hypotheses_preregistered": ["P1", "P2", "P3"],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "a90k300 beats base fid by +0.01..+0.15",
+      "outcome": "falsified",
+      "note": "measured +0.1546, i.e. 0.005 above the declared ceiling. The qualitative direction was right and the numeric bound was wrong; recorded as falsified rather than rounded into a hold."
+    },
+    {
+      "id": "P2",
+      "prediction": "neither component alone reaches half the combined gain",
+      "outcome": "half_tested",
+      "note": "a90 alone contributes -0.007 as predicted, but SIGN_ARMS defines no k300-alone arm even though PREDECLARED assumed one. The interaction remains untested here; the mis-declaration is recorded, not repaired."
+    },
+    {
+      "id": "P3",
+      "prediction": "pds falls by no more than 0.02",
+      "outcome": "held",
+      "note": "0.8973 -> 0.8811 = -0.0162."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "gate-verdict-is-context-shaped",
+      "severity": "warn",
+      "genes": [],
+      "rule": "no_uniform_recipe_across_contexts",
+      "note": "k214's a90k300 ship verdict held because k562's jaccard sits at its floor (dead channel, clamped to 0). jurkat's jaccard is alive (floor 0.107, ceiling 0.312, base 0.338 of span) and the top-300 cut pushes it below the floor. The recipe must be selected per context on the measured state of the jaccard channel."
+    },
+    {
+      "id": "prereg-arm-mismatch",
+      "severity": "warn",
+      "genes": [],
+      "rule": "declare_the_arms_the_stage_actually_defines",
+      "note": "PREDECLARED described base/a90/k300/a90k300 but SIGN_ARMS runs base/a75/a90/a90n2/a90k150/a90k300. Read the arm table before writing the design section."
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage sign --context jurkat"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/jurkat-cell-vcc2026.json"
+}

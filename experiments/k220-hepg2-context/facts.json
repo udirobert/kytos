@@ -1,0 +1,71 @@
+{
+  "run_id": "k220-hepg2-context",
+  "created": "2026-11-26",
+  "measurement_only": false,
+  "headline": "hepg2 anchors at s=4 \u2014 the fourth context, the first where dense ties weighted, and the second where the sign gate would be a net loss",
+  "metric_family": "cell-level cell-eval2 vcc2026 on the hepg2 perturbation ref, 150 random targets, span between context_mean floor and split-half replicate",
+  "headline_metrics": {
+    "floor_pds": 0.5010290827740491,
+    "ceiling_pds": 0.8863982102908277,
+    "floor_fid": 0.0,
+    "ceiling_fid": 0.6947463685005739,
+    "floor_jaccard": 0.07333333333333333,
+    "ceiling_jaccard": 0.33772769040851497,
+    "mean_u4": 0.328210641683728,
+    "mean_w4": 0.3266322607865084,
+    "mean_u2": 0.31530218891202866,
+    "mean_w2": 0.2886272114507795,
+    "w4_fid_span": 0.6782662709820684,
+    "u4_fid_span": 0.837903766594221,
+    "w_pds_range": 0.0126,
+    "u_pds_range": 0.0023
+  },
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "weighted optimum at s >= 2",
+      "outcome": "held",
+      "note": "weighted peaks at s=4 (0.3266). Third of four contexts to want s=4; rpe1 is the only low-amplitude context."
+    },
+    {
+      "id": "P2",
+      "prediction": "pds range < 0.05 in both interfaces",
+      "outcome": "held",
+      "note": "0.0126 weighted, 0.0023 dense. Eight interface readings across four contexts now agree that amplitude does not move direction."
+    },
+    {
+      "id": "P3",
+      "prediction": "ungated weighted fid at the optimum < 0.30",
+      "outcome": "falsified",
+      "note": "w-4.0 posts 0.4712 raw (0.678 of span), u-4.0 0.5821 (0.838). hepg2's consensus is already sign-accurate, like jurkat and unlike k562."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "gate-cost-is-jaccard-state",
+      "severity": "warn",
+      "genes": [],
+      "rule": "select_the_recipe_on_the_context_channel_state",
+      "note": "hepg2's jaccard is live (floor 0.073, ceiling 0.338) as jurkat's is; the k212 top-K cut would cost real span here, as k219 measured on jurkat. k214's uniform ship verdict applies only to contexts whose jaccard sits at its floor."
+    },
+    {
+      "id": "dense-weighted-tie",
+      "severity": "info",
+      "genes": [],
+      "rule": "report_ties_as_ties",
+      "note": "u-4.0 0.3282 vs w-4.0 0.3266 is a 0.0016 difference; w wins pds, reach and jaccard, u wins fid. Not a separated result."
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage sweep --context hepg2 --grid 0.25,0.5,1,2,4"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/hepg2-cell-vcc2026.json"
+}

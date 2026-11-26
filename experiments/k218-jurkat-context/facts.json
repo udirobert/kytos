@@ -1,0 +1,71 @@
+{
+  "run_id": "k218-jurkat-context",
+  "created": "2026-11-26",
+  "measurement_only": false,
+  "headline": "jurkat enters the cell-level harness at s=4 weighted (0.3382 anchored) — the best context yet — and two of three predictions were falsified, including 'the amplitude cannot be inherited'",
+  "metric_family": "cell-level cell-eval2 vcc2026 on the perturbation-labelled jurkat ref, 150 random targets, span between context_mean floor and split-half replicate",
+  "headline_metrics": {
+    "floor_pds": 0.53821,
+    "ceiling_pds": 0.929083,
+    "floor_fid": 0.0,
+    "ceiling_fid": 0.730471,
+    "floor_reach": 0.095347,
+    "ceiling_reach": 0.944407,
+    "floor_jaccard": 0.106667,
+    "ceiling_jaccard": 0.312113,
+    "mean_w4": 0.3382,
+    "mean_u2": 0.3352,
+    "mean_u4": 0.3351,
+    "mean_w1": 0.2286,
+    "pds_range_weighted": 0.0129,
+    "pds_range_unweighted": 0.0044,
+    "fid_weighted_at_4": 0.35863,
+    "fid_unweighted_at_4": 0.59958,
+    "k562_mean_a90k300": 0.2909,
+    "rpe1_mean_a90k300": 0.2675
+  },
+  "hypotheses_preregistered": ["P1", "P2", "P3"],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "jurkat's pds optimum is interior (0.5 <= s <= 2)",
+      "outcome": "falsified",
+      "note": "weighted pds rises monotonically 0.8844 -> 0.8973 and peaks at the grid edge s=4; unweighted peaks at 2.0 but its range is 0.004, i.e. noise."
+    },
+    {
+      "id": "P2",
+      "prediction": "pds range < 0.05 across the whole grid",
+      "outcome": "held",
+      "note": "0.0129 weighted, 0.0044 unweighted. Third context where the amplitude axis does not move direction."
+    },
+    {
+      "id": "P3",
+      "prediction": "fid stays under 0.15 without the sign gate",
+      "outcome": "falsified",
+      "note": "unweighted fid reaches 0.5996 at s=4 and 0.5300 at s=2; weighted reaches 0.3586 at s=4. jurkat's own signal is already sign-accurate, so the gate has much less to add here than it did in k562 (0.434 -> 0.517) or rpe1 (0.071 -> 0.183)."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "jurkat-axis-positional",
+      "severity": "resolved",
+      "genes": [],
+      "rule": "check_the_gene_axis_before_scoring",
+      "note": "the refs index genes positionally ('0','1',...) with symbols in var['gene_name']; the first prep wrote a file whose axis shared 0/8882 genes with the store and every arm silently aborted. prep now promotes the symbol (make_index_unique for the single duplicate) and the axis meets the store at 8,284 genes. A zero overlap is now reported by --stage diag."
+    },
+    {
+      "id": "two-dead-channels-jurkat",
+      "severity": "warn",
+      "genes": [],
+      "rule": "rank_on_span_per_context",
+      "note": "nmae and expr_mse sit below floor at every jurkat amplitude, so the anchored mean is really an average over four live channels. Same shape as k213 in k562; still context-specific."
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage {prep,sweep,score} --context jurkat"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/jurkat-cell-vcc2026.json"
+}

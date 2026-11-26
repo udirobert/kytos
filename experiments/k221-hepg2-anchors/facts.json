@@ -1,0 +1,24 @@
+{
+  "run_id": "k221-hepg2-anchors",
+  "created": "2026-11-26",
+  "measurement_only": true,
+  "measurement_note": "measures hepg2's floor (context_mean null) and ceiling (split-half replicate); asserts nothing about the engine",
+  "headline": "hepg2 anchored: pds 0.501/0.886, fid 0.000/0.695, jac 0.073/0.338 \u2014 jaccard is live here, unlike k562",
+  "headline_metrics": {
+    "floor_pds": 0.5010290827740491,
+    "ceiling_pds": 0.8863982102908277,
+    "floor_fid": 0.0,
+    "ceiling_fid": 0.6947463685005739,
+    "floor_reach": 0.14028883573898093,
+    "ceiling_reach": 0.9411467247640674,
+    "floor_jaccard": 0.07333333333333333,
+    "ceiling_jaccard": 0.33772769040851497
+  },
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage score --context hepg2 --arm {null,replicate}"
+  },
+  "layer": "L3",
+  "anchors": "experiments/anchors/hepg2-cell-vcc2026.json"
+}

@@ -29,7 +29,12 @@ after the result.
 | k212-de-sign-gate | before | 4 | 2 | 1 + 1 half | P5 demoted to a note by the checker, not given an invented falsifier |
 | k213-cell-anchors | measurement | — | — | — | `measurement_only`: asserts nothing, measures the floor |
 | k214-scaled-span | before | 4 | 2 | 2 | P2 (pds ceiling ≥0.95) and P4 (floor channels stay put) falsified |
-| k215-rpe1-sign-gate | before | 5 | pending | pending | second-context replication of the gate |
+| k215-rpe1-sign-gate | before | 5 | 5 | 0 | second-context replication of the gate; `K` reading later corrected by k216 |
+| k216-rpe1-anchors | measurement | — | — | — | `measurement_only`: measures rpe1's floor and ceiling; asserts nothing |
+| k218-jurkat-context | before | 3 | 1 | 2 | P1 (interior pds peak) and P3 (fid < 0.15 ungated) falsified: jurkat's own signal is already sign-accurate |
+| k219-jurkat-sign-gate | before | 3 | 1 | 1 (+1 half) | P1 falsified by 0.005; P2 half-testable (no k300-alone arm); the gate loses 0.031 of anchored mean |
+| k220-hepg2-context | before | 3 | 2 | 1 | P3 falsified: ungated fid 0.4712, so hepg2 is sign-accurate like jurkat |
+| k221-hepg2-anchors | measurement | — | — | — | `measurement_only`: floor and ceiling for the fourth context |
 
 ## What the record says about us
 
@@ -40,6 +45,11 @@ after the result.
 - **The two runs with no predictions produced the least usable evidence.**
   `k207c` and `k207e` still yielded results, but nothing in them can be scored
   against an expectation, which is exactly the gap the rule closes.
+- **A recipe's value is a function of the context's channel state, not of the
+  recipe.** k214's `a90k300` ship verdict and k219's defeat of the same recipe are
+  both correct: the gate buys `fid` everywhere, and costs `jaccard` only where that
+  channel is alive. Publishing one recipe for four contexts would have been wrong in
+  at least one and we would not have known which.
 - **One prediction was mislabelled rather than wrong.** `k212`'s "P5" carried no
   falsifier; the checker caught it after the run and it was demoted to a note
   instead of being retrofitted with a criterion. That is the intended behaviour:

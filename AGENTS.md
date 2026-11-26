@@ -172,6 +172,46 @@
 > 0.223 rpe1), which is exactly what a sign-correctness head targets. Anchors
 > are tracked per context in `experiments/anchors/<ctx>-cell-vcc2026.json`.
 > Receipts `experiments/k216-rpe1-anchors/`.
+> **k218 (2026-11-26) put jurkat in the cell-level harness — the best context
+> yet.** Prep needed a real fix: the perturbation refs index genes
+> **positionally** (`"0"`, `"1"`, …) with the symbol in `var['gene_name']`, so
+> the first prep wrote an axis overlapping the store in **0 of 8,882 genes** and
+> all ten arms aborted silently; prep now promotes `gene_name` (one duplicate
+> resolved) and `--stage diag` reports `gene_axis_overlap`, which is 8,284.
+> Amplitude grid 0.25–4 gives **`s=4` weighted, 0.3382 anchored** — k562's
+> operating point, not rpe1's — above k562 (0.2909) and rpe1 (0.2675). Two of
+> three predictions falsified: the pds peak is at the grid edge, and jurkat's
+> **ungated `fid` already reaches 0.5996 unweighted / 0.3586 weighted**, far
+> above k562's 0.434 base, so its signal is much more sign-accurate and the
+> k212 gate has less to remove here (k219 tests that). `nmae` and `mse` are
+> below floor at every amplitude again — a four-live-channel mean per context,
+> so do not compare means across contexts naively. Anchors:
+> `experiments/anchors/jurkat-cell-vcc2026.json`; receipts
+> `experiments/k218-jurkat-context/`.
+> **k219 (2026-11-26) killed the uniform recipe.** On jurkat the k212 sign gate
+> does what it promises on `fid` (0.359 → 0.513, +43%) and still **loses**:
+> anchored mean **0.3382 (base) vs 0.3074 (`a90k300`)**. The mechanism is new and
+> general — jurkat's `jaccard` channel is **alive** (0.176 raw, 0.338 of span) and
+> the top-300 cut drives it **below its floor**, where the ≥0 clamp makes it worth
+> nothing. k562's jaccard sits *at* its floor, which is why k214's identical cut
+> was free there. **k214's ship verdict is context-shaped: the gate is worth
+> shipping where the DE-signature channel carries no skill, and a net loss where
+> it does.** One prediction falsified by 0.005 (recorded as falsified), one held,
+> one half-testable because `SIGN_ARMS` has no `k300`-alone arm — the
+> mis-declaration is in `facts.json`, not repaired. Receipts
+> `experiments/k219-jurkat-sign-gate/`.
+> **k220/k221 (2026-11-26) completed the four-context matrix.** hepg2 anchors at
+> **`s = 4`** (`u-4.0` 0.3282, `w-4.0` 0.3266 — a 0.0016 tie), so **three of four
+> contexts want `s = 4`** (rpe1 is the `s = 1` outlier and must be detected, not
+> assumed); `pds` spans 0.0126/0.0023, the eighth reading that amplitude does not
+> move direction. Ungated `w-4.0` `fid` is **0.4712** (0.678 of span) and dense
+> 0.5821 (0.838), falsifying the "gate compensates for a weak baseline" framing:
+> hepg2 and jurkat are sign-accurate, k562 is not. hepg2's jaccard is live too
+> (floor 0.073 → ceiling 0.338), so a Gate-style cut costs real span there.
+> Best anchored per context: k562 0.2909 (gated), rpe1 0.2675 (gated), jurkat
+> 0.3382 (ungated), hepg2 0.3282 (dense/tied). Anchors
+> `experiments/anchors/{k562,rpe1,jurkat,hepg2}-cell-vcc2026.json`; receipts
+> `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
 > Access notes: scPertEval
 > GCS went **requester-pays** (needs a GCP billing project); scPerturb
 > is open on **Zenodo 10044268** via `/records/.../files/<name>?download=1`
