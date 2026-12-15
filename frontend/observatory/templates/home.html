@@ -6,18 +6,18 @@
   {% if latest %}
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Open virtual-cell research</p>
+      <p class="eyebrow">Open research observatory</p>
       <h1>Kytos Observatory</h1>
       <p class="lede">
-        We publish every prediction — and every place biology says we&rsquo;re wrong.
-        Kytos predicts how cells respond when a gene is silenced; for every run we
-        publish the score, the biological failures the score misses, the evidence
-        behind them, and the commands to reproduce it.
+        We publish every run — including the negative ones. Kytos builds the evidence
+        layer under biological response prediction, and applies the same discipline to
+        quantum computation: score where a benchmark exists, failure modes where it does
+        not, and the provenance needed to reproduce both.
       </p>
       {% if best_overall is not none %}
       <p class="hero-standing">
-        Best <a class="hero-best-link" href="{{ best_href }}"><strong>{{ "%.3f" | format(best_overall) }}</strong></a>
-        {% if best_rank %} · Rank <strong>{{ best_rank }}</strong>{% endif %}
+        {{ best_score_label }} <a class="hero-best-link" href="{{ best_href }}"><strong>{{ "%.3f" | format(best_overall) }}</strong></a>
+        {% if best_rank %} · Rank <strong>{{ best_rank }}{% if best_final_entries %}/{{ best_final_entries }}{% endif %}</strong>{% endif %}
         {% if latest_overall is not none and best_run_id != latest_run_id %}
         <span class="hero-latest"> · latest {{ "%.3f" | format(latest_overall) }}</span>
         {% endif %}
@@ -31,12 +31,12 @@
       </p>
       {% endif %}
       <div class="hero-actions">
-        <a class="button" href="{{ run_href }}">Inspect latest run &rarr;</a>
+        <a class="button" href="{{ run_href }}">Inspect latest publication &rarr;</a>
         <a class="button button-secondary" href="{{ runs_href }}">Compare every run &rarr;</a>
         <a class="button button-secondary" href="{{ quantum_href }}">Protein topology on real qubits &rarr;</a>
       </div>
     </div>
-    <div class="hero-vessel" aria-hidden="true">
+    <div class="hero-vessel" role="group" aria-label="Vessel visualization of the latest run health">
       {{ svg | safe }}
       <div class="vessel-legend">{{ vessel_legend | safe }}</div>
     </div>
@@ -44,16 +44,17 @@
 
   <section class="panel latest-run-panel">
     <div class="panel-header">
-      <h2>Latest run</h2>
+      <h2>Latest publication</h2>
       <span class="muted">{{ latest_created }}</span>
     </div>
     <a class="run-card-large" href="{{ run_href }}">
       <div class="run-card-vessel">{{ svg | safe }}</div>
       <div class="run-card-body">
         <span class="run-card-id">{{ latest_run_id }}</span>
+        <span class="run-card-track">{{ latest_track }}</span>
         <h3>{{ latest_headline }}</h3>
         <p class="run-card-metrics">{{ latest_metrics }}</p>
-        <span class="run-card-cta">Inspect run &rarr;</span>
+        <span class="run-card-cta">Inspect the record &rarr;</span>
       </div>
     </a>
   </section>
@@ -68,35 +69,44 @@
   </section>
   {% endif %}
 
-  <section class="panel substantiation-panel whats-next-panel">
+  <section class="panel substantiation-panel whats-next-panel program-panel">
     <div class="panel-header">
-      <h2>Season 1 complete — what Kytos is now</h2>
-      <p class="muted">VCC 2026 is scored and done. The Observatory stays open; the engine gets rebuilt.</p>
+      <h2>Active program board</h2>
+      <p class="muted">VCC 2026 is scored and complete. The Observatory is now the standing surface for the next artifacts.</p>
     </div>
-    <div class="substantiation-grid">
-      <div class="substantiation-col">
-        <h3 class="substantiation-subhead">The post-mortem</h3>
-        <p class="prose">A PDS of 0.62 still scored +0.129: we modeled discrimination and
-        left significance estimation implicit. A component-level accounting of what the
-        winning teams (Illumina, FlowState, Xaira) did differently — and the recipe we'd
-        run next.</p>
-        <p class="prose"><a href="https://github.com/udirobert/kytos/blob/main/docs/vcc-postmortem.md" rel="noopener">Read the post-mortem &rarr;</a></p>
-      </div>
-      <div class="substantiation-col">
-        <h3 class="substantiation-subhead">Engine v2</h3>
-        <p class="prose">The delta layer becomes a meta-analysis: per-dataset LFC + standard
-        error, precision-weighted consensus across ~200 public screens, an explicit DE-set
-        predictor, and synthesis calibrated to the scorer's pseudobulk noise floor.</p>
-        <p class="prose"><a href="https://github.com/udirobert/kytos/blob/main/docs/kytos-roadmap.md" rel="noopener">The full program roadmap &rarr;</a></p>
-      </div>
-      <div class="substantiation-col">
-        <h3 class="substantiation-subhead">Beyond the challenge</h3>
-        <p class="prose">Kytos is an open virtual-cell research program — independent,
-        grant- and prize-funded: perturbation-response evidence engineering, protein
-        topology on real quantum hardware, and literature-mechanism extraction,
-        published run by run. VCC returns next summer; so do we.</p>
-        <p class="prose"><a href="{{ quantum_href }}">Protein topology on real qubits &rarr;</a></p>
-      </div>
+    <p class="program-context prose">Season 1 closed at <strong>+0.138</strong>, rank
+      <strong>312/805</strong>. The component-level accounting is in the
+      <a href="https://github.com/udirobert/kytos/blob/main/docs/vcc-postmortem.md" rel="noopener">post-mortem</a>;
+      the forward work is below.</p>
+    <div class="program-grid">
+      <article class="program-card">
+        <p class="program-card-label">Virtual cell · VCC 2027 readiness</p>
+        <h3>Transfer benchmark + sign head</h3>
+        <p>P0/P1 instrument and transfer-matrix gate closes <strong>Dec 19</strong>;
+        the learned sign-head window runs <strong>Dec 20 → Mar 15</strong>.</p>
+        <a href="https://github.com/udirobert/kytos/blob/main/docs/vcc-2027-program.md" rel="noopener">Read the 2027 program &rarr;</a>
+      </article>
+      <article class="program-card">
+        <p class="program-card-label">Quantum compilation · VQCC</p>
+        <h3>Final leaderboard push</h3>
+        <p>Longest Leader artifacts public by <strong>Jan 4</strong>; entry/team deadline
+        <strong>Jan 13</strong>; final submission <strong>Jan 20</strong>.</p>
+        <a href="https://github.com/udirobert/kytos/blob/main/docs/kaggle-verifiable-quantum-circuit-compilation.md" rel="noopener">Open the competition ledger &rarr;</a>
+      </article>
+      <article class="program-card">
+        <p class="program-card-label">Quantum hardware · Qollab follow-on</p>
+        <h3>Measured panels before spend</h3>
+        <p>Source-, edge- and time-sweep panels validate free first; hardware credits
+        only after parsing and noise-model checks pass. No external deadline.</p>
+        <a href="{{ quantum_href }}">Inspect the quantum exhibit &rarr;</a>
+      </article>
+      <article class="program-card">
+        <p class="program-card-label">Standing benchmarks + MecCog</p>
+        <h3>External validation lanes</h3>
+        <p>BioModelBench is packaged but waits on the operator token; MecCog carries a
+        near-term <strong>Jan 15</strong> deadline.</p>
+        <a href="https://github.com/udirobert/kytos/blob/main/docs/kytos-roadmap.md" rel="noopener">Read the program roadmap &rarr;</a>
+      </article>
     </div>
   </section>
 

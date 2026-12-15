@@ -14,7 +14,7 @@ from typing import Any
 from frontend.observatory import data as data_mod
 from frontend.observatory.charts import metrics_bar_chart, volcano_plot_chart
 from frontend.observatory.meta import PageMeta, SITE_DESCRIPTION, render_head_tags
-from frontend.observatory.runs import RunSummary
+from frontend.observatory.runs import RunSummary, run_workstream
 from frontend.observatory.templates import render_template
 
 SITE_TITLE = "Kytos Observatory"
@@ -253,6 +253,25 @@ def _run_severity(facts: dict) -> str:
     return "none"
 
 
+_WORKSTREAM_LABELS = {
+    "virtual-cell": "Virtual cell",
+    "vqcc": "Quantum compilation",
+    "biomodelbench": "BioModelBench",
+    "infrastructure": "Infrastructure",
+}
+
+
+def _workstream_label(run: RunSummary) -> str:
+    return _WORKSTREAM_LABELS.get(run_workstream(run), "Research")
+
+
+def _workstream_badge(run: RunSummary) -> str:
+    slug = run_workstream(run)
+    return (
+        f'<span class="workstream-badge workstream-{_h(slug)}">{_h(_workstream_label(run))}</span>'
+    )
+
+
 # Data-status labels for non-final metrics. meta.json declares data_status
 # (e.g. "probe" for mock/placeholder values); without this the Observatory
 # would present mock numbers as if they were real cell-eval output.
@@ -284,6 +303,15 @@ def _data_status_badge(facts: dict, meta: dict | None = None) -> str:
         f'<span class="data-status-badge" title="{_h(title)}" '
         f'data-status="{_h(status)}">{_h(label)}</span>'
     )
+
+
+def _score_partition_badge(run: RunSummary) -> str:
+    partition = (run.meta.get("scores") or {}).get("partition")
+    if partition == "test":
+        return '<span class="score-partition-badge">official final · hidden test panel</span>'
+    if partition == "val":
+        return '<span class="score-partition-badge score-partition-val">validation score</span>'
+    return ""
 
 
 def _nav(active: str, runs: list[RunSummary], *, root_prefix: str) -> str:
@@ -649,6 +677,12 @@ def render_home(
         )
         best_overall = float(best_run.facts["headline_metrics"]["overall"]) if best_run else None
         best_rank = (best_run.meta.get("scores") or {}).get("rank") if best_run else None
+        best_final_entries = (
+            (best_run.meta.get("scores") or {}).get("final_entries") if best_run else None
+        )
+        best_is_official = bool(
+            best_run and (best_run.meta.get("scores") or {}).get("partition") == "test"
+        )
 
         presenter_bg = ""
         if presenter:
@@ -687,6 +721,7 @@ def render_home(
                 "quantum_href": f"{root_prefix}quantum/index.html",
                 "about_href": about_href,
                 "latest_run_id": latest.run_id,
+                "latest_track": _workstream_label(latest),
                 "latest_headline": latest.facts.get("headline", latest.run_id),
                 "latest_metrics": _metrics_line_from_facts(latest.facts),
                 "latest_created": latest.facts.get("created", ""),
@@ -698,6 +733,8 @@ def render_home(
                 ),
                 "best_overall": best_overall,
                 "best_rank": best_rank,
+                "best_final_entries": best_final_entries,
+                "best_score_label": "Best official" if best_is_official else "Best",
                 "runs_count": len(runs),
                 "days_left": _days_to_vcc(),
                 "matrix": _runs_comparison_matrix(runs, root_prefix=root_prefix),
@@ -942,12 +979,18 @@ def _analogy_about_html() -> str:
 
 def _substantiation_about_html(runs: list[RunSummary]) -> str:
     """Evidence-backed 'Why the Observatory' — stats without wall-of-citations."""
-    k001_line = ""
-    if runs:
-        line = _run_card_metrics_line(runs[-1])
-        k001_line = f"""
+    example_line = ""
+    scored = [
+        run for run in runs if (run.facts.get("headline_metrics") or {}).get("overall") is not None
+    ]
+    if scored:
+        example = scored[-1]
+        line = _run_card_metrics_line(example)
+        partition = (example.meta.get("scores") or {}).get("partition")
+        label = "Final scored example" if partition == "test" else "Latest scored example"
+        example_line = f"""
         <p class="substantiation-live prose">
-          <strong>Latest example (run #{_run_index(runs[-1], runs)}):</strong> {_h(line)} —
+          <strong>{label} (run #{_run_index(example, runs)}):</strong> {_h(line)} —
           plus audit flags the headline metrics never name.
         </p>"""
     return f"""
@@ -978,7 +1021,7 @@ def _substantiation_about_html(runs: list[RunSummary]) -> str:
         </div>
       </div>
 
-      {k001_line}
+      {example_line}
 
       <div class="substantiation-grid">
         <div class="substantiation-col">
@@ -1397,6 +1440,7 @@ def _run_card_html(run: RunSummary, chron: list[RunSummary], prev: RunSummary | 
           <span class="run-card-headline">{_h(run.facts.get("headline", ""))}</span>
           {sparkline}
           <span class="run-card-metrics">{_h(m)}</span>
+          {_score_partition_badge(run)}
           {status_badge}
           {delta}
         </a>
@@ -1440,6 +1484,7 @@ def render_runs_index(
             f'<details class="log-chapter run-chapter" '
             f'id="run-chapter-{_h(key)}"{open_attr}>'
             f'<summary class="log-chapter-head">'
+            f"{_workstream_badge(members[0][0])}"
             f'<span class="log-chapter-id">{_h(_chapter_label(member_ids))}</span>'
             f"{best_badge}"
             f'<span class="log-chapter-meta">{_chapter_sparkline(members)}'
@@ -1450,22 +1495,40 @@ def render_runs_index(
         )
     chapters_html = "".join(chapter_html)
 
-    run_count = f"{len(runs)} run{'s' if len(runs) != 1 else ''} published" if runs else ""
+    workstream_counts: dict[str, int] = {}
+    for run in runs:
+        label = _workstream_label(run)
+        workstream_counts[label] = workstream_counts.get(label, 0) + 1
+    workstream_chips = "".join(
+        f'<span class="workstream-badge">{_h(label)} · {count}</span>'
+        for label, count in sorted(workstream_counts.items())
+    )
+    latest_run = ordered[-1] if ordered else None
+
+    run_count = f"{len(runs)} run receipt{'s' if len(runs) != 1 else ''} published" if runs else ""
     hero_stats = ""
     if scored:
         best_score, best_run = max(scored, key=lambda s: s[0])
         worst_score = min(s for s, _ in scored)
-        run_count += (
-            f" · best {best_score:+.3f} "
-            f'(<a href="{_h(best_run.run_id)}/index.html">{_h(best_run.run_id)}</a>)'
-            f" · latest "
-            f'(<a href="{_h(runs[-1].run_id)}/index.html">{_h(runs[-1].run_id)}</a>)'
+        best_label = (
+            "best official"
+            if (best_run.meta.get("scores") or {}).get("partition") == "test"
+            else "best"
         )
+        run_count += (
+            f" · {best_label} {best_score:+.3f} "
+            f'(<a href="{_h(best_run.run_id)}/index.html">{_h(best_run.run_id)}</a>)'
+        )
+        if latest_run is not None:
+            run_count += (
+                f" · latest "
+                f'(<a href="{_h(latest_run.run_id)}/index.html">{_h(latest_run.run_id)}</a>)'
+            )
         hero_stats = f"""
           <div class="stat-split">
             <div class="stat">
               <span class="stat-num">{best_score:+.3f}</span>
-              <span class="stat-label">best score ·
+              <span class="stat-label">{best_label} score ·
                 <a href="{_h(best_run.run_id)}/index.html">{_h(best_run.run_id)}</a></span>
             </div>
             <div class="stat stat-bad">
@@ -1478,9 +1541,11 @@ def render_runs_index(
           <p class="eyebrow">Kytos Observatory · the record</p>
           <h1>Every run. Including the ones that lost.</h1>
           <p class="runs-header-sub">
-            {len(runs)} submissions to the Virtual Cell Challenge — scores, audit
-            flags, dead ends, and the climb between them. Nothing unpublished.
+            {len(runs)} published run receipts across the research program — scores where
+            a benchmark exists, audit flags, dead ends, and the measurements that closed
+            each axis. Nothing unpublished.
           </p>
+          <p class="runs-workstreams">{workstream_chips}</p>
           {hero_stats}
           <p class="runs-header-count">{run_count}</p>
         </section>
@@ -1596,6 +1661,7 @@ def _score_bars_svg(runs: list[RunSummary], *, root_prefix: str = "../") -> str:
     # can re-order the same rows on demand — score order answers "who won",
     # date order answers "how we got here".
     chrono_rank = {rid: i for i, (rid, _v, _r) in enumerate(pts)}
+    run_by_id = {rid: run for rid, _v, run in pts}
     pts = [(rid, v) for rid, v, _ in pts]
     pts.sort(key=lambda p: -p[1])  # best first
     if len(pts) < 2:
@@ -1618,6 +1684,8 @@ def _score_bars_svg(runs: list[RunSummary], *, root_prefix: str = "../") -> str:
     for i, (rid, v) in enumerate(pts):
         y = pad_t + i * row_h
         label = re.sub(r"-(validation|baseline)$", "", rid)
+        if (run_by_id[rid].meta.get("scores") or {}).get("partition") == "test":
+            label += " †"
         cls = "bar-pos" if v >= 0 else "bar-neg"
         mark = " is-best" if rid == best_id else (" is-latest" if rid == latest_id else "")
         rows.append(
@@ -1639,9 +1707,18 @@ def _score_bars_svg(runs: list[RunSummary], *, root_prefix: str = "../") -> str:
         f"{lo:+.3f}</text>"
         f'<text class="bar-axis" x="{x0:.1f}" y="{h - 8}" text-anchor="middle">0</text>'
     )
+    has_test_result = any(
+        (run.meta.get("scores") or {}).get("partition") == "test" for run in run_by_id.values()
+    )
+    basis_note = (
+        " † marks the official hidden-test result; other rows are validation or internal "
+        "measurements as declared in each receipt."
+        if has_test_result
+        else ""
+    )
     caption = (
         '<p class="traj-caption" id="runs-bars-caption">Every submitted run, '
-        "best → worst — click a bar for the full record.</p>"
+        f"best → worst — click a bar for the full record.{_h(basis_note)}</p>"
     )
     return f"""
     <div class="score-trajectory score-bars" data-runs-bars data-row-h="{row_h}">
@@ -1801,7 +1878,14 @@ def _log_entry_text(run: RunSummary) -> str:
 
 
 def _campaign_key(run_id: str) -> str:
-    """Campaign a run belongs to — the kNNN prefix groups sweep variants."""
+    """Campaign a run belongs to — the kNNN prefix groups sweep variants.
+
+    The VQCC analyses are many small measurements of one competition portfolio;
+    grouping them as a single campaign keeps the public record legible instead
+    of letting fifteen qNNN audit notes crowd out the biological engine arc.
+    """
+    if re.match(r"^q\d+", run_id):
+        return "vqcc"
     match = re.match(r"^k\d+", run_id)
     return match.group(0) if match else run_id
 
@@ -1809,18 +1893,21 @@ def _campaign_key(run_id: str) -> str:
 def _campaign_chapters(
     items: list[tuple[RunSummary, Any]],
 ) -> list[dict[str, Any]]:
-    """Group consecutive runs by campaign — shared by home log + runs index.
+    """Group runs by campaign — shared by home log + runs index.
 
     Each chapter is ``{"key": campaign, "members": [(run, payload), ...]}`` in
-    chronological order; callers decide open-state and inner content.
+    the caller's run order; chapter order follows each campaign's first member.
     """
     chapters: list[dict[str, Any]] = []
+    by_key: dict[str, dict[str, Any]] = {}
     for run, payload in items:
         key = _campaign_key(run.run_id)
-        if chapters and chapters[-1]["key"] == key:
-            chapters[-1]["members"].append((run, payload))
-        else:
-            chapters.append({"key": key, "members": [(run, payload)]})
+        chapter = by_key.get(key)
+        if chapter is None:
+            chapter = {"key": key, "members": []}
+            by_key[key] = chapter
+            chapters.append(chapter)
+        chapter["members"].append((run, payload))
     return chapters
 
 
@@ -1871,6 +1958,8 @@ def _chapter_sparkline(members: list[tuple[RunSummary, Any]]) -> str:
 
 def _chapter_label(run_ids: list[str]) -> str:
     """Display name for a campaign chapter, derived from shared run-id prefix."""
+    if run_ids and all(re.match(r"^q\d+", run_id) for run_id in run_ids):
+        return "vqcc circuit compilation"
     if len(run_ids) == 1:
         return re.sub(r"-(validation|baseline)$", "", run_ids[0])
     raw = os.path.commonprefix(run_ids)
@@ -1978,6 +2067,7 @@ def _run_log_section(runs: list[RunSummary], *, root_prefix: str = "") -> str:
         chapter_html.append(
             f'<details class="log-chapter" id="log-chapter-{_h(key)}"{open_attr}>'
             f'<summary class="log-chapter-head">'
+            f"{_workstream_badge(members[0][0])}"
             f'<span class="log-chapter-id">{_h(_chapter_label(member_ids))}</span>'
             f"{best_badge}"
             f'<span class="log-chapter-meta">{_h(meta)}</span>'
@@ -2131,7 +2221,7 @@ def render_run_detail(
     # metrics/ dir — render the score as plain text rather than a dead link.
     csv_exists = (run.path / "metrics" / "agg_results.csv").is_file()
     csv_href = "metrics/agg_results.csv" if csv_exists else None
-    score_line = _run_score_line(facts, csv_href)
+    score_line = _run_score_line(run, csv_href)
 
     evidence_hint = _evidence_hint(literature, entity_summary)
     lit_count = len(literature)
@@ -2535,15 +2625,16 @@ def _disclosure_section(
     """
 
 
-def _run_score_line(facts: dict, csv_href: str | None) -> str:
+def _run_score_line(run: RunSummary, csv_href: str | None) -> str:
     """Single hero score surface: % ceiling + audit warns (links to metrics CSV)."""
-    line = _metrics_line_from_facts(facts)
+    line = _metrics_line_from_facts(run.facts)
     if not line or line == "—":
         return ""
+    badge = _score_partition_badge(run)
     if csv_href is None:
-        return f'<p class="run-score-line"><span>{_h(line)}</span></p>'
+        return f'<p class="run-score-line">{badge}<span>{_h(line)}</span></p>'
     return (
-        f'<p class="run-score-line">'
+        f'<p class="run-score-line">{badge}'
         f'<a class="run-score-link" href="{_h(csv_href)}" title="Open metrics CSV">'
         f"{_h(line)}</a></p>"
     )
@@ -2913,7 +3004,9 @@ def _run_stat_grid(run: RunSummary) -> str:
     stats: list[tuple[str, str]] = []
     rank = scores.get("rank")
     if rank:
-        stats.append(("Leaderboard rank", f"#{rank}"))
+        entries = scores.get("final_entries")
+        rank_text = f"#{rank}/{entries}" if entries else f"#{rank}"
+        stats.append(("Leaderboard rank", rank_text))
     overall = scores.get("overall")
     if overall is not None:
         stats.append(("Overall score", f"{float(overall):.3f}"))

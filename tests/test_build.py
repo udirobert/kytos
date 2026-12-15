@@ -50,7 +50,7 @@ def test_build_produces_run_page(tmp_path: Path) -> None:
     assert 'property="og:image"' in home_html
     assert 'name="twitter:card"' in home_html
     assert "https://kytos.example/" in home_html
-    assert "Inspect latest run" in home_html
+    assert "Inspect latest publication" in home_html
     assert "Compare every run" in home_html
     assert "home-scroll-hint" not in home_html
     assert "home-data-strip" not in home_html
@@ -58,7 +58,7 @@ def test_build_produces_run_page(tmp_path: Path) -> None:
     assert "home-vessel-legend" in home_html
     # (run-strip presence depends on run count — the strip renders when ≥2
     # runs exist; do not pin it either way here)
-    assert "Latest run" in home_html
+    assert "Latest publication" in home_html
     assert "Scorecard" in home_html
     assert "log-chapter" in home_html
     # Home uses the chronological sparkline; /runs/ uses a score-sorted
@@ -116,7 +116,14 @@ def test_build_produces_run_page(tmp_path: Path) -> None:
     assert "cm-col-label" in runs_html
     assert "component-matrix" not in home_html
     # Bar rows link into run pages relative to /runs/ — pin the best row.
-    assert 'class="traj-bar-row is-best" href="../runs/k040-sagr-dm/index.html"' in runs_html
+    assert 'class="traj-bar-row is-best" href="../runs/k043-final-sagr-dm/index.html"' in runs_html
+    assert "k043-final-sagr-dm †" in runs_html
+    assert "official hidden-test result" in runs_html
+
+    final_html = (dist / "runs" / "k043-final-sagr-dm" / "index.html").read_text(encoding="utf-8")
+    assert "official final · hidden test panel" in final_html
+    assert "#312/805" in final_html
+    assert "Overall score 0.138" in final_html
 
     # Quantum workstream page — c008 QPU tomography showcase.
     quantum = dist / "quantum" / "index.html"
