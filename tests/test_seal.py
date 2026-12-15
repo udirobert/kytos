@@ -7,8 +7,11 @@ detected, and (b) the pre-registration rule still applies to private runs, so
 """
 
 import json
+import os
 import sys
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
@@ -122,6 +125,8 @@ def test_a_clone_without_the_private_content_still_passes(tmp_path, monkeypatch)
 
 def test_the_real_ledger_covers_the_real_private_notes():
     """Every sealed record in the repo points at a path that exists locally."""
+    if os.environ.get("CI") == "true" and not (REPO / "experiments/_private").is_dir():
+        pytest.skip("sealed private notes are intentionally local-only")
     rows = sp.read_seals()
     for row in rows:
         assert (REPO / row["path"]).is_file(), row["path"]

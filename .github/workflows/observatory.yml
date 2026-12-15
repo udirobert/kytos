@@ -17,6 +17,7 @@ on:
       - "experiments/**"
       - "tools/**"
       - "src/**"
+      - "tests/**"
       - ".github/workflows/observatory.yml"
   workflow_dispatch:
   schedule:
