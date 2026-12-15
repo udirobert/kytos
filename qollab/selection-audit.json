@@ -1,0 +1,593 @@
+{
+  "by_time": {
+    "0.5": {
+      "cases": 9,
+      "classical_decreased": 3,
+      "quantum_increased": 3,
+      "quantum_up_classical_down": 0,
+      "selected_case": {
+        "altered_classical": 0.003208683027962892,
+        "altered_quantum": 0.0003975499629090367,
+        "deleted_edge": [
+          0,
+          11
+        ],
+        "delta_classical": -0.010740102534895917,
+        "delta_quantum": -0.012624949217692194,
+        "divergence": -0.001884846682796277,
+        "nodes": [
+          0,
+          3,
+          8,
+          11
+        ],
+        "recorded_classical": 0.01394878556285881,
+        "recorded_quantum": 0.01302249918060123,
+        "time": 0.5
+      },
+      "top_divergence": [
+        {
+          "altered_classical": 0.0032086830279628915,
+          "altered_quantum": 0.0003975499629090367,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.010740102534895919,
+          "delta_quantum": -0.01262494921769219,
+          "divergence": -0.0018848466827962717,
+          "nodes": [
+            0,
+            8,
+            11,
+            17
+          ],
+          "recorded_classical": 0.01394878556285881,
+          "recorded_quantum": 0.013022499180601227,
+          "time": 0.5
+        },
+        {
+          "altered_classical": 0.0032086830279628915,
+          "altered_quantum": 0.0003975499629090367,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.010740102534895919,
+          "delta_quantum": -0.01262494921769219,
+          "divergence": -0.0018848466827962717,
+          "nodes": [
+            0,
+            8,
+            11,
+            19
+          ],
+          "recorded_classical": 0.01394878556285881,
+          "recorded_quantum": 0.013022499180601227,
+          "time": 0.5
+        },
+        {
+          "altered_classical": 0.003208683027962892,
+          "altered_quantum": 0.0003975499629090367,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.010740102534895917,
+          "delta_quantum": -0.012624949217692194,
+          "divergence": -0.001884846682796277,
+          "nodes": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "recorded_classical": 0.01394878556285881,
+          "recorded_quantum": 0.01302249918060123,
+          "time": 0.5
+        }
+      ]
+    },
+    "1.0": {
+      "cases": 9,
+      "classical_decreased": 3,
+      "quantum_increased": 3,
+      "quantum_up_classical_down": 0,
+      "selected_case": {
+        "altered_classical": 0.01631061960583003,
+        "altered_quantum": 0.01948333446861161,
+        "deleted_edge": [
+          0,
+          11
+        ],
+        "delta_classical": -0.022197827981932886,
+        "delta_quantum": -0.09878626905073934,
+        "divergence": -0.07658844106880645,
+        "nodes": [
+          0,
+          3,
+          8,
+          11
+        ],
+        "recorded_classical": 0.038508447587762916,
+        "recorded_quantum": 0.11826960351935095,
+        "time": 1.0
+      },
+      "top_divergence": [
+        {
+          "altered_classical": 0.050945743895924905,
+          "altered_quantum": 0.14020248949845082,
+          "deleted_edge": [
+            3,
+            11
+          ],
+          "delta_classical": 0.01243729630816199,
+          "delta_quantum": 0.02193288597909987,
+          "divergence": 0.00949558967093788,
+          "nodes": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "recorded_classical": 0.038508447587762916,
+          "recorded_quantum": 0.11826960351935095,
+          "time": 1.0
+        },
+        {
+          "altered_classical": 0.050945743895924905,
+          "altered_quantum": 0.14020248949845074,
+          "deleted_edge": [
+            11,
+            17
+          ],
+          "delta_classical": 0.012437296308161976,
+          "delta_quantum": 0.021932885979099717,
+          "divergence": 0.009495589670937742,
+          "nodes": [
+            0,
+            8,
+            11,
+            17
+          ],
+          "recorded_classical": 0.03850844758776293,
+          "recorded_quantum": 0.11826960351935102,
+          "time": 1.0
+        },
+        {
+          "altered_classical": 0.050945743895924905,
+          "altered_quantum": 0.14020248949845074,
+          "deleted_edge": [
+            11,
+            19
+          ],
+          "delta_classical": 0.012437296308161976,
+          "delta_quantum": 0.021932885979099717,
+          "divergence": 0.009495589670937742,
+          "nodes": [
+            0,
+            8,
+            11,
+            19
+          ],
+          "recorded_classical": 0.03850844758776293,
+          "recorded_quantum": 0.11826960351935102,
+          "time": 1.0
+        }
+      ]
+    },
+    "1.5": {
+      "cases": 9,
+      "classical_decreased": 3,
+      "quantum_increased": 3,
+      "quantum_up_classical_down": 0,
+      "selected_case": {
+        "altered_classical": 0.036046379212305676,
+        "altered_quantum": 0.14050752571901376,
+        "deleted_edge": [
+          0,
+          11
+        ],
+        "delta_classical": -0.02551410365897147,
+        "delta_quantum": -0.07997646924851098,
+        "divergence": -0.05446236558953951,
+        "nodes": [
+          0,
+          3,
+          8,
+          11
+        ],
+        "recorded_classical": 0.06156048287127715,
+        "recorded_quantum": 0.22048399496752474,
+        "time": 1.5
+      },
+      "top_divergence": [
+        {
+          "altered_classical": 0.07867021517749782,
+          "altered_quantum": 0.31827956597428986,
+          "deleted_edge": [
+            11,
+            17
+          ],
+          "delta_classical": 0.01710973230622069,
+          "delta_quantum": 0.09779557100676514,
+          "divergence": 0.08068583870054445,
+          "nodes": [
+            0,
+            8,
+            11,
+            17
+          ],
+          "recorded_classical": 0.061560482871277133,
+          "recorded_quantum": 0.22048399496752472,
+          "time": 1.5
+        },
+        {
+          "altered_classical": 0.07867021517749782,
+          "altered_quantum": 0.31827956597428986,
+          "deleted_edge": [
+            11,
+            19
+          ],
+          "delta_classical": 0.01710973230622069,
+          "delta_quantum": 0.09779557100676514,
+          "divergence": 0.08068583870054445,
+          "nodes": [
+            0,
+            8,
+            11,
+            19
+          ],
+          "recorded_classical": 0.061560482871277133,
+          "recorded_quantum": 0.22048399496752472,
+          "time": 1.5
+        },
+        {
+          "altered_classical": 0.07867021517749784,
+          "altered_quantum": 0.31827956597428975,
+          "deleted_edge": [
+            3,
+            11
+          ],
+          "delta_classical": 0.01710973230622069,
+          "delta_quantum": 0.097795571006765,
+          "divergence": 0.08068583870054431,
+          "nodes": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "recorded_classical": 0.06156048287127715,
+          "recorded_quantum": 0.22048399496752474,
+          "time": 1.5
+        }
+      ]
+    },
+    "2.0": {
+      "cases": 9,
+      "classical_decreased": 3,
+      "quantum_increased": 6,
+      "quantum_up_classical_down": 3,
+      "selected_case": {
+        "altered_classical": 0.05758326925068416,
+        "altered_quantum": 0.40502408630404957,
+        "deleted_edge": [
+          0,
+          11
+        ],
+        "delta_classical": -0.022328778949480918,
+        "delta_quantum": 0.21451601976879403,
+        "divergence": 0.23684479871827496,
+        "nodes": [
+          0,
+          3,
+          8,
+          11
+        ],
+        "recorded_classical": 0.07991204820016508,
+        "recorded_quantum": 0.19050806653525554,
+        "time": 2.0
+      },
+      "top_divergence": [
+        {
+          "altered_classical": 0.05758326925068416,
+          "altered_quantum": 0.40502408630404957,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.022328778949480918,
+          "delta_quantum": 0.21451601976879403,
+          "divergence": 0.23684479871827496,
+          "nodes": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "recorded_classical": 0.07991204820016508,
+          "recorded_quantum": 0.19050806653525554,
+          "time": 2.0
+        },
+        {
+          "altered_classical": 0.05758326925068421,
+          "altered_quantum": 0.40502408630404957,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.02232877894948091,
+          "delta_quantum": 0.21451601976879378,
+          "divergence": 0.23684479871827469,
+          "nodes": [
+            0,
+            8,
+            11,
+            17
+          ],
+          "recorded_classical": 0.07991204820016512,
+          "recorded_quantum": 0.1905080665352558,
+          "time": 2.0
+        },
+        {
+          "altered_classical": 0.05758326925068421,
+          "altered_quantum": 0.40502408630404957,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.02232877894948091,
+          "delta_quantum": 0.21451601976879378,
+          "divergence": 0.23684479871827469,
+          "nodes": [
+            0,
+            8,
+            11,
+            19
+          ],
+          "recorded_classical": 0.07991204820016512,
+          "recorded_quantum": 0.1905080665352558,
+          "time": 2.0
+        }
+      ]
+    },
+    "3.0": {
+      "cases": 9,
+      "classical_decreased": 3,
+      "quantum_increased": 3,
+      "quantum_up_classical_down": 3,
+      "selected_case": {
+        "altered_classical": 0.09557982010049317,
+        "altered_quantum": 0.5734138255121893,
+        "deleted_edge": [
+          0,
+          11
+        ],
+        "delta_classical": -0.007666686320092916,
+        "delta_quantum": 0.1420805910268904,
+        "divergence": 0.14974727734698334,
+        "nodes": [
+          0,
+          3,
+          8,
+          11
+        ],
+        "recorded_classical": 0.10324650642058608,
+        "recorded_quantum": 0.4313332344852989,
+        "time": 3.0
+      },
+      "top_divergence": [
+        {
+          "altered_classical": 0.09557982010049315,
+          "altered_quantum": 0.5734138255121897,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.007666686320092916,
+          "delta_quantum": 0.14208059102689075,
+          "divergence": 0.14974727734698368,
+          "nodes": [
+            0,
+            8,
+            11,
+            17
+          ],
+          "recorded_classical": 0.10324650642058607,
+          "recorded_quantum": 0.4313332344852989,
+          "time": 3.0
+        },
+        {
+          "altered_classical": 0.09557982010049315,
+          "altered_quantum": 0.5734138255121897,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.007666686320092916,
+          "delta_quantum": 0.14208059102689075,
+          "divergence": 0.14974727734698368,
+          "nodes": [
+            0,
+            8,
+            11,
+            19
+          ],
+          "recorded_classical": 0.10324650642058607,
+          "recorded_quantum": 0.4313332344852989,
+          "time": 3.0
+        },
+        {
+          "altered_classical": 0.09557982010049317,
+          "altered_quantum": 0.5734138255121893,
+          "deleted_edge": [
+            0,
+            11
+          ],
+          "delta_classical": -0.007666686320092916,
+          "delta_quantum": 0.1420805910268904,
+          "divergence": 0.14974727734698334,
+          "nodes": [
+            0,
+            3,
+            8,
+            11
+          ],
+          "recorded_classical": 0.10324650642058608,
+          "recorded_quantum": 0.4313332344852989,
+          "time": 3.0
+        }
+      ]
+    }
+  },
+  "case_count_per_time": 9,
+  "connected_four_node_slices": [
+    [
+      0,
+      1,
+      3,
+      8
+    ],
+    [
+      0,
+      1,
+      8,
+      11
+    ],
+    [
+      0,
+      1,
+      8,
+      14
+    ],
+    [
+      0,
+      2,
+      3,
+      8
+    ],
+    [
+      0,
+      2,
+      8,
+      11
+    ],
+    [
+      0,
+      2,
+      8,
+      14
+    ],
+    [
+      0,
+      3,
+      8,
+      11
+    ],
+    [
+      0,
+      4,
+      8,
+      11
+    ],
+    [
+      0,
+      5,
+      8,
+      11
+    ],
+    [
+      0,
+      8,
+      9,
+      11
+    ],
+    [
+      0,
+      8,
+      11,
+      12
+    ],
+    [
+      0,
+      8,
+      11,
+      13
+    ],
+    [
+      0,
+      8,
+      11,
+      14
+    ],
+    [
+      0,
+      8,
+      11,
+      16
+    ],
+    [
+      0,
+      8,
+      11,
+      17
+    ],
+    [
+      0,
+      8,
+      11,
+      18
+    ],
+    [
+      0,
+      8,
+      11,
+      19
+    ]
+  ],
+  "deletion_controlled_four_node_slices": [
+    [
+      0,
+      3,
+      8,
+      11
+    ],
+    [
+      0,
+      8,
+      11,
+      17
+    ],
+    [
+      0,
+      8,
+      11,
+      19
+    ]
+  ],
+  "generated_by": "tools/qollab_selection_audit.py",
+  "graph": "experiments/cleveland/c008-moth-qpu-tomography/metrics/graphs/kras_core.json",
+  "readout_node": 8,
+  "schema_version": 1,
+  "selected_case_key": {
+    "deleted_edge": [
+      0,
+      11
+    ],
+    "nodes": [
+      0,
+      3,
+      8,
+      11
+    ]
+  },
+  "source_node": 0,
+  "times": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ]
+}

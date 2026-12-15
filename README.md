@@ -25,11 +25,11 @@ and video briefings for community scrutiny.
   `ibm_fez` — protein contact-graph coupling maps through Moth's `graph-v1`
   engine, plus a read-back receipt at Pearson 0.98. Exhibit:
   [kytosapp.netlify.app/quantum/](https://kytosapp.netlify.app/quantum/).
-- **Qollab hackathon (separate; 2026-10-11):** a self-contained Qiskit
-  source-to-pocket graph-walk demo built from a disclosed slice of earlier
-  Cleveland work ran on Qollab's free built-in and IonQ Forte 1 simulators.
-  The project is still a **draft**, not a blind biological validation or a
-  submission. Status, research limits, and next gates:
+- **Qollab hackathon follow-on:** the self-contained Qiskit
+  source-to-pocket graph-walk demo is published as `papa/kytos` v1.0 after
+  running on Qollab's free built-in and IonQ Forte 1 simulators. It is not a
+  blind biological validation or quantum-advantage claim. The active next
+  step is the post-submission IonQ hardware-measurement plan:
   [Qollab workstream](docs/qollab-hackathon.md).
 
 Start here:
@@ -108,7 +108,8 @@ require external compute; see [`AGENTS.md`](AGENTS.md).
 | [`docs/demo-script.md`](docs/demo-script.md) | 7-beat pitch script for a 2-min Loom |
 | [`NOTES.md`](NOTES.md) | Task, motivation, catalog learnings |
 | [`docs/cleveland/`](docs/cleveland/) | **Separate** Cleveland Clinic / GQAI 2026 workstream |
-| [`docs/qollab-hackathon.md`](docs/qollab-hackathon.md) | Qollab demo status, evidence, research gap, and product-surface decision |
+| [`docs/qollab-hackathon.md`](docs/qollab-hackathon.md) | Qollab evidence, research limits, product surface, and IonQ hardware-credit plan |
+| [`docs/kaggle-verifiable-quantum-circuit-compilation.md`](docs/kaggle-verifiable-quantum-circuit-compilation.md) | Kaggle plan: Google Quantum AI verifiable circuit compilation via kickmix (entry 2027-01-13, final 2027-01-20) |
 
 ## Layout
 
