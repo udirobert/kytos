@@ -139,19 +139,21 @@ measured transfer in a controlled way.
   axis therefore comes from the L0 corpus, pooled per manifest context, and the
   in-context numbers already measured are the pooled-consensus arms.
 
-  These are the same four contexts as the L1/L2 stores, so the transfer matrix
-  is **4 × 4 = 12 cross-context cells plus 4 in-context controls**, all
-  measurable with the harness k207 already built. Panel coverage is irrelevant
-  here: the benchmark needs real perturbed cells and target labels, not panel
-  targets — which is why the k039 finding (no public corpus covers panel targets
-  in the missing lineages) does not block it.
+  These are the same four contexts as the L1/L2 stores. The realized k222
+  instrument used six donor contexts (the four panel lines plus hek293t/hct116
+  negative controls) by four target rows, skipping the diagonal: **20
+  cross-context cells**, with the already measured pooled arms as controls.
+  Panel coverage is irrelevant here: the benchmark needs real perturbed cells
+  and target labels, not panel targets — which is why the k039 finding (no
+  public corpus covers panel targets in the missing lineages) does not block it.
 - Report a 2×2…4×4 transfer matrix with anchors, refreshed on every engine
   change. This table, not the in-context table, is the one that predicts a
   competition score.
-- Kill criterion (narrowed by the 2026-11-26 inventory): the data exists, so the
-  risk is no longer procurement but **build cost**. If the 4-context harness is
-  not producing a full matrix by 2027-01-31, cut to two directions
-  (k562↔rpe1, the two Replogle screens) and say so — the point is to have the
+- Kill criterion (narrowed by the 2026-11-26 inventory; **avoided** — k222
+  produced the full normalized matrix on 2026-12-15): the data exists, so the
+  risk was build cost rather than procurement. If the matrix had not landed by
+  2027-01-31, the fallback would have been two directions (k562↔rpe1) — the
+  point is to have the
   number, not the largest possible table.
 
 ### 5. Signal content — from C to A
@@ -211,7 +213,7 @@ that spends every available slot on a pre-declared probe.
 | phase | window | work | gate |
 |---|---|---|---|
 | **P0 instruments** | 2026-12-01 → 2026-12-19 | k214 scaled span; split-half ceilings; `metric-contract.md` + golden-arm CI; pre-registration enforcement + ledger backfilled; k212 ship decision | **mostly landed 2026-12-15 (k224):** all four anchors schema-v2, contract + static golden drift tests green; still open: executable golden-arm regeneration in CI and observatory/facts coverage |
-| **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); full 4×4 transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context. Amendment A1 is filed and implemented; the Modal cap is the remaining blocker |
+| **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); multi-donor transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context. **Done 2026-12-15:** k222 P1/P3 falsified, P2 held; magnitude/expression calibration exposed as the gap |
 | **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | spec written: **`docs/engine-v2-sign-head.md`** (features, LOSO leakage rules, Gate A delta-space AUC, Gate B wired `fid`+`reach`, kill criteria) | AUC ≥ 0.65 and held-out `fid` +0.05, or the axis is killed in writing |
 | **P3 content** | 2027-01-15 → 2027-06-30 | k210 bulk source; any new cell-level lineage source; consensus rebuild with anchors | each source beats the null on covered targets, measured |
 | **P4 rehearsal** | 2027-07-01 → 2027-08-31 | submission rehearsal ×3, mock panels end to end; runbook rewrite | three clean rehearsals, receipts on disk |

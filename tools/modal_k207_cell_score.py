@@ -133,6 +133,10 @@ DE_AMP = {"k562": 4.0, "rpe1": 1.0, "jurkat": 4.0, "hepg2": 1.0}
 # point. This is deliberately separate from DE_AMP, which belongs to the older
 # weighted sign/gate experiments and still needs its own fresh refit.
 MATRIX_AMP = {"k562": 2.0, "rpe1": 2.0, "jurkat": 2.0, "hepg2": 2.0}
+# The filed matrix is a fixed 150-target-per-row instrument. Other stages keep
+# the smaller historical default for sweeps, but `matrix` must not silently run
+# a 40-target pilot and get reported as the predeclared experiment.
+MATRIX_N_TARGETS = 150
 # P1 donors come from the L0 evidence layer, not from the pooled L1 stores: the
 # four `bmb-<ctx>` stores differ only in a 1-9 target mask over the SAME 25-source
 # pool (verified 2026-11-26), so they carry no context identity and cannot be
@@ -1122,6 +1126,7 @@ def main(
         return
     if stage == "matrix":
         donors = [d for d in (grid.split(",") if grid else DONORS) if d.strip()]
+        print(f"matrix filed target count: {MATRIX_N_TARGETS} per row", flush=True)
         calls = []
         for tgt in ("k562", "rpe1", "jurkat", "hepg2"):
             for d in donors:
@@ -1132,7 +1137,7 @@ def main(
                     (
                         f"{tgt}<-{d}",
                         score.spawn(
-                            n_targets,
+                            MATRIX_N_TARGETS,
                             "",
                             MATRIX_AMP[tgt],
                             False,

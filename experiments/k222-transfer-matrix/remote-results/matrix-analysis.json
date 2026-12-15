@@ -1,0 +1,1139 @@
+{
+  "cells": [
+    {
+      "coverage_fraction": 1.0,
+      "donor": "rpe1",
+      "n_scored": 150,
+      "policy_mean": -0.15001768287152623,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5026648328965959,
+        "de_wilcoxon_direction_reach_raw": 0.23384700561373584,
+        "de_wilcoxon_lfc_nmae": 1.7031889054455476,
+        "de_wilcoxon_sig_jaccard": 0.058448996753394745,
+        "expr_distance_unbiased": 0.007112500431741388,
+        "expr_mse_unbiased": 0.10263942822700699,
+        "expr_mse_unbiased_capped": 0.10265002647575942,
+        "expr_mse_unbiased_capped_norm": 14.432340280452838,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.5336465324384788
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-k562-x-rpe1.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 0.3103117411228035,
+        "factor_median": 0.04555452740755091,
+        "factor_min": 0.011051726296434588,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 8118,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -2.030005750723459,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6592512062095262,
+        "de_wilcoxon_direction_reach_raw": 0.17169010680510416,
+        "de_wilcoxon_lfc_nmae": -1.1928927817400483,
+        "de_wilcoxon_sig_jaccard": -0.5575237485922839,
+        "expr_mse_unbiased_capped_norm": -11.279928407111598,
+        "pds_cosine": 0.019369120088544578
+      },
+      "status": "ok",
+      "target": "k562"
+    },
+    {
+      "coverage_fraction": 0.9466666666666667,
+      "donor": "jurkat",
+      "n_scored": 142,
+      "policy_mean": 0.24747855970637642,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5843278696180136,
+        "de_wilcoxon_direction_reach_raw": 0.3796252290581238,
+        "de_wilcoxon_lfc_nmae": 0.9180704154346868,
+        "de_wilcoxon_sig_jaccard": 0.06956941116263032,
+        "expr_distance_unbiased": 0.006785852376474154,
+        "expr_mse_unbiased": 0.01615211784560331,
+        "expr_mse_unbiased_capped": 0.016183411583356073,
+        "expr_mse_unbiased_capped_norm": 2.3848752795540147,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8169014084507044
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-k562-x-jurkat.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 3.296546795449596,
+        "factor_median": 0.7237397493016555,
+        "factor_min": 0.2648908014800366,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 142,
+        "overlap_median": 8105,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.08042585741790019,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7663532987730659,
+        "de_wilcoxon_direction_reach_raw": 0.3414411895945275,
+        "de_wilcoxon_lfc_nmae": 0.14426061799687104,
+        "de_wilcoxon_sig_jaccard": -0.4872442327829015,
+        "expr_mse_unbiased_capped_norm": -1.0023162137308574,
+        "pds_cosine": 0.7200604846566956
+      },
+      "status": "ok",
+      "target": "k562"
+    },
+    {
+      "coverage_fraction": 0.94,
+      "donor": "hepg2",
+      "n_scored": 141,
+      "policy_mean": 0.23226708772901813,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5583915848422852,
+        "de_wilcoxon_direction_reach_raw": 0.34663300437529454,
+        "de_wilcoxon_lfc_nmae": 0.9234032007896247,
+        "de_wilcoxon_sig_jaccard": 0.0663136567877172,
+        "expr_distance_unbiased": 0.0072082954233166786,
+        "expr_mse_unbiased": 0.016960673077589604,
+        "expr_mse_unbiased_capped": 0.01698965897800768,
+        "expr_mse_unbiased_capped_norm": 2.356959305947869,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8212765957446809
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-k562-x-hepg2.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 5.852962048578548,
+        "factor_median": 0.6923514095520096,
+        "factor_min": 0.23131013652454907,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 141,
+        "overlap_median": 8845,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.06918354064875665,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7323375373670754,
+        "de_wilcoxon_direction_reach_raw": 0.3030234771871686,
+        "de_wilcoxon_lfc_nmae": 0.13517822832174853,
+        "de_wilcoxon_sig_jaccard": -0.5078201603196615,
+        "expr_mse_unbiased_capped_norm": -0.9785012824815688,
+        "pds_cosine": 0.7308834438177776
+      },
+      "status": "ok",
+      "target": "k562"
+    },
+    {
+      "coverage_fraction": 0.9266666666666666,
+      "donor": "hek293t",
+      "n_scored": 139,
+      "policy_mean": 0.2000160093527805,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.49862150414971523,
+        "de_wilcoxon_direction_reach_raw": 0.2527340804694786,
+        "de_wilcoxon_lfc_nmae": 0.9408110352722077,
+        "de_wilcoxon_sig_jaccard": 0.07434995726274421,
+        "expr_distance_unbiased": 0.007196999650694166,
+        "expr_mse_unbiased": 0.0160288960777866,
+        "expr_mse_unbiased_capped": 0.016054090033628045,
+        "expr_mse_unbiased_capped_norm": 2.2306642785621915,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8103951621311646
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-k562-x-hek293t.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 3.387817520497328,
+        "factor_median": 0.6922273675285684,
+        "factor_min": 0.33772372845767545,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 139,
+        "overlap_median": 17129,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.05488937012720813,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6539483300601794,
+        "de_wilcoxon_direction_reach_raw": 0.1936831132482805,
+        "de_wilcoxon_lfc_nmae": 0.10553054411025911,
+        "de_wilcoxon_sig_jaccard": -0.4570318276641313,
+        "expr_mse_unbiased_capped_norm": -0.870759835353434,
+        "pds_cosine": 0.7039658963620952
+      },
+      "status": "ok",
+      "target": "k562"
+    },
+    {
+      "coverage_fraction": 0.9333333333333333,
+      "donor": "hct116",
+      "n_scored": 140,
+      "policy_mean": 0.1985393834126686,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5227743746494381,
+        "de_wilcoxon_direction_reach_raw": 0.2743068255665,
+        "de_wilcoxon_lfc_nmae": 0.9408355876808462,
+        "de_wilcoxon_sig_jaccard": 0.07425169676674842,
+        "expr_distance_unbiased": 0.007157529413116537,
+        "expr_mse_unbiased": 0.016906407192088895,
+        "expr_mse_unbiased_capped": 0.016935450219794628,
+        "expr_mse_unbiased_capped_norm": 2.366102776854756,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7841212744090441
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-k562-x-hct116.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 2.1440345958742415,
+        "factor_median": 0.7456465848544406,
+        "factor_min": 0.2846557349183503,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 140,
+        "overlap_median": 16457,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.03415579730517292,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6856251213698279,
+        "de_wilcoxon_direction_reach_raw": 0.218803441596613,
+        "de_wilcoxon_lfc_nmae": 0.1054887283370982,
+        "de_wilcoxon_sig_jaccard": -0.45765282071597646,
+        "expr_mse_unbiased_capped_norm": -0.9863015166449741,
+        "pds_cosine": 0.638971829888449
+      },
+      "status": "ok",
+      "target": "k562"
+    },
+    {
+      "coverage_fraction": 1.0,
+      "donor": "k562",
+      "n_scored": 150,
+      "policy_mean": 0.3149679809186036,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.39026344127745155,
+        "de_wilcoxon_direction_reach_raw": 0.27479361158288185,
+        "de_wilcoxon_lfc_nmae": 0.8945262693326257,
+        "de_wilcoxon_sig_jaccard": 0.09039952667846274,
+        "expr_distance_unbiased": 0.027672597454607675,
+        "expr_mse_unbiased": 0.026064329520331664,
+        "expr_mse_unbiased_capped": 0.02610231794530691,
+        "expr_mse_unbiased_capped_norm": 0.9432550734756089,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7962863534675615
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-rpe1-x-k562.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.1859523160161187,
+        "factor_median": 0.8100520926053023,
+        "factor_min": 0.42054582133048285,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 7982,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.3149679809186036,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4750765778818488,
+        "de_wilcoxon_direction_reach_raw": 0.205075394956016,
+        "de_wilcoxon_lfc_nmae": 0.16913368731656994,
+        "de_wilcoxon_sig_jaccard": 0.2192795593905347,
+        "expr_mse_unbiased_capped_norm": 0.11121257569583998,
+        "pds_cosine": 0.7100300902708122
+      },
+      "status": "ok",
+      "target": "rpe1"
+    },
+    {
+      "coverage_fraction": 0.9866666666666667,
+      "donor": "jurkat",
+      "n_scored": 148,
+      "policy_mean": 0.30718263172134863,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.42203796519888487,
+        "de_wilcoxon_direction_reach_raw": 0.2467869689102093,
+        "de_wilcoxon_lfc_nmae": 0.8999113282162985,
+        "de_wilcoxon_sig_jaccard": 0.08509439607236788,
+        "expr_distance_unbiased": 0.027539963530203184,
+        "expr_mse_unbiased": 0.02735430094099762,
+        "expr_mse_unbiased_capped": 0.02739911174593549,
+        "expr_mse_unbiased_capped_norm": 0.9948855493540062,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8057087699944842
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-rpe1-x-jurkat.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 2.0970633759695776,
+        "factor_median": 0.5836875420828553,
+        "factor_min": 0.19665504941762127,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 148,
+        "overlap_median": 8108,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.30718263172134863,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5137596162218574,
+        "de_wilcoxon_direction_reach_raw": 0.17374732669219414,
+        "de_wilcoxon_lfc_nmae": 0.1579867766321943,
+        "de_wilcoxon_sig_jaccard": 0.20417844117514378,
+        "expr_mse_unbiased_capped_norm": 0.06227107099318961,
+        "pds_cosine": 0.7311525586135125
+      },
+      "status": "ok",
+      "target": "rpe1"
+    },
+    {
+      "coverage_fraction": 0.94,
+      "donor": "hepg2",
+      "n_scored": 141,
+      "policy_mean": 0.34879274753778317,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.42543068970544345,
+        "de_wilcoxon_direction_reach_raw": 0.33969276814441657,
+        "de_wilcoxon_lfc_nmae": 0.8831031842163025,
+        "de_wilcoxon_sig_jaccard": 0.08858300493724398,
+        "expr_distance_unbiased": 0.027382991362108255,
+        "expr_mse_unbiased": 0.02360061049666996,
+        "expr_mse_unbiased_capped": 0.02364805894327317,
+        "expr_mse_unbiased_capped_norm": 0.8636039295544836,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7934143870314083
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-rpe1-x-hepg2.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.910212383400974,
+        "factor_median": 0.5328814609946407,
+        "factor_min": 0.18556282657405387,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 141,
+        "overlap_median": 8849,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.34879274753778317,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5178899972934606,
+        "de_wilcoxon_direction_reach_raw": 0.27767121555425145,
+        "de_wilcoxon_lfc_nmae": 0.1927791315507526,
+        "de_wilcoxon_sig_jaccard": 0.2141088083587963,
+        "expr_mse_unbiased_capped_norm": 0.18671540166181752,
+        "pds_cosine": 0.7035919308076203
+      },
+      "status": "ok",
+      "target": "rpe1"
+    },
+    {
+      "coverage_fraction": 0.9533333333333334,
+      "donor": "hek293t",
+      "n_scored": 143,
+      "policy_mean": 0.2192501345919735,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.31037067973584825,
+        "de_wilcoxon_direction_reach_raw": 0.1367551416413285,
+        "de_wilcoxon_lfc_nmae": 0.93185968134345,
+        "de_wilcoxon_sig_jaccard": 0.07118183769789362,
+        "expr_distance_unbiased": 0.02801754592367315,
+        "expr_mse_unbiased": 0.02899722222681808,
+        "expr_mse_unbiased_capped": 0.029026920784330838,
+        "expr_mse_unbiased_capped_norm": 1.0360265264990545,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7504678420171379
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-rpe1-x-hek293t.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.2824249341281553,
+        "factor_median": 0.5519233595178418,
+        "factor_min": 0.2657142106167838,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 143,
+        "overlap_median": 17119,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.2192501345919735,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.37781328715734713,
+        "de_wilcoxon_direction_reach_raw": 0.050666362073895126,
+        "de_wilcoxon_lfc_nmae": 0.09185464205127009,
+        "de_wilcoxon_sig_jaccard": 0.1645761760678357,
+        "expr_mse_unbiased_capped_norm": 0.02327276055424826,
+        "pds_cosine": 0.6073175796472449
+      },
+      "status": "ok",
+      "target": "rpe1"
+    },
+    {
+      "coverage_fraction": 0.9533333333333334,
+      "donor": "hct116",
+      "n_scored": 143,
+      "policy_mean": 0.2890888319581367,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.3584490446835703,
+        "de_wilcoxon_direction_reach_raw": 0.20184704570719283,
+        "de_wilcoxon_lfc_nmae": 0.8973040549429713,
+        "de_wilcoxon_sig_jaccard": 0.09387220091957449,
+        "expr_distance_unbiased": 0.02801754592367315,
+        "expr_mse_unbiased": 0.02724315159617662,
+        "expr_mse_unbiased_capped": 0.0272780654992752,
+        "expr_mse_unbiased_capped_norm": 0.9736065240541595,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7916871860533832
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-rpe1-x-hct116.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.4989653864437924,
+        "factor_median": 0.5794896118661385,
+        "factor_min": 0.34338713276589783,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 143,
+        "overlap_median": 16481,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.2890888319581367,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.43634499763069046,
+        "de_wilcoxon_direction_reach_raw": 0.12347778891397448,
+        "de_wilcoxon_lfc_nmae": 0.16338375425776042,
+        "de_wilcoxon_sig_jaccard": 0.2291645684755747,
+        "expr_mse_unbiased_capped_norm": 0.08244186157883299,
+        "pds_cosine": 0.6997200208919873
+      },
+      "status": "ok",
+      "target": "rpe1"
+    },
+    {
+      "coverage_fraction": 1.0,
+      "donor": "k562",
+      "n_scored": 150,
+      "policy_mean": 0.26072130044185293,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5070671116799451,
+        "de_wilcoxon_direction_reach_raw": 0.37704552759016,
+        "de_wilcoxon_lfc_nmae": 1.0911939482948587,
+        "de_wilcoxon_sig_jaccard": 0.09543985659759813,
+        "expr_distance_unbiased": 0.008402634028136888,
+        "expr_mse_unbiased": 0.02763393170170108,
+        "expr_mse_unbiased_capped": 0.02769334976735531,
+        "expr_mse_unbiased_capped_norm": 3.2957938754231026,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8353020134228187
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-jurkat-x-k562.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 30.338028331953268,
+        "factor_median": 0.7647569199134936,
+        "factor_min": 0.2907647192834361,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 7982,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.022915755735139653,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6941644773126252,
+        "de_wilcoxon_direction_reach_raw": 0.33177654704562126,
+        "de_wilcoxon_lfc_nmae": -0.16704053653524498,
+        "de_wilcoxon_sig_jaccard": -0.05464594524514393,
+        "expr_mse_unbiased_capped_norm": -1.7018223370619554,
+        "pds_cosine": 0.7600732600732599
+      },
+      "status": "ok",
+      "target": "jurkat"
+    },
+    {
+      "coverage_fraction": 1.0,
+      "donor": "rpe1",
+      "n_scored": 150,
+      "policy_mean": 0.07121971637356268,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.473707100071755,
+        "de_wilcoxon_direction_reach_raw": 0.28549003163641656,
+        "de_wilcoxon_lfc_nmae": 1.183927890368033,
+        "de_wilcoxon_sig_jaccard": 0.06375263415690653,
+        "expr_distance_unbiased": 0.008402634028136888,
+        "expr_mse_unbiased": 0.04070254738265224,
+        "expr_mse_unbiased_capped": 0.040734000807637574,
+        "expr_mse_unbiased_capped_norm": 4.847765673387242,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.5806263982102908
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-jurkat-x-rpe1.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 0.9999999993706343,
+        "factor_median": 0.0381215753476066,
+        "factor_min": 0.00910915614280302,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 8237,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.4231150026398855,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6484953055447685,
+        "de_wilcoxon_direction_reach_raw": 0.2239449266430298,
+        "de_wilcoxon_lfc_nmae": -0.3447564771477579,
+        "de_wilcoxon_sig_jaccard": -0.20888194031514803,
+        "expr_mse_unbiased_capped_norm": -2.966008314080689,
+        "pds_cosine": 0.1085164835164837
+      },
+      "status": "ok",
+      "target": "jurkat"
+    },
+    {
+      "coverage_fraction": 0.9466666666666667,
+      "donor": "hepg2",
+      "n_scored": 142,
+      "policy_mean": 0.20290131231805328,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4695990964613844,
+        "de_wilcoxon_direction_reach_raw": 0.25962219382552604,
+        "de_wilcoxon_lfc_nmae": 1.0801179099747114,
+        "de_wilcoxon_sig_jaccard": 0.06575023300202355,
+        "expr_distance_unbiased": 0.008030657298010934,
+        "expr_mse_unbiased": 0.030790523193975367,
+        "expr_mse_unbiased_capped": 0.03085567645907798,
+        "expr_mse_unbiased_capped_norm": 3.8422354875883493,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8219958046149236
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-jurkat-x-hepg2.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 20.676329780608803,
+        "factor_median": 0.5030715274360058,
+        "factor_min": 0.23597747404747463,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 142,
+        "overlap_median": 8851,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.15492135129770457,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6428715328462323,
+        "de_wilcoxon_direction_reach_raw": 0.1934784774320614,
+        "de_wilcoxon_lfc_nmae": -0.1458143433602367,
+        "de_wilcoxon_sig_jaccard": -0.19915872629082063,
+        "expr_mse_unbiased_capped_norm": -2.146935981694547,
+        "pds_cosine": 0.7260309332810833
+      },
+      "status": "ok",
+      "target": "jurkat"
+    },
+    {
+      "coverage_fraction": 0.9666666666666667,
+      "donor": "hek293t",
+      "n_scored": 145,
+      "policy_mean": 0.2243964737688696,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.3779565866115372,
+        "de_wilcoxon_direction_reach_raw": 0.2237836319762059,
+        "de_wilcoxon_lfc_nmae": 0.93863421966424,
+        "de_wilcoxon_sig_jaccard": 0.08880667159619898,
+        "expr_distance_unbiased": 0.00851153307627996,
+        "expr_mse_unbiased": 0.010024405204973707,
+        "expr_mse_unbiased_capped": 0.010080904438536625,
+        "expr_mse_unbiased_capped_norm": 1.1843817498201596,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7810344827586206
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-jurkat-x-hek293t.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.9461316678421456,
+        "factor_median": 0.5540145309314419,
+        "factor_min": 0.2966118934878906,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 145,
+        "overlap_median": 17166,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.2243964737688696,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5174148162022049,
+        "de_wilcoxon_direction_reach_raw": 0.1512687754709344,
+        "de_wilcoxon_lfc_nmae": 0.1253259375631646,
+        "de_wilcoxon_sig_jaccard": -0.08693264664628744,
+        "expr_mse_unbiased_capped_norm": 0.018065617342892835,
+        "pds_cosine": 0.6212363426803081
+      },
+      "status": "ok",
+      "target": "jurkat"
+    },
+    {
+      "coverage_fraction": 0.9666666666666667,
+      "donor": "hct116",
+      "n_scored": 145,
+      "policy_mean": 0.2596858944485038,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4474933280360259,
+        "de_wilcoxon_direction_reach_raw": 0.2383219602966521,
+        "de_wilcoxon_lfc_nmae": 0.9249867631392908,
+        "de_wilcoxon_sig_jaccard": 0.10032233100012876,
+        "expr_distance_unbiased": 0.00851153307627996,
+        "expr_mse_unbiased": 0.009716578455604866,
+        "expr_mse_unbiased_capped": 0.00977685001599469,
+        "expr_mse_unbiased_capped_norm": 1.1486591109233812,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7763888888888888
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-jurkat-x-hct116.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.7406687528946483,
+        "factor_median": 0.571929837853265,
+        "factor_min": 0.2681657812714581,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 145,
+        "overlap_median": 16517,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.2596858944485038,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6126091892015344,
+        "de_wilcoxon_direction_reach_raw": 0.16839163067921856,
+        "de_wilcoxon_lfc_nmae": 0.1514800136121037,
+        "de_wilcoxon_sig_jaccard": -0.03088074148556506,
+        "expr_mse_unbiased_capped_norm": 0.047164122363829254,
+        "pds_cosine": 0.6093511523199021
+      },
+      "status": "ok",
+      "target": "jurkat"
+    },
+    {
+      "coverage_fraction": 1.0,
+      "donor": "k562",
+      "n_scored": 150,
+      "policy_mean": 0.21134845553276713,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5175183904361771,
+        "de_wilcoxon_direction_reach_raw": 0.31956882921024804,
+        "de_wilcoxon_lfc_nmae": 1.3166555687019637,
+        "de_wilcoxon_sig_jaccard": 0.08458981682012968,
+        "expr_distance_unbiased": 0.018335315731662,
+        "expr_mse_unbiased": 0.04953997321503768,
+        "expr_mse_unbiased_capped": 0.049560118785267816,
+        "expr_mse_unbiased_capped_norm": 2.7029869302815355,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8348993288590604
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-hepg2-x-k562.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 41.83821571727951,
+        "factor_median": 0.8059262660534245,
+        "factor_min": 0.39716513850125174,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 7982,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.04479908391723552,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7449026204384537,
+        "de_wilcoxon_direction_reach_raw": 0.22385993311436467,
+        "de_wilcoxon_lfc_nmae": -0.6096112158343631,
+        "de_wilcoxon_sig_jaccard": 0.042574598078867175,
+        "expr_mse_unbiased_capped_norm": -1.5368852367000159,
+        "pds_cosine": 0.8663647973992803
+      },
+      "status": "ok",
+      "target": "hepg2"
+    },
+    {
+      "coverage_fraction": 1.0,
+      "donor": "rpe1",
+      "n_scored": 150,
+      "policy_mean": 0.08492752079564196,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5026763677569697,
+        "de_wilcoxon_direction_reach_raw": 0.24693163253981235,
+        "de_wilcoxon_lfc_nmae": 1.2611835094848816,
+        "de_wilcoxon_sig_jaccard": 0.06918735269345544,
+        "expr_distance_unbiased": 0.018335315731662,
+        "expr_mse_unbiased": 0.08156592235154676,
+        "expr_mse_unbiased_capped": 0.08157474220186936,
+        "expr_mse_unbiased_capped_norm": 4.449050313379853,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.5656375838926175
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-hepg2-x-rpe1.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.0000000043760737,
+        "factor_median": 0.03404209342789357,
+        "factor_min": 0.006822689169802127,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 150,
+        "overlap_median": 8237,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.44431271582705884,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.723539395883225,
+        "de_wilcoxon_direction_reach_raw": 0.1331606996225655,
+        "de_wilcoxon_lfc_nmae": -0.4991074695609839,
+        "de_wilcoxon_sig_jaccard": -0.01568104813484717,
+        "expr_mse_unbiased_capped_norm": -3.1754414197362046,
+        "pds_cosine": 0.16765354696389226
+      },
+      "status": "ok",
+      "target": "hepg2"
+    },
+    {
+      "coverage_fraction": 0.9666666666666667,
+      "donor": "jurkat",
+      "n_scored": 145,
+      "policy_mean": 0.1895211688790692,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.524103167707147,
+        "de_wilcoxon_direction_reach_raw": 0.3075601768678783,
+        "de_wilcoxon_lfc_nmae": 1.3067712316390643,
+        "de_wilcoxon_sig_jaccard": 0.06795862846470033,
+        "expr_distance_unbiased": 0.018683661317144624,
+        "expr_mse_unbiased": 0.0527916906092967,
+        "expr_mse_unbiased_capped": 0.05281002818989677,
+        "expr_mse_unbiased_capped_norm": 2.826535296988973,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.8032088122605363
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-hepg2-x-jurkat.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 30.775643216719427,
+        "factor_median": 0.6018027820985488,
+        "factor_min": 0.17509502268860533,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 145,
+        "overlap_median": 8108,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": -0.08594992836500688,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7543805789705457,
+        "de_wilcoxon_direction_reach_raw": 0.20886519746034204,
+        "de_wilcoxon_lfc_nmae": -0.5899210098046067,
+        "de_wilcoxon_sig_jaccard": -0.02032836452369778,
+        "expr_mse_unbiased_capped_norm": -1.6528265834644564,
+        "pds_cosine": 0.7841306111718319
+      },
+      "status": "ok",
+      "target": "hepg2"
+    },
+    {
+      "coverage_fraction": 0.96,
+      "donor": "hek293t",
+      "n_scored": 144,
+      "policy_mean": 0.2295863402488871,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4489372489586867,
+        "de_wilcoxon_direction_reach_raw": 0.23010515168115658,
+        "de_wilcoxon_lfc_nmae": 0.9631984365779602,
+        "de_wilcoxon_sig_jaccard": 0.054869157545644066,
+        "expr_distance_unbiased": 0.0180640914124155,
+        "expr_mse_unbiased": 0.020838597320121586,
+        "expr_mse_unbiased_capped": 0.020853917397206365,
+        "expr_mse_unbiased_capped_norm": 1.1544404266507096,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.7301379176379177
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-hepg2-x-hek293t.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.3947646734437509,
+        "factor_median": 0.5757708340513938,
+        "factor_min": 0.24966576066147583,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 144,
+        "overlap_median": 17098,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.21563890960792478,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6461886946276508,
+        "de_wilcoxon_direction_reach_raw": 0.11215012947117539,
+        "de_wilcoxon_lfc_nmae": 0.09449708297419243,
+        "de_wilcoxon_sig_jaccard": -0.06983574079245156,
+        "expr_mse_unbiased_capped_norm": -0.08368458384577371,
+        "pds_cosine": 0.5945178752127555
+      },
+      "status": "ok",
+      "target": "hepg2"
+    },
+    {
+      "coverage_fraction": 0.9666666666666667,
+      "donor": "hct116",
+      "n_scored": 145,
+      "policy_mean": 0.28506320872865837,
+      "rank_eligible": true,
+      "raw": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4608933599391068,
+        "de_wilcoxon_direction_reach_raw": 0.2582862614832006,
+        "de_wilcoxon_lfc_nmae": 0.9211865963803725,
+        "de_wilcoxon_sig_jaccard": 0.06824999778230875,
+        "expr_distance_unbiased": 0.018141079540316452,
+        "expr_mse_unbiased": 0.019105438834400225,
+        "expr_mse_unbiased_capped": 0.019119923515745523,
+        "expr_mse_unbiased_capped_norm": 1.05395731677675,
+        "expr_real_mass_ratio": 1.0,
+        "pds_cosine": 0.782375478927203
+      },
+      "receipt": "/Users/udingethe/Dev/research/kytos/experiments/k222-transfer-matrix/remote-results/result-hepg2-x-hct116.json",
+      "returncode": 0,
+      "scaling": {
+        "factor_max": 1.3090724727942724,
+        "factor_median": 0.601602084226548,
+        "factor_min": 0.23267557740059336,
+        "failure_counts": {},
+        "n_failed": 0,
+        "n_scaled": 145,
+        "overlap_median": 16437,
+        "policy": "targetwise_l2_norm_to_pooled_l1_lfc"
+      },
+      "signed_span_mean": 0.28506320872865837,
+      "span": {
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6633980123333686,
+        "de_wilcoxon_direction_reach_raw": 0.14733878177545615,
+        "de_wilcoxon_lfc_nmae": 0.1781872469088744,
+        "de_wilcoxon_sig_jaccard": -0.019226339046181356,
+        "expr_mse_unbiased_capped_norm": 0.010611661392770545,
+        "pds_cosine": 0.7300698890076617
+      },
+      "status": "ok",
+      "target": "hepg2"
+    }
+  ],
+  "parameterization": {
+    "amplitude": 2.0,
+    "donor_scaling": "targetwise_l2_norm_to_pooled_l1_lfc",
+    "interface": "dense",
+    "n_targets_per_row": 150,
+    "one_lfc_kind_per_donor": true
+  },
+  "predictions": [
+    {
+      "detail": {
+        "hepg2": {
+          "abs_difference_from_pooled": 0.09384979713009092,
+          "best_single": 0.21134845553276713,
+          "evaluable": true,
+          "margin_pooled_minus_best_single": 0.09384979713009092,
+          "single_abs_within_0p01": false,
+          "single_within_0p01": false,
+          "success_at_0p04": true
+        },
+        "jurkat": {
+          "abs_difference_from_pooled": 0.07443369988287013,
+          "best_single": 0.26072130044185293,
+          "evaluable": true,
+          "margin_pooled_minus_best_single": 0.07443369988287013,
+          "single_abs_within_0p01": false,
+          "single_within_0p01": false,
+          "success_at_0p04": true
+        },
+        "k562": {
+          "abs_difference_from_pooled": 0.00046264530308520735,
+          "best_single": 0.24747855970637642,
+          "evaluable": true,
+          "margin_pooled_minus_best_single": -0.00046264530308520735,
+          "single_abs_within_0p01": true,
+          "single_within_0p01": true,
+          "success_at_0p04": false
+        },
+        "rpe1": {
+          "abs_difference_from_pooled": 0.015141786191037399,
+          "best_single": 0.34879274753778317,
+          "evaluable": true,
+          "margin_pooled_minus_best_single": -0.015141786191037399,
+          "single_abs_within_0p01": false,
+          "single_within_0p01": true,
+          "success_at_0p04": false
+        }
+      },
+      "id": "P1",
+      "outcome": "falsified",
+      "rows_with_single_within_0p01": 2,
+      "success_rows_at_0p04": 2
+    },
+    {
+      "detail": {
+        "hepg2": {
+          "top_single_donor": "k562"
+        },
+        "jurkat": {
+          "top_single_donor": "k562"
+        },
+        "rpe1": {
+          "top_single_donor": "hepg2"
+        }
+      },
+      "id": "P2",
+      "outcome": "held",
+      "rows_where_k562_top_single": 2
+    },
+    {
+      "detail": {
+        "hepg2": {
+          "hct116": {
+            "at_least_0p05_below": false,
+            "deficit_below_pooled": 0.02013504393419968,
+            "policy_mean": 0.28506320872865837
+          },
+          "hek293t": {
+            "at_least_0p05_below": true,
+            "deficit_below_pooled": 0.07561191241397094,
+            "policy_mean": 0.2295863402488871
+          }
+        },
+        "jurkat": {
+          "hct116": {
+            "at_least_0p05_below": true,
+            "deficit_below_pooled": 0.07546910587621924,
+            "policy_mean": 0.2596858944485038
+          },
+          "hek293t": {
+            "at_least_0p05_below": true,
+            "deficit_below_pooled": 0.11075852655585347,
+            "policy_mean": 0.2243964737688696
+          }
+        },
+        "k562": {
+          "hct116": {
+            "at_least_0p05_below": false,
+            "deficit_below_pooled": 0.0484765309906226,
+            "policy_mean": 0.1985393834126686
+          },
+          "hek293t": {
+            "at_least_0p05_below": false,
+            "deficit_below_pooled": 0.046999905050510715,
+            "policy_mean": 0.2000160093527805
+          }
+        },
+        "rpe1": {
+          "hct116": {
+            "at_least_0p05_below": false,
+            "deficit_below_pooled": 0.04456212938860904,
+            "policy_mean": 0.2890888319581367
+          },
+          "hek293t": {
+            "at_least_0p05_below": true,
+            "deficit_below_pooled": 0.11440082675477226,
+            "policy_mean": 0.2192501345919735
+          }
+        }
+      },
+      "id": "P3",
+      "outcome": "falsified",
+      "worst_negative_control_deficit": 0.02013504393419968
+    }
+  ],
+  "rows": {
+    "hepg2": {
+      "pooled_policy_mean": 0.30519825266285805,
+      "pooled_reference_arm": "u-2p0",
+      "ranked_donors": [
+        {
+          "donor": "hct116",
+          "margin_below_pooled": 0.02013504393419968,
+          "n_scored": 145,
+          "policy_mean": 0.28506320872865837,
+          "signed_span_mean": 0.28506320872865837
+        },
+        {
+          "donor": "hek293t",
+          "margin_below_pooled": 0.07561191241397094,
+          "n_scored": 144,
+          "policy_mean": 0.2295863402488871,
+          "signed_span_mean": 0.21563890960792478
+        },
+        {
+          "donor": "k562",
+          "margin_below_pooled": 0.09384979713009092,
+          "n_scored": 150,
+          "policy_mean": 0.21134845553276713,
+          "signed_span_mean": -0.04479908391723552
+        },
+        {
+          "donor": "jurkat",
+          "margin_below_pooled": 0.11567708378378885,
+          "n_scored": 145,
+          "policy_mean": 0.1895211688790692,
+          "signed_span_mean": -0.08594992836500688
+        },
+        {
+          "donor": "rpe1",
+          "margin_below_pooled": 0.22027073186721607,
+          "n_scored": 150,
+          "policy_mean": 0.08492752079564196,
+          "signed_span_mean": -0.44431271582705884
+        }
+      ],
+      "under_covered": []
+    },
+    "jurkat": {
+      "pooled_policy_mean": 0.33515500032472306,
+      "pooled_reference_arm": "u-2p0",
+      "ranked_donors": [
+        {
+          "donor": "k562",
+          "margin_below_pooled": 0.07443369988287013,
+          "n_scored": 150,
+          "policy_mean": 0.26072130044185293,
+          "signed_span_mean": -0.022915755735139653
+        },
+        {
+          "donor": "hct116",
+          "margin_below_pooled": 0.07546910587621924,
+          "n_scored": 145,
+          "policy_mean": 0.2596858944485038,
+          "signed_span_mean": 0.2596858944485038
+        },
+        {
+          "donor": "hek293t",
+          "margin_below_pooled": 0.11075852655585347,
+          "n_scored": 145,
+          "policy_mean": 0.2243964737688696,
+          "signed_span_mean": 0.2243964737688696
+        },
+        {
+          "donor": "hepg2",
+          "margin_below_pooled": 0.13225368800666978,
+          "n_scored": 142,
+          "policy_mean": 0.20290131231805328,
+          "signed_span_mean": -0.15492135129770457
+        },
+        {
+          "donor": "rpe1",
+          "margin_below_pooled": 0.2639352839511604,
+          "n_scored": 150,
+          "policy_mean": 0.07121971637356268,
+          "signed_span_mean": -0.4231150026398855
+        }
+      ],
+      "under_covered": []
+    },
+    "k562": {
+      "pooled_policy_mean": 0.2470159144032912,
+      "pooled_reference_arm": "u-2p0",
+      "ranked_donors": [
+        {
+          "donor": "jurkat",
+          "margin_below_pooled": -0.00046264530308520735,
+          "n_scored": 142,
+          "policy_mean": 0.24747855970637642,
+          "signed_span_mean": 0.08042585741790019
+        },
+        {
+          "donor": "hepg2",
+          "margin_below_pooled": 0.014748826674273074,
+          "n_scored": 141,
+          "policy_mean": 0.23226708772901813,
+          "signed_span_mean": 0.06918354064875665
+        },
+        {
+          "donor": "hek293t",
+          "margin_below_pooled": 0.046999905050510715,
+          "n_scored": 139,
+          "policy_mean": 0.2000160093527805,
+          "signed_span_mean": 0.05488937012720813
+        },
+        {
+          "donor": "hct116",
+          "margin_below_pooled": 0.0484765309906226,
+          "n_scored": 140,
+          "policy_mean": 0.1985393834126686,
+          "signed_span_mean": 0.03415579730517292
+        },
+        {
+          "donor": "rpe1",
+          "margin_below_pooled": 0.39703359727481746,
+          "n_scored": 150,
+          "policy_mean": -0.15001768287152623,
+          "signed_span_mean": -2.030005750723459
+        }
+      ],
+      "under_covered": []
+    },
+    "rpe1": {
+      "pooled_policy_mean": 0.33365096134674577,
+      "pooled_reference_arm": "u-2p0",
+      "ranked_donors": [
+        {
+          "donor": "hepg2",
+          "margin_below_pooled": -0.015141786191037399,
+          "n_scored": 141,
+          "policy_mean": 0.34879274753778317,
+          "signed_span_mean": 0.34879274753778317
+        },
+        {
+          "donor": "k562",
+          "margin_below_pooled": 0.01868298042814215,
+          "n_scored": 150,
+          "policy_mean": 0.3149679809186036,
+          "signed_span_mean": 0.3149679809186036
+        },
+        {
+          "donor": "jurkat",
+          "margin_below_pooled": 0.026468329625397136,
+          "n_scored": 148,
+          "policy_mean": 0.30718263172134863,
+          "signed_span_mean": 0.30718263172134863
+        },
+        {
+          "donor": "hct116",
+          "margin_below_pooled": 0.04456212938860904,
+          "n_scored": 143,
+          "policy_mean": 0.2890888319581367,
+          "signed_span_mean": 0.2890888319581367
+        },
+        {
+          "donor": "hek293t",
+          "margin_below_pooled": 0.11440082675477226,
+          "n_scored": 143,
+          "policy_mean": 0.2192501345919735,
+          "signed_span_mean": 0.2192501345919735
+        }
+      ],
+      "under_covered": []
+    }
+  },
+  "run_id": "k222-transfer-matrix"
+}

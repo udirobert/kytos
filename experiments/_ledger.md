@@ -11,11 +11,12 @@ prediction before launching (70%): two filed nothing (`k207c`, `k207e`), one
 filed after the run had started (`k207d`). Every run from `k208` onward is
 compliant and enforced by the checker in `tests/test_preregistered.py`.
 
-**Prediction hit rate.** 32 predictions across those runs: **15 held, 15
-falsified, 1 half, 1 pending**. That is a 50% hit rate, which is what a program
-of real hypotheses looks like — the failure mode this ledger guards against is
-not a low hit rate, it is an unstated one, or predictions quietly rewritten
-after the result.
+**Prediction hit rate.** 49 predictions across those runs: **27 held, 20
+falsified, 2 half, 0 pending**. That is a 55% hit rate counting every filed
+prediction, which is what a program of real hypotheses looks like — the failure
+mode this ledger guards against is not a low hit rate, it is an unstated one, or
+predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15;
+the summary line had not been updated when k218–k222 were appended.)*
 
 | run | filed | predictions | held | falsified | note |
 |---|---|---|---|---|---|
@@ -35,7 +36,7 @@ after the result.
 | k219-jurkat-sign-gate | before | 3 | 1 | 1 (+1 half) | P1 falsified by 0.005; P2 half-testable (no k300-alone arm); schema-v1 anchored loss 0.031, strengthened by k224 |
 | k220-hepg2-context | before | 3 | 2 | 1 | P3 falsified: ungated fid 0.4712, so hepg2 is sign-accurate like jurkat |
 | k221-hepg2-anchors | measurement | — | — | — | `measurement_only`: floor and ceiling for the fourth context |
-| k222-transfer-matrix | before | 3 | — | — | filed for the P1 matrix; **blocked** on the Modal spend cap, so no prediction is compiled |
+| k222-transfer-matrix | before | 3 | 1 | 2 | P1/P3 falsified, P2 held exactly at threshold; pooled superiority is context-dependent and negative controls are too close |
 | k223-execution-rehearsal | measurement | — | — | — | `measurement_only`: rehearses the artifact contract and determinism (11/11 checks, ×3 identical) |
 | k224-anchor-contract-migration | measurement | — | — | — | `measurement_only`: migrates existing receipts to schema v2; no new compute or mechanism claim |
 

@@ -89,8 +89,8 @@ distribution.
 used in the original design. A same-day implementation audit also found that
 `DE_AMP` disagreed with the filed hepg2 amplitude and that `donor_build` did not
 yet enforce the one-kind rule. Those defects are corrected in the implementation
-before compute. The remaining blocker is the Modal workspace spend cap; no k222
-matrix compute has run.
+before compute. At the time this amendment was accepted, the remaining blocker
+was the Modal workspace spend cap and no k222 matrix compute had run.
 
 ## Status 2026-11-26
 
@@ -108,3 +108,10 @@ Built and verified before the block:
 
 Unblock: raise the workspace spend limit (or add credits), then run
 `--stage donor_build` followed by `--stage matrix` under Amendment A1.
+
+## Completion 2026-12-15
+
+The normalized matrix has now run under Amendment A1 and the predictions are
+scored in `RESULTS.md`: **P1 falsified, P2 held, P3 falsified**. Nothing in the
+prediction text above was edited after compute. The accidental 40-target pilot
+is preserved but excluded; the filed 150-target matrix is the evidence.

@@ -74,12 +74,12 @@
 > channel everywhere (~0.70–0.80 of span at the best migrated amplitude arms),
 > so the sign-head rationale stands (`docs/engine-v2-sign-head.md`). Execution
 > has a rehearsal harness that fails closed (`tools/rehearse_submission.py`,
-> k223). The P1 transfer matrix is **amended and spend-blocked**: the source axis
-> moved to the L0 corpus because the four `bmb-<ctx>` stores turned out to be one
-> pooled donor (k222's store audit). Amendment A1 now fixes dense `s=2`, one
-> `lfc_kind` per donor, and pooled-reference magnitude normalization; the run
-> needs the Modal spend cap raised. k224 receipts:
-> `experiments/k224-anchor-contract-migration/`.
+> k223). The P1 normalized transfer matrix is **done** (k222, 2026-12-15):
+> pooled evidence is not uniformly superior (P1 falsified), k562 is the top
+> panel donor in exactly two rows (P2 held), negative controls sit too close in
+> three rows (P3 falsified), and the main gap is cross-context magnitude /
+> expression calibration rather than absence of directional transfer. k224
+> receipts: `experiments/k224-anchor-contract-migration/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,
@@ -246,9 +246,21 @@
 > limit on `donor_build`, so no k222 prediction is compiled. Amendment A1
 > (2026-12-15, before compute) now supersedes the stale amplitude/interface:
 > dense `s=2` everywhere, one coverage-selected `lfc_kind` per donor, and donor
-> vectors rescaled to the pooled-L1 L2 norm over shared finite genes. It remains
-> spend-blocked, not design-blocked. Evidence:
+> vectors rescaled to the pooled-L1 L2 norm over shared finite genes. At that
+> point it remained spend-blocked, not design-blocked. Evidence:
 > `experiments/k222-transfer-matrix/STORES-AUDIT.md` and `PREDECLARED.md`.
+> **k222 completion (2026-12-15) — the normalized transfer matrix ran.** Under
+> the pre-compute A1 parameterization (dense `s=2`, one coverage-selected
+> `lfc_kind` per donor, target-wise scaling to the pooled-L1 L2 norm), all 20
+> off-diagonal cells completed with 139–150 scored targets. Outcomes: **P1
+> falsified** (pooled clears the best panel single donor by ≥0.04 only in
+> jurkat/hepg2; jurkat ties pooled into k562 and hepg2 beats pooled into rpe1),
+> **P2 held** (k562 is top panel donor into jurkat and hepg2), and **P3
+> falsified** (hct116/hek293t sit too close to pooled in three rows). The key
+> mechanism is split: panel donors often lead `pds`/`fid`/`reach`, while
+> negative controls stay close on the aggregate through less catastrophic
+> `nmae`/expression channels. Cross-context magnitude calibration is now the
+> central engine gap. Receipts: `experiments/k222-transfer-matrix/`.
 > **k224 (2026-12-15) — metric-contract audit and anchor migration.** No new
 > compute. The pinned scorer contract was written, all four anchors migrated to
 > schema v2, the k562 golden-arm scorer reference was frozen, and drift tests

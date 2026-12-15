@@ -1,0 +1,99 @@
+{
+  "run_id": "k222-transfer-matrix",
+  "created": "2026-12-15",
+  "measurement_only": false,
+  "headline": "Pooled public evidence is not uniformly superior: P1 and P3 are falsified, while k562 is the top panel donor in exactly two rows and directional transfer is strong but magnitude calibration is the main gap",
+  "metric_family": "cell-level cell-eval2 vcc2026, dense amplitude 2.0, target-wise donor normalization to pooled-L1 L2 norm, local schema-v2 floor/replicate spans",
+  "headline_metrics": {
+    "cells_completed": 20,
+    "cells_ok": 20,
+    "min_n_scored": 139,
+    "max_n_scored": 150,
+    "pooled_policy_mean_k562": 0.2470159144032912,
+    "pooled_policy_mean_rpe1": 0.33365096134674577,
+    "pooled_policy_mean_jurkat": 0.33515500032472306,
+    "pooled_policy_mean_hepg2": 0.30519825266285805,
+    "p1_success_rows_at_0p04": 2,
+    "p2_rows_where_k562_top_single": 2,
+    "p3_worst_negative_control_deficit": 0.02013504393419968,
+    "best_cross_context_policy_mean": 0.34879274753778317,
+    "best_cross_context_cell": "rpe1<-hepg2",
+    "best_directional_cell": "hepg2<-k562 pds/fid/reach spans 0.866/0.745/0.224"
+  },
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "pooled donor beats every single cell line by >=0.04 anchored mean in >=3 of 4 rows",
+      "outcome": "falsified",
+      "note": "Only jurkat and hepg2 clear the margin (2/4). jurkat ties pooled in k562 (0.2475 vs 0.2470); hepg2 exceeds pooled in rpe1 (0.3488 vs 0.3337)."
+    },
+    {
+      "id": "P2",
+      "prediction": "k562 is the top single panel donor for at least 2 of rpe1, jurkat, and hepg2",
+      "outcome": "held",
+      "note": "k562 is top in jurkat and hepg2; hepg2 is top in rpe1. Exact threshold met."
+    },
+    {
+      "id": "P3",
+      "prediction": "hek293t and hct116 sit >=0.05 below pooled in every row",
+      "outcome": "falsified",
+      "note": "hct116 is only 0.0201 below pooled in hepg2 and is also inside 0.05 in rpe1/k562; hek293t is inside 0.05 in k562."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "n40-pilot-excluded",
+      "severity": "info",
+      "genes": [],
+      "rule": "preserve-but-exclude-parameterization-mistakes",
+      "note": "An accidental 40-target pilot ran before the filed 150-target matrix because the runner inherited the historical default. It is preserved in remote-results/matrix-run-n40-pilot.log but excluded from analysis; the runner now fixes MATRIX_N_TARGETS=150."
+    },
+    {
+      "id": "normalization-amplifies-weak-donors",
+      "severity": "warn",
+      "genes": [],
+      "rule": "report-normalization-consequences",
+      "note": "Target-wise L2 normalization makes unlike donor units comparable only by construction. Some weak donor vectors were amplified by factors above 30; read the matrix as pattern/sign transfer under the filed normalization, not raw-unit transfer."
+    },
+    {
+      "id": "coverage-margins-not-intersection-corrected",
+      "severity": "warn",
+      "genes": [],
+      "rule": "do-not-overread-small-aggregate-margins",
+      "note": "Cells scored 139-150 targets and the pooled comparator is the existing all-target aggregate. Small margins are therefore fragile even though no cell is under-covered by the predeclared 50-target rule."
+    },
+    {
+      "id": "policy-versus-signed-span",
+      "severity": "info",
+      "genes": [],
+      "rule": "show-clamped-and-unclamped-aggregates-together",
+      "note": "policy_mean clamps the expression span at zero; very negative expression spans remain visible in signed_span_mean and the per-channel table."
+    }
+  ],
+  "provenance": {
+    "commit": "119317f-plus-results-working-tree",
+    "seed": 0,
+    "code_hash": "tools/modal_k207_cell_score.py --stage donor_build; tools/modal_k207_cell_score.py --stage matrix; tools/analyze_k222_matrix.py",
+    "donor_build_app": "ap-o3oFgetLRLOSCp5V5PPJCa",
+    "excluded_pilot_app": "ap-MUVfhVZCP7LUR9rbqWYcj4",
+    "matrix_app": "ap-LsnYWyBouqTFtiA4nZCXCF",
+    "initial_modal_cost_usd_credit_estimate": 1.252652,
+    "modal_cost_breakdown_usd": {
+      "donor_build": 0.019621,
+      "excluded_n40_pilot": 0.32053,
+      "filed_matrix": 0.912501
+    }
+  },
+  "layer": "L3",
+  "anchors": [
+    "experiments/anchors/k562-cell-vcc2026.json",
+    "experiments/anchors/rpe1-cell-vcc2026.json",
+    "experiments/anchors/jurkat-cell-vcc2026.json",
+    "experiments/anchors/hepg2-cell-vcc2026.json"
+  ]
+}

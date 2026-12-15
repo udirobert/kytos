@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "created": "2026-12-15",
+  "donor_build_app": "ap-o3oFgetLRLOSCp5V5PPJCa",
+  "provenance": "transcribed from the donor_build local-entrypoint JSON printed by Modal run ap-o3oFgetLRLOSCp5V5PPJCa; donor_build writes donor caches but does not itself persist this report",
+  "union_targets": 520,
+  "matrix_relevant_donors": {
+    "k562": {
+      "n_stores_used": 4,
+      "n_targets": 520,
+      "n_genes": 18533,
+      "kind": "log1p-sc",
+      "selection_n_union_targets": 520,
+      "used_datasets": [
+        "adamson16-k562-s1",
+        "adamson16-k562-s10",
+        "adamson16-k562-s5",
+        "datlinger21-k562",
+        "k562",
+        "norman19-k562",
+        "replogle22k562-ess"
+      ],
+      "excluded_datasets": [],
+      "note": "all 7 selected stores were of the winning kind; 4 contained covered union rows and contributed to pooling"
+    },
+    "rpe1": {
+      "n_stores_used": 1,
+      "n_targets": 520,
+      "n_genes": 18533,
+      "kind": "norm-mean-diff",
+      "selection_n_union_targets": 520,
+      "used_datasets": [
+        "replogle22rpe1-raw"
+      ],
+      "excluded_datasets": []
+    },
+    "jurkat": {
+      "n_stores_used": 1,
+      "n_targets": 507,
+      "n_genes": 18533,
+      "kind": "log1p-norm-mean",
+      "selection_n_union_targets": 507,
+      "used_datasets": [
+        "nadig24-jurkat"
+      ],
+      "excluded_datasets": [
+        "datlinger17-jurkat"
+      ],
+      "excluded_kind_report": {
+        "log1p-sc": {
+          "n_stores": 1,
+          "n_union_targets": 0
+        }
+      }
+    },
+    "hepg2": {
+      "n_stores_used": 1,
+      "n_targets": 497,
+      "n_genes": 18533,
+      "kind": "log1p-norm-mean",
+      "selection_n_union_targets": 497,
+      "used_datasets": [
+        "nadig24-hepg2"
+      ],
+      "excluded_datasets": []
+    },
+    "hek293t": {
+      "n_stores_used": 1,
+      "n_targets": 495,
+      "n_genes": 18533,
+      "kind": "log1p-sc",
+      "selection_n_union_targets": 498,
+      "used_datasets": [
+        "hek293t"
+      ],
+      "excluded_datasets": []
+    },
+    "hct116": {
+      "n_stores_used": 1,
+      "n_targets": 496,
+      "n_genes": 18533,
+      "kind": "log1p-sc",
+      "selection_n_union_targets": 498,
+      "used_datasets": [
+        "hct116"
+      ],
+      "excluded_datasets": []
+    }
+  }
+}

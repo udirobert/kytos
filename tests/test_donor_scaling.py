@@ -71,6 +71,14 @@ def test_k222_amendment_matches_runner_constants():
             values = ast.literal_eval(node.value)
     assert values == {"k562": 2.0, "rpe1": 2.0, "jurkat": 2.0, "hepg2": 2.0}
 
+    matrix_n = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "MATRIX_N_TARGETS" for t in node.targets
+        ):
+            matrix_n = ast.literal_eval(node.value)
+    assert matrix_n == 150
+
     predeclared = (repo / "experiments" / "k222-transfer-matrix" / "PREDECLARED.md").read_text()
     assert "`s = 2.0`" in predeclared
     assert "exactly one `lfc_kind`" in predeclared

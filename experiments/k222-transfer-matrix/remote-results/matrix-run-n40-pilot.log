@@ -1,0 +1,979 @@
+✓ Initialized. View run at
+https://modal.com/apps/thepapajams/main/ap-MUVfhVZCP7LUR9rbqWYcj4
+✓ Created objects.
+├── ✓ Uploaded
+│   /Users/udingethe/Dev/research/kytos/tools/modal_k207_cell_score.py
+├── ✓ Uploaded
+│   /Users/udingethe/Dev/research/kytos/src/kytos/models/donor_scaling.py
+├── ✓ Uploaded /Users/udingethe/Dev/research/kytos/src/kytos/models/effect.py
+├── ✓ Uploaded
+│   /Users/udingethe/Dev/research/kytos/src/kytos/models/dual_moment.py
+├── ✓ Uploaded /Users/udingethe/Dev/research/kytos/data/exclusions/bmb
+├── ✓ Created Function prep.
+├── ✓ Created Function score.
+├── ✓ Created Function donor_build.
+├── ✓ Created Function donor_audit.
+└── ✓ Created Function diag.
+  AARS: skip (target not in the store)
+  AASDHPPT: skip (target not in the store)
+  AARS: skip (target not in the store)
+  AASDHPPT: skip (target not in the store)
+  AARS: skip (target not in the store)
+  AARS: skip (target not in the store)
+  AARS: skip (target not in the store)
+  AARS: skip (target not in the store)
+  AARS: genes_hit=6840 norm=19.4590 pred=400 real=40
+  AARS: genes_hit=7028 norm=19.1554 pred=400 real=40
+  AASDHPPT: genes_hit=6840 norm=7.3276 pred=400 real=49
+  AARS: genes_hit=6963 norm=18.4738 pred=400 real=40
+  AASDHPPT: genes_hit=7028 norm=7.6828 pred=400 real=49
+  ABCE1: genes_hit=6840 norm=17.1792 pred=400 real=249
+  ABCE1: genes_hit=7028 norm=15.1277 pred=400 real=249
+  AASDHPPT: genes_hit=6963 norm=6.4662 pred=400 real=49
+  ABCE1: genes_hit=7208 norm=9.7150 pred=400 real=54
+  ABCE1: genes_hit=8110 norm=11.5353 pred=400 real=54
+  ACTR2: genes_hit=6840 norm=8.3445 pred=400 real=236
+  ACTR2: genes_hit=7028 norm=7.9670 pred=400 real=236
+  AHCY: skip (target not in the store)
+  ABCE1: genes_hit=6963 norm=16.3989 pred=400 real=249
+  ABCE1: genes_hit=6841 norm=10.1022 pred=400 real=54
+  AHCY: genes_hit=6840 norm=13.3728 pred=400 real=147
+  ACTB: genes_hit=7208 norm=6.1408 pred=400 real=235
+  ALG2: genes_hit=7028 norm=5.0627 pred=400 real=247
+  ABCE1: genes_hit=7787 norm=17.0552 pred=400 real=249
+  ACTB: genes_hit=8101 norm=6.9968 pred=400 real=235
+  ACTR2: genes_hit=6963 norm=8.0739 pred=400 real=236
+  ALG2: genes_hit=6840 norm=5.5652 pred=400 real=247
+  ACTR2: genes_hit=7208 norm=4.2322 pred=400 real=69
+  ANKLE2: genes_hit=7028 norm=10.0836 pred=400 real=126
+  AP2S1: skip (target not in the store)
+  ACTR2: genes_hit=8111 norm=4.8219 pred=400 real=69
+  ACTB: genes_hit=6841 norm=6.0606 pred=400 real=235
+  ABCE1: genes_hit=8097 norm=11.2204 pred=400 real=54
+  ABCE1: genes_hit=6854 norm=10.0057 pred=400 real=54
+  ANKLE2: genes_hit=6840 norm=10.0303 pred=400 real=126
+  AHCTF1: genes_hit=7208 norm=3.4545 pred=400 real=79
+  ACTR2: genes_hit=7790 norm=8.1091 pred=400 real=236
+  AHCY: genes_hit=6963 norm=12.4872 pred=400 real=147
+  ATP6V0C: genes_hit=7028 norm=7.3978 pred=400 real=53  AHCTF1: genes_hit=8114 norm=3.7467 pred=400 real=79
+
+  ACTR2: genes_hit=6841 norm=4.0012 pred=400 real=69
+  AP2S1: genes_hit=6840 norm=4.3712 pred=400 real=123
+  ALG2: genes_hit=7208 norm=4.0363 pred=400 real=78
+  AHCY: genes_hit=7788 norm=12.0787 pred=400 real=147
+  ACTB: genes_hit=8071 norm=7.0492 pred=400 real=235
+  AARS: genes_hit=8070 norm=458.8992 pred=400 real=56
+  ALG2: genes_hit=8114 norm=4.1220 pred=400 real=78
+  ATP6V1C1: genes_hit=7028 norm=13.9352 pred=400 real=59
+  ACTB: genes_hit=6854 norm=5.4678 pred=400 real=235
+  AHCTF1: genes_hit=6841 norm=3.3827 pred=400 real=79
+  ALG2: genes_hit=6963 norm=5.2876 pred=400 real=247
+  ATP6V0C: genes_hit=6840 norm=8.0698 pred=400 real=53
+  ALG2: genes_hit=7792 norm=4.9927 pred=400 real=247
+  AARS: genes_hit=6977 norm=453.1957 pred=400 real=56  ANKS6: genes_hit=7208 norm=4.7057 pred=400 real=264
+
+  ACTR2: genes_hit=6854 norm=3.5385 pred=400 real=69
+  ATP6V1H: genes_hit=7028 norm=5.5049 pred=400 real=84
+  ACTR2: genes_hit=8088 norm=4.9917 pred=400 real=69
+  ANKS6: genes_hit=8112 norm=5.6431 pred=400 real=264  ALG2: genes_hit=6841 norm=4.1323 pred=400 real=78  ATP6V1C1: genes_hit=6840 norm=14.2192 pred=400 real=59
+  ANKLE2: genes_hit=6963 norm=10.3756 pred=400 real=126
+
+
+  ABCB7: genes_hit=7115 norm=4.1768 pred=400 real=75
+  ANKLE2: genes_hit=7791 norm=10.2987 pred=400 real=126
+  ARL4D: genes_hit=7208 norm=5.5244 pred=400 real=145
+  ATIC: skip (target not in the store)
+  AHCTF1: genes_hit=6854 norm=3.1493 pred=400 real=79
+  BCS1L: genes_hit=7028 norm=3.7943 pred=400 real=70
+  ABCB7: genes_hit=6977 norm=4.4936 pred=400 real=75
+  AHCTF1: genes_hit=8103 norm=3.9331 pred=400 real=79
+  ARL4D: genes_hit=8107 norm=6.7171 pred=400 real=145
+  ANKS6: genes_hit=6841 norm=4.4372 pred=400 real=264
+  ATP6V1H: genes_hit=6840 norm=5.8768 pred=400 real=84  AP2S1: genes_hit=6963 norm=4.4507 pred=400 real=123
+
+  AP2S1: genes_hit=7793 norm=4.4641 pred=400 real=123
+  ATP6V0C: skip (target not in the store)
+  ATP6V1C1: skip (target not in the store)
+  ATP6V1H: skip (target not in the store)
+  ATP6V1A: genes_hit=7208 norm=5.6261 pred=400 real=79
+  ABT1: genes_hit=7115 norm=6.1429 pred=400 real=167
+  ABCE1: genes_hit=7767 norm=16.6947 pred=400 real=249
+  BTF3: genes_hit=7028 norm=4.5631 pred=400 real=79
+  ALG2: genes_hit=6854 norm=4.2084 pred=400 real=78
+  ABCB7: genes_hit=8073 norm=4.4485 pred=400 real=75
+  AARS: genes_hit=7062 norm=433.6717 pred=400 real=56
+  ATIC: genes_hit=8112 norm=7.2252 pred=400 real=86
+  ABT1: genes_hit=6977 norm=6.0872 pred=400 real=167
+  ARL4D: genes_hit=6841 norm=5.2383 pred=400 real=145
+  BCS1L: genes_hit=6840 norm=4.1098 pred=400 real=70
+  ALG2: genes_hit=8103 norm=4.4378 pred=400 real=78
+  ATP6V0C: genes_hit=7789 norm=7.3747 pred=400 real=53
+  ATP6V1C1: genes_hit=7208 norm=7.4360 pred=400 real=46
+  ACTR8: genes_hit=7115 norm=8.8324 pred=400 real=124
+  BCS1L: genes_hit=6963 norm=3.9088 pred=400 real=70
+  BUB1B: genes_hit=7028 norm=37.2062 pred=400 real=141
+  ANKS6: genes_hit=6854 norm=3.8676 pred=400 real=264
+  ACTR2: genes_hit=7764 norm=8.5328 pred=400 real=236
+  ATP6V1A: genes_hit=8114 norm=5.8039 pred=400 real=79
+  BTF3: genes_hit=6840 norm=3.8699 pred=400 real=79
+  ACTR8: genes_hit=6977 norm=9.3102 pred=400 real=124
+  AARS: genes_hit=8665 norm=461.8399 pred=400 real=53
+  ATIC: genes_hit=6841 norm=6.8878 pred=400 real=86
+  ATP6V1F: genes_hit=7208 norm=4.5196 pred=400 real=41
+  ANKS6: genes_hit=8078 norm=5.6381 pred=400 real=264
+  ATP6V1C1: genes_hit=7783 norm=14.4036 pred=400 real=59
+  ABHD11: genes_hit=8853 norm=4.8176 pred=400 real=33
+  C19orf25: genes_hit=7028 norm=5.8209 pred=400 real=189
+  AGBL5: genes_hit=6910 norm=3.3606 pred=400 real=36
+  BTF3: genes_hit=6963 norm=4.8991 pred=400 real=79
+  ARL4D: genes_hit=6854 norm=4.6980 pred=400 real=145  ABCB7: genes_hit=7062 norm=3.9137 pred=400 real=75
+
+  ABT1: genes_hit=8047 norm=7.1615 pred=400 real=167  ATP6V1C1: genes_hit=8103 norm=8.2227 pred=400 real=46
+
+  AHCY: genes_hit=7748 norm=12.2152 pred=400 real=147
+  BUB1B: genes_hit=6840 norm=37.2976 pred=400 real=141
+  BANF1: genes_hit=7208 norm=4.3066 pred=400 real=33
+  ATP6V1A: genes_hit=6841 norm=5.7166 pred=400 real=79  AGBL5: genes_hit=6977 norm=3.5557 pred=400 real=36
+  ARL4D: genes_hit=8075 norm=6.5508 pred=400 real=145
+  ATP6V1H: genes_hit=7792 norm=5.7568 pred=400 real=84
+
+  ATP6V1C1: skip (target not in the store)
+  CCAR1: genes_hit=7028 norm=22.5925 pred=400 real=48
+  ATIC: genes_hit=6713 norm=6.9380 pred=400 real=86
+  ALG13: genes_hit=7115 norm=4.4142 pred=400 real=99
+  BUB1B: genes_hit=6963 norm=38.4735 pred=400 real=141
+  ABT1: genes_hit=7062 norm=6.1948 pred=400 real=167
+  ACTR6: genes_hit=8851 norm=9.4267 pred=400 real=51
+  ATP6V1F: genes_hit=8113 norm=4.8028 pred=400 real=41
+  ABHD11: genes_hit=7182 norm=4.4173 pred=400 real=33
+  C19orf25: genes_hit=6840 norm=6.0656 pred=400 real=189
+  BRF1: genes_hit=7208 norm=6.4310 pred=400 real=61
+  ACTR8: genes_hit=8070 norm=9.4699 pred=400 real=124  ALG13: genes_hit=6977 norm=4.5220 pred=400 real=99
+
+  ALG2: genes_hit=7774 norm=5.4339 pred=400 real=247
+  BCS1L: genes_hit=7792 norm=3.8021 pred=400 real=70
+  ATIC: genes_hit=8089 norm=7.4160 pred=400 real=86
+  ATP6V1F: genes_hit=6841 norm=4.5917 pred=400 real=41  CCDC86: genes_hit=7028 norm=12.0589 pred=400 real=253
+
+  ABCB7: genes_hit=8118 norm=4.5616 pred=400 real=75
+  ATP6V1A: genes_hit=6854 norm=5.8192 pred=400 real=79
+  ANKRD39: genes_hit=6910 norm=7.3717 pred=400 real=36
+  ACTR8: genes_hit=7062 norm=8.5632 pred=400 real=124  BANF1: genes_hit=8114 norm=4.6378 pred=400 real=33
+  AKIRIN2: genes_hit=8856 norm=4.7137 pred=400 real=92
+  CCAR1: genes_hit=6840 norm=23.4756 pred=400 real=48
+  C19orf25: genes_hit=6963 norm=5.9416 pred=400 real=189
+  BRK1: genes_hit=7208 norm=3.4623 pred=400 real=49
+
+  BANF1: genes_hit=6841 norm=4.2584 pred=400 real=33
+  ANKRD39: genes_hit=6977 norm=7.2999 pred=400 real=36
+  AGBL5: genes_hit=8089 norm=3.7962 pred=400 real=36
+  BTF3: genes_hit=7793 norm=4.7815 pred=400 real=79
+  ANKLE2: genes_hit=7750 norm=10.8084 pred=400 real=126
+  ACTR6: genes_hit=7182 norm=9.0812 pred=400 real=51  ABHD11: genes_hit=8831 norm=4.9549 pred=400 real=33
+  ATP6V1A: genes_hit=8101 norm=6.1358 pred=400 real=79
+  CCNB1: genes_hit=7028 norm=6.2759 pred=400 real=158
+
+  ATP6V1C1: genes_hit=6854 norm=6.6266 pred=400 real=46
+  ARL2: genes_hit=7115 norm=6.8658 pred=400 real=44
+  AGBL5: genes_hit=7062 norm=3.1828 pred=400 real=36
+  CCDC86: genes_hit=6840 norm=12.3598 pred=400 real=253
+  BUB1B: genes_hit=7208 norm=12.4191 pred=400 real=106
+  BRF1: genes_hit=8111 norm=7.1123 pred=400 real=61
+  ANAPC11: genes_hit=8857 norm=5.0955 pred=400 real=80
+  ALG13: genes_hit=8072 norm=4.9031 pred=400 real=99  ARL2: genes_hit=6977 norm=6.8289 pred=400 real=44
+  BUB1B: genes_hit=7774 norm=38.7095 pred=400 real=141
+  BRF1: genes_hit=6841 norm=6.2651 pred=400 real=61
+  AP2S1: genes_hit=7773 norm=4.4165 pred=400 real=123
+
+  CCAR1: genes_hit=6963 norm=22.8618 pred=400 real=48
+  CD3EAP: genes_hit=7028 norm=12.2357 pred=400 real=88
+  ATP6V1C1: genes_hit=8087 norm=8.3636 pred=400 real=46
+  ATP6V1F: genes_hit=6854 norm=4.5868 pred=400 real=41
+  AKIRIN2: genes_hit=7182 norm=4.4608 pred=400 real=92  ABT1: genes_hit=8104 norm=7.3405 pred=400 real=167
+  ACTR6: genes_hit=8823 norm=9.9012 pred=400 real=51
+  ATP5PD: genes_hit=6910 norm=7.4761 pred=400 real=150
+  CCNB1: genes_hit=6840 norm=6.7171 pred=400 real=158
+
+  C9orf16: genes_hit=7208 norm=3.9380 pred=400 real=160
+  ALG13: genes_hit=7062 norm=4.4112 pred=400 real=99
+  BRK1: genes_hit=8114 norm=3.7999 pred=400 real=49  ANKRD39: genes_hit=8850 norm=7.3458 pred=400 real=32
+
+  BRK1: genes_hit=6841 norm=3.5286 pred=400 real=49
+  ATP5PD: genes_hit=6977 norm=8.1139 pred=400 real=150
+  ANKRD39: genes_hit=8078 norm=7.5886 pred=400 real=36  C19orf25: genes_hit=7789 norm=6.1505 pred=400 real=189
+  CCAR1: skip (target not in the store)
+
+  CEP85: genes_hit=7028 norm=6.9916 pred=400 real=129
+  ATP6V0C: genes_hit=7767 norm=7.6003 pred=400 real=53
+  CCDC86: genes_hit=6963 norm=12.4456 pred=400 real=253
+  ATP6V1F: genes_hit=8101 norm=4.9667 pred=400 real=41
+  BANF1: genes_hit=6854 norm=3.9227 pred=400 real=33
+  CD3EAP: genes_hit=6840 norm=10.6593 pred=400 real=88
+  ATP6V0D1: genes_hit=7115 norm=3.1618 pred=400 real=45
+  AKIRIN2: genes_hit=8836 norm=4.9576 pred=400 real=92
+  ANAPC11: genes_hit=7182 norm=4.3712 pred=400 real=80  CAP1: genes_hit=7208 norm=4.0556 pred=400 real=35
+  ACTR8: genes_hit=8111 norm=8.9169 pred=400 real=124
+  ANKRD39: genes_hit=7062 norm=6.9178 pred=400 real=36
+
+  BUB1B: genes_hit=8088 norm=17.0799 pred=400 real=106
+  C9orf16: skip (target not in the store)
+  ARL2: genes_hit=8848 norm=6.0471 pred=400 real=75  ATP6V0D1: genes_hit=6977 norm=3.1136 pred=400 real=45
+
+  BUB1B: genes_hit=6841 norm=10.8180 pred=400 real=106  ARL2: genes_hit=8071 norm=6.2720 pred=400 real=44
+  CCDC86: genes_hit=7785 norm=12.4601 pred=400 real=253
+  CHMP4B: genes_hit=7028 norm=9.3758 pred=400 real=71
+  CLTC: skip (target not in the store)
+
+  BANF1: genes_hit=8098 norm=5.0278 pred=400 real=33
+  BRF1: genes_hit=6854 norm=5.7866 pred=400 real=61
+  CCNB1: genes_hit=6963 norm=6.4283 pred=400 real=158
+  CEP85: genes_hit=6840 norm=7.7028 pred=400 real=129  CCNC: genes_hit=7208 norm=9.2406 pred=400 real=128
+
+  ATP6V1G1: genes_hit=7115 norm=4.4387 pred=400 real=75
+  ANAPC11: genes_hit=8830 norm=5.6721 pred=400 real=80
+  ATP6V1C1: genes_hit=7759 norm=14.4708 pred=400 real=59
+  ANKRD39: genes_hit=7005 norm=7.3447 pred=400 real=32
+  CAP1: genes_hit=8115 norm=4.1647 pred=400 real=35
+  ARL2: genes_hit=7062 norm=5.7565 pred=400 real=44  AGBL5: genes_hit=8125 norm=3.4248 pred=400 real=36
+  ATP6V1G1: genes_hit=6977 norm=4.5112 pred=400 real=75
+  ATP11B: genes_hit=8852 norm=6.5290 pred=400 real=62
+  C9orf16: genes_hit=6841 norm=3.8385 pred=400 real=160
+  COX15: genes_hit=7028 norm=4.6144 pred=400 real=103
+
+  CCNB1: genes_hit=7793 norm=6.2727 pred=400 real=158
+  CD3EAP: skip (target not in the store)
+  ATP5PD: genes_hit=8082 norm=7.6119 pred=400 real=150
+  BRK1: genes_hit=6854 norm=3.4650 pred=400 real=49
+  BRF1: genes_hit=8088 norm=7.3608 pred=400 real=61
+  CHMP4B: genes_hit=6840 norm=10.0746 pred=400 real=71
+  CEBPZ: genes_hit=7208 norm=10.8538 pred=400 real=51
+  BAP1: genes_hit=7115 norm=5.3912 pred=400 real=200
+  CD3EAP: genes_hit=6963 norm=9.9535 pred=400 real=88
+  ARL2: genes_hit=7182 norm=6.8397 pred=400 real=75  CCNC: genes_hit=8111 norm=10.2816 pred=400 real=128
+  ANKRD39: genes_hit=8828 norm=7.8296 pred=400 real=32
+  ATP6V1H: genes_hit=7776 norm=5.9365 pred=400 real=84
+  ATP5PD: genes_hit=7062 norm=6.9365 pred=400 real=150
+  BAP1: genes_hit=6977 norm=6.4052 pred=400 real=200
+
+  ALG13: genes_hit=8109 norm=5.1287 pred=400 real=99
+  CAP1: genes_hit=6841 norm=3.9941 pred=400 real=35
+  COX7B: genes_hit=7028 norm=10.0277 pred=400 real=120
+  CEP85: genes_hit=7793 norm=7.3550 pred=400 real=129
+  AURKAIP1: genes_hit=8844 norm=5.2747 pred=400 real=56
+  ATP6V0D1: genes_hit=8087 norm=3.3066 pred=400 real=45  BUB1B: genes_hit=6854 norm=5.8589 pred=400 real=106
+  BRK1: genes_hit=8102 norm=3.8107 pred=400 real=49
+  CLTC: genes_hit=6840 norm=5.8614 pred=400 real=157
+
+  CENPW: genes_hit=7208 norm=5.3812 pred=400 real=139
+  CLNS1A: skip (target not in the store)
+  BRD8: genes_hit=7115 norm=7.3205 pred=400 real=55
+  CEBPZ: genes_hit=8096 norm=12.5357 pred=400 real=51
+  CEP85: genes_hit=6963 norm=7.3722 pred=400 real=129
+  ATP11B: genes_hit=7005 norm=6.6139 pred=400 real=62  BRD8: genes_hit=6977 norm=7.9172 pred=400 real=55
+  ARL2: genes_hit=8828 norm=6.4976 pred=400 real=75
+  ATP6V0D1: genes_hit=7062 norm=3.0507 pred=400 real=45
+  BCS1L: genes_hit=7773 norm=4.0900 pred=400 real=70
+  CRKL: genes_hit=7028 norm=6.7220 pred=400 real=120
+  CCNC: genes_hit=6841 norm=9.4594 pred=400 real=128
+  ANKRD39: genes_hit=8112 norm=7.1989 pred=400 real=36
+  CHMP4B: genes_hit=7782 norm=9.8236 pred=400 real=71
+
+  BANP: genes_hit=8849 norm=4.9707 pred=400 real=57  C9orf16: genes_hit=6854 norm=4.6611 pred=400 real=160
+
+  ATP6V1G1: genes_hit=8081 norm=4.7520 pred=400 real=75
+  BUB1B: genes_hit=7989 norm=16.0989 pred=400 real=106  COX15: genes_hit=6840 norm=4.9566 pred=400 real=103
+
+  C9orf16: skip (target not in the store)
+  COQ4: genes_hit=7208 norm=3.4609 pred=400 real=41
+  BRK1: genes_hit=7115 norm=3.4877 pred=400 real=68
+  CENPW: genes_hit=8113 norm=5.7345 pred=400 real=139
+  AURKAIP1: genes_hit=7182 norm=4.9692 pred=400 real=56
+  BRK1: genes_hit=6977 norm=3.4582 pred=400 real=68
+  ATP11B: genes_hit=8821 norm=6.7851 pred=400 real=62
+  CLTC: genes_hit=7791 norm=5.6918 pred=400 real=157
+  DDX55: genes_hit=7028 norm=8.4167 pred=400 real=163
+  ATP6V1G1: genes_hit=7062 norm=4.1285 pred=400 real=75
+  CHMP4B: genes_hit=6963 norm=9.5143 pred=400 real=71
+  CLTC: skip (target not in the store)
+  CEBPZ: genes_hit=6841 norm=10.8220 pred=400 real=51
+  ARL2: genes_hit=8118 norm=5.9472 pred=400 real=44  COX7B: genes_hit=6840 norm=10.5792 pred=400 real=120
+  CAP1: genes_hit=6854 norm=4.1737 pred=400 real=35
+  BCLAF1: genes_hit=8858 norm=6.3681 pred=400 real=38
+  CAP1: genes_hit=8100 norm=4.4311 pred=400 real=35
+  BTF3: genes_hit=7773 norm=4.9224 pred=400 real=79
+
+  CPNE7: genes_hit=7208 norm=3.9557 pred=400 real=185
+  BAP1: genes_hit=8085 norm=6.4871 pred=400 real=200  C17orf58: genes_hit=7115 norm=5.1219 pred=400 real=151
+
+  CLNS1A: genes_hit=8115 norm=5.4748 pred=400 real=70
+  COX15: genes_hit=7793 norm=4.8919 pred=400 real=103
+  DDX6: genes_hit=7028 norm=5.7013 pred=400 real=76
+  BANP: genes_hit=7182 norm=4.7508 pred=400 real=57
+  C17orf58: genes_hit=6977 norm=5.4200 pred=400 real=151
+  BAP1: genes_hit=7062 norm=5.6281 pred=400 real=200  COX15: genes_hit=6963 norm=4.7316 pred=400 real=103
+  CCNC: genes_hit=6713 norm=9.0780 pred=400 real=128
+  CRKL: genes_hit=6840 norm=6.9977 pred=400 real=120
+  CENPW: genes_hit=6841 norm=5.4113 pred=400 real=139
+  AURKAIP1: genes_hit=8827 norm=5.4172 pred=400 real=56  CCNC: genes_hit=8095 norm=9.7888 pred=400 real=128
+  BORA: genes_hit=8853 norm=7.3734 pred=400 real=56
+  CRLS1: genes_hit=7208 norm=4.6169 pred=400 real=51
+  ATP5PD: genes_hit=8113 norm=7.1491 pred=400 real=150
+
+
+  C1orf131: genes_hit=6910 norm=12.1006 pred=400 real=61
+  BUB1B: genes_hit=7682 norm=38.1250 pred=400 real=141
+  BRD8: genes_hit=8068 norm=7.5850 pred=400 real=55
+  DOLK: genes_hit=7028 norm=5.6589 pred=400 real=146
+  COQ4: genes_hit=8113 norm=3.7886 pred=400 real=41
+  BRD8: genes_hit=7062 norm=7.0359 pred=400 real=55  COX7B: genes_hit=7785 norm=10.2144 pred=400 real=120
+  C1orf131: genes_hit=6977 norm=12.0014 pred=400 real=61
+  BCLAF1: genes_hit=7182 norm=6.5808 pred=400 real=38  DDX55: genes_hit=6840 norm=8.7037 pred=400 real=163
+  CLNS1A: genes_hit=6841 norm=5.4667 pred=400 real=70
+
+  CEBPZ: genes_hit=6854 norm=10.1465 pred=400 real=51
+  CEBPZ: genes_hit=8048 norm=12.8679 pred=400 real=51
+  COX7B: genes_hit=6963 norm=10.1595 pred=400 real=120
+
+  BANP: genes_hit=8832 norm=5.1784 pred=400 real=57
+  BTF3: genes_hit=8857 norm=5.6559 pred=400 real=212
+  DHPS: genes_hit=7208 norm=5.0121 pred=400 real=77  C12orf45: skip (target not in the store)
+  CABIN1: genes_hit=6910 norm=3.8752 pred=400 real=161
+
+  ATP6V0D1: genes_hit=8121 norm=3.3320 pred=400 real=45  DYNLL1: genes_hit=7028 norm=6.9095 pred=400 real=71
+  C19orf25: genes_hit=7768 norm=6.3247 pred=400 real=189
+  CPNE7: genes_hit=8110 norm=4.4085 pred=400 real=185
+  CRKL: genes_hit=7793 norm=7.3607 pred=400 real=120
+  CABIN1: genes_hit=6977 norm=3.8074 pred=400 real=161
+
+  BRK1: genes_hit=8083 norm=3.7642 pred=400 real=68
+  CENPW: genes_hit=8087 norm=5.9674 pred=400 real=139
+  DDX6: genes_hit=6840 norm=6.5849 pred=400 real=76
+  BRK1: genes_hit=7062 norm=3.3652 pred=400 real=68
+  CENPW: genes_hit=6854 norm=5.1796 pred=400 real=139
+  COQ4: genes_hit=6841 norm=3.4387 pred=400 real=41
+  BORA: genes_hit=7182 norm=6.6132 pred=400 real=56
+  CRKL: genes_hit=6963 norm=6.9756 pred=400 real=120
+  DHX33: genes_hit=7208 norm=5.1388 pred=400 real=45
+  BCLAF1: genes_hit=8833 norm=6.7944 pred=400 real=38
+  C19orf53: genes_hit=8785 norm=12.0763 pred=400 real=36
+  CCDC86: genes_hit=7115 norm=10.4252 pred=400 real=52
+  EDC4: genes_hit=7028 norm=3.4810 pred=400 real=166
+  ATP6V1G1: genes_hit=8116 norm=4.5963 pred=400 real=75  DDX55: genes_hit=7793 norm=8.7144 pred=400 real=163
+  CCDC86: genes_hit=6977 norm=10.4685 pred=400 real=52
+  CRLS1: genes_hit=8112 norm=5.1357 pred=400 real=51
+  CLNS1A: genes_hit=8103 norm=5.6420 pred=400 real=70
+  DOLK: genes_hit=6840 norm=6.1297 pred=400 real=146
+  CCAR1: genes_hit=7725 norm=23.8048 pred=400 real=48  CLNS1A: genes_hit=6854 norm=6.2657 pred=400 real=70
+  CPNE7: genes_hit=6841 norm=3.9788 pred=400 real=185
+  C17orf58: genes_hit=8086 norm=5.2948 pred=400 real=151  DIMT1: genes_hit=7208 norm=10.2319 pred=400 real=36
+
+  BTF3: genes_hit=7182 norm=5.9265 pred=400 real=212
+  C17orf58: genes_hit=7062 norm=4.9363 pred=400 real=151
+
+
+  CEP68: genes_hit=7115 norm=2.7951 pred=400 real=76
+  CALR: genes_hit=8858 norm=5.1650 pred=400 real=86
+  CCAR1: skip (target not in the store)
+  DDX55: genes_hit=6963 norm=8.7558 pred=400 real=163  BORA: genes_hit=8830 norm=7.5936 pred=400 real=56
+  EEF1G: genes_hit=7028 norm=5.0190 pred=400 real=175
+
+  DDX6: genes_hit=7791 norm=6.7983 pred=400 real=76
+  CEP68: genes_hit=6977 norm=2.7828 pred=400 real=76
+  DHPS: genes_hit=8112 norm=5.2105 pred=400 real=77
+  DYNLL1: genes_hit=6840 norm=7.4402 pred=400 real=71  COQ4: genes_hit=8094 norm=3.8782 pred=400 real=41
+  BAP1: genes_hit=8117 norm=5.8250 pred=400 real=200
+
+  COQ4: genes_hit=6854 norm=3.2324 pred=400 real=41
+  DYNC1H1: genes_hit=7208 norm=4.2356 pred=400 real=35
+  C12orf45: genes_hit=7182 norm=404.7567 pred=400 real=54
+  CRLS1: genes_hit=6841 norm=4.5914 pred=400 real=51
+  CCDC86: genes_hit=7752 norm=12.8146 pred=400 real=253
+  C1orf131: genes_hit=8020 norm=12.5845 pred=400 real=61
+  C1orf131: genes_hit=7062 norm=10.9639 pred=400 real=61
+  CHMP5: genes_hit=7115 norm=3.8915 pred=400 real=70
+  CCDC174: genes_hit=8808 norm=11.0321 pred=400 real=43
+  BTF3: genes_hit=8837 norm=5.9044 pred=400 real=212
+  C12orf45: skip (target not in the store)  EIF2B1: genes_hit=7028 norm=11.7598 pred=400 real=178
+  EIF3D: skip (target not in the store)  DDX6: genes_hit=6963 norm=6.4564 pred=400 real=76  DOLK: genes_hit=7792 norm=5.7392 pred=400 real=146
+
+
+  CHMP5: genes_hit=6977 norm=4.4179 pred=400 real=70
+  EDC4: genes_hit=6840 norm=3.7510 pred=400 real=166
+  DHX33: genes_hit=8114 norm=5.1126 pred=400 real=45
+  CPNE7: genes_hit=8097 norm=4.6490 pred=400 real=185
+
+  BRD8: genes_hit=8117 norm=7.5097 pred=400 real=55
+  CPNE7: genes_hit=6854 norm=3.7388 pred=400 real=185
+  EEFSEC: genes_hit=7208 norm=6.2694 pred=400 real=35
+  DHPS: genes_hit=6841 norm=4.9204 pred=400 real=77  CMPK1: genes_hit=7115 norm=2.7325 pred=400 real=155
+  C19orf53: genes_hit=7182 norm=6.4151 pred=400 real=36
+  CABIN1: genes_hit=7062 norm=3.7523 pred=400 real=161
+  CABIN1: genes_hit=8086 norm=4.1889 pred=400 real=161
+
+  CCT2: genes_hit=8774 norm=17.1911 pred=400 real=73
+  DYNLL1: genes_hit=7792 norm=7.0914 pred=400 real=71
+  EIF4B: genes_hit=7028 norm=9.6743 pred=400 real=41
+  C19orf53: genes_hit=8734 norm=11.6678 pred=400 real=36
+  DOLK: genes_hit=6963 norm=5.8687 pred=400 real=146
+  CMPK1: genes_hit=6977 norm=3.3108 pred=400 real=155
+  EEF1G: genes_hit=6840 norm=5.2984 pred=400 real=175
+  DIMT1: genes_hit=8114 norm=10.8804 pred=400 real=36
+  CRLS1: genes_hit=8079 norm=5.2820 pred=400 real=51
+  CRLS1: genes_hit=6854 norm=4.2799 pred=400 real=51
+  EIF1AX: genes_hit=7208 norm=7.2875 pred=400 real=62
+  BRK1: genes_hit=8114 norm=3.7520 pred=400 real=68
+  COX10: genes_hit=7115 norm=4.1597 pred=400 real=146
+  DHX33: genes_hit=6841 norm=5.1821 pred=400 real=45
+  CALR: genes_hit=7005 norm=4.8601 pred=400 real=86
+  EDC4: genes_hit=7793 norm=3.7019 pred=400 real=166
+  ELP6: genes_hit=7028 norm=4.7494 pred=400 real=83
+  CCDC86: genes_hit=7062 norm=9.9082 pred=400 real=52  CENPJ: genes_hit=8844 norm=7.7790 pred=400 real=92  CCDC86: genes_hit=8054 norm=10.6501 pred=400 real=52
+
+  EIF2B1: genes_hit=6840 norm=12.7156 pred=400 real=178
+  COX10: genes_hit=6977 norm=4.3458 pred=400 real=146
+
+  DHPS: genes_hit=8095 norm=5.3975 pred=400 real=77
+  DYNLL1: genes_hit=6963 norm=7.0183 pred=400 real=71
+  DYNC1H1: genes_hit=8105 norm=4.3773 pred=400 real=35
+  EIF2B4: genes_hit=7208 norm=15.3125 pred=400 real=67
+  DHPS: genes_hit=6854 norm=5.0045 pred=400 real=77
+  CALR: genes_hit=8830 norm=5.3637 pred=400 real=86
+  CPSF1: genes_hit=7115 norm=12.8189 pred=400 real=124
+  DIMT1: genes_hit=6841 norm=10.1309 pred=400 real=36
+  CCAR1: genes_hit=7182 norm=7.9858 pred=400 real=33
+  EEF1G: genes_hit=7792 norm=4.9182 pred=400 real=175
+  EXOSC3: genes_hit=7028 norm=15.9769 pred=400 real=53
+  C17orf58: genes_hit=8121 norm=5.3497 pred=400 real=151  EIF3D: genes_hit=6840 norm=12.1439 pred=400 real=186
+  CEP68: genes_hit=7062 norm=2.6734 pred=400 real=76
+  CEP85: genes_hit=8852 norm=4.3419 pred=400 real=57
+  CCNB1: genes_hit=7764 norm=6.5983 pred=400 real=158
+  CD3EAP: skip (target not in the store)
+  CEP85: genes_hit=7772 norm=7.4368 pred=400 real=129
+  DHX33: genes_hit=8104 norm=5.6483 pred=400 real=45  CEP68: genes_hit=8088 norm=2.8351 pred=400 real=76
+  CPSF1: genes_hit=6977 norm=12.8265 pred=400 real=124
+
+
+  EIF2B5: genes_hit=7208 norm=18.1656 pred=400 real=116
+  EIF3D: skip (target not in the store)
+  EEFSEC: genes_hit=8113 norm=6.2647 pred=400 real=35
+  DHX33: genes_hit=6854 norm=5.3050 pred=400 real=45
+  EDC4: genes_hit=6963 norm=3.6792 pred=400 real=166
+  CRCP: genes_hit=7115 norm=2.7203 pred=400 real=49
+  DYNC1H1: genes_hit=6841 norm=4.2078 pred=400 real=35
+  CHMP4B: genes_hit=7763 norm=10.1509 pred=400 real=71  EIF2B1: genes_hit=7791 norm=12.1666 pred=400 real=178
+  EXOSC7: genes_hit=7028 norm=11.6904 pred=400 real=113
+  CCDC174: genes_hit=7182 norm=10.9284 pred=400 real=43
+  EIF4B: genes_hit=6840 norm=10.4039 pred=400 real=41
+  CHMP5: genes_hit=7062 norm=4.1710 pred=400 real=70
+  CCAR1: genes_hit=8760 norm=12.2953 pred=400 real=33
+  DIMT1: genes_hit=8101 norm=10.9348 pred=400 real=36
+  C1orf131: genes_hit=8095 norm=12.3860 pred=400 real=61
+  EIF1AX: genes_hit=8111 norm=7.7431 pred=400 real=62
+  CIAPIN1: genes_hit=8860 norm=6.3120 pred=400 real=99
+  CRCP: genes_hit=6977 norm=3.0250 pred=400 real=49
+  CHMP5: genes_hit=8069 norm=4.9082 pred=400 real=70
+  DIMT1: genes_hit=6854 norm=10.2980 pred=400 real=36
+  EIF4B: genes_hit=7208 norm=8.9435 pred=400 real=397
+  EEF1G: genes_hit=6963 norm=5.1958 pred=400 real=175
+
+  EEFSEC: genes_hit=6841 norm=6.3337 pred=400 real=35
+  EIF3D: genes_hit=7792 norm=11.3682 pred=400 real=186
+  DDX6: genes_hit=7115 norm=7.2103 pred=400 real=115
+  GEMIN5: genes_hit=7028 norm=13.5465 pred=400 real=133
+  ELP6: genes_hit=6840 norm=5.1634 pred=400 real=83
+  CMPK1: genes_hit=7062 norm=3.0686 pred=400 real=155
+  CCT2: genes_hit=7182 norm=13.3019 pred=400 real=73
+  CLTC: genes_hit=7769 norm=5.9367 pred=400 real=157
+  COX7C: genes_hit=8848 norm=6.2924 pred=400 real=43
+  DYNC1H1: genes_hit=8094 norm=4.5004 pred=400 real=35
+  EIF2B4: genes_hit=8114 norm=16.4681 pred=400 real=67
+  CCDC174: genes_hit=8796 norm=11.7877 pred=400 real=43
+  DDX6: genes_hit=6977 norm=7.0900 pred=400 real=115
+  CABIN1: genes_hit=8123 norm=4.0400 pred=400 real=161
+  DYNC1H1: genes_hit=6854 norm=4.2140 pred=400 real=35
+  CMPK1: genes_hit=8085 norm=3.5131 pred=400 real=155  EIF6: genes_hit=7208 norm=9.8277 pred=400 real=57
+
+  EIF4B: genes_hit=7789 norm=9.8816 pred=400 real=41
+  EXOSC3: genes_hit=6840 norm=16.2195 pred=400 real=53
+  EIF1AX: genes_hit=6841 norm=7.2734 pred=400 real=62
+  GINS3: genes_hit=7028 norm=8.7725 pred=400 real=100
+  EIF2B1: genes_hit=6963 norm=12.4438 pred=400 real=178
+  DESI1: genes_hit=6910 norm=3.6187 pred=400 real=98
+  COX10: genes_hit=7062 norm=4.1497 pred=400 real=146
+  EIF2B5: genes_hit=8115 norm=20.3284 pred=400 real=116  CS: genes_hit=8851 norm=4.0616 pred=400 real=77
+  COX15: genes_hit=7775 norm=4.7690 pred=400 real=103
+  EEFSEC: genes_hit=8100 norm=6.6593 pred=400 real=35
+  DESI1: genes_hit=6977 norm=3.7669 pred=400 real=98  CENPJ: genes_hit=7182 norm=7.1950 pred=400 real=92
+
+  CCDC86: genes_hit=8103 norm=10.6387 pred=400 real=52
+
+  CCT2: genes_hit=8732 norm=16.8502 pred=400 real=73
+  EEFSEC: genes_hit=6713 norm=6.6901 pred=400 real=35  EXOC2: genes_hit=7208 norm=4.5183 pred=400 real=86
+  COX10: genes_hit=8042 norm=4.6910 pred=400 real=146
+  EXOSC7: genes_hit=6840 norm=12.1219 pred=400 real=113
+
+  ELP6: genes_hit=7793 norm=4.7801 pred=400 real=83
+  GNB1L: genes_hit=7028 norm=4.4406 pred=400 real=76  EIF2B4: genes_hit=6841 norm=17.3073 pred=400 real=67
+  EIF3D: genes_hit=6963 norm=11.6208 pred=400 real=186
+  DGCR8: genes_hit=6910 norm=7.6709 pred=400 real=37
+
+  CPSF1: genes_hit=7062 norm=11.3366 pred=400 real=124
+  EIF3D: genes_hit=8115 norm=12.2541 pred=400 real=55
+  CTDP1: genes_hit=8854 norm=11.1678 pred=400 real=83
+  EIF1AX: genes_hit=8091 norm=7.8122 pred=400 real=62
+  EIF1AX: genes_hit=6854 norm=7.1198 pred=400 real=62
+  EXOC7: genes_hit=7208 norm=8.1482 pred=400 real=33
+  DGCR8: genes_hit=6977 norm=7.8764 pred=400 real=37
+  GEMIN5: genes_hit=6840 norm=14.3172 pred=400 real=133
+  CEP85: genes_hit=7182 norm=3.7669 pred=400 real=57
+  CENPJ: genes_hit=8799 norm=7.8909 pred=400 real=92  COX7B: genes_hit=7750 norm=10.4005 pred=400 real=120
+  CEP68: genes_hit=8123 norm=2.7886 pred=400 real=76
+  EXOSC3: genes_hit=7792 norm=16.6869 pred=400 real=53
+  CPSF1: genes_hit=8038 norm=12.1314 pred=400 real=124  EIF4B: genes_hit=6963 norm=9.7482 pred=400 real=41
+  EIF2B5: genes_hit=6841 norm=20.3662 pred=400 real=116
+  DPH6: genes_hit=7115 norm=3.4221 pred=400 real=107
+
+
+  CRCP: genes_hit=7062 norm=2.7129 pred=400 real=49  EIF4B: genes_hit=8108 norm=9.2388 pred=400 real=397
+
+  EIF2B4: genes_hit=8096 norm=17.8379 pred=400 real=67
+  DNAJA3: genes_hit=8837 norm=14.9628 pred=400 real=61
+  FXN: genes_hit=7208 norm=3.1184 pred=400 real=35  GINS3: genes_hit=6840 norm=9.6407 pred=400 real=100
+  EIF2B4: genes_hit=7951 norm=17.3229 pred=400 real=67
+  DPH6: genes_hit=6977 norm=3.4579 pred=400 real=107
+  EXOSC7: genes_hit=7794 norm=11.9871 pred=400 real=113
+
+  CEP85: genes_hit=8830 norm=4.4829 pred=400 real=57
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-x-hepg2/pred.h5ad -ar /kytos-vol/k207-cell-score/score-x-hepg2/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-x-hepg2/run
+  EIF3D: genes_hit=6841 norm=12.3834 pred=400 real=55
+  CIAPIN1: genes_hit=7182 norm=6.2383 pred=400 real=99  ELP6: genes_hit=6963 norm=4.8920 pred=400 real=83
+  CRKL: genes_hit=7766 norm=7.2013 pred=400 real=120
+  EDC4: genes_hit=7115 norm=3.0417 pred=400 real=138
+  CHMP5: genes_hit=8113 norm=4.8866 pred=400 real=70
+  CRCP: genes_hit=8087 norm=3.0436 pred=400 real=49
+
+  EIF6: genes_hit=8111 norm=10.3321 pred=400 real=57
+  DDX6: genes_hit=7062 norm=5.8485 pred=400 real=115
+  AARS: genes_hit=7343 norm=450.4925 pred=400 real=53
+  GNB1L: genes_hit=6840 norm=4.7521 pred=400 real=76
+  GEMIN4: genes_hit=7208 norm=9.9836 pred=400 real=82
+  EIF2B5: genes_hit=8097 norm=21.0399 pred=400 real=116
+  AARS: genes_hit=7063 norm=451.5778 pred=400 real=53
+  EDC4: genes_hit=6977 norm=3.1512 pred=400 real=138
+  DNM1L: genes_hit=8857 norm=5.9052 pred=400 real=39
+  EIF2B5: genes_hit=6854 norm=20.2502 pred=400 real=116
+  GEMIN5: genes_hit=7787 norm=13.9079 pred=400 real=133
+  EIF4B: genes_hit=6841 norm=8.8480 pred=400 real=397
+  CIAPIN1: genes_hit=8837 norm=6.5433 pred=400 real=99  EXOC2: genes_hit=8108 norm=5.3717 pred=400 real=86
+  EIF2B1: genes_hit=7115 norm=13.1164 pred=400 real=257
+
+  DDX6: genes_hit=8081 norm=7.2139 pred=400 real=115
+  EXOSC3: genes_hit=6963 norm=17.0032 pred=400 real=53  ABHD11: genes_hit=7343 norm=4.7148 pred=400 real=33
+  DDX55: genes_hit=7768 norm=9.0714 pred=400 real=163
+  COX7C: genes_hit=7182 norm=5.9041 pred=400 real=43
+
+  GLRX5: genes_hit=7208 norm=4.1338 pred=400 real=257
+  DESI1: genes_hit=7062 norm=3.3901 pred=400 real=98
+  EIF3D: genes_hit=8101 norm=12.7500 pred=400 real=55
+  ABHD11: genes_hit=7063 norm=4.4200 pred=400 real=33
+  EIF2B1: genes_hit=6977 norm=13.3889 pred=400 real=257
+  GINS3: genes_hit=7792 norm=9.5594 pred=400 real=100
+  DGCR8: skip (target not in the store)
+  EIF3D: genes_hit=6854 norm=12.9629 pred=400 real=55
+  DNTTIP2: genes_hit=8830 norm=11.5688 pred=400 real=55
+  CMPK1: genes_hit=8116 norm=3.3829 pred=400 real=155
+  EIF6: genes_hit=6841 norm=9.9291 pred=400 real=57
+  ACTR6: genes_hit=7343 norm=9.5389 pred=400 real=51
+  COX7C: genes_hit=8825 norm=6.3934 pred=400 real=43
+  EXOC7: genes_hit=8113 norm=8.4197 pred=400 real=33
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-x-rpe1/pred.h5ad -ar /kytos-vol/k207-cell-score/score-x-rpe1/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-x-rpe1/run
+  EIF2B5: genes_hit=7115 norm=20.3004 pred=400 real=138
+  DDX6: genes_hit=7771 norm=7.0410 pred=400 real=76  ACTR6: genes_hit=7063 norm=9.0820 pred=400 real=51
+  DESI1: genes_hit=8085 norm=3.9074 pred=400 real=98
+  EXOSC7: genes_hit=6963 norm=12.2148 pred=400 real=113
+  EIF4B: genes_hit=8089 norm=9.3550 pred=400 real=397
+  DPH6: genes_hit=7062 norm=3.2731 pred=400 real=107
+  GNB1L: genes_hit=7794 norm=4.3473 pred=400 real=76
+
+  CS: genes_hit=7182 norm=3.1910 pred=400 real=77
+  EIF4B: genes_hit=6854 norm=8.7966 pred=400 real=397
+  EIF2B5: genes_hit=6977 norm=21.1448 pred=400 real=138
+  AKIRIN2: genes_hit=7343 norm=4.8294 pred=400 real=92
+  COX10: genes_hit=8107 norm=4.6894 pred=400 real=146  EXOC2: genes_hit=6841 norm=4.3989 pred=400 real=86  EIF1: genes_hit=8851 norm=5.3110 pred=400 real=60
+
+
+  CS: genes_hit=8829 norm=4.2012 pred=400 real=77
+  AKIRIN2: genes_hit=7063 norm=4.6363 pred=400 real=92
+  FXN: genes_hit=8114 norm=3.2945 pred=400 real=35
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-rpe1-x-hepg2/pred.h5ad -ar /kytos-vol/k207-cell-score/score-rpe1-x-hepg2/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-rpe1-x-hepg2/run
+  EIF3A: genes_hit=7115 norm=10.7006 pred=400 real=56
+  GEMIN5: genes_hit=6963 norm=13.9971 pred=400 real=133
+  ANAPC11: genes_hit=7343 norm=4.8890 pred=400 real=80
+  DGCR8: genes_hit=8080 norm=7.5190 pred=400 real=37
+  DOLK: genes_hit=7773 norm=6.2462 pred=400 real=146
+  EIF6: genes_hit=6854 norm=10.2396 pred=400 real=57
+  EIF6: genes_hit=8095 norm=10.8174 pred=400 real=57
+  EDC4: genes_hit=7062 norm=2.8442 pred=400 real=138
+  EIF3A: genes_hit=6977 norm=11.1912 pred=400 real=56
+  CTDP1: genes_hit=7182 norm=11.7183 pred=400 real=83
+  EXOC7: genes_hit=6841 norm=8.4404 pred=400 real=33
+  ANAPC11: genes_hit=7063 norm=4.7129 pred=400 real=80
+  EIF2S3: genes_hit=8833 norm=18.7673 pred=400 real=53
+  GEMIN4: genes_hit=8113 norm=10.1764 pred=400 real=82
+  CPSF1: genes_hit=8101 norm=12.1234 pred=400 real=124
+  ANKRD39: genes_hit=7343 norm=7.7789 pred=400 real=32
+  CTDP1: genes_hit=8834 norm=11.5398 pred=400 real=83
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-x-hek293t/pred.h5ad -ar /kytos-vol/k207-cell-score/score-x-hek293t/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-x-hek293t/run
+  EIF4E: genes_hit=7115 norm=13.3704 pred=400 real=55
+  GINS3: genes_hit=6963 norm=9.1493 pred=400 real=100
+  EXOC2: genes_hit=6854 norm=3.9705 pred=400 real=86
+  DYNLL1: genes_hit=7766 norm=7.1788 pred=400 real=71
+  DPH6: genes_hit=8084 norm=3.5878 pred=400 real=107  EXOC2: genes_hit=8088 norm=5.2746 pred=400 real=86
+  EIF4E: genes_hit=6977 norm=13.8302 pred=400 real=55
+
+  EIF2B1: genes_hit=7062 norm=12.0986 pred=400 real=257
+  FXN: genes_hit=6841 norm=3.0747 pred=400 real=35
+  ANKRD39: genes_hit=7063 norm=7.2413 pred=400 real=32
+  ARL2: genes_hit=7343 norm=6.9194 pred=400 real=75
+  DNAJA3: genes_hit=7182 norm=14.7996 pred=400 real=61
+  GLRX5: genes_hit=8115 norm=4.1590 pred=400 real=257
+  EIF4B: genes_hit=8838 norm=9.2650 pred=400 real=217
+  ELL: genes_hit=7115 norm=6.9179 pred=400 real=92
+  EXOC7: genes_hit=6854 norm=8.7020 pred=400 real=33
+  DNAJA3: genes_hit=8810 norm=14.8090 pred=400 real=61
+  CRCP: genes_hit=8121 norm=3.0173 pred=400 real=49
+  GNB1L: genes_hit=6963 norm=4.6928 pred=400 real=76
+  ARL2: genes_hit=7063 norm=6.0235 pred=400 real=75
+  ELL: genes_hit=6977 norm=8.2894 pred=400 real=92  EXOC7: genes_hit=8093 norm=8.5791 pred=400 real=33
+
+  ATP11B: genes_hit=7343 norm=6.9120 pred=400 real=62
+  EDC4: genes_hit=8087 norm=3.2941 pred=400 real=138  EIF2B5: genes_hit=7062 norm=17.4928 pred=400 real=138
+
+  GEMIN4: genes_hit=6841 norm=10.0719 pred=400 real=82
+  EDC4: genes_hit=7776 norm=3.9216 pred=400 real=166
+  DNM1L: genes_hit=7182 norm=5.3835 pred=400 real=39
+  EPB41L2: genes_hit=6910 norm=5.7699 pred=400 real=79
+  FXN: genes_hit=6854 norm=3.0490 pred=400 real=35
+  ATP11B: genes_hit=7063 norm=6.4089 pred=400 real=62
+  AURKAIP1: genes_hit=7343 norm=5.1220 pred=400 real=56
+  EIF4G2: genes_hit=8857 norm=3.8013 pred=400 real=65
+  EPB41L2: genes_hit=6977 norm=6.6058 pred=400 real=79
+  DNM1L: genes_hit=8838 norm=6.0600 pred=400 real=39
+  FXN: genes_hit=8098 norm=3.3630 pred=400 real=35
+  EIF3A: genes_hit=7062 norm=9.3371 pred=400 real=56
+  EIF2B1: genes_hit=8085 norm=13.0624 pred=400 real=257
+  GLRX5: genes_hit=6841 norm=4.1429 pred=400 real=257
+  DDX6: genes_hit=8118 norm=7.0647 pred=400 real=115
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-rpe1-x-hek293t/pred.h5ad -ar /kytos-vol/k207-cell-score/score-rpe1-x-hek293t/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-rpe1-x-hek293t/run
+  BANP: genes_hit=7343 norm=5.0708 pred=400 real=57  EEF1G: genes_hit=7765 norm=5.1490 pred=400 real=175  AURKAIP1: genes_hit=7063 norm=4.9010 pred=400 real=56
+  FAM207A: genes_hit=7115 norm=53.1552 pred=400 real=136
+
+  GEMIN4: genes_hit=6854 norm=10.5618 pred=400 real=82
+
+  DNTTIP2: genes_hit=7182 norm=10.9800 pred=400 real=55
+  FAM207A: genes_hit=6977 norm=52.4106 pred=400 real=136
+  ELOVL1: genes_hit=8861 norm=3.1626 pred=400 real=62
+  EIF4E: genes_hit=7062 norm=12.8620 pred=400 real=55  DNTTIP2: genes_hit=8816 norm=11.3668 pred=400 real=55
+  GEMIN4: genes_hit=8094 norm=10.4424 pred=400 real=82
+  BCLAF1: genes_hit=7343 norm=6.1935 pred=400 real=38
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-x-jurkat/pred.h5ad -ar /kytos-vol/k207-cell-score/score-x-jurkat/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-x-jurkat/run
+
+  EIF2B5: genes_hit=8080 norm=20.6370 pred=400 real=138
+  BANP: genes_hit=7063 norm=4.7057 pred=400 real=57
+  EIF2B1: genes_hit=7773 norm=12.6981 pred=400 real=178
+  DESI1: genes_hit=8123 norm=4.0918 pred=400 real=98
+  GLRX5: genes_hit=6854 norm=4.1518 pred=400 real=257
+  FARS2: genes_hit=7115 norm=4.2162 pred=400 real=47
+  FARS2: genes_hit=6977 norm=4.3559 pred=400 real=47
+  BORA: genes_hit=7343 norm=7.5263 pred=400 real=56
+  ELL: genes_hit=7062 norm=7.6536 pred=400 real=92
+  ELP6: genes_hit=8852 norm=4.0471 pred=400 real=36
+  EIF1: genes_hit=7182 norm=4.9778 pred=400 real=60
+  GLRX5: genes_hit=8103 norm=4.4699 pred=400 real=257
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-rpe1-x-jurkat/pred.h5ad -ar /kytos-vol/k207-cell-score/score-rpe1-x-jurkat/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-rpe1-x-jurkat/run
+  BCLAF1: genes_hit=7063 norm=6.4036 pred=400 real=38
+  EIF1: genes_hit=8827 norm=5.6651 pred=400 real=60
+  EIF3A: genes_hit=8076 norm=10.9761 pred=400 real=56
+  BORA: skip (target not in the store)
+  EIF3D: genes_hit=7773 norm=11.7334 pred=400 real=186
+  BTF3: genes_hit=7343 norm=5.8954 pred=400 real=212
+  GINS1: genes_hit=7115 norm=13.7264 pred=400 real=238
+  DGCR8: genes_hit=8106 norm=7.4588 pred=400 real=37
+  GINS1: genes_hit=6977 norm=15.4573 pred=400 real=238
+  EPB41L2: genes_hit=7062 norm=5.8247 pred=400 real=79
+  BTF3: genes_hit=7063 norm=5.7483 pred=400 real=212
+  EXOC1: genes_hit=8843 norm=4.5477 pred=400 real=43  C12orf45: genes_hit=7343 norm=432.1579 pred=400 real=54
+  EIF2S3: genes_hit=7182 norm=18.8870 pred=400 real=53
+
+  EIF2S3: genes_hit=8830 norm=19.2539 pred=400 real=53
+  EIF4E: genes_hit=8050 norm=13.2845 pred=400 real=55cell-eval2 run -ap /kytos-vol/k207-cell-score/score-rpe1-x-k562/pred.h5ad -ar /kytos-vol/k207-cell-score/score-rpe1-x-k562/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-rpe1-x-k562/run
+
+  EIF4B: genes_hit=7760 norm=9.9810 pred=400 real=41
+  GLRX5: genes_hit=7115 norm=4.1581 pred=400 real=194
+  C12orf45: genes_hit=7063 norm=400.3325 pred=400 real=54
+  C19orf53: genes_hit=7343 norm=9.3981 pred=400 real=36
+  DPH6: genes_hit=8118 norm=3.5923 pred=400 real=107
+  GLRX5: genes_hit=6977 norm=4.4701 pred=400 real=194
+  FAM207A: genes_hit=7062 norm=49.9339 pred=400 real=136
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-rpe1-x-hct116/pred.h5ad -ar /kytos-vol/k207-cell-score/score-rpe1-x-hct116/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-rpe1-x-hct116/run
+  EIF4B: genes_hit=7182 norm=8.8777 pred=400 real=217
+  FAM32A: genes_hit=8836 norm=7.2148 pred=400 real=64
+  EIF4B: genes_hit=8814 norm=9.5101 pred=400 real=217
+  ELL: genes_hit=8062 norm=8.9121 pred=400 real=92
+  ELP6: genes_hit=7773 norm=5.0539 pred=400 real=83
+  C19orf53: genes_hit=7063 norm=8.4830 pred=400 real=36
+  CALR: genes_hit=7343 norm=5.4720 pred=400 real=86
+  GRWD1: genes_hit=7115 norm=2.9499 pred=400 real=120
+  GRWD1: genes_hit=6977 norm=3.2552 pred=400 real=120
+  EDC4: genes_hit=8124 norm=3.1346 pred=400 real=138
+  FARS2: genes_hit=7062 norm=4.0192 pred=400 real=47
+  CCAR1: genes_hit=7343 norm=7.9739 pred=400 real=33
+  CALR: genes_hit=7063 norm=4.9479 pred=400 real=86
+  EIF4G2: genes_hit=7182 norm=3.8278 pred=400 real=65
+  EIF4G2: genes_hit=8836 norm=3.9449 pred=400 real=65
+  EXOSC3: genes_hit=7768 norm=17.4807 pred=400 real=53
+  FAU: genes_hit=8830 norm=13.6371 pred=400 real=91
+  EPB41L2: genes_hit=8089 norm=6.3131 pred=400 real=79
+  FAM207A: skip (target not in the store)
+  CCDC174: genes_hit=7343 norm=11.7483 pred=400 real=43
+  EIF2B1: genes_hit=8119 norm=12.5368 pred=400 real=257
+  CCAR1: genes_hit=7063 norm=9.1480 pred=400 real=33
+  GINS1: genes_hit=7062 norm=13.5291 pred=400 real=238
+  ELOVL1: genes_hit=8839 norm=3.2796 pred=400 real=62
+  CCDC174: skip (target not in the store)
+  EXOSC7: genes_hit=7773 norm=12.6018 pred=400 real=113
+  FARS2: genes_hit=8088 norm=4.4204 pred=400 real=47
+  ELOVL1: genes_hit=7182 norm=2.9053 pred=400 real=62
+  CCT2: genes_hit=7343 norm=15.0850 pred=400 real=73
+  GINS4: genes_hit=8854 norm=12.0973 pred=400 real=97
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-jurkat-x-k562/pred.h5ad -ar /kytos-vol/k207-cell-score/score-jurkat-x-k562/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-jurkat-x-k562/run
+  CCT2: genes_hit=7063 norm=14.1440 pred=400 real=73
+  EIF2B5: genes_hit=8118 norm=20.0867 pred=400 real=138cell-eval2 run -ap /kytos-vol/k207-cell-score/score-jurkat-x-rpe1/pred.h5ad -ar /kytos-vol/k207-cell-score/score-jurkat-x-rpe1/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-jurkat-x-rpe1/run
+  GLRX5: genes_hit=7062 norm=4.0528 pred=400 real=194
+
+  CENPJ: genes_hit=7343 norm=7.3991 pred=400 real=92
+  ELP6: genes_hit=8837 norm=4.2639 pred=400 real=36
+  GINS1: genes_hit=7985 norm=15.3559 pred=400 real=238  GEMIN5: genes_hit=7752 norm=14.0198 pred=400 real=133  ELP6: genes_hit=7182 norm=3.8530 pred=400 real=36
+
+  CENPJ: genes_hit=7063 norm=7.1342 pred=400 real=92
+
+  GPN1: genes_hit=8838 norm=15.5673 pred=400 real=60
+  CEP85: genes_hit=7343 norm=4.2023 pred=400 real=57
+  EIF3A: genes_hit=8114 norm=10.9706 pred=400 real=56
+  GRWD1: genes_hit=7062 norm=3.1508 pred=400 real=120
+  CEP85: genes_hit=7063 norm=3.8981 pred=400 real=57
+  GINS3: genes_hit=7765 norm=9.3406 pred=400 real=100
+  EXOC1: genes_hit=8817 norm=4.7173 pred=400 real=43
+  EXOC1: genes_hit=7182 norm=3.6175 pred=400 real=43
+  GLRX5: genes_hit=8090 norm=4.3811 pred=400 real=194
+  CIAPIN1: genes_hit=7343 norm=6.5407 pred=400 real=99  GSK3B: genes_hit=8858 norm=5.8995 pred=400 real=59
+
+  CIAPIN1: genes_hit=7063 norm=6.0407 pred=400 real=99
+  EIF4E: genes_hit=8096 norm=13.3051 pred=400 real=55
+  GNB1L: genes_hit=7776 norm=5.0186 pred=400 real=76
+  COX7C: genes_hit=7343 norm=6.1202 pred=400 real=43
+  FAM32A: genes_hit=8832 norm=7.7876 pred=400 real=64
+  FAM32A: genes_hit=7182 norm=7.5069 pred=400 real=64
+  GRWD1: genes_hit=8079 norm=3.7668 pred=400 real=120
+  COX7C: genes_hit=7063 norm=6.0240 pred=400 real=43
+  CS: genes_hit=7343 norm=3.8676 pred=400 real=77
+  ELL: genes_hit=8098 norm=9.0604 pred=400 real=92
+  CS: genes_hit=7063 norm=3.6158 pred=400 real=77
+  FAU: genes_hit=8823 norm=13.6099 pred=400 real=91
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-jurkat-x-hepg2/pred.h5ad -ar /kytos-vol/k207-cell-score/score-jurkat-x-hepg2/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-jurkat-x-hepg2/run  CTDP1: genes_hit=7343 norm=11.2764 pred=400 real=83
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-hepg2-x-hek293t/pred.h5ad -ar /kytos-vol/k207-cell-score/score-hepg2-x-hek293t/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-hepg2-x-hek293t/run
+  FAU: genes_hit=7182 norm=12.5850 pred=400 real=91
+
+  CTDP1: genes_hit=7063 norm=11.2862 pred=400 real=83
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-x-hct116/pred.h5ad -ar /kytos-vol/k207-cell-score/score-x-hct116/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-x-hct116/run
+  DNAJA3: genes_hit=7343 norm=15.4985 pred=400 real=61
+  EPB41L2: genes_hit=8121 norm=6.0593 pred=400 real=79
+  FAM207A: skip (target not in the store)
+  GINS4: genes_hit=8822 norm=11.9583 pred=400 real=97
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-jurkat-x-hct116/pred.h5ad -ar /kytos-vol/k207-cell-score/score-jurkat-x-hct116/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-jurkat-x-hct116/run
+  GINS4: genes_hit=7182 norm=11.3421 pred=400 real=97
+  DNM1L: genes_hit=7343 norm=5.7831 pred=400 real=39
+  DNAJA3: genes_hit=7063 norm=14.7143 pred=400 real=61
+  FARS2: genes_hit=8121 norm=4.1114 pred=400 real=47
+  DNTTIP2: genes_hit=7343 norm=10.9871 pred=400 real=55
+  GPN1: genes_hit=8819 norm=15.8178 pred=400 real=60
+  DNM1L: genes_hit=7063 norm=5.5447 pred=400 real=39
+  GPN1: genes_hit=7182 norm=16.1922 pred=400 real=60
+  EIF1: genes_hit=7343 norm=4.7650 pred=400 real=60
+  DNTTIP2: genes_hit=7063 norm=10.6311 pred=400 real=55
+  GINS1: genes_hit=8086 norm=15.6185 pred=400 real=238
+  GSK3B: genes_hit=8830 norm=5.8574 pred=400 real=59
+  GSK3B: genes_hit=7005 norm=5.2054 pred=400 real=59
+  EIF2S3: genes_hit=7343 norm=19.1246 pred=400 real=53
+  EIF1: genes_hit=7063 norm=5.0844 pred=400 real=60
+  EIF4B: genes_hit=7343 norm=9.5988 pred=400 real=217
+  GLRX5: genes_hit=8122 norm=4.1100 pred=400 real=194
+  EIF2S3: genes_hit=7063 norm=18.5363 pred=400 real=53
+  EIF4G2: genes_hit=7343 norm=3.9292 pred=400 real=65
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-hepg2-x-hct116/pred.h5ad -ar /kytos-vol/k207-cell-score/score-hepg2-x-hct116/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-hepg2-x-hct116/run
+  EIF4B: genes_hit=7063 norm=8.8845 pred=400 real=217
+  GRWD1: genes_hit=8116 norm=3.6050 pred=400 real=120
+  ELOVL1: genes_hit=7343 norm=3.0849 pred=400 real=62
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-hepg2-x-k562/pred.h5ad -ar /kytos-vol/k207-cell-score/score-hepg2-x-k562/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-hepg2-x-k562/run
+  EIF4G2: genes_hit=7063 norm=3.6961 pred=400 real=65
+  ELP6: genes_hit=7343 norm=4.1409 pred=400 real=36
+  ELOVL1: genes_hit=7063 norm=2.9320 pred=400 real=62
+  EXOC1: genes_hit=7343 norm=4.1533 pred=400 real=43
+  ELP6: genes_hit=7063 norm=3.8385 pred=400 real=36
+  FAM32A: genes_hit=7343 norm=7.8392 pred=400 real=64
+  EXOC1: genes_hit=7063 norm=3.9084 pred=400 real=43
+  FAU: genes_hit=7343 norm=12.6490 pred=400 real=91
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-jurkat-x-hek293t/pred.h5ad -ar /kytos-vol/k207-cell-score/score-jurkat-x-hek293t/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-jurkat-x-hek293t/run
+  GINS4: genes_hit=7343 norm=12.2906 pred=400 real=97
+  FAM32A: genes_hit=7063 norm=7.3664 pred=400 real=64
+  GPN1: genes_hit=7343 norm=14.4390 pred=400 real=60
+  FAU: genes_hit=7063 norm=12.3552 pred=400 real=91
+  GSK3B: genes_hit=7343 norm=5.9777 pred=400 real=59
+  GINS4: genes_hit=7063 norm=11.2399 pred=400 real=97
+  GPN1: genes_hit=7063 norm=15.5058 pred=400 real=60
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-hepg2-x-rpe1/pred.h5ad -ar /kytos-vol/k207-cell-score/score-hepg2-x-rpe1/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-hepg2-x-rpe1/run
+  GSK3B: genes_hit=7063 norm=5.1372 pred=400 real=59
+cell-eval2 run -ap /kytos-vol/k207-cell-score/score-hepg2-x-jurkat/pred.h5ad -ar /kytos-vol/k207-cell-score/score-hepg2-x-jurkat/real.h5ad --preset vcc2026 -o /kytos-vol/k207-cell-score/score-hepg2-x-jurkat/run
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 36,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+x k562<-rpe1: {"pds": "0.5448717948717948", "fid": "0.5199756170902796", "reach": "0.29856363401014874", "jac": "0.04563047020410975", "nmae": "1.4050342835390335", "mse_cap_norm": "16.769001445840505", "n": 40}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 37,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 36,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 39,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 36,
+  "returncode": 0
+}
+x k562<-jurkat: {"pds": "0.7865079365079366", "fid": "0.6000900672380961", "reach": "0.46513391813246946", "jac": "0.061506154504390405", "nmae": "0.850376461780678", "mse_cap_norm": "2.6855563753354246", "n": 36}
+x k562<-hepg2: {"pds": "0.8079365079365082", "fid": "0.5787409778660848", "reach": "0.48019801063686035", "jac": "0.04703543190007457", "nmae": "0.8653735294707999", "mse_cap_norm": "2.98009867311186", "n": 36}
+x k562<-hek293t: {"pds": "0.780952380952381", "fid": "0.4961784682619337", "reach": "0.269410217653792", "jac": "0.04557239013701008", "nmae": "0.8827136904351605", "mse_cap_norm": "2.198206913434063", "n": 36}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 39,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 39,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 37,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 38,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 37,
+  "returncode": 0
+}
+x k562<-hct116: {"pds": "0.7695195195195195", "fid": "0.5201008297749872", "reach": "0.36739098602574044", "jac": "0.04416427898194057", "nmae": "0.8957136723387933", "mse_cap_norm": "2.9905801143706245", "n": 37}
+x rpe1<-k562: {"pds": "0.7980769230769231", "fid": "0.3633021732304941", "reach": "0.27853784935172055", "jac": "0.09598541014059048", "nmae": "0.9034092187905322", "mse_cap_norm": "0.9088870390998474", "n": 40}
+x rpe1<-jurkat: {"pds": "0.7685560053981106", "fid": "0.4295322391609312", "reach": "0.28343425205658196", "jac": "0.09166572555809101", "nmae": "0.9108961135581941", "mse_cap_norm": "0.9278218981421585", "n": 39}
+x rpe1<-hepg2: {"pds": "0.8055555555555554", "fid": "0.4446074042988798", "reach": "0.37602792883749653", "jac": "0.08906065232300076", "nmae": "0.8847360956769404", "mse_cap_norm": "0.8420209663339671", "n": 37}
+x rpe1<-hek293t: {"pds": "0.7577597840755735", "fid": "0.3040082730806266", "reach": "0.14000027591065076", "jac": "0.07368069235541544", "nmae": "0.9455918646471855", "mse_cap_norm": "1.0119396323218448", "n": 39}
+x rpe1<-hct116: {"pds": "0.7908232118758434", "fid": "0.34036406031120653", "reach": "0.16158740039967603", "jac": "0.08278438375520822", "nmae": "0.9154387402721911", "mse_cap_norm": "0.9525054647191774", "n": 39}
+x jurkat<-k562: {"pds": "0.8871794871794872", "fid": "0.45686531608791203", "reach": "0.3258078721643625", "jac": "0.10859866059708392", "nmae": "1.5273012854628436", "mse_cap_norm": "5.337767655805232", "n": 40}
+x jurkat<-rpe1: {"pds": "0.5314102564102565", "fid": "0.4569847829293939", "reach": "0.2246910052287111", "jac": "0.06970453119878002", "nmae": "1.25670927599962", "mse_cap_norm": "5.574614440354046", "n": 40}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 39,
+  "returncode": 0
+}
+x jurkat<-hepg2: {"pds": "0.8488529014844803", "fid": "0.4242513339289487", "reach": "0.19957194408747267", "jac": "0.08320120306206727", "nmae": "1.4424142342144042", "mse_cap_norm": "5.433803694195936", "n": 39}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 38,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 40,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 38,
+  "returncode": 0
+}
+{
+  "status": "ok",
+  "arm": "",
+  "n_targets": 38,
+  "returncode": 0
+}
+x jurkat<-hek293t: {"pds": "0.7532005689900426", "fid": "0.3426446327395151", "reach": "0.14107178369283", "jac": "0.08977987201972283", "nmae": "0.955774142770659", "mse_cap_norm": "1.0944980734827732", "n": 38}
+x jurkat<-hct116: {"pds": "0.7588904694167852", "fid": "0.3902363091580167", "reach": "0.1435619254255723", "jac": "0.08859870858659134", "nmae": "0.9444022988258604", "mse_cap_norm": "1.085562544886637", "n": 38}
+x hepg2<-k562: {"pds": "0.7891025641025642", "fid": "0.5550927561275248", "reach": "0.35030217880500464", "jac": "0.07308431427225211", "nmae": "1.9282980660213298", "mse_cap_norm": "5.061736789606935", "n": 40}
+x hepg2<-rpe1: {"pds": "0.6198717948717951", "fid": "0.4794421936697571", "reach": "0.24688735817214974", "jac": "0.04543044372562664", "nmae": "1.5789294576158053", "mse_cap_norm": "5.56264941739401", "n": 40}
+x hepg2<-jurkat: {"pds": "0.8300142247510668", "fid": "0.5771471089997103", "reach": "0.34500437690550356", "jac": "0.06489958547514614", "nmae": "1.8857313702405052", "mse_cap_norm": "5.259004592737519", "n": 38}
+x hepg2<-hek293t: {"pds": "0.7192192192192192", "fid": "0.4863147695414526", "reach": "0.2800266076901554", "jac": "0.0442341754958705", "nmae": "0.9449250279496553", "mse_cap_norm": "1.1528224625103425", "n": 37}
+x hepg2<-hct116: {"pds": "0.7937411095305832", "fid": "0.48004533785346043", "reach": "0.29315603043526317", "jac": "0.04837731383820712", "nmae": "0.9116810853518179", "mse_cap_norm": "1.1591165754610575", "n": 38}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at
+https://modal.com/apps/thepapajams/main/ap-MUVfhVZCP7LUR9rbqWYcj4
