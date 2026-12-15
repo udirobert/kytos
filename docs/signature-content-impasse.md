@@ -5,15 +5,21 @@ Evidence base: k022 pipeline audit (`paired47-20260921-01`,
 `consensus5-20260921-01`, `-03`), k023 extraction (`extract-20260921-01`,
 `extract-20260921-02-honest`), k025 Gate B (`gate-20260921-01`)
 
+> **2026-12-15 annotation.** The embargo referenced below was time-of-writing
+> competition hygiene. It was lifted after the 2026-11-19 reveal, and
+> `experiments/_embargoed/` is now tracked in git; read "embargoed" as
+> "then-embargoed" rather than as a current access restriction.
+
 > **2026-09-22 revision note.** The verdicts below were reached on a median
 > cosine proxy. The k025 Gate B run (§6) scored the same arms through the
 > pinned `cell-eval2` six-metric path and found the consensus verdict was
 > understated: `consensus_w_ctr` is a clear positive over
 > champion-equivalent on the real scorer — driven by metrics the
-> direction-cosine diagnostic does not capture (breakdown embargoed).
+> direction-cosine diagnostic does not capture (breakdown then-embargoed,
+> now tracked).
 > The "impasse" framing stands for *direction cosine* specifically; it does
-> not stand for overall score. (Exact numbers embargoed — see
-> `experiments/_embargoed/`.)
+> not stand for overall score. (Exact numbers were embargoed at the time —
+> see `experiments/_embargoed/`.)
 
 This record documents what we tried to close the K562→context signature gap
 with public data, what each attempt measured, and what remains open. It is a
@@ -36,7 +42,7 @@ not conjectured.
 | measured transport (in-context delta, ds=1.0) | ~2× borrowed |
 | **borrowed K562 delta (ds=1.7)** | **well below measured** |
 
-Exact values embargoed: `experiments/_embargoed/diagnostic-numbers.md`.
+Exact values were embargoed at the time: `experiments/_embargoed/diagnostic-numbers.md`.
 
 The entire post-k011 program has been: close the borrowed → measured gap
 without using evaluation data.
@@ -55,7 +61,7 @@ exhausted; the gap is directional content, not amplitude.
 Hypothesis: predict, per target, whether the K562 signature transfers, and
 borrow only where it does. Measured: `cos(delta_k562, delta_hesc)` predicts
 the transported-borrowed diagnostic score only weakly — far too weak to
-function as an oracle gate (exact r embargoed). Receipts in
+function as an oracle gate (exact r then-embargoed). Receipts in
 `paired47-20260921-01`.
 
 ### 2.3 Multi-source consensus denoising — marginal, not a fix
@@ -74,7 +80,7 @@ Variants: unit-normalized weighted mean (2:1:1:1), optional common-response
 centering, optional `min(1, n_cells/100)` cell-count weighting, amplitude
 restored to the K562 norm.
 
-Honest result (`consensus5-20260921-03`; exact arm values embargoed in
+Honest result (`consensus5-20260921-03`; exact arm values then-embargoed in
 `experiments/_embargoed/diagnostic-numbers.md`): the consensus variants land
 within noise of the honest k562 baseline, and the single-source
 `hct116_batch` arm is clearly worse.
@@ -131,7 +137,7 @@ Not supported (do not overclaim):
   targets have no pair at all, so the aggregate median does not move.
   **Verdict: a correctness prior worth keeping in production
   generation (it only tightens, with one recorded exception), not a
-  gap-closer.** Exact values embargoed:
+  gap-closer.** Exact values were embargoed at the time:
   `experiments/_embargoed/diagnostic-numbers.md`.
   Receipts: `experiments/k024-promoter-prior/pn2-20260921-02-analysis.json`.
 2. **Track-2 learned context transfer.** The only remaining route that could
@@ -166,8 +172,8 @@ cells/pert, int32 counts) and scored them through pinned `cell-eval2`
 0.16.0 (`vcc2026`, `target_gene`, 5 anchor splits) on the 47 paired hESC
 eval targets:
 
-*Full metric tables embargoed until the Oct 22 final test set — see
-`experiments/_embargoed/k025-eval2-gate/` (local-only).*
+*Full metric tables were embargoed at the time — see the now-tracked
+`experiments/_embargoed/k025-eval2-gate/`.*
 
 What this revises:
 
@@ -179,7 +185,7 @@ What this revises:
   the gap (borrowed ≈ half of measured); the official score weights other components
   heavily enough that consensus nets positive anyway.
 - **Per-metric mechanism, component regressions, and the promoter-prior
-  interaction are embargoed** — `experiments/_embargoed/k025-eval2-gate/`
+  interaction were embargoed at the time** — `experiments/_embargoed/k025-eval2-gate/`
   and `experiments/_embargoed/k027-consensus-dm/analysis.md`.
 
 Standing caveats (unchanged): local real bundle is not the live competition

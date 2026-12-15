@@ -1,4 +1,7 @@
-"""Prepare VCC 2025 validation data for a Kytos run (run in .venv-science).
+"""Prepare VCC 2025 validation data for a Kytos run (main `.venv`).
+
+The historical `.venv-science` lane is absent by default; recreate the main
+environment with `uv sync --python 3.12 --extra dev` before running this.
 
 Reads the Arc public validation h5ad (raw counts), applies the standard
 norm-log transform (normalize_total 1e4 + log1p), and writes:
@@ -18,8 +21,8 @@ is pinned in the manifest before deletion — the delete is rejected if the
 on-disk source does not match the recorded hash prefix.
 
 Usage:
-    .venv-science/bin/python tools/prep_vcc2025_validation.py
-    .venv-science/bin/python tools/prep_vcc2025_validation.py --purge-source \
+    uv run python tools/prep_vcc2025_validation.py
+    uv run python tools/prep_vcc2025_validation.py --purge-source \
         --expect-source-sha256 376f0bab27d9f22e
 """
 

@@ -23,6 +23,9 @@ enrichment path.
   official 2026 scores.
 - The leaderboard `fid` component is **DE direction fidelity**, not a
   Fréchet distance or direct covariance diagnostic.
+- Entries written during the 2026 season may say "embargoed" in the
+  time-of-writing sense. That embargo was lifted after the 2026-11-19 reveal,
+  and `experiments/_embargoed/` is now tracked.
 - The 2026 competition plan is closed; see
   [`docs/vcc-two-track-strategy.md`](../docs/vcc-two-track-strategy.md) for the
   history. The **active** programme is
@@ -323,21 +326,22 @@ enrichment path.
   volume under `k040-sagr-dm/`.
 - `k041` / `k042` — no submissions: LOLO source-mixing oracle and
   dual-moment response-heterogeneity gate round both closed their axes
-  without a slot (qualitative records in `docs/k041-…` and `AGENTS.md`
-  §4; numbers embargoed).
-- `k043-final-sagr-dm` — **final-phase submission (2026-10-22, entry
-  `Ov4qNbLHMb1dRRyqxDn8`)**: the k040 sagr recipe rebuilt on the final
+  without a slot (records in `docs/k041-…` and `AGENTS.md` §4; the 2026
+  embargo was lifted after winners were announced).
+- `k043-final-sagr-dm` — **official final VCC 2026 submission (2026-10-22,
+  entry `Ov4qNbLHMb1dRRyqxDn8`)**: the k040 sagr recipe rebuilt on the final
   panel — contexts D/E/F, panel `vcc2026-test-1`, 300 targets of which
-  171 are new vs validation. Final-panel `consensus_w_ctr_sagr` assembled
+  171 were new vs validation. Final-panel `consensus_w_ctr_sagr` assembled
   from the genome-wide k034 extracts + k036 per-sample stats (only ANG
   uncovered union-wide); champion dual-moment generator unchanged;
-  packaged + submitted with `vcc-cli==0.3.0`. Final scores hidden until
-  Nov 19; only the last submission before Nov 5 23:59 UTC counts.
-  Tool: `tools/modal_k043_final_sagr.py`. The same session audited the
-  k039 public screens against the 171 new targets — the challenger path
-  stays closed (the only meaningful-coverage hit is CRISPRa, not
+  packaged + submitted with `vcc-cli==0.3.0`. Published hidden-test result:
+  **overall +0.1380135889, rank 312/805** (winner +0.4399); component numbers
+  are in [`k043-final-sagr-dm/final_result.json`](k043-final-sagr-dm/final_result.json)
+  and the postmortem. Tool: `tools/modal_k043_final_sagr.py`. The same session
+  audited the k039 public screens against the 171 new targets — the challenger
+  path stays closed (the only meaningful-coverage hit is CRISPRa, not
   knockdown). Receipts: [`k043-final-sagr-dm/`](k043-final-sagr-dm/)
-  (meta + coverage + manifests; `.vcc` on the volume); analysis embargoed.
+  (meta + coverage + manifests; `.vcc` on the volume).
 - `k004-kaggle-smoke` — Kaggle free-tier smoke (2026-09-10): small subset
   resampling vs `ContextConditionedTransfer` + `AdditiveTransportSampler`.
   Scripts: [`notebooks/kaggle_k004_smoke.py`](../notebooks/kaggle_k004_smoke.py) /
@@ -483,6 +487,16 @@ enrichment path.
   this axis. Rule adopted: **no delta-space Pearson ships without its mean-delta
   null**; the BMB bundle numbers (0.212/0.118/0.240/0.215) are unanchored until
   k208b. Receipts: `experiments/k208-norman-lpo/`.
+
+- `bmb-visible-eval` — **2026-11-25 harness output, partially invalidated
+  2026-12-15**: the visible-target harness mistakenly interpreted the evidence
+  `alpha` as a `de_prob` exponent. In the packaged k206b evidence it is a scalar
+  amplitude in `alpha · lfc_hat · de_prob` (verified in the remote hepg2 slice:
+  `alpha = 0.023964829742908478`). The tool is corrected, but the run has not
+  been repeated. Treat `lfc_hat` and the cohort-design analysis as usable;
+  do not quote the 2026-11-25 `delta` arm or its transfer-ratio conclusions.
+  Artifacts: `experiments/bmb-visible-eval/`; current status:
+  `docs/biomodelbench.md`.
 
 - `k211-de-concentration` — **2026-11-26, no submission**: the DE family is not
   a shaping problem. At fixed amplitude (k562, s=4, 150 random targets), the

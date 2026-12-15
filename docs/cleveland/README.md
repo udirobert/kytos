@@ -1,10 +1,15 @@
 # Cleveland Clinic Enterprise Challenge (GQAI 2026)
 
-**Status:** Phases 1–4 + topology levers (`c001`–`c007`). Method report:
+**Status:** Phases 1–4 + topology levers (`c001`–`c007`), plus the `c008`
+hardware-measurement receipt. Method report:
 [`method-report.md`](method-report.md). **Cardiac myosin Phase 1 ρ=0.823**
 surfaced every run. `c007` distal-upweight lifts myosin best-known rank to
 **3** (z≈−1.2); no target yet clears z&lt;−2. Qiskit packaging fid=1.0 (`c006`).
-**Separate workstream** from the Virtual Cell Challenge.
+`c008` executed 20-qubit protein-contact-graph correlated states on IBM
+`ibm_fez` through Moth's `graph-v1` engine: correlation magnitudes survived
+hardware (qpu/emu ratios 0.84–1.01), while single-qubit direction decohered.
+That is a hardware/decoherence receipt, not a blind biological validation or
+a significance pass. **Separate workstream** from the Virtual Cell Challenge.
 
 | | |
 |---|---|
@@ -91,6 +96,7 @@ comparison.
 | **2b** ✓ | Full vs coarse audit (`c003`) | Myosin compression preserves known-site signal |
 | **3** ✓ | Randomization + sweeps (`c004`–`c007`) | Best anecdotal ranks; no z&lt;-2 yet |
 | **4** ✓ | Methodological report | [`method-report.md`](method-report.md) |
+| **hardware receipt** ✓ | Moth `graph-v1` emu/QPU tomography on IBM `ibm_fez` (`c008`) | correlation magnitude survives; direction decoheres; no biological validation claim |
 
 ### Phase 1 checklist (classical only) — done
 
@@ -107,7 +113,9 @@ Out of scope until Phase 2+: Qiskit/Braket/Classiq circuits, significance tests,
 ## Layout & environment
 
 See [`layout.md`](layout.md) (approved). Run protocol: [`run-protocol.md`](run-protocol.md).
-ADR: [`architecture.md`](architecture.md).
+ADR: [`architecture.md`](architecture.md). `.venv-cleveland` is not kept locally
+by default; recreate it from [`layout.md`](layout.md#python-environment) before
+running these commands.
 
 ```bash
 .venv-cleveland/bin/python tools/run_cleveland_c001.py

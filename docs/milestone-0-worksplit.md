@@ -1,8 +1,9 @@
 # Milestone 0 — three-developer parallel work split
 
 Status: **HISTORICAL / COMPLETED** · Owner: udingethe · Started: **2026-08-22** ·
-Updated **2026-09-20** — post-Milestone assignments are historical; current
-sequencing follows `docs/vcc-two-track-strategy.md`.
+Updated **2026-09-20** — post-Milestone assignments are historical. The 2026
+sequencing it points to is now concluded; post-season sequencing follows
+`docs/vcc-2027-program.md` and `docs/engine-v2-plan.md`.
 
 How to divide **Observatory Milestone 0** (hackathon day) across three developers
 working simultaneously. Split by **artifact contract** so branches rarely conflict;

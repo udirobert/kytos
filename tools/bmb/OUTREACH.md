@@ -1,8 +1,12 @@
 # Outreach: token request for the BMB perturbation suite
 
-Status: **SENT 2026-11-24** to `melissa@altera.al`. Follow-up due
-**2026-12-01** (+7 days, `melissa.duyuan@gmail.com`) and **2026-12-08**
-(+14 days, one GitHub issue). Nothing here blocks further work.
+Status: **BLOCKED — no operator reply, token, or task package recorded as of
+2026-12-15.** Initial email was sent to `melissa@altera.al` on 2026-11-24, and
+the public GitHub fallback was opened the same day as
+[dryingpaint/biomodelbench-private-eval#72](https://github.com/dryingpaint/biomodelbench-private-eval/issues/72).
+`AGENTS.md` records one Gmail follow-up on 2026-12-01. The issue remained open
+with zero comments when checked on 2026-12-15. Nothing here blocks further
+non-operator work.
 
 ## Who / where (verified 2026-11-24)
 
@@ -96,22 +100,33 @@ github.com/udingethe
 
 ## Send checklist
 
-1. Send from an address that matches the GitHub identity (`udingethe`), so the
+1. Send from an address that matches the GitHub identity (`udirobert`), so the
    `check_overlap.py` / manifest audit can tie the claim to a person.
 2. Attach nothing large. Offer the bundle; do not dump 1 GB.
 3. Log the send date + subject here (below) so the follow-up timer is real.
 
-## Follow-up plan
+## Follow-up plan (historical)
 
 - **+7 days** with no reply → resend the same body to
   `melissa.duyuan@gmail.com`, one line at the top: "resending in case the
-  work address filters this".
+  work address filters this". `AGENTS.md` records this follow-up as sent on
+  2026-12-01.
 - **+14 days** → open one GitHub issue (repo link + one-line ask), no numbers.
+  In practice the public fallback was opened earlier, on 2026-11-24, as issue
+  #72; no second issue should be opened.
 - Meanwhile the work continues unblocked: public exclusions are already
   applied, and a real `vcc_score` needs their cells either way.
 
 ## Notes (not part of the letter)
 
+- Bundle-size correction recorded 2026-12-15: the letter's `~1.07 GB` figure
+  reflects an earlier packaging state/estimate. The current committed manifest
+  totals 1,556,177,882 bytes (**1.449 GiB**) across 11 files; the evidence
+  cache is remote-first on Modal and is not kept locally by default.
+- Repository-link correction recorded 2026-12-15: the public repo is
+  `github.com/udirobert/kytos`. The letter text's `github.com/udingethe/kytos`
+  link is preserved as the historical sent/drafted text but is not a valid
+  current repo link; use the `udirobert` URL in any future follow-up.
 - Operator-run model: leaderboard "agent runs" are their harness handing an
   agent a token + a time budget. Reference models (GEARS, PIE, STATE, Norman
   additive) are `Ref` rows run under `baseline` tokens
@@ -136,4 +151,6 @@ github.com/udingethe
 
 | date | to | subject | reply |
 |---|---|---|---|
-| 2026-11-24 | `melissa@altera.al` | Token request — perturbation-suite submission from an external reference model (kytos engine-v2) | pending; follow up 2026-12-01 to `melissa.duyuan@gmail.com` |
+| 2026-11-24 | `melissa@altera.al` | Token request — perturbation-suite submission from an external reference model (kytos engine-v2) | no reply recorded |
+| 2026-11-24 | GitHub issue [#72](https://github.com/dryingpaint/biomodelbench-private-eval/issues/72) | Token request — external reference-model submission for perturbation_suite | open, zero comments as checked 2026-12-15 |
+| 2026-12-01 | `melissa.duyuan@gmail.com` | Follow-up recorded in `AGENTS.md` | no reply recorded |

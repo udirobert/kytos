@@ -2,8 +2,8 @@
 
 > Status: **audit complete (2026-10-12) — negative on new knockdown
 > sources.** No processed public dataset adds usable panel-target KD
-> deltas. Findings (numbers embargoed,
-> `experiments/_embargoed/k039-lineage-audit/`):
+> deltas. Findings (numbers were embargoed at the time; the embargo was
+> lifted 2026-11-19, `experiments/_embargoed/k039-lineage-audit/`):
 >
 > - `replogle22rpe1`, `nadig25jurkat`, `nadig25hepg2`, `wessels23` are
 >   essential-or-small-library screens covering **0/300** panel targets

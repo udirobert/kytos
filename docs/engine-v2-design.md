@@ -5,8 +5,9 @@ Status: **BUILT L0–L2, L3 MEASURED** · Written **2026-11-20**, revised
 inline k206 blocks in those sections before implementing either) · Owner:
 udingethe · Parent docs: [`vcc-postmortem.md`](vcc-postmortem.md) (why),
 [`kytos-roadmap.md`](kytos-roadmap.md) (where it fits), build in public —
-run records land on the Observatory as `k2NN-*`. Current milestone state and
-the revised interface live in the §9 table, not here.
+run records land on the Observatory as `k2NN-*`. The current milestone/status
+board is [`engine-v2-plan.md`](engine-v2-plan.md); §9 below is the design-time
+run plan and is not updated as the live ledger.
 
 This document specifies the engine-v2 stack concretely enough that each
 layer is independently implementable and independently testable. It is
@@ -328,9 +329,10 @@ within a fixed scale.
 | k210 | one bulk source end to end (pricing the breadth axis) | stores pass k201 invariants; source visible in L1 as its own kind |
 | k211+ | weight learning, remaining bulk corpus, context layer | per phase gates |
 
-Specs, gates and kill criteria for k207–k210 live in
-[`engine-v2-plan.md`](engine-v2-plan.md) — that file is the active plan; this
-table is the state of record.
+Specs, gates, kill criteria, and the live status board for k207+ live in
+[`engine-v2-plan.md`](engine-v2-plan.md) — that file is the state of record.
+This table preserves the design-time milestone sequence through k207b and
+should not be consulted for current completion state.
 
 Each lands as an Observatory run — same provenance contract as the
 k-series (facts.json + flags + reproduce command).

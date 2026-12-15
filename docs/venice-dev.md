@@ -1,15 +1,16 @@
 # Venice AI — local dev narration (privacy)
 
-**Status:** recommended for local enrichment · **Not** a hackathon partner slot
+**Status:** optional local-enrichment path
 
 Use [Venice](https://venice.ai) for **run narration** during development so you
-do not burn hackathon OpenAI credits or send experiment payloads to OpenAI while
-iterating. Venice exposes an **OpenAI-compatible chat API**; Kytos routes
+do not burn OpenAI budget or send experiment payloads to OpenAI while iterating.
+Venice exposes an **OpenAI-compatible chat API**; Kytos routes
 `tools/render_narrative.py` through it when configured.
 
-Hackathon / production narration still uses **OpenAI** (`NARRATION_PROVIDER=openai`
-in Netlify env vars). See [`tools/README.md`](../tools/README.md) and
-[`.env.example`](../.env.example).
+Published/demo narration can still use **OpenAI** as a pre-render step
+(`NARRATION_PROVIDER=openai` wherever enrichment is run). The Netlify static
+deploy does not call narration APIs. See [`tools/README.md`](../tools/README.md)
+and [`.env.example`](../.env.example).
 
 ---
 
@@ -28,14 +29,14 @@ Venice is a practical default because:
    [Venice privacy docs](https://docs.venice.ai/overview/privacy).
 2. **OpenAI-compatible** — same `openai` Python client, different
    `base_url` + key; no code fork in our tools.
-3. **Preserves hackathon OpenAI budget** — Luma-linked credits stay for
-   demo-quality narration, TTS, and the submission narrative.
+3. **Preserves OpenAI budget** — paid OpenAI calls stay for demo-quality
+   narration, TTS, and published artifacts that need them.
 4. **Explicit provider switch** — when `NARRATION_PROVIDER=venice`, narration
    **never** falls through to a shell `OPENAI_API_KEY` (see
    `tools/_enrich_common.py`).
 
-Venice does **not** replace OpenAI for **TTS** (Fabric briefings) or for
-**hackathon partner attribution** — those remain OpenAI + fal + Tavily.
+Venice does **not** replace OpenAI for **TTS** (Fabric briefings); literature
+and media enrichment likewise remain separate Tavily/fal/OpenAI paths.
 
 ---
 
@@ -93,7 +94,7 @@ to the deterministic facts digest and exit 0 — the Observatory still builds.
 |---|---|---|
 | `render_narrative.py` | Venice | Chat completions only |
 | `render_briefing.py` TTS | `OPENAI_TTS_API_KEY` | Direct `api.openai.com`; not Venice, not chat gateways |
-| Hackathon demo narration | `NARRATION_PROVIDER=openai` | Set in Netlify for published runs |
+| Published/demo narration | `NARRATION_PROVIDER=openai` | Set in the environment that pre-renders artifacts, not in Netlify runtime |
 
 Optional: run visuals + narrative with Venice locally, then re-run narrative
 once with OpenAI before committing demo artifacts.
@@ -126,20 +127,23 @@ API path.
 
 ---
 
-## Production / Netlify
+## Published artifacts / Netlify boundary
 
-Set in **Site → Environment variables**:
+Enrichment is **pre-rendered and committed**; it is not part of the Netlify
+deploy. Set provider keys in `.env` locally, or in the secret store of any
+future CI job that regenerates artifacts:
 
 ```bash
-NARRATION_PROVIDER=openai
+NARRATION_PROVIDER=openai   # or venice for local iteration
 OPENAI_API_KEY=...
 OPENAI_TTS_API_KEY=...
 TAVILY_API_KEY=...
 FAL_KEY=...
 ```
 
-Do **not** commit `.env`. Inference keys belong in env only
-([`docs/security.md`](security.md)).
+Netlify's static build needs no partner keys. At most it uses `URL` or
+`KYTOS_SITE_URL` for canonical links. Do **not** commit `.env`. Inference keys
+belong in env only ([`docs/security.md`](security.md)).
 
 ---
 

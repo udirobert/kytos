@@ -1,15 +1,18 @@
 # Kytos — Release infrastructure: where everything lives
 
-Status: **PROPOSAL / HISTORICAL** · Owner: udingethe · Updated: **2026-09-20**
+Status: **PROPOSAL / HISTORICAL** · Owner: udingethe · Updated: **2026-12-15**
 Companion to [`code-organization.md`](code-organization.md) (repo layout) and
 [`architecture.md`](architecture.md) (implemented stack versus proposals).
 This doc answers: **which artifact goes on which platform, and why** — so we
 never fight git for a 2 GB matrix or lose a model to a dead laptop.
 
 References to future Layer A/B weights or flow-matching training are proposed
-artifacts, not active work. Current sequencing is governed by
-[`vcc-two-track-strategy.md`](vcc-two-track-strategy.md) (“VCC strategy —
-validation first”).
+artifacts, not active work. Post-season sequencing is governed by
+[`kytos-roadmap.md`](kytos-roadmap.md), [`vcc-2027-program.md`](vcc-2027-program.md),
+and [`engine-v2-plan.md`](engine-v2-plan.md). Current local-disk practice is
+documented in [`phase0-environment.md`](phase0-environment.md): project
+virtualenvs and the 1.449 GiB BMB evidence cache are absent by default and are
+recreated/restored only when their workstreams resume.
 
 The rule of thumb that decides everything:
 

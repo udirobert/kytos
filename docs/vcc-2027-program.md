@@ -1,10 +1,12 @@
 # VCC 2027 readiness program
 
-Written **2026-11-26**, after k207–k213. Target: every dimension of the
-post-mortem rubric at **A** by the time the next competition window opens, and a
-2027 entry that is not limited by anything this document can foresee.
+Written **2026-11-26**, after k207–k213; status cross-checked **2026-12-15**.
+Target: every dimension of the post-mortem rubric at **A** by the time the next
+competition window opens, and a 2027 entry that is not limited by anything this
+document can foresee. As of the cross-check, the repository records no newer
+engine-v2 run receipts than 2026-11-26.
 
-Today is 2026-11-26. The 2027 window is assumed to open around mid-2027 with
+At writing, the 2027 window is assumed to open around mid-2027 with
 finals in Oct–Nov; every phase below is dated against that, and each phase has a
 gate that is measured, not asserted.
 
@@ -202,10 +204,11 @@ that spends every available slot on a pre-declared probe.
 | **P4 rehearsal** | 2027-07-01 → 2027-08-31 | submission rehearsal ×3, mock panels end to end; runbook rewrite | three clean rehearsals, receipts on disk |
 | **P5 window** | 2027-09-01 → close | pre-declared probes at the daily cadence; final entry chosen on anchored span, not vibes | last submission is the best anchored arm |
 
-BMB runs as a parallel live track: its operator protocol is a second, externally
-authored benchmark, and the 2026-12-01 / 2026-12-08 follow-ups either produce a
-scored run (which immediately tests everything above on someone else's metric)
-or close the track.
+BMB remains a parallel but externally blocked track: its operator protocol is a
+second, externally authored benchmark, but the initial outreach and public
+fallback issue were opened 2026-11-24, one Gmail follow-up is recorded on
+2026-12-01, and no reply/token/task package is recorded as of 2026-12-15. The
+track reactivates if the operator supplies the token and package.
 
 ---
 

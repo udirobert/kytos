@@ -1,8 +1,10 @@
 # Self-hosted BMB hub rehearsal (2026-11-24)
 
 Repro of the full submit→claim→predict→validate→score→result loop against a
-local `bmb-hub` (public `bmb_eval` package; install: `pip install
-git+https://github.com/dryingpaint/biomodelbench-private-eval`).
+local `bmb-hub` (public `bmb_eval` package). For current environment
+recreation, use the pinned lane in `tools/bmb/requirements-freeze.txt` — it
+pins `bmb-eval` to Git commit `6cfa240384a2cbc1acec7151d63e49ddf492162f` —
+rather than installing an unpinned HEAD.
 
 Working state (ephemeral): `/tmp/bmb_rehearsal/` (task dir + fabricated
 samples/answers/controls + slim 234 MB bundle), `/tmp/bmb_hub_state/` (sqlite

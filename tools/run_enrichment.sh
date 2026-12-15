@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the full k001 enrichment pipeline (Developer A critical path).
+# Run the pre-render enrichment pipeline for a run receipt.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -7,7 +7,7 @@ RUN="${1:-experiments/k001-mean-shift-baseline}"
 PY="$ROOT/.venv/bin/python"
 
 if [[ ! -x "$PY" ]]; then
-  echo "error: missing $PY — run: uv pip install --python .venv/bin/python openai tavily-python fal-client" >&2
+  echo "error: missing $PY — run: uv sync --python 3.12 --extra dev --extra obs" >&2
   exit 1
 fi
 

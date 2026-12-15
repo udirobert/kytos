@@ -569,10 +569,12 @@ on this disk). The `kickmix-macos` fork exists for emergencies only.
 
 ## Kytos rules compliance
 
-This is a new external competition — keep it in its own doc namespace. Do NOT
-reuse `cNNN-*` run prefixes, do not touch `experiments/_embargoed/`, and record
-only public-leaderboard facts. Quantum work stays consistent with the existing
-GQAI isolation rules (Qiskit/kickmix envs separate from `.venv`).
+This is a new external competition — keep it in its own doc/run namespace. Do
+not reuse `cNNN-*` run prefixes, and do not use the retired VCC
+`experiments/_embargoed/` mechanism: the Longest Leader prize requires public
+artifacts, so `qNNN` receipts are public by design and rendered in the
+Observatory's quantum-compilation chapter. Quantum work stays consistent with
+the existing GQAI isolation rules (Qiskit/kickmix envs separate from `.venv`).
 
 ## Evolution
 

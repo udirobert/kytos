@@ -1,48 +1,58 @@
 # Kytos (κύτος, "hollow vessel")
 
 Predict how an **unseen cellular context** responds to CRISPRi perturbation,
-from its unperturbed basal state alone. Entry for the **2026 Virtual Cell
-Challenge** (Arc Institute; $100K grand prize). Deadline **Nov 5, 2026**.
+from its unperturbed basal state alone. Kytos began as an entry for the
+**2026 Virtual Cell Challenge** (Arc Institute; $100K grand prize) and now
+continues as an open research program spanning virtual-cell evidence
+engineering, quantum computation, and standing model benchmarks.
 
 We build in public via the **Kytos Observatory** — every experiment run
-publishes metrics, biological audit flags, provenance, literature evidence,
-and video briefings for community scrutiny.
+publishes metrics where a benchmark exists, biological or methodological audit
+flags, provenance, literature evidence, and reproducibility artifacts for
+community scrutiny.
 
 **Live:** [kytosapp.netlify.app](https://kytosapp.netlify.app)
 
-## Current status — VCC 2026-10-05; Qollab 2026-10-11
+## Current status — post-season program (2026-12-15)
 
-- **Best recorded submission:** `kytos-k027-consensus-dm`, overall **+0.1262**,
-  observed rank **308** at publication. Ranks and thresholds are dated
-  snapshots, not current standing.
-- **Latest:** `kytos-k038-ctragr-tight-rmass-dm` **+0.1254** (rank 489/1299) —
-  second statistical tie with the champion; best pds/nmae/jac recorded,
-  lowest reach. With k035 (+0.1242) the agreement-gate axis is **closed**.
-- **Training track:** `k033` completed with a **negative Gate B result** (no
-  submission); the GPU-training pause is re-instated.
-- **Quantum workstream:** the separate Cleveland Clinic / GQAI stack
-  (`experiments/cleveland/`) has real-hardware tomography receipts on IBM
-  `ibm_fez` — protein contact-graph coupling maps through Moth's `graph-v1`
-  engine, plus a read-back receipt at Pearson 0.98. Exhibit:
+- **VCC 2026 is complete.** Final entry `kytos-k043-final-sagr-dm` scored
+  **+0.13801** on the hidden test panel, rank **312/805**. Winning score:
+  0.440. Full component analysis: [`docs/vcc-postmortem.md`](docs/vcc-postmortem.md).
+- **Engine v2 is the active virtual-cell lane.** Four contexts are anchored
+  with pinned cell-eval2 presets; current best anchored means are jurkat
+  0.3382, hepg2 0.3282, k562 0.2909, and rpe1 0.2675. The next gates are the
+  P0/P1 instrument and transfer-matrix work closing **2026-12-19**, then the
+  learned sign-head window through **2027-03-15**:
+  [`docs/vcc-2027-program.md`](docs/vcc-2027-program.md).
+- **The Observatory is now program-wide.** It orders the public run
+  receipts chronologically, separates virtual-cell / quantum-compilation /
+  infrastructure workstreams, folds k043's post-season `final_result.json`
+  into the rendered record without rewriting the frozen submission receipt,
+  and labels official hidden-test versus validation measurements.
+- **VQCC/Kaggle is optional but date-bound.** Longest Leader artifacts must be
+  public by **2027-01-04**; entry/team deadline **2027-01-13**; final
+  submission **2027-01-20**:
+  [`docs/kaggle-verifiable-quantum-circuit-compilation.md`](docs/kaggle-verifiable-quantum-circuit-compilation.md).
+- **BioModelBench is packaged but externally blocked.** The 1.449 GiB evidence
+  cache is reconstructible from the `kytos-vcc` Modal volume and is not kept
+  locally by default; the adapter is waiting on an operator token/contract.
+  Status: [`docs/biomodelbench.md`](docs/biomodelbench.md).
+- **MecCog directness grading is date-bound.** Domain review support is due
+  ahead of the **2027-01-15** challenge deadline: [`docs/meccog.md`](docs/meccog.md).
+- **Quantum hardware workstreams continue as measurement lanes.** Cleveland /
+  GQAI real-hardware receipts and the Qollab follow-on are documented at
+  [`docs/cleveland/`](docs/cleveland/) and
+  [`docs/qollab-hackathon.md`](docs/qollab-hackathon.md). Exhibit:
   [kytosapp.netlify.app/quantum/](https://kytosapp.netlify.app/quantum/).
-- **Qollab hackathon follow-on:** the self-contained Qiskit
-  source-to-pocket graph-walk demo is published as `papa/kytos` v1.0 after
-  running on Qollab's free built-in and IonQ Forte 1 simulators. It is not a
-  blind biological validation or quantum-advantage claim. The active next
-  step is the post-submission IonQ hardware-measurement plan:
-  [Qollab workstream](docs/qollab-hackathon.md).
 
 Start here:
 
 - [`AGENTS.md`](AGENTS.md) — operating rules, compute limits, latest guardrails
-- [`docs/vcc-two-track-strategy.md`](docs/vcc-two-track-strategy.md) — active
-  validation-first strategy and decision gates
+- [`docs/vcc-postmortem.md`](docs/vcc-postmortem.md) — final 2026 component analysis
+- [`docs/vcc-2027-program.md`](docs/vcc-2027-program.md) — active readiness program and gates
+- [`docs/engine-v2-plan.md`](docs/engine-v2-plan.md) — engine-v2 status board
 - [`docs/run-protocol.md`](docs/run-protocol.md) — required experiment record
-- [`docs/architecture.md`](docs/architecture.md) — implemented architecture
-  versus proposals
 - [`experiments/README.md`](experiments/README.md) — immutable run registry
-- [`experiments/k022-pipeline-audit/scorer_contract.json`](experiments/k022-pipeline-audit/scorer_contract.json)
-  — identified official scorer contract notes
 
 ## Selected runs
 
@@ -57,11 +67,15 @@ Start here:
 | `k020` / `k020b` | GEARS-style GNN, raw then norm-matched | submitted; scores -0.114 / -0.098 |
 | `k022` | Pipeline audit | synthetic smoke passed; real pilot blocked at preflight |
 | `k026` | Multi-lineage consensus deltas | submitted; score +0.0670 |
-| `k027` | Consensus deltas + dual-moment generation — **champion** | submitted; score +0.1262, rank 308 |
-| `k028` | Consensus + dual-moment (wider pooling variant) | submitted; score +0.1239, rank 352 — k027 remains champion |
+| `k027` | Consensus deltas + dual-moment generation — validation-phase champion | submitted; validation score +0.1262, rank 308 at publication |
+| `k028` | Consensus + dual-moment (wider pooling variant) | submitted; validation score +0.1239, rank 352 at publication |
 | `k033` | Trained-signature track (Modal GPU) | **negative Gate B** — no submission |
 | `k035` | ctragr gate variant | submitted; +0.1242 — statistical tie, pds↔reach trade |
 | `k038` | Tight gate constants + per-target row-norm mass restore | submitted; +0.1254, rank 489 — second tie; gate axis closed |
+| `k040` | Sign-agreement-shrunk consensus deltas | submitted; validation score +0.1286 |
+| `k043` | Final hidden-panel entry using the k040 recipe | official final +0.13801, rank 312/805 |
+| `k207c`–`k207e` (within `k207-cell-score`) | Engine-v2 cell-level amplitude sweeps | per-context operating points; amplitude does not transfer universally |
+| `k223` | Submission execution rehearsal | contract passes end-to-end and fails closed on tampering |
 | `c008` | Protein contact-graph coupling maps → tomography on IBM `ibm_fez` | hardware receipts; correlation magnitude survives, direction decoheres |
 
 See [`experiments/README.md`](experiments/README.md) for the full registry,
@@ -70,33 +84,43 @@ including proxy labels and interpretation caveats.
 ## Quick start
 
 ```bash
-pre-commit install            # secrets + lint hooks on commit
-python -m pytest             # smoke tests
+uv sync --python 3.12 --extra dev  # recreate the main Python 3.12 environment
+uv run pre-commit install      # secrets + lint hooks on commit
+uv run pytest                  # smoke tests
 
 # Submission harness
-python submission/script.py --basal <basal> --targets <genes> \
+uv run python submission/script.py --basal <basal> --targets <genes> \
   --gene-order <genelist> --out pred.h5ad --meta meta.json
 
 # Observatory build (enrichment + static site)
-cp .env.example .env          # fill partner keys (.env is gitignored)
+cp .env.example .env           # fill partner keys (.env is gitignored)
 ./tools/run_enrichment.sh      # loads .env; see tools/README.md
-python frontend/build.py --experiments experiments/ --out frontend/dist/
+uv run python frontend/build.py --experiments experiments/ --out frontend/dist/
 ```
 
-**Environment:** `uv sync --extra dev` — Python 3.12, arm64 venv. See
-[`docs/phase0-environment.md`](docs/phase0-environment.md). Heavy VCC runs
-require external compute; see [`AGENTS.md`](AGENTS.md).
+**Environment:** local virtualenvs and the large BioModelBench evidence cache
+are intentionally absent after the 2026-12 disk cleanup.
+`uv sync --python 3.12 --extra dev` recreates the minimal test/build
+environment; add `--extra obs` for enrichment clients. Task-specific restore
+commands are in
+[`docs/phase0-environment.md`](docs/phase0-environment.md),
+[`tools/bmb/requirements-freeze.txt`](tools/bmb/requirements-freeze.txt), and
+[`docs/cleveland/requirements-freeze.txt`](docs/cleveland/requirements-freeze.txt).
+Heavy virtual-cell runs require external compute; see [`AGENTS.md`](AGENTS.md).
 
 ## Docs
 
 | Doc | What it covers |
 |---|---|
-| [`docs/vcc-two-track-strategy.md`](docs/vcc-two-track-strategy.md) | Active validation-first strategy |
-| [`docs/run-protocol.md`](docs/run-protocol.md) | Run IDs, scientific record, `meta.json`, `facts.json` |
-| [`docs/architecture.md`](docs/architecture.md) | Current champion, safeguards, diagnostics, proposals |
+| [`docs/vcc-postmortem.md`](docs/vcc-postmortem.md) | Final 2026 component analysis |
+| [`docs/vcc-2027-program.md`](docs/vcc-2027-program.md) | Active readiness program, gates, and deadlines |
+| [`docs/engine-v2-plan.md`](docs/engine-v2-plan.md) | Engine-v2 status board |
+| [`docs/vcc-two-track-strategy.md`](docs/vcc-two-track-strategy.md) | Historical 2026 validation-first strategy |
+| [`docs/run-protocol.md`](docs/run-protocol.md) | Run IDs, scientific record, `meta.json`, `facts.json`, post-season results |
+| [`docs/architecture.md`](docs/architecture.md) | Historical champion architecture, safeguards, diagnostics, proposals |
 | [`experiments/README.md`](experiments/README.md) | Run registry and interpretation reset |
 | [`docs/competitive-landscape.md`](docs/competitive-landscape.md) | Problem, evidence, wedge, adjacent projects |
-| [`docs/observatory.md`](docs/observatory.md) | Observatory UX, partners, hackathon scope |
+| [`docs/observatory.md`](docs/observatory.md) | Observatory current surface, UX history, partners |
 | [`AGENTS.md`](AGENTS.md) | Agent operating rules: compute, secrets, VCC limits |
 | [`docs/milestone-0-worksplit.md`](docs/milestone-0-worksplit.md) | Historical Milestone 0 work split |
 | [`docs/code-organization.md`](docs/code-organization.md) | Repo layout, backend & frontend stack |
@@ -116,11 +140,12 @@ require external compute; see [`AGENTS.md`](AGENTS.md).
 ```
 docs/            all prose (knowledge base); docs/cleveland/ is GQAI-only
 src/kytos/       backend: data, features, models, eval, audit, serve
-src/cleveland/   GQAI allostery pipeline (namespaced; uses .venv-cleveland)
+src/cleveland/   GQAI allostery pipeline (namespaced; task-specific .venv-cleveland)
 submission/      competition harness (official inputs → AnnData)
 tools/           dev tooling + Observatory enrichment scripts
 experiments/     run outputs, one folder per run-id (cNNN-* under cleveland/)
 frontend/        Observatory — static site from facts JSON + visual/
+qollab/          self-contained Qollab quantum-allostery demo/source
 tests/           pytest suite (tests/cleveland/ for GQAI)
 data/            corpora manifest/staging (raw/ gitignored; data/cleveland/raw/ too)
 ```

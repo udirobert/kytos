@@ -21,7 +21,7 @@ our plan and our gates with none of our spending. So:
 | the pre-registration of a **new mechanism before it runs** | **sealed**: digest public, text private | see below |
 | proposed feature/model detail for an unshipped mechanism | **private** (`experiments/_private/`) | the one thing whose disclosure meaningfully helps a competitor |
 | stores, donor pools, prepared cells, `.vcc`/`.h5ad`/`.npz` | **never committed** | `.gitignore`; volume-side. This is the actual moat |
-| credentials, outreach, third-party contacts | **never committed** | pre-commit secret scan enforces the credential half |
+| credentials and private third-party contact details | **never committed** | pre-commit secret scan enforces the credential half; public contact logs such as `tools/bmb/OUTREACH.md` may be committed only when the addresses are already public or intentionally publishable |
 
 ## The seal: filing order without disclosure
 

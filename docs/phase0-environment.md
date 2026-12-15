@@ -1,16 +1,54 @@
 # Kytos — Phase 0 Environment
 
-Status: **UPDATED 2026-09-23** — local `cell-eval 0.8.2` is the legacy harness
-used by early runs; the official 2026 scorer `cell-eval2` (`vcc2026`) is pinned
-at `5e64833518a6603a0301cbe28185d49c30f4a986` (v0.16.0), contract smoke-tested
-(2026-09-21), and used for the k025 Gate B real-data run (2026-09-22). The
-local `.venv-eval2` was deleted 2026-09-23 to save disk — rebuild with:
-`python3.12 -m venv .venv-eval2 && .venv-eval2/bin/pip install "cell-eval2 @
-git+https://github.com/ArcInstitute/cell-eval2@5e64833518a6603a0301cbe28185d49c30f4a986"
-"pdex==0.3.0"`. Real scoring runs on Modal with the same pin.
+Status: **UPDATED 2026-12-15** — this file is now both the package rationale
+and the local-environment recovery note. After the approved disk cleanup,
+**no project virtualenvs should be assumed locally**. The main environment is
+recreated with `uv sync --python 3.12 --extra dev`; the BioModelBench and
+Cleveland lanes are recreated from their committed freeze files only when those
+workstreams resume.
 
-Declared for the 2026 Virtual Cell Challenge. Install via `uv`. Python 3.14.5
-is present here; `uv` 0.5.9 is available.
+```bash
+# Main development / Observatory environment
+uv sync --python 3.12 --extra dev
+
+# BioModelBench task lane
+uv venv --python 3.12 .venv-bmb
+uv pip install --python .venv-bmb/bin/python -r tools/bmb/requirements-freeze.txt
+
+# Cleveland task lane
+uv venv --python 3.12 .venv-cleveland
+uv pip install --python .venv-cleveland/bin/python -r docs/cleveland/requirements-freeze.txt
+uv pip install --python .venv-cleveland/bin/python -e . --no-deps
+```
+
+The 1.449 GiB BioModelBench evidence cache is also absent by default. It is
+verified on Modal volume `kytos-vcc` under `bmb-bundle/evidence/` and can be
+restored, when needed, with:
+
+```bash
+MODAL_PROFILE=thepapajams python3 tools/bmb/package_bundle.py
+```
+
+Size check as of 2026-12-15: the shipped evidence files total **1.449 GiB**,
+while the current downloader briefly fetches the remote directory including
+dev-only truth files for a peak transient transfer of about **1.590 GiB**
+before the temporary copy is discarded.
+
+The official 2026 scorer `cell-eval2` (`vcc2026`) remains pinned at
+`5e64833518a6603a0301cbe28185d49c30f4a986` (v0.16.0), contract smoke-tested
+(2026-09-21), with real scoring on Modal. The optional local `.venv-eval2`
+rebuild remains:
+
+```bash
+python3.12 -m venv .venv-eval2
+.venv-eval2/bin/pip install \
+  "cell-eval2 @ git+https://github.com/ArcInstitute/cell-eval2@5e64833518a6603a0301cbe28185d49c30f4a986" \
+  "pdex==0.3.0"
+```
+
+The sections below preserve the original Phase 0 dependency rationale and
+machine notes. Where they mention live virtualenvs, read them as historical
+setup records unless this status block or `AGENTS.md` says otherwise.
 
 **Platform note (updated 2026-08-22, evening):** `uv sync` now works end to
 end. Two gotchas were fixed: (1) `torch` ≥2.13 ships no macOS wheels at all,
@@ -19,8 +57,9 @@ elsewhere — uv resolves a per-platform lock fork); (2) the local `.venv` had
 accidentally been created from an **x86_64 (Rosetta) Python** — recreated as
 arm64 (`uv venv --python cpython-3.12.8-macos-aarch64`). On this machine the
 env resolves to torch 2.12.1; full suite: 89/89 green in one command
-(`uv run pytest`). `.venv-science` (uv-managed CPython 3.12.8, legacy
-`cell-eval 0.8.2` + pdex) remains the local eval environment.
+(`uv run pytest`). At that time `.venv-science` (uv-managed CPython 3.12.8,
+legacy `cell-eval 0.8.2` + pdex) was the local eval environment; it is absent
+now.
 
 ## Compute reality (updated 2026-09-05)
 
@@ -80,24 +119,31 @@ exact submission encoding is now a Gate A/B question in
 `docs/vcc-two-track-strategy.md`; lock it against the official `cell-eval2`
 contract rather than assuming the legacy harness remains equivalent.
 
-## Install (first action of Phase 0)
+## Install (current)
+
+The project environment is dependency-locked through `pyproject.toml` and
+`uv.lock`; do not recreate it by hand-installing a few clients.
 
 ```bash
-# Observatory enrichment venv (Python 3.12 — 3.14 has no torch wheel):
-uv venv --python 3.12 .venv
-uv pip install openai tavily-python fal-client
+# Tests, Observatory build, and core scientific package
+uv sync --python 3.12 --extra dev
 
-# Science track (legacy local eval; official cell-eval2 integration is separate):
-uv pip install 'cell-eval==0.8.2'   # in a Python 3.12 env; anndata comes with it
-uv pip install -r requirements.txt   # once declared, see src release hygiene
+# Add Observatory enrichment clients when running tools/render_*.py or enrich_*.py
+uv sync --python 3.12 --extra dev --extra obs
 ```
 
-## Science venv (2026-08-22, live)
+The legacy `cell-eval==0.8.2` lane is optional and is not required for the
+official pinned `cell-eval2` workflow. If it is needed for a historical check,
+install the `eval` extra into a separate environment rather than treating it as
+the official scorer.
+
+## Historical science-venv notes (2026-08-22)
 
 **`.venv-science`** — native **arm64** Python 3.12.8 (downloaded via
 `uv python install 3.12`), with legacy `cell-eval 0.8.2` + `anndata` + `scanpy` +
-`numba`/`llvmlite` installed and verified. This is the local eval env; it does
-not contain the official 2026 `cell-eval2` scorer.
+`numba`/`llvmlite` installed and verified at the time. It was the local eval
+env, did not contain the official 2026 `cell-eval2` scorer, and is absent
+locally after the 2026-12 cleanup.
 
 **`.venv-eval2`** — the pinned official-scorer env (`cell-eval2` @`5e64833`
 v0.16.0 + `pdex==0.3.0`, Python 3.12), used for the Gate B contract smoke and
@@ -108,7 +154,8 @@ command in the status header. Real scoring runs on Modal with the same pin.
 Homebrew Python 3.12 is **x86_64 (Rosetta)** — so legacy `cell-eval`'s `llvmlite`
 (numba) dependency had no wheel and failed to build from source (same class as
 the earlier tiktoken/torch wheel issues). The native arm64 3.12.8 fixes all of
-them. Keep the science stack on `.venv-science`, not the Rosetta `.venv`.
+them. At the time, the rule was to keep the science stack on `.venv-science`,
+not the Rosetta `.venv`; neither environment should be assumed present now.
 
 ```bash
 uv python install 3.12            # native arm64 CPython
@@ -122,18 +169,20 @@ not crash, when eval/scorer packages aren't installed).
 
 ## Observatory enrichment (partner clients)
 
-The `.venv` for enrichment tools needs only lightweight API clients — not the
-full torch stack:
+The main `.venv` covers the core scientific stack. Add the `obs` extra when
+enrichment tools are needed — do not hand-install a divergent client set:
 
 ```bash
-uv pip install openai tavily-python fal-client
+uv sync --python 3.12 --extra dev --extra obs
 ```
 
 **Local narration:** prefer [Venice AI](https://venice.ai) for chat completions
-during development — private inference, OpenAI-compatible API, keeps hackathon
-OpenAI credits for demo runs and TTS. Copy `.env.example` → `.env`, set
+during development — private inference, OpenAI-compatible API, and no OpenAI
+spend while iterating. Copy `.env.example` → `.env`, set
 `NARRATION_PROVIDER=venice` and `VENICE_INFERENCE_KEY`. Full setup:
 [`docs/venice-dev.md`](venice-dev.md).
 
-**Production / Netlify:** `NARRATION_PROVIDER=openai` plus hackathon keys for
-Tavily, fal, and `OPENAI_TTS_API_KEY` (Fabric briefings).
+**Published artifacts / Netlify boundary:** use `NARRATION_PROVIDER=openai`
+plus the Tavily/fal/`OPENAI_TTS_API_KEY` keys only in the environment that
+pre-renders and commits artifacts. The Netlify static deploy does not call
+those APIs and does not need the keys.

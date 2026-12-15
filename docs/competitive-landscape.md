@@ -7,10 +7,12 @@ claims) generalizes beyond the competition; see
 
 This document grounds the project before we build: what problem we solve, why
 it is substantiated, who else touches adjacent space, and where Kytos is
-differentiated. Use it for hackathon jury Q&A and pitch slides.
+differentiated. Use it for external explanations, grant/pitch material, and
+positioning questions; hackathon-specific uses are historical context.
 
 Companion docs: [`observatory.md`](observatory.md) (what we ship),
-[`architecture.md`](architecture.md) (prediction stack ADR).
+[`architecture.md`](architecture.md) (historical 2026 prediction-stack record),
+[`kytos-roadmap.md`](kytos-roadmap.md) (active forward program).
 
 ---
 
@@ -88,11 +90,11 @@ scrutiny beyond the scoreboard matters.
 | [Geometric coherence (2026)](https://arxiv.org/html/2604.16642v1) | High predicted shift + low stability → **"hallucinatory intermediate"** — quality signal beyond leaderboard metrics |
 | [scPertEval preprint (2026)](https://www.biorxiv.org/content/10.64898/2026.07.23.740433v1.full.pdf) | Inconsistent evaluation protocols → **incomparable benchmark conclusions** |
 
-### Why 2026 makes the gap worse
+### Why 2026 made the gap worse
 
 - **Zero-shot across three held-out cell contexts** — harder to interpret than 2025's single-context task
 - **No challenge training set** — more room for models that transfer numerically but not biologically
-- **Live leaderboard for ~78 days** (Aug 20 → Nov 5) — long window where public scrutiny should run *during* the competition, not only at the end
+- **A live leaderboard for ~78 days** (Aug 20 → Nov 5) — a long window where public scrutiny needed to run *during* the competition, not only at the end; the same need now continues across post-season research
 
 ---
 
@@ -100,18 +102,19 @@ scrutiny beyond the scoreboard matters.
 
 ### One sentence
 
-> **Kytos Observatory is the public accountability layer for Virtual Cell
-> Challenge experiments** — every run publishes metrics, ceiling headroom,
-> biological audit flags, literature evidence, provenance, and video briefings,
-> so failure modes are visible while the competition is still running.
+> **Kytos Observatory is the public accountability layer for virtual-cell and
+> adjacent computational research** — every run publishes metrics where they
+> exist, ceiling headroom or baselines where available, audit flags, evidence,
+> provenance, and reproducibility artifacts, so failure modes are visible while
+> the research is still in progress.
 
 ### What Kytos is
 
 | Layer | Role |
 |---|---|
-| **Predictor** (Nov 5 goal) | Zero-shot perturbation model via `submission/script.py` |
-| **Observatory** (ships first) | Visual build-in-public surface for experiment scrutiny |
-| **Audit layer** | Deterministic biological sanity rules *separate from* the official six metrics |
+| **Virtual-cell engine** | Post-season evidence-engineering program; the 2026 `submission/script.py` harness is the historical competition adapter |
+| **Observatory** | Public program-wide ledger for experiment scrutiny |
+| **Audit layer** | Deterministic biological/methodological sanity rules *separate from* benchmark metrics |
 
 ### What Kytos is not
 

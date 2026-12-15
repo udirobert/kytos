@@ -1,9 +1,15 @@
 # BioModelBench — perturbation_suite
 
-Status: **outreach sent 2026-11-24** to the operator (`melissa@altera.al`) —
-token + task package requested; follow-ups 2026-12-01 / 2026-12-08. Bundle
-built, rehearsed and packaged; no run registered, nothing submitted yet.
-Spec verified against the live task page 2026-11-23.
+Status: **blocked on operator token/contract as of 2026-12-15.** Initial
+outreach was sent 2026-11-24 to `melissa@altera.al`, the public fallback was
+opened the same day as GitHub issue
+[`dryingpaint/biomodelbench-private-eval#72`](https://github.com/dryingpaint/biomodelbench-private-eval/issues/72),
+and `AGENTS.md` records one Gmail follow-up on 2026-12-01. No reply, token,
+or task package is recorded; issue #72 was still open with zero comments when
+checked 2026-12-15. Full contact log:
+[`tools/bmb/OUTREACH.md`](../tools/bmb/OUTREACH.md). Bundle built, rehearsed
+and packaged; no run registered, nothing submitted yet. Spec verified against
+the live task page 2026-11-23.
 
 ## What it is
 
@@ -182,15 +188,19 @@ no-op anyway since our store holds only training perts), (c)
 `norman19_combo` held-out combos +
 `provider_c_brain` 200 genes — operator-seeded.
 
-**Adapter — drafted at `tools/bmb/final_model/`** (`predict.py` + `method.md`).
-`expr` = context control mean (from shipped `controls.h5ad`) + the calibrated
-effect; `de_genes` = `de_prob`·|effect| ranking. **The effect it ships must be
-`lfc_hat × de_prob`, not `lfc_cal`** — k206 measured that swap as +0.06…+0.12
-held-out Pearson in all four contexts and retired the EB shrinker
-(`experiments/k206-l3-swap/RESULTS.md`). Reads `BMB_CONTRACT_FILE`/dataset
-column for context; per-ctx `evidence/<ctx>.npz` tables. TODOs flagged in-file
-where the real contract decides (target_sum, de_genes list length, column
-names). `tools/bmb/build_evidence.py` slices masked-L1 (+ masked-L2
+**Adapter — current draft at `tools/bmb/final_model/`** (`predict.py` +
+`method.md`), written against the public perturbation-suite IO spec and
+rehearsed on the self-hosted hub. `expr` = scorer-space control mean (per-cell
+`normalize_total` + `log1p` over raw-count controls) + the calibrated effect;
+`de_genes` = top-50 genes by |predicted delta| with the perturbed gene seeded
+first. For knockdown contexts the effect is
+`alpha_ctx · lfc_hat × de_prob` — the k206 weighted interface plus the k206b
+visible-target scalar amplitude — not the retired EB `lfc_cal`. k206 measured
+the weighted-interface swap as +0.06…+0.12 held-out Pearson in all four
+contexts (`experiments/k206-l3-swap/RESULTS.md`); k206b supplies the amplitude
+(`experiments/k206b-l3-store/`). Reads the dataset column or
+`BMB_CONTRACT_FILE` for context; per-ctx `evidence/<ctx>.npz` tables.
+`tools/bmb/build_evidence.py` slices masked-L1 (+ masked-L2
 `lfc_cal`/`de_prob`) rows into `evidence/<ctx>.npz` on the volume plus
 `*.truth.npz` (measured deltas from the same-context L0 store — stripped
 before packaging). Smoke fix 2026-11-24: `expr` must be clamped at 0 in
@@ -200,12 +210,39 @@ the smoke test, not the contract.
 **Bundle tooling — landed 2026-11-24.**
 `tools/bmb/package_bundle.py` pulls `bmb-bundle/evidence/` from the volume,
 excludes `*.truth.npz` (dev-only), and writes `bundle_manifest.json`
-(size + sha256 per shipped file). `tools/bmb/smoke_predict.py` fabricates
+(size + sha256 per shipped payload file; the manifest does not hash itself,
+since a self-referential hash cannot be stable).
+`tools/bmb/smoke_predict.py` fabricates
 `controls.h5ad` + `contract.json` + an inputs df and runs `predict()`
 end-to-end (row count, `expr` non-negative on the gene axis, `de_genes`
 fixed length) — passes for `k562` and `norman` (exercises A_B combos).
 Modal detach gotcha: local entrypoints must use `fn.spawn()` — `fn.remote()`
 inside an entrypoint gets canceled when `modal run -d` drops the parent.
+
+**Local artifact policy (2026-12-15).** The evidence cache under
+`tools/bmb/final_model/evidence/` is intentionally absent locally after disk
+cleanup. The bundle manifest records 11 files totaling **1.449 GiB**; the six
+non-truth `.npz` evidence payloads are verified on Modal volume `kytos-vcc`
+under `bmb-bundle/evidence/`. Restore the cache only when packaging or
+dry-running BMB with:
+
+```bash
+MODAL_PROFILE=thepapajams python3 tools/bmb/package_bundle.py
+```
+
+The current downloader briefly fetches the remote evidence directory including
+dev-only truth files, so the peak transient transfer is about **1.590 GiB**
+even though the shipped evidence subset is 1.449 GiB.
+
+The checked-in `bundle_manifest.json` is the 2026-11-24 packaging snapshot,
+not a current hash set: `method.md` and `predict.py` were corrected on
+2026-12-15, and the packaging script no longer records an unstable self-hash.
+Regenerate the manifest after restoring evidence and before any future package
+or submission.
+
+The task lane likewise uses the committed pin file
+[`tools/bmb/requirements-freeze.txt`](../tools/bmb/requirements-freeze.txt)
+rather than an assumed persistent `.venv-bmb`.
 
 **Neighbor-transfer layer — landed 2026-11-24** (`tools/modal_bmb_neighbors.py`).
 For each held-out target, its STRING partners (combined score ≥0.7, top-5,
@@ -223,18 +260,29 @@ for k562/rpe1/jurkat/hepg2 — neighbors add ≈0 once cross-context delta
 exists (k007's gain was for *uncovered* targets). Shipped
 `BMB_NEIGHBOR_W=0.85` — a mild-neighbor prior inside the fitted range, not a
 dev fit. `de_genes` now seeds the perturbed gene(s) first — the KD/OE target
-is nearly always significant. Bundle repackaged: 1.56 GB.
+is nearly always significant. Bundle repackaged: 1.556 GB decimal
+(**1.449 GiB**, dominated by the six evidence payloads).
 
 
-**Visible-target scoring harness — landed 2026-11-25**
-(`tools/modal_bmb_visible_eval.py`, results `/bmb-visible-eval/results_<ctx>.json`).
-Self-seeded legal eval: 150 visible (non-excluded) targets per ctx with
-same-context L0 coverage; dev-masked L1 builds (`bmbdev-<ctx>-20261124`,
-picks masked alongside real held-outs) so predictions simulate the true
-held-out regime; truth = inverse-variance pool of the picks' measured
-sc-kind L0 deltas + z (bulk `norm-mean-diff` stores excluded — mixed units
-corrupt the truth vector). Metrics are delta-space proxies for the BMB
-DES/PDS/MAE headline. Results (delta arm = shipped effect):
+**Visible-target scoring harness — landed 2026-11-25; delta-arm correction
+2026-12-15.** (`tools/modal_bmb_visible_eval.py`, results
+`/bmb-visible-eval/results_<ctx>.json`). Self-seeded legal eval: 150 visible
+(non-excluded) targets per ctx with same-context L0 coverage; dev-masked L1
+builds (`bmbdev-<ctx>-20261124`, picks masked alongside real held-outs) so
+predictions simulate the true held-out regime; truth = inverse-variance pool
+of the picks' measured sc-kind L0 deltas + z (bulk `norm-mean-diff` stores
+excluded — mixed units corrupt the truth vector). Metrics are delta-space
+proxies for the BMB DES/PDS/MAE headline.
+
+**Correction:** the harness originally read the evidence slice's `alpha` as a
+`de_prob` exponent. In the verified 2026-11-24 evidence slices, `alpha` is
+instead the k206b scalar amplitude in `alpha · lfc_hat · de_prob` (for hepg2,
+0.023964829742908478; verified directly from the remote npz on 2026-12-15).
+The `delta` numbers below are therefore **not a valid measurement of the
+shipped effect** for k562/rpe1/jurkat/hepg2 and must not be quoted as such.
+The tool has been corrected, but the eval has not been rerun; h1 is the least
+affected row because its fallback exponent was 1.0. Historical table preserved
+for provenance:
 
 | ctx | pearson med | pearson strong-half | DES@50 | PDS | MAE |
 |---|---|---|---|---|---|
@@ -244,30 +292,35 @@ DES/PDS/MAE headline. Results (delta arm = shipped effect):
 | hepg2 | 0.116 | 0.210 | 0.240 | 0.547 | 0.0542 |
 | h1 | 0.311 | 0.297 | 0.604 | 0.504 | 0.0202 |
 
-Reading: strong effect-size dependence — jurkat/hepg2/h1 strong halves reach
-pearson 0.21-0.31 (h1 delta arm 0.31 overall, DES 0.60) while random weak
-targets are noise-floor. BMB held-outs are curated strong targets, so the
-strong-half rows are the relevant vcc_score estimate, not the medians.
-Open flags: (2) rpe1 has <20 evaluable picks after sc-kind filtering —
-thin. (3) delta arm on k562 is slightly optimistic (dev picks' L2 labels
-not dropped). DES@50 is encouraging everywhere (0.14-0.60) and PDS is
-above chance in jurkat (0.60) / hepg2 (0.55).
+The original interpretation below is retained as a historical record but is
+**not current evidence for the shipped bundle**, because its `delta` arm used
+the exponent bug corrected above. The `lfc_hat` arm and the cohort-design
+lessons remain useful; every `delta`-arm performance claim requires the
+corrected harness rerun.
 
-**k562 anomaly RESOLVED 2026-11-25 — no anomaly.** The visible cohort is
-dominated by null/unreplicable effects: single-store z-counts are inflated
-by pseudoreplication (the L0 manifests warn PSEUDOREP), so "significant"
-random GWPS picks are mostly noise-truth, on which pearson ~0.02 is the
-correct score — even below the cross-target template floor (pred_X vs
-truth_Y = 0.051). On the 16 replication-verified picks (both k562 sc
-stores agree, inter-store pearson med 0.499), pred-vs-truth is **0.181
-median** — statistically consistent with the STATE held-out dev's 0.21.
+> Historical reading: strong effect-size dependence — jurkat/hepg2/h1 strong
+> halves reach pearson 0.21-0.31 (h1 delta arm 0.31 overall, DES 0.60) while
+> random weak targets are noise-floor. BMB held-outs are curated strong
+> targets, so the strong-half rows are the relevant vcc_score estimate, not
+> the medians. Open flags: (2) rpe1 has <20 evaluable picks after sc-kind
+> filtering — thin. (3) delta arm on k562 is slightly optimistic (dev picks'
+> L2 labels not dropped). DES@50 is encouraging everywhere (0.14-0.60) and
+> PDS is above chance in jurkat (0.60) / hepg2 (0.55).
+
+**k562 anomaly analysis 2026-11-25 — cohort lesson stands, shipped-effect
+quantification invalidated.** The visible cohort is dominated by
+null/unreplicable effects: single-store z-counts are inflated by
+pseudoreplication (the L0 manifests warn PSEUDOREP), so "significant" random
+GWPS picks are mostly noise-truth. On the 16 replication-verified picks (both
+k562 sc stores agree, inter-store pearson med 0.499), the *buggy* delta arm's
+pred-vs-truth was **0.181 median** — statistically consistent with the STATE
+held-out dev's 0.21, but not a measurement of the final shipped effect.
 Per-target: MED9 0.71, HSPE1/PABPC1/POLR2C ~0.35 — well-annotated complex
-members transfer best. pred/replication ratio ≈ 0.36 — cross-context
-transfer currently recovers about a third of the same-context replicable
-signal. Lesson for future evals: stratify by replication-verified effects,
-never single-store z-counts. BMB's curated held-outs sit in the
-strong-effect regime, so ~0.15-0.25 delta-space pearson remains the right
-vcc expectation.
+members transfer best. The methodological lesson stands: stratify future
+evals by replication-verified effects, never single-store z-counts. The
+quantitative conclusion that cross-context transfer recovers about a third of
+the same-context replicable signal is **withdrawn pending rerun** with the
+corrected harness.
 
 **Self-hosted hub rehearsal — landed 2026-11-24.** `bmb-hub` ships inside the
 public `bmb-eval` package (sqlite state, disk blob store), so the whole hub
@@ -355,18 +408,22 @@ weight exponent is confirmed linear (γ=1 wins 3/4 contexts, loses jurkat by
 amplitude-dependent in delta space — not a regression.
 (`experiments/k206b-l3-store/`.)
 
-**Blend shipped 2026-11-24.** `build_evidence.py` now emits
-`delta = lfc_hat × de_prob^alpha` (per-ctx alpha grid-fit on dev truth:
-k562 1.0, rpe1/hepg2 0.75, jurkat 0.5; h1 default 1.0) alongside `lfc_hat`,
-`lfc_cal`, `de_prob`; `predict.py` consumes `delta` when present. Blend
-medians from the same rebuild: 0.214 / 0.130 / 0.262 / 0.231; cell-eval
-delta metrics (median pearson_delta / mae): k562 0.212/0.017, rpe1
-0.122/0.098, jurkat 0.238/0.021, hepg2 0.216/0.023 — beats both parents in
-all four contexts. `tools/bmb/final_model/` packaged (6 ctxs, 1.07 GB,
-sha256 `bundle_manifest.json`, truth files excluded) and all ctxs pass
-`smoke_predict.py`. TODO(pre-submit): refit alpha on the operator's seeded
-val half or same-context training targets — current alphas are dev-fitted
-on the scored held-outs (1-param fit, low overfit risk, but flag).
+**Exponent-blend intermediate 2026-11-24 — superseded before packaging.**
+An intermediate `build_evidence.py` emitted `delta = lfc_hat × de_prob^alpha`
+with `alpha` grid-fit on dev truth (k562 1.0, rpe1/hepg2 0.75, jurkat 0.5;
+h1 default 1.0). Those fits used scored held-out truth and were explicitly
+marked contaminated. k206b corrected the build before the final evidence was
+packaged: for the four knockdown contexts the shipped `delta` is instead
+`alpha_ctx · lfc_hat · de_prob`, with exponent fixed at 1 and `alpha_ctx`
+taken from the visible-target fit in the `bmb-<ctx>-20261124` store. This was
+verified directly against the remote packaged hepg2 slice on 2026-12-15:
+`alpha = 0.023964829742908478` and
+`delta / (lfc_hat · de_prob) = 0.023964829742908478` on sampled finite genes.
+The exponent-blend medians sometimes quoted from the intermediate build —
+0.214 / 0.130 / 0.262 / 0.231 — are **not current shipped-bundle metrics**.
+`tools/bmb/final_model/` was packaged with six contexts and 1.449 GiB of
+evidence payloads per the sha256 `bundle_manifest.json` (truth files
+excluded), and all contexts passed `smoke_predict.py` at that time.
 
 **Build order (k2NN candidates).** Outreach is a *latency* item, not a blocker —
 fire it first because a single-operator shop may take weeks, then work the rest
@@ -409,12 +466,18 @@ jobs only.
 - [x] `package_bundle.py` + `smoke_predict.py` (predict.py contract check incl. expr≥0 fix) — 2026-11-24
 - [x] Evidence rebuilt on the k206b store (α · `lfc_hat × de_prob`, visible-fit α)
       and re-scored through the bundle path — 2026-11-24
-- [ ] Regenerate `bundle_manifest.json` and run `bmb-eval dryrun` once a
-      contract.json exists
-- [x] Reslice `evidence/<ctx>.npz` with `delta = lfc_hat × de_prob^alpha` blend + re-run devscore (blend beats both parents on all ctxs) — 2026-11-24
-- [x] Bundle packaged + all 6 ctxs smoke-tested (`tools/bmb/final_model/`, 1.07 GB, sha256 manifest) — 2026-11-24
+- [ ] Restore the evidence cache and regenerate `bundle_manifest.json` before
+      any future packaging — required again after the 2026-12-15 method-note
+      correction
+- [ ] Run `bmb-eval dryrun` once a contract.json exists
+- [x] Evidence resliced on the k206b scalar interface
+      (`delta = alpha_ctx · lfc_hat × de_prob`, visible-fit alpha); the earlier
+      exponent blend was an intermediate dev-grid build and is superseded — 2026-11-24, verified 2026-12-15
+- [x] Bundle packaged + all 6 ctxs smoke-tested (`tools/bmb/final_model/`, 1.449 GiB evidence cache per sha256 manifest; cache now remote-first) — 2026-11-24
 - [x] Self-hosted `bmb-hub` rehearsal — full submit→claim→predict→validate→score→result loop verified; `de_genes` list-shape bug fixed — 2026-11-24
 - [x] Refit per-ctx alpha on training-side targets only (k206b: visible-target fit, 0.0414/1.745/0.0205/0.0240) — 2026-11-24
 - [ ] Re-fit alpha on the operator's seeded val half once their exclusions arrive (current fit is the honest fallback) — pre-submission
+- [ ] Rerun the visible-target harness after its 2026-12-15 alpha-semantics
+      correction; do not cite the 2026-11-25 delta-arm table until then
 - [ ] Swap in operator's seeded exclusions; run `check_overlap.py` on every training file
 - [ ] One validation submission scored before committing hours; keep `final_model/` within the contract's `limits`

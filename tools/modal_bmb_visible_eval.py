@@ -18,8 +18,9 @@ Metrics (delta-space proxies for the cell-eval DES/PDS/MAE headline):
 Truth = fixed-effect inverse-variance pool of each pick's lfc (and mean z)
 across the ctx-matching L0 stores that cover it.
 
-Arms scored: `lfc_hat` (raw consensus) and `delta` (lfc_hat*de_prob**alpha,
-the shipped effect) — de_prob comes from the masked L2 store; k562 caveat:
+Arms scored: `lfc_hat` (raw consensus) and `delta`
+(`alpha_ctx * lfc_hat * de_prob`, the shipped k206b effect with exponent fixed
+at 1) — de_prob comes from the masked L2 store; k562 caveat:
 dev picks' L2 labels were not dropped, a small optimistic bias on the
 delta arm for that ctx only.
 
@@ -217,7 +218,8 @@ def score_dev(ctx: str, l1_run: str) -> dict:
 
     arms = {"lfc_hat": plfc}
     if de is not None:
-        arms["delta"] = plfc * np.power(np.clip(de, 0, 1), alpha)
+        # k206b: alpha is a scalar amplitude, not a de_prob exponent.
+        arms["delta"] = alpha * plfc * np.clip(de, 0, 1)
 
     # ---- metrics ----
     covered = np.isfinite(tlfc)

@@ -4,14 +4,15 @@ Status: **COMPLETE** · Updated 2026-10-22 (k043), closed 2026-11-20 ·
 k043 stood as the final submission; winners announced Nov 19. Analysis:
 [`vcc-postmortem.md`](vcc-postmortem.md). Next: [`kytos-roadmap.md`](kytos-roadmap.md).
 
-The final test set is live: 3 new cell lines as contexts **D, E, F**, panel
-`vcc2026-test-1`, **300 perturbations** (129 shared with the validation
-panel, **171 new**), same 18,533-gene axis (byte-identical
+The final test set was live for the 2026 final phase: 3 new cell lines as
+contexts **D, E, F**, panel `vcc2026-test-1`, **300 perturbations** (129 shared
+with the validation panel, **171 new**), same 18,533-gene axis (byte-identical
 `gene_names.csv`), 400 cells/pert/context (360k prediction cells).
-Final submissions due **Nov 5 23:59 UTC** (server-exclusive bound
-`2026-11-06T00:00:00Z`). **Scores are hidden** until Nov 19 and **only the
-last submission counts for prizes** — every submission is blind and
-self-replacing.
+Final submissions were due **Nov 5 23:59 UTC** (server-exclusive bound
+`2026-11-06T00:00:00Z`). During the live final phase, **scores were hidden**
+until Nov 19 and **only the last submission counted for prizes** — every
+submission was blind and self-replacing. The published k043 result is recorded
+in `experiments/k043-final-sagr-dm/final_result.json`.
 
 Preflight receipt: `experiments/_embargoed/final-preflight-20261022.json`.
 

@@ -15,12 +15,16 @@ scorer's log1p space on the `gene_names.csv` panel order, clipped [0, 20]:
   DerSimonian–Laird across all included stores; LFC pooled
   fixed-effect-IV only within `lfc_kind` groups.
 - **L2 calibration**: GBM DE-set head (k205) producing `de_prob`. The
-  effect shipped is `lfc_hat × de_prob^alpha` (dense, weighted, every gene
-  kept) with a per-context shrinkage exponent alpha ∈ [0.5, 1.0] — **not** the
-  EB-shrunk `lfc_cal` the first build used, which k206 measured as a
-  regression against the unshrunk consensus in all four contexts
-  (`experiments/k206-l3-swap/RESULTS.md`). Hard DE zeroing is also
-  falsified: it keeps 1-2 genes per target and collapses the correlation.
+  effect shipped for the knockdown contexts is
+  `alpha_ctx · lfc_hat · de_prob` (dense, weighted, every gene kept), with
+  the `de_prob` exponent fixed at 1. For k562/rpe1/jurkat/hepg2, `alpha_ctx`
+  is a scalar amplitude fitted only on visible, non-held-out targets of that
+  context (k206b); where no such visible-target fit exists, the amplitude is
+  the conservative default 1.0. This is
+  **not** the EB-shrunk `lfc_cal` the first build used, which k206 measured
+  as a regression against the unshrunk consensus in all four contexts
+  (`experiments/k206-l3-swap/RESULTS.md`), and it is not a hard DE gate:
+  zeroing keeps 1–2 genes per target and collapses the correlation.
 - **Held-out masking**: for each evaluation context, every
   context-matching source store's rows for that context's held-out
   perturbation genes are dropped *before* L1 pooling. The same genes

@@ -2,8 +2,9 @@
 
 Pulls bmb-bundle/evidence/*.npz (evidence slices only — *.truth.npz dev
 files are NOT shipped) into tools/bmb/final_model/evidence/, then writes
-bundle_manifest.json recording every shipped file's size + sha256 for the
-audit trail. predict.py + method.md already live in final_model/.
+bundle_manifest.json recording every shipped payload file's size + sha256 for
+the audit trail. The manifest does not hash itself; a self-referential sha256
+cannot be stable. predict.py + method.md already live in final_model/.
 
 Run:
   python3 tools/bmb/package_bundle.py
@@ -47,7 +48,7 @@ def main() -> None:
 
     entries = []
     for p in sorted(BUNDLE.rglob("*")):
-        if p.is_file() and "__pycache__" not in str(p):
+        if p.is_file() and p.name != "bundle_manifest.json" and "__pycache__" not in str(p):
             entries.append(
                 {
                     "path": str(p.relative_to(BUNDLE)),

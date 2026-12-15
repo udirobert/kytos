@@ -1,4 +1,7 @@
-"""Build audit/context.json from a run's prediction h5ad (run in .venv-science).
+"""Build audit/context.json from a run's prediction h5ad (main `.venv`).
+
+The historical `.venv-science` lane is absent by default; recreate the main
+environment with `uv sync --python 3.12 --extra dev` before running this.
 
 The audit rules are deterministic; their INPUT is per-gene shifts of the
 prediction vs its own control cells. This script computes that context from
@@ -9,7 +12,7 @@ Pathways: a small curated set (extend as the audit matures). Only genes
 present in the prediction's var axis are kept.
 
 Usage:
-    .venv-science/bin/python tools/build_audit_context.py \\
+    uv run python tools/build_audit_context.py \
         --run experiments/k002-... --pred data/raw/vcc2025/pred_k002.h5ad
 """
 

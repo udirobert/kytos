@@ -1,6 +1,6 @@
 # Kytos — the program after VCC 2026
 
-Status: **ACTIVE** · Written **2026-11-20** · Owner: udingethe
+Status: **ACTIVE** · Written **2026-11-20** · status annotations updated **2026-12-15** · Owner: udingethe
 
 VCC 2026 is concluded (final entry `kytos-k043-final-sagr-dm`; analysis in
 [`vcc-postmortem.md`](vcc-postmortem.md)). Kytos continues as an **open
@@ -277,8 +277,8 @@ not promise.
 |---|---|---|
 | 1 | ~~Retrieve k043 final score~~ **done 2026-11-24: +0.13801, rank 312/805.** The September token was still in the local keyring; no re-auth or VPS needed | housekeeping |
 | 2 | ~~`docs/engine-v2-design.md`~~ **done** (2026-11-20) — DE-table schema, corpus inventory, LOLO fitting plan | A |
-| 3 | Re-extract Replogle + X-Atlas per-sample LFC/SE stores on Modal | A.1 |
-| 4 | cell-eval2 pinned install + audit harness port | D |
+| 3 | ~~Re-extract Replogle + X-Atlas per-sample LFC/SE stores on Modal~~ **done/superseded by k201–k204** — 28-dataset L0 corpus and L1 consensus store are on `kytos-vcc` | A.1 |
+| 4 | cell-eval2 pinned install + audit harness port — **partly done** (pin and anchored cell-level harness in use; metric-contract/golden-arm hardening remains P0) | D |
 | 5 | OP3 task_perturbation_prediction — read the API, scope a baseline submission | C |
 | 6 | MecCog directness-grading pass (deadline Jan 15) | F |
 | 7 | Track CZI EOSS / AI-Meets-Biology RFA cycles for an engine-v2 proposal | funding |
@@ -288,9 +288,11 @@ not promise.
 
 ---
 
-## Active external venue: BioModelBench
+## External venue in waiting: BioModelBench
 
 `docs/biomodelbench.md` — VCC-style perturbation suite scored through a remote eval
 hub (no prize; public auditable score, repeatable on validation halves). A natural
-packaging target for engine-v2 outputs. The RTX6000 grant box is dev-useful for small
-jobs but is not representative of the stated H100×8 task budget.
+packaging target for engine-v2 outputs. As of 2026-12-15 it is **blocked on the
+operator token/contract**: outreach and the public issue were opened 2026-11-24,
+one Gmail follow-up is recorded 2026-12-01, and no reply is logged. The RTX6000
+grant-box notes are a 2026-11-23 historical snapshot, not current billing state.

@@ -1,9 +1,12 @@
 # tools/ — development + Observatory enrichment tooling
 
-Pre-render enrichment for the **Observatory** (Developer B track). Each tool
-reads **only** the run's committed `facts.json` (see
+Pre-render enrichment for the **Observatory**. Each tool reads **only** the
+run's committed `facts.json` (see
 [`docs/run-protocol.md`](../docs/run-protocol.md)) and writes artifacts back
-into `experiments/<run-id>/`. None of them touch the inference path.
+into `experiments/<run-id>/`. None of them touch the inference path. Local
+project virtualenvs are absent by default after the 2026-12 cleanup: recreate
+the main environment with `uv sync --python 3.12 --extra dev --extra obs`
+before running these tools.
 
 | Tool | Partner | Output | Spend cap (per run) |
 |---|---|---|---|
@@ -13,10 +16,13 @@ into `experiments/<run-id>/`. None of them touch the inference path.
 | `render_visuals.py` | fal (flux/dev) | `visual/hero.png`, `visual/share-card.png` | 2 image gens |
 | `render_briefing.py` | OpenAI TTS + fal `veed/fabric-1.0` | `visual/briefing.mp4` (+ `briefing-audio.mp3`) | 1 TTS + 1 Fabric |
 | `holo_audit.py` | **H / Holo** | `holo_screenshot.png`, `holo_audit.json` | 1 VLM call |
-| `prep_vcc2025_validation.py` | — (.venv-science) | `data/raw/vcc2025/` norm-log h5ads + targets/gene axis + `prep_manifest.json`; `--purge-source` frees the 6.9GB source after a hash check | 0 |
-| `build_audit_context.py` | — (.venv-science) | `audit/context.json` from prediction h5ad | 0 |
+| `prep_vcc2025_validation.py` | — (main `.venv`; legacy `.venv-science` was historical) | `data/raw/vcc2025/` norm-log h5ads + targets/gene axis + `prep_manifest.json`; `--purge-source` frees the 6.9GB source after a hash check | 0 |
+| `build_audit_context.py` | — (main `.venv`) | `audit/context.json` from prediction h5ad | 0 |
 
 ### Cleveland / GQAI (separate workstream)
+
+`.venv-cleveland` is task-specific and absent by default; recreate it from
+[`docs/cleveland/layout.md`](../docs/cleveland/layout.md#python-environment).
 
 | Tool | Env | Output |
 |---|---|---|
@@ -46,25 +52,27 @@ See [`docs/cleveland/`](../docs/cleveland/).
 ## Usage
 
 ```bash
-# after Developer A seeds experiments/<run-id>/ (facts.json present):
-python tools/render_narrative.py   --run experiments/k001-mean-shift-baseline
-python tools/enrich_literature.py  --run experiments/k001-mean-shift-baseline
-python tools/render_visuals.py     --run experiments/k001-mean-shift-baseline
-python tools/render_briefing.py    --run experiments/k001-mean-shift-baseline   # needs render_visuals first
-python tools/holo_audit.py         --run experiments/k001-mean-shift-baseline   # independent UI verification
+# after the run directory exists with facts.json:
+uv run python tools/render_narrative.py   --run experiments/k001-mean-shift-baseline
+uv run python tools/enrich_literature.py  --run experiments/k001-mean-shift-baseline
+uv run python tools/render_visuals.py     --run experiments/k001-mean-shift-baseline
+uv run python tools/render_briefing.py    --run experiments/k001-mean-shift-baseline   # needs render_visuals first
+uv run python tools/holo_audit.py         --run experiments/k001-mean-shift-baseline   # independent UI verification
 ```
 
-Then Developer C builds the site:
+Then build the site:
 
 ```bash
-python frontend/build.py --experiments experiments/ --out frontend/dist/
+uv run python frontend/build.py --experiments experiments/ --out frontend/dist/
 ```
 
 ## Environment
 
-Partner clients are imported **lazily** — the tools run with zero deps and
-degrade. Copy [`.env.example`](../.env.example) → `.env` at the repo root and
-fill in keys (`.env` is gitignored):
+Partner clients are imported **lazily** — the tools degrade rather than crash
+when optional dependencies or keys are missing. For real enrichment, install
+the `obs` extra (`uv sync --python 3.12 --extra dev --extra obs`). Copy
+[`.env.example`](../.env.example) → `.env` at the repo root and fill in keys
+(`.env` is gitignored):
 
 ```bash
 cp .env.example .env
@@ -74,12 +82,12 @@ cp .env.example .env
 
 Or export manually — see [`.env.example`](../.env.example).
 
-### Narration: Venice (dev) vs OpenAI (prod)
+### Narration: Venice (dev) vs OpenAI (published pre-render)
 
 | Mode | When | Env |
 |---|---|---|
 | **Venice** | Local iteration; unreleased metrics/genes stay off OpenAI | `NARRATION_PROVIDER=venice`, `VENICE_INFERENCE_KEY` |
-| **OpenAI** | Hackathon demo, Netlify builds, committed demo artifacts | `NARRATION_PROVIDER=openai`, `OPENAI_API_KEY` |
+| **OpenAI** | Published/demo artifacts during pre-render enrichment | `NARRATION_PROVIDER=openai`, `OPENAI_API_KEY` |
 
 Venice uses an OpenAI-compatible chat API (`VENICE_BASE_URL`, `VENICE_MODEL`).
 When `NARRATION_PROVIDER=venice`, narration **does not** use a shell
@@ -91,7 +99,7 @@ TEE/E2EE modes on select models. See [`docs/venice-dev.md`](../docs/venice-dev.m
 **TTS for Fabric briefings** still requires `OPENAI_TTS_API_KEY` (direct
 OpenAI) or skip video and ship hero stills only.
 
-**Hackathon note:** Always use `api.openai.com` directly for both narration
+**OpenAI endpoint note:** Always use `api.openai.com` directly for both narration
 and TTS — no third-party gateways. The OpenAI SDK auto-reads
 `OPENAI_BASE_URL` from the environment; if set to a chat-only gateway, TTS
 will 404. The code guards against this (`openai_tts_client` rejects
@@ -130,9 +138,9 @@ is biologically wrong"; Holo extends that to "show when our UI is wrong."
 | Live URL | `--url https://kytosapp.netlify.app/runs/k001-mean-shift-baseline/` |
 
 ```bash
-python tools/holo_audit.py --run experiments/k001-mean-shift-baseline
+uv run python tools/holo_audit.py --run experiments/k001-mean-shift-baseline
 # or audit the live deployed site:
-python tools/holo_audit.py --run experiments/k001-mean-shift-baseline --url https://kytosapp.netlify.app/runs/k001-mean-shift-baseline/
+uv run python tools/holo_audit.py --run experiments/k001-mean-shift-baseline --url https://kytosapp.netlify.app/runs/k001-mean-shift-baseline/
 ```
 
 ### Other notes

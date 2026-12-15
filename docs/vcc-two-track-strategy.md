@@ -1,28 +1,33 @@
 # VCC strategy — validation first
 
-Status: **CONCLUDED 2026-11-19 — see `docs/vcc-postmortem.md`** · Updated **2026-11-20** · Owner: udingethe
+Status: **CONCLUDED 2026-11-19 — see `docs/vcc-postmortem.md`** · Updated **2026-12-15** · Owner: udingethe
 
-This file is the single active research strategy. (The filename is historical
-— it predates the validation-first pivot; the two-track plan survives only as
-the appendix below.) Historical scores and run
-notes stay in `experiments/README.md`; older strategy/runbook documents are
-appendices only and must not be used to select the next experiment without
-checking their validity caveats.
+This file is now the **historical 2026 validation-first strategy record**, not
+the active forward plan. (The filename is older still — it predates the
+validation-first pivot; the two-track plan survives only as the appendix
+below.) The active post-season program is
+[`vcc-2027-program.md`](vcc-2027-program.md) with its engine status board in
+[`engine-v2-plan.md`](engine-v2-plan.md). Historical scores and run notes stay
+in `experiments/README.md`; older strategy/runbook documents are appendices
+only and must not be used to select the next experiment without checking their
+validity caveats. References below to material being embargoed are
+time-of-writing records; the 2026 embargo was lifted after the Nov 19 reveal.
 
-## Current state
+## Final historical state
 
-- **Final phase: CONCLUDED (entry stood; winners announced Nov 19).** The Oct-22
-  drop landed: contexts D/E/F, panel `vcc2026-test-1`, 300 targets (171 new
-  vs validation), same 18,533-gene axis. `kytos-k043-final-sagr-dm` (entry
-  `Ov4qNbLHMb1dRRyqxDn8`) shipped the k040 recipe rebuilt on the final
-  panel — final-panel `consensus_w_ctr_sagr` from the genome-wide k034
-  extracts + k036 stats, champion dual-moment generator unchanged,
-  packaged/submitted with `vcc-cli==0.3.0`. Scores hidden until Nov 19;
-  **only the last submission before Nov 5 23:59 UTC counts** — this entry
-  is replaceable insurance. The challenger path is closed: the k039-audited
-  public screens still cover none of the 171 new targets eligibly (the
-  72-hit RPE1 set is CRISPRa). Tool: `tools/modal_k043_final_sagr.py`;
-  runbook: `docs/final-phase-runbook.md`.
+- **Final phase: CONCLUDED (winners announced Nov 19).** The Oct-22 drop
+  landed contexts D/E/F, panel `vcc2026-test-1`, 300 targets (171 new vs
+  validation), same 18,533-gene axis. `kytos-k043-final-sagr-dm` (entry
+  `Ov4qNbLHMb1dRRyqxDn8`) shipped the k040 recipe rebuilt on the final panel —
+  final-panel `consensus_w_ctr_sagr` from the genome-wide k034 extracts + k036
+  stats, champion dual-moment generator unchanged, packaged/submitted with
+  `vcc-cli==0.3.0`. Published hidden-test result: **overall +0.1380135889,
+  rank 312/805** (winner +0.4399); component analysis is in
+  [`vcc-postmortem.md`](vcc-postmortem.md) and
+  `experiments/k043-final-sagr-dm/final_result.json`. The challenger path was
+  closed before submission: the k039-audited public screens covered none of the
+  171 new targets eligibly (the 72-hit RPE1 set is CRISPRa). Tool:
+  `tools/modal_k043_final_sagr.py`; runbook: `docs/final-phase-runbook.md`.
 - **Best recorded validation submission:** `kytos-k040-sagr-dm`, overall
   **+0.1286** (entry `0CfRKgZPxSFzOh59fAXN`, 2026-10-12) — the k027
   champion generator unchanged, delta source = `consensus_w_ctr_sagr`
@@ -83,10 +88,11 @@ checking their validity caveats.
   expression profiles; they are dropped under an explicit recorded-drop rule
   (`--allow-axis-drop`, >50-label mismatch still blocks). Audit report:
   `experiments/k022-pipeline-audit/axis-20260921-01/axis_report.json`.
-- **Gate B (scorer): pinned + smoke-tested 2026-09-21.** `.venv-eval2` has
-  `cell-eval2` 0.16.0 @`5e64833` + `pdex`; the full
-  `run → baseline → prep-real-bundle → score` path passes on a synthetic
-  fixture and enrolls a competition bundle. Resolved contract: cpu + pdex +
+- **Gate B (scorer): pinned + smoke-tested 2026-09-21.** The historical
+  `.venv-eval2` held `cell-eval2` 0.16.0 @`5e64833` + `pdex`; it is optional
+  and absent locally by default now, while the same pin runs on Modal. The full
+  `run → baseline → prep-real-bundle → score` path passed on a synthetic
+  fixture and enrolled a competition bundle. Resolved contract: cpu + pdex +
   bulk_lognorm + counts; `pert_col` defaults to `target` vs Atlas
   `target_gene`; fractional predictions refused under `input_type=counts`.
   **Production equivalence still unverified** (anchor-bundle rules, DE-engine
@@ -268,10 +274,10 @@ done.
 
 ### Gate B — official scoring contract — **SMOKE-VERIFIED 2026-09-21**
 
-Pinned `cell-eval2` 0.16.0 @`5e64833` + `pdex` in `.venv-eval2` (Python
-3.12.8). The full competition path
+Pinned `cell-eval2` 0.16.0 @`5e64833` + `pdex` in the historical `.venv-eval2`
+(Python 3.12.8; absent locally by default after later disk cleanup). The full competition path
 (`run → baseline --save-pred → prep-real-bundle → score --real-bundle`)
-passes on a synthetic fixture and enrolls a real competition bundle
+passed on a synthetic fixture and enrolled a real competition bundle
 (`rule_digest` set, zero mismatches). Resolved contract: cpu + pdex +
 bulk_lognorm + counts input; `pert_col` defaults to `target` while the Atlas
 uses `target_gene`; fractional predictions are refused under

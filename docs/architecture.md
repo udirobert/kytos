@@ -1,18 +1,23 @@
 # Kytos — architecture and decision record
 
-Status: **ACTIVE** · Updated **2026-09-23** · Owner: udingethe
+Status: **HISTORICAL 2026 architecture record** · Updated **2026-12-15** · Owner: udingethe
 
-This document separates the architecture that currently exists from research
-proposals. It should not be read as a claim that every model family discussed
-below has been implemented or cleanly evaluated.
+This document separates the architecture that existed during the 2026 season
+from research proposals. It is not the active forward design: engine v2 is
+specified in [`engine-v2-design.md`](engine-v2-design.md), sequenced in
+[`kytos-roadmap.md`](kytos-roadmap.md), and tracked in
+[`engine-v2-plan.md`](engine-v2-plan.md). It should not be read as a claim
+that every model family discussed below has been implemented or cleanly
+evaluated.
 
 ## 1. Frozen comparison control — k011
 
 `kytos-k011-ds-x1p7`, produced by `tools/run_k011_delta_scale.py`, is the
-frozen comparison control. It is no longer the best recorded submission — the
-current champion is `kytos-k027-consensus-dm` (+0.1262, rank 308 at its dated
-snapshot; see `docs/vcc-two-track-strategy.md` for the live record). k011's
-configuration:
+frozen comparison control. In the validation phase it was superseded first by
+`kytos-k027-consensus-dm` (+0.1262) and then by `kytos-k040-sagr-dm` (+0.1286);
+the official final hidden-test entry was `kytos-k043-final-sagr-dm` (+0.13801,
+rank 312/805). See [`vcc-postmortem.md`](vcc-postmortem.md) for the final
+record. k011's configuration:
 
 - overall score **+0.059575**, observed rank **486** at publication;
 - source priors: 2025 Atlas effects where available, Replogle K562 effects,

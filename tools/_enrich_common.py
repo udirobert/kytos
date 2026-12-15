@@ -1,4 +1,4 @@
-"""Shared plumbing for the Observatory enrichment tools (Developer B).
+"""Shared plumbing for the Observatory enrichment tools.
 
 Small stdlib-only helpers so each `tools/render_*.py` tool stays a thin
 script: resolve the run folder, load/update `facts.json`, download artifacts,
@@ -50,7 +50,7 @@ def env_key(*names: str) -> str | None:
 
 
 def narration_provider() -> str:
-    """Which backend powers run narration: venice (dev) or openai (hackathon)."""
+    """Which backend powers run narration: venice (dev) or openai (published pre-render)."""
     explicit = (env_key("NARRATION_PROVIDER", "KYTOS_NARRATION_PROVIDER") or "").lower()
     if explicit in ("venice", "openai"):
         return explicit
@@ -120,7 +120,7 @@ def load_facts(run_dir: Path) -> dict:
     """Read and validate the run's facts.json (the single render contract)."""
     fp = run_dir / "facts.json"
     if not fp.exists():
-        die(f"missing {fp} — run the facts assembler first (Developer A)")
+        die(f"missing {fp} — run the facts assembler first")
     try:
         facts = json.loads(fp.read_text())
     except json.JSONDecodeError as exc:

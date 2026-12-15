@@ -1,6 +1,10 @@
 # VCC 2026 — Observatory Chronicle Plan
 
-Status: **DRAFT for review** · Owner: udingethe · Date: 2026-08-23
+Status: **HISTORICAL 2026 planning document** · Owner: udingethe · Date: 2026-08-23 · annotated 2026-12-15
+
+This is not the active post-season content plan. It is preserved as the
+decision record for the chronicle/shorts workstream; current site behavior is
+documented in `frontend/README.md` and `docs/observatory.md`.
 
 This doc turns the brainstorm ("the Observatory as the chronicler of the
 Virtual Cell Challenge, with an open-source PD cast, translation, and dubbing")

@@ -1,8 +1,10 @@
 # AGH Dallas RTX 6000 — what the card can and cannot do (2026-11-23)
 
-**Status:** probe COMPLETE · instance still billing at **$0.966/h** (grant,
-~$49.84 of $50 unspent at the last check, deadline ~2026-11-23) · termination is
-the user's call.
+**Status:** probe COMPLETE. The instance/billing statement below is a
+**2026-11-23 snapshot**: at that time it was still billing at **$0.966/h**
+(grant, ~$49.84 of $50 unspent at the last check, deadline ~2026-11-23). The
+repo does not record whether the user terminated it; do not treat this file as
+current billing state.
 
 Question: the AGH grant-funded `RTX6000-mwtqf2t0` (Dallas, Quadro RTX 6000,
 Turing SM 7.5, 23,040 MiB, $0.966/h) failed a basanos E4B serving canary with

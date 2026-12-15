@@ -1,9 +1,11 @@
 """BMB bundle evidence builder — slice masked-L1 + L2 rows into per-ctx npz.
 
-TODO(k206b): the shipped effect must become ``lfc_hat * de_prob`` with a
-per-context alpha. k206 (experiments/k206-l3-swap/RESULTS.md) measured the
-current L2 ``lfc_cal`` slice as 0.040-0.051 median Pearson *worse* than the
-raw consensus, and the weighted consensus as 0.022-0.063 better than either.
+The shipped knockdown-context effect is ``alpha_ctx * lfc_hat * de_prob``
+(k206b): the ``de_prob`` exponent is fixed at 1 and ``alpha_ctx`` is a scalar
+amplitude fitted on visible, non-held-out targets. k206
+(experiments/k206-l3-swap/RESULTS.md) measured the older EB ``lfc_cal`` slice
+as worse than the raw consensus, and the weighted consensus as better than
+either.
 
 For each BMB context, pulls the masked L1 store (bmb-<ctx>-<date>) and the
 masked L2 store, extracts the held-out targets' lfc_cal/de_prob rows (plus
@@ -13,7 +15,7 @@ targets is also emitted as evidence/<ctx>.truth.npz for local dev eval —
 it's stripped before packaging the real bundle.
 
 Run:
-  modal run tools/bmb/build_evidence.py --date 20261123
+  modal run tools/bmb/build_evidence.py --date 20261124
 """
 
 from __future__ import annotations
@@ -137,11 +139,10 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
             )
 
         # shipped effect is alpha * lfc_hat * de_prob**1 (k206b). The alpha
-        # comes from the store (fitted on that context's VISIBLE targets, so
-        # it never sees a scored target). Only when no store amplitude exists
-        # do we fall back to a grid fit here — and that fit IS contaminated
-        # (it uses this ctx's held-out truth), so it is a dev diagnostic only
-        # and must be refit on training-side targets before any submission.
+        # comes from the store when available (fitted on that context's VISIBLE
+        # targets, so it never sees a scored target) and defaults to 1.0 where
+        # no such store amplitude exists. The exponent grid below is a dev
+        # diagnostic only: it uses this ctx's held-out truth and is never shipped.
         def _med_r(mat: np.ndarray) -> float:
             cs = []
             for k, ti in enumerate(sel_true):
@@ -151,21 +152,24 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
                     cs.append(float(np.corrcoef(p[m], tru[m])[0, 1]))
             return float(np.median(cs)) if cs else float("nan")
 
-        alpha, best_r, dp_clip = 1.0, -np.inf, np.clip(de_prob, 0.0, 1.0)
+        grid_exponent, best_r, dp_clip = 1.0, -np.inf, np.clip(de_prob, 0.0, 1.0)
         dp_f = np.where(np.isfinite(dp_clip), dp_clip, 0.0).astype(np.float32)
         if sel_true:
             for a in (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0):
                 r = _med_r(lfc_hat_sel * dp_f**a)
                 if r > best_r:
-                    best_r, alpha = r, a
+                    best_r, grid_exponent = r, a
         if store_alpha is not None:
-            # alpha=1 weight with the store's measured amplitude
-            delta = (store_alpha * lfc_hat_sel * dp_f).astype(np.float32)
-            alpha_source = "store (visible-target fit, k206b)"
             alpha = store_alpha
+            alpha_source = "store (visible-target fit, k206b)"
         else:
-            delta = (lfc_hat_sel * dp_f**alpha).astype(np.float32)
-            alpha_source = "dev grid fit on held-out truth (CONTAMINATED - refit before submit)"
+            # No visible-target amplitude exists for this context. Do not ship
+            # the contaminated held-out grid exponent; amplitude 1.0 keeps the
+            # k206b interface honest, and the grid remains a diagnostic below.
+            alpha = 1.0
+            alpha_source = "default amplitude 1.0 (no visible-target store fit)"
+        # alpha is always a scalar amplitude; the de_prob exponent is fixed at 1.
+        delta = (alpha * lfc_hat_sel * dp_f).astype(np.float32)
 
         np.savez_compressed(
             OUT_ROOT / f"{ctx}.npz",
@@ -176,6 +180,8 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
             de_prob=de_prob.astype(np.float32),
             delta=delta.astype(np.float32),
             alpha=np.float32(alpha),
+            alpha_semantics="scalar_amplitude",
+            de_prob_exponent=np.float32(1.0),
         )
 
         cors_hat, cors_cal, cors_blend, ov50 = [], [], [], []
@@ -199,9 +205,11 @@ def build(date: str, l2_run: str = "", norman_run: str = "combo-20261123") -> di
             "l1_run": l1_path.name,
             "l2": l2_used,
             "alpha": float(alpha),
+            "alpha_semantics": "scalar_amplitude",
+            "de_prob_exponent": 1.0,
             "alpha_source": alpha_source,
-            "dev_alpha_grid_best": float(alpha),
-            "dev_alpha_grid_best_r": float(best_r) if np.isfinite(best_r) else None,
+            "dev_de_prob_exponent_grid_best": float(grid_exponent),
+            "dev_de_prob_exponent_grid_best_r": float(best_r) if np.isfinite(best_r) else None,
             "truth_rows": int(len(sel_true)),
             "dev_pearson_median": float(np.median(cors_blend)) if cors_blend else None,
             "dev_pearson_hat": float(np.median(cors_hat)) if cors_hat else None,

@@ -58,5 +58,6 @@ experiments/cleveland/<run-id>/
 
 ## Environment
 
-Use `.venv-cleveland` only (see `docs/cleveland/layout.md`). Never install
+Use `.venv-cleveland` only; it is absent locally by default after the 2026-12
+cleanup and is recreated from `docs/cleveland/layout.md`. Never install
 Qiskit/Braket/Classiq into VCC venvs.

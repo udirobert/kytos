@@ -1,6 +1,6 @@
 # Engine v2 — active plan (k207 → k210)
 
-Status: **ACTIVE** · Written **2026-11-24** · Owner: udingethe.
+Status: **ACTIVE** · Written **2026-11-24** · status annotations updated **2026-12-15** · Owner: udingethe.
 Spec parent: [`engine-v2-design.md`](engine-v2-design.md) (layers, §9 milestone
 table). This file holds *what we are doing next, why, and what would make us
 stop*. Per-run receipts land in `experiments/<run>/`; the run log lives in
@@ -193,4 +193,4 @@ sink a week.
 | k208b | mean-delta null floor for every delta-space Pearson we quote | **next** — same harness, one extra arm; the BMB bundle numbers 0.212/0.118/0.240/0.215 are unanchored until this lands | — |
 | k209 | control expression for `de_prob` | queued | — |
 | k210 | price one bulk source | queued | — |
-| BMB | operator token + task package | **outreach sent 2026-11-24**; follow-ups 2026-12-01 / 2026-12-08 | — |
+| BMB | operator token + task package | **blocked externally** — outreach sent 2026-11-24; public fallback issue #72 opened the same day; one Gmail follow-up recorded 2026-12-01; no reply/token/package recorded as of 2026-12-15 | — |

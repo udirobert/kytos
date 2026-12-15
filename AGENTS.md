@@ -1,6 +1,6 @@
 # Kytos — Agent Operating Rules
 
-> Last updated **2026-11-26** — **VCC 2026 is concluded.** Final entry
+> Last updated **2026-12-15** — **VCC 2026 is concluded.** Final entry
 > `kytos-k043-final-sagr-dm` (entry `Ov4qNbLHMb1dRRyqxDn8`) stood as the
 > last submission; scores revealed and winners announced Nov 19
 > (BioInsight AI Lab/Illumina 1st, FlowState 2nd, X-team/Xaira 3rd;
@@ -31,10 +31,29 @@
 > → 0.212/0.118/0.240/0.215 median Pearson; receipts
 > `experiments/k206b-l3-store/`. BioModelBench outreach **sent 2026-11-24**
 > to `melissa@altera.al` (verified: GitHub `dryingpaint` = melissa du), asking
-> for an agent-or-baseline token plus the task package; follow-ups 2026-12-01
-> (gmail) and 2026-12-08 (GitHub issue). `tools/bmb/OUTREACH.md`. Status board
+> for an agent-or-baseline token plus the task package; the public fallback is
+> GitHub issue `dryingpaint/biomodelbench-private-eval#72` (opened the same day,
+> still open with zero comments as checked 2026-12-15), and one Gmail follow-up
+> is recorded on 2026-12-01. No reply, token, or task package is recorded.
+> `tools/bmb/OUTREACH.md`. Status board
 > (what ran, what it settled, what is next) is **`docs/engine-v2-plan.md`**;
 > the forward grades are the table in **`docs/vcc-2027-program.md`**.
+> **Local workspace note (2026-12-15).** The main `.venv`, `.venv-bmb`,
+> `.venv-cleveland`, and the 1.449 GiB BioModelBench evidence cache were
+> deliberately removed for disk relief after remote/recreate verification. Do
+> not assume any local venv exists. Recreate the main env with
+> `uv sync --python 3.12 --extra dev`; task lanes use
+> `tools/bmb/requirements-freeze.txt` and
+> `docs/cleveland/requirements-freeze.txt`; restore BMB evidence only when
+> needed with `MODAL_PROFILE=thepapajams python3 tools/bmb/package_bundle.py`
+> (a large download). The Observatory now sorts receipts chronologically,
+> groups qNNN under one VQCC chapter, labels validation versus official final
+> measurements, and folds k043's post-season `final_result.json` into the
+> rendered record without rewriting its frozen receipt.
+> BMB correction the same day: the 2026-11-25 visible-target harness read the
+> evidence `alpha` as a `de_prob` exponent; it is the k206b scalar amplitude.
+> The tool is corrected but not rerun — do not quote its 2026-11-25 delta-arm
+> table or transfer-ratio conclusions. See `docs/biomodelbench.md`.
 > **Current state (2026-11-26, engine v2).** All four contexts are anchored on the
 > pinned cell-eval2 `vcc2026` preset — k562/rpe1/jurkat/hepg2 each have a floor
 > (`context_mean`), a ceiling (split-half replicate) and a span table under
@@ -307,6 +326,10 @@ prefixes, no embargo rules, artifacts go in `docs/`, not `experiments/`.
 
 ## Publication embargo (LIFTED 2026-11-19 — retained for history)
 
+The policy text below is preserved as the rule in force during the 2026
+season. It is **not operative now**: `experiments/_embargoed/` is tracked, and
+new results should not be kept local on the basis of this retired embargo.
+
 The repo is public and competitors read it. **Code, tools, and
 infrastructure still push to `main`.** Because the method is already public
 via that code, docs may describe variant internals (weights, samplers,
@@ -333,12 +356,15 @@ same commit as the fact.
 ## 0. Cleveland Clinic / GQAI (quantum allostery)
 
 - Docs: `docs/cleveland/`. Code: `src/cleveland/`. Experiments: `experiments/cleveland/`.
-- **Venv:** `.venv-cleveland` only (`networkx`, BioPython, scikit-learn). Never
-  install Qiskit/Braket/Classiq into `.venv` / `.venv-science`. **As of
-  2026-10-03 that env does not exist locally** (only `.venv` does, and it has
-  `networkx` + `scikit-learn` but no BioPython), so the `c001`–`c007` runners
-  break on the `Bio.PDB` import in `src/cleveland/pdb/__init__.py`. The isolation rule above still
-  stands; rebuilding `.venv-cleveland` is a pending user decision.
+- **Venv:** `.venv-cleveland` only (`networkx`, BioPython, scikit-learn, Qiskit
+  when needed). Never install Qiskit/Braket/Classiq into `.venv` /
+  `.venv-science`. **As of 2026-12-15 `.venv-cleveland` is deliberately absent
+  locally** after disk cleanup. Recreate it with
+  `uv venv --python 3.12 .venv-cleveland`, install
+  `docs/cleveland/requirements-freeze.txt`, then
+  `uv pip install --python .venv-cleveland/bin/python -e . --no-deps`. Without
+  that env the `c001`–`c007` runners fail on the `Bio.PDB` import in
+  `src/cleveland/pdb/__init__.py`.
 - Phase 1 (classical CTRW + coarse-grain Spearman gate) is **local-safe**
   (small graphs). Phase 2+ quantum circuits use challenge Braket/Classiq.
 - Secret: `MOTH_API_KEY` in `.env` (see `.env.example`).
@@ -367,8 +393,10 @@ same commit as the fact.
 - **Not useful for:** full `vcc prep`, full evaluator/scorer runs, training,
   holding the 2025 Atlas (6.9 GB source), or any full-panel 2026 prediction that is
   denser than top-300 sparse.
-- **Jinja2 is available** in the local `.venv`; `python3 frontend/build.py` works
-  and has been verified after PR #1. Do not assume the build is blocked.
+- **Local Python environments are absent by default** after the 2026-12 disk
+  cleanup. Run `uv sync --python 3.12 --extra dev` before local tests/builds; then
+  `uv run python frontend/build.py` is the Observatory build path. Do not
+  assume `python3` has project dependencies or that `.venv` already exists.
 
 When an action would exceed 8 GB, **stop and route it to an external machine**.
 Do not attempt to "just run it" and hope swap saves you.
@@ -413,21 +441,30 @@ to git.
 ## 4. VCC historical run log and CLI facts
 
 The entries below are historical observations. Some causal interpretations and
-"next step" claims are superseded by §4b and the active validation-first
+"next step" claims are superseded by §4b and the now-concluded validation-first
 strategy in `docs/vcc-two-track-strategy.md`; do not treat older labels such as
 "dead end" as class-wide scientific conclusions.
 
 - `vcc` is logged in as `ungethe@gmail.com` / team `Udi Ngethe`.
-- **Environment reality check (verified 2026-11-20).** Local venv state has
-  drifted again: **`.venv` is gone** and `.venv-cleveland` now exists but its
-  `bin/python*` symlinks dangle (the uv-managed CPython 3.12.8 they point to
-  was removed — `uv python install 3.12.8` would re-resolve them).
-  `.venv-eval2` was deleted 2026-09-23 for disk (rebuild recipe in
-  `docs/phase0-environment.md`); `.venv-science` is also gone, so `vcc`,
-  legacy `cell-eval 0.8.2` and the cleveland runners are NOT available
-  locally. **For the Observatory build:** system `python3` (3.14) has a
-  broken x86/arm64 numpy — use `uv run --no-project --with jinja2 python
-  frontend/build.py ...` (verified working 2026-11-20, 33 runs).
+- **Environment reality check (updated 2026-12-15).** After the approved disk
+  cleanup, **no project virtualenvs should be assumed locally**: `.venv`,
+  `.venv-bmb`, `.venv-cleveland`, `.venv-eval2`, and `.venv-science` are absent.
+  Recreate the main environment with `uv sync --python 3.12 --extra dev` before running the
+  normal pytest/build commands. Recreate task lanes only when needed:
+
+  ```bash
+  uv venv --python 3.12 .venv-bmb
+  uv pip install --python .venv-bmb/bin/python -r tools/bmb/requirements-freeze.txt
+
+  uv venv --python 3.12 .venv-cleveland
+  uv pip install --python .venv-cleveland/bin/python -r docs/cleveland/requirements-freeze.txt
+  uv pip install --python .venv-cleveland/bin/python -e . --no-deps
+  ```
+
+  `.venv-eval2` remains an optional rebuild per `docs/phase0-environment.md`.
+  The 1.449 GiB BMB evidence cache is also absent by default; it is verified
+  on Modal volume `kytos-vcc` under `bmb-bundle/evidence/` and is restored
+  with `MODAL_PROFILE=thepapajams python3 tools/bmb/package_bundle.py`.
   **Modal CLI (2026-11-24):** the macOS update removed the Homebrew python the
   pipx venv's interpreter symlink pointed at, breaking `~/.local/bin/modal`.
   Rebuilt as an arm64 uv venv at `~/.local/venvs/modal` (modal 1.6.4) with
@@ -744,7 +781,8 @@ strategy in `docs/vcc-two-track-strategy.md`; do not treat older labels such as
   `build_prediction_dual_moment` (see `tools/run_k027_dual_moment_submit.py`).
   Component scores not displayed at capture. Receipts:
   `experiments/k027-consensus-dm/`; Gate B arm metrics and transfer
-  analysis embargoed (`experiments/_embargoed/`).
+  analysis was embargoed at capture (`experiments/_embargoed/`; the embargo was
+  lifted after the 2026-11-19 reveal).
 - **kytos-k028-consensus-dm-pk12** (entry on leaderboard): score_avg
   +0.1239 — slight regression vs k027; pool_k=12 did not transfer.
 - **kytos-k029-consensus-eb2-dm-pk12** (entry `qI6vc1sBVpE4P1llPfhu`):
@@ -1098,8 +1136,8 @@ strategy in `docs/vcc-two-track-strategy.md`; do not treat older labels such as
   means, a control-expression filter of 5 CPM, per-perturbation BH and epsilon
   1e-9. Source settings and caveats are captured in
   `experiments/k022-pipeline-audit/scorer_contract.json`. **Pinned + smoke-tested
-  (2026-09-21):** `.venv-eval2` (Python 3.12.8) holds cell-eval2 0.16.0 at the
-  pinned revision plus `pdex`; `tools/check_cell_eval2_contract.py` exercised
+  (2026-09-21):** the historical `.venv-eval2` (Python 3.12.8) held cell-eval2
+  0.16.0 at the pinned revision plus `pdex`; `tools/check_cell_eval2_contract.py` exercised
   `run → baseline → prep-real-bundle → score --real-bundle` end to end on a
   synthetic fixture and enrolled a competition bundle (rule_digest set, zero
   mismatches). Resolved contract: cpu + pdex + bulk_lognorm + counts input;
@@ -1109,10 +1147,10 @@ strategy in `docs/vcc-two-track-strategy.md`; do not treat older labels such as
   equivalence remains unverified (anchor-bundle rules, DE-engine parity vs
   production, pert_col naming). Local `cell-eval` 0.8.2 `vcc` profile remains
   the unrelated legacy three-metric suite.
-- Local verification (existing `.venv`, no installations):
-  `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_prediction_parity.py tests/test_pipeline_audit.py tests/test_models.py tests/test_transfer.py`.
-  Re-confirmed 2026-10-03: 43 passed in ~2s. (Historically the same suite ran
-  in `.venv-science`: 39 tests initially, 21 in a later consumer-only run.)
+- Local verification after `uv sync --python 3.12 --extra dev` recreates `.venv`:
+  `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src uv run python -m pytest -q tests/test_prediction_parity.py tests/test_pipeline_audit.py tests/test_models.py tests/test_transfer.py`.
+  Historical reference from 2026-10-03: 43 passed in ~2s. (The same suite once
+  ran in `.venv-science`: 39 tests initially, 21 in a later consumer-only run.)
   Ruff 0.16.4 checks pass for the consumer, audit runner and their two test
   files. Heavy runs still require external-compute/budget confirmation under
   section 6.
@@ -1165,10 +1203,10 @@ Before running anything that could take >30 minutes or use >6 GB RAM:
 3. If external, ask for the host, key, or platform choice before writing
    deployment scripts.
 
-This repo is a **competition science project**, not a local web app. The
-fastest path to a better score is almost never "run it on this Mac."
+This repo is a **measurement-driven research program**, not a local web app.
+The fastest path to a better answer is almost never "run it on this Mac."
 
-## 7. Final-phase preflight (2026-10-22)
+## 7. Final-phase preflight (historical 2026-10-22; concluded)
 
 - Live server confirms final panel `vcc2026-test-1`, contexts D/E/F, accepting
   submissions. Deadline is **2026-11-05 23:59 UTC** (exclusive server bound

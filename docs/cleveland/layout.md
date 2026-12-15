@@ -43,8 +43,11 @@ tests/cleveland/
 tools/run_cleveland_c001.py
 ```
 
-**Not created yet:** Observatory pages for Cleveland, VCC harness changes,
-or Qiskit/Braket/Classiq packages (Phase 2).
+**Current exceptions to the original sketch:** Qiskit/Qiskit Aer packaging now
+exists through `c006`, and the Observatory has a dedicated `/quantum/` exhibit
+for the `c008` hardware receipt. There is still no per-run Cleveland namespace
+integration in the main runs ledger, and the VCC harness is unchanged.
+Braket/Classiq remain unadopted here.
 
 ### Run-ID convention
 
@@ -59,14 +62,21 @@ First classical baseline: `c001-ctrw-full-vs-coarse` (Phase 1 gate **all pass**)
 
 ## Python environment
 
-**`.venv-cleveland`** + `pyproject` optional group `cleveland`:
+**`.venv-cleveland`** is a task-specific environment. As of the 2026-12 disk
+cleanup it is absent locally by default; recreate it from the committed freeze
+file:
 
 ```bash
-uv venv .venv-cleveland
+uv venv --python 3.12 .venv-cleveland
 uv pip install --python .venv-cleveland/bin/python \
-  "numpy" "scipy" "networkx>=3.0" "biopython>=1.81" "scikit-learn>=1.3" "pytest"
+  -r docs/cleveland/requirements-freeze.txt
 uv pip install --python .venv-cleveland/bin/python -e . --no-deps
 ```
+
+The freeze includes the historical runtime (`numpy`, `scipy`, `networkx`,
+BioPython, scikit-learn, pytest) plus Qiskit/Qiskit Aer for the c006 packaging
+work. The editable `kytos` install is installed with `--no-deps` because the
+freeze already carries the task-lane dependencies.
 
 Do **not** install torch/scanpy into `.venv-cleveland`. Do **not** install
 Qiskit into `.venv` / `.venv-science`. Qiskit lives only in `.venv-cleveland`

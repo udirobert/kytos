@@ -1,7 +1,9 @@
 # Methodological report — GQAI 2026 Cleveland Clinic
 
 **Team / repo:** Kytos `cleveland/` workstream  
-**Runs:** `c001`–`c007` (2026-09-15)  
+**Runs:** `c001`–`c007` (2026-09-15), with the `c008` hardware-measurement
+postscript below.
+
 **Quantum metric:** continuous-time quantum walk (CTQW) time-averaged transition
 probability on an elastic-network residue contact graph.
 
@@ -103,14 +105,42 @@ Qiskit `HamiltonianGate` statevector on zero-padded coarse \(H\) (5–6 qubits).
 Braket/Classiq exports under
 `experiments/cleveland/c006-circuit-packaging/metrics/exports/`.
 
-## 7. Limitations and next levers
+## 7. Hardware-measurement postscript (`c008`, Moth/IBM)
+
+`c008-moth-qpu-tomography` is a hardware/decoherence receipt that reuses the
+protein contact graphs; it is **not** an additional blind biological validation
+of the CTQW hit list. Twenty-qubit functional-core subgraphs for KRAS G12C and
+cardiac myosin were submitted through Moth's black-box `graph-v1` engine in
+emulator and QPU modes on IBM `ibm_fez` (1024 shots).
+
+Measured results from the committed receipt:
+
+- Two-qubit correlation **magnitudes** survived hardware: qpu/emu mean
+  edge-correlation ratios **0.84** for KRAS and **1.01** for cardiac myosin.
+- Single-qubit Bloch-vector **direction** decohered: median emu-vs-qpu cosines
+  were **−0.01** (KRAS) and **−0.27** (myosin).
+- A degree-matched random control was about half as correlated as the real
+  topologies in emulation, but that separation washed out on hardware —
+  topology-specific fine structure was the first casualty of NISQ noise.
+- The prepared state is not a pure graph state, and Moth's protocol internals
+  are not exposed, so the run is interpreted as a correlated-state protocol
+  driven by our protein topology, not as graph-state fidelity.
+- A separately synthesized Laplacian-CTQW OpenQASM circuit matched exact
+  exponentiation at Pearson **0.991**, but the QASM-capable
+  `tomography-api-v2` path timed out even on a two-qubit Bell-pair control.
+  That blocker is recorded in the frozen `c008` receipt; the receipt's
+  hackathon-deadline next steps are historical.
+
+No `z < −2` significance verdict changes because of `c008`.
+
+## 8. Limitations and next levers
 
 - Significance vs rewire null remains open; distal bias helps myosin most.
 - Live Braket/Classiq when credentials are available (exports ready).
 - Optional: larger null banks, Gaussian ENM weights, multi-chain Myc.
 - c-Myc/Max stays exploratory (no validated site).
 
-## 8. Artifact index
+## 9. Artifact index
 
 | Run | Role |
 |---|---|
@@ -121,6 +151,9 @@ Braket/Classiq exports under
 | `c005` | H×T×resolution sweep (n.s.) |
 | `c006` | Qiskit packaging; Braket/Classiq exports |
 | `c007` | Topology levers + distal; best ranks 2–3 (n.s.) |
+| `c008` | Moth/IBM hardware tomography receipt; magnitude survives, direction decoheres |
 
-Code: `src/cleveland/`. Env: `.venv-cleveland` (includes Qiskit).  
+Code: `src/cleveland/`. Env: `.venv-cleveland` (Qiskit included when recreated;
+absent locally by default after the 2026-12 cleanup — see
+[`layout.md`](layout.md#python-environment)).
 Secret: `MOTH_API_KEY` in `.env` only.

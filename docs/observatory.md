@@ -17,6 +17,37 @@ Companion docs: [`architecture.md`](architecture.md) (model stack),
 [`run-protocol.md`](run-protocol.md) (artifacts + `facts.json`),
 [`code-organization.md`](code-organization.md) (repo layout + stacks).
 
+## Current implementation (2026-12-15)
+
+The Observatory is now a **program-wide research ledger**, not only the VCC
+2026 companion surface. The current implementation is documented operationally
+in [`../frontend/README.md`](../frontend/README.md); this section is the short
+source-of-truth summary:
+
+- Home leads with the best official result, latest publication, active
+  deadlines, and a program board across VCC 2027 readiness, VQCC, quantum
+  hardware, and standing benchmark/MecCog work.
+- Run discovery is chronological across namespaces using `meta.created_at`,
+  then `meta.created`, then `facts.created`; run ID order is only a stable
+  tiebreak.
+- Workstream grouping is explicit. All `qNNN` VQCC receipts form one
+  quantum-compilation chapter even when they are interleaved chronologically
+  with virtual-cell `kNNN` runs.
+- `final_result.json` is additive post-season evidence. The renderer folds it
+  into missing/null in-memory fields without mutating frozen `facts.json` or
+  `meta.json`, and labels the result as an official final / hidden-test
+  measurement. k043 is the canonical example.
+- The UI contract is responsive and accessibility-checked: no horizontal
+  overflow at 390px, mobile navigation scrolls within the viewport, prose links
+  have a non-color affordance, and current home/runs pages report zero axe
+  violations.
+
+Sections 2 and 3 below preserve the Milestone 0/hackathon design record. Where
+those older layout details conflict with the shipped site, treat them as
+historical unless they are repeated in this section or in
+[`../frontend/README.md`](../frontend/README.md). Sections 3b and 4 still
+describe the active audit/data-contract philosophy.
+
 ---
 
 ## 1. Why this exists
@@ -32,7 +63,7 @@ We build in public:
 - **Show** every run's metrics, ceiling headroom, and provenance.
 - **Flag** predictions that score well on official metrics but fail biological sanity checks.
 - **Ground** flags in literature — evidence, not prescription.
-- **Explain** runs via auto-generated video briefings (VEED Fabric).
+- **Explain** selected runs via auto-generated video briefings (VEED Fabric) when those artifacts exist.
 - **Invite** critique, replication, and collaboration before we overfit validation.
 
 The Observatory makes that loop **visual and engaging** — not a dry CSV dump.
@@ -60,7 +91,7 @@ ships today and carries through to Nov 5. See
 | Partner | Role | Catalog pattern |
 |---|---|---|
 | **OpenAI** | Run script + digest (prod) — **from `facts.json` only**; TTS for Fabric audio | weft / matcha |
-| **Venice** | Same narration path for **local dev** — private inference, saves hackathon OpenAI credits | — ([`venice-dev.md`](venice-dev.md)) |
+| **Venice** | Same narration path for **local dev** — private inference, avoids OpenAI spend | — ([`venice-dev.md`](venice-dev.md)) |
 | **Tavily** | Literature sidebar for audit-flagged genes/pathways; empty on failure | famile |
 | **fal** | Hero stills, share cards, **VEED Fabric run briefings** | — |
 | **H (Holo)** | Independent Observatory auditor — vision-language model reads the rendered site and verifies it matches `facts.json` | — (see [§3b](#3b-holo-auditor--independent-render-verification)) |
@@ -204,8 +235,8 @@ at build time — static site works without API keys at view time.
 ## 3b. Holo auditor — independent render verification (Computer-use Agents)
 
 Our entire thesis is "show when a model is biologically wrong." But who verifies
-that what the Observatory renders matches the committed `facts.json`? Right now,
-nobody. **H's Computer-use Agents** fill that gap.
+that what the Observatory renders matches the committed `facts.json`? Before
+this audit layer, nobody did. **H's Computer-use Agents** fill that gap.
 
 **What it does:** `tools/holo_audit.py` uses Playwright to screenshot the deployed Observatory run page and sends it to Holo's VLM (`holo3-1-35b-a3b`) which reads visible values (vessel fill %, audit flag counts, run ID, headline) and diffs its reading against the committed `facts.json`. Any mismatch means the rendered page does not match the data contract — the audit catches a render bug.
 
@@ -237,13 +268,16 @@ or the API is unreachable; it never blocks the build.
 
 ## 4. Data contract — `facts.json`
 
-See [`run-protocol.md`](run-protocol.md) for full schema. Observatory reads
-**one file per run**:
+See [`run-protocol.md`](run-protocol.md) for full schema. The Observatory's
+render contract is still `facts.json` per run, with `meta.json` supplying
+execution/provenance context and optional `final_result.json` supplying
+additive post-season official measurements:
 
 ```
 experiments/<run-id>/
   meta.json
   facts.json
+  final_result.json       # optional post-season official result; additive only
   metrics/
   audit/flags.json
   narrative/report.md

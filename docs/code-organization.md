@@ -1,9 +1,11 @@
 # Kytos — Code organization & stack
 
-Started: **2026-08-22**. This is the layout and framework decision record. It
-answers two questions: (1) how is the repository organized, (2) what goes in
-the "backend" vs the **Observatory** frontend, and with which stacks. It is a
-**proposal**, not a contract — annotate with the date you deviate and why.
+Started: **2026-08-22**. Updated for the post-season workspace on
+**2026-12-15**. This is the layout and framework decision record. It answers
+two questions: (1) how is the repository organized, (2) what goes in the
+"backend" vs the **Observatory** frontend, and with which stacks. Some early
+Milestone 0 details remain historical; where they conflict with current code,
+the implementation and `frontend/README.md` are authoritative.
 
 See [`observatory.md`](observatory.md) for the visual build-in-public plan.
 
@@ -14,8 +16,9 @@ See [`observatory.md`](observatory.md) for the visual build-in-public plan.
 Drawn from `NOTES.md §4` and the existing repo:
 
 1. **Build the surfaces that earn trust early.** The Observatory (visual
-   experiment tracker + critique loop) ships **day 1** as Milestone 0 toward
-   the Virtual Cell Challenge. Inference API serving (elcaro) stays post-challenge.
+   experiment tracker + critique loop) shipped on day 1 of the 2026 season and
+   remains the program surface. Inference API serving (elcaro) remains
+   deferred.
 2. **Deterministic core, LLM narration only.** Numbers and charts come from code;
    any human-facing prose is rendered *from* a facts JSON (`matcha`), never
    independently. Partner APIs enrich around facts — they never invent metrics.
@@ -37,7 +40,9 @@ Drawn from `NOTES.md §4` and the existing repo:
 kytos/
 ├── README.md              # concise entry point → docs/  (no deep detail here)
 ├── docs/                  # ALL prose lives here (this repo's "knowledge base")
-│   ├── vcc-two-track-strategy.md # ACTIVE strategy: validation-first gates (filename is historical)
+│   ├── vcc-two-track-strategy.md # HISTORICAL 2026 validation-first gates
+│   ├── vcc-2027-program.md     # ACTIVE post-season readiness program
+│   ├── engine-v2-plan.md       # ACTIVE engine-v2 status board
 │   ├── observatory.md         # build-in-public surface: visual UX, partner tech
 │   ├── competitive-landscape.md  # problem, evidence, wedge, adjacent projects
 │   ├── architecture.md        # model-stack ADR (Layer A/B, gates)
@@ -58,9 +63,10 @@ kytos/
 │   ├── models/          # Layer A (gene-level transfer) + Layer B (single-cell sampler)
 │   ├── eval/            # scorer/eval wrappers, facts.json assembly, metrics
 │   ├── audit/           # biological sanity layer (deterministic rules)
-│   └── serve/           # (deferred) thin API — elcaro pattern, post-challenge
+│   └── serve/           # deferred thin-API placeholder — elcaro pattern
 │
 ├── src/cleveland/        # GQAI workstream (separate namespace — docs/cleveland/)
+├── qollab/               # self-contained Qollab quantum-allostery follow-on source
 │
 ├── frontend/             # Observatory — static site generator & design system
 │   ├── build.py          # static generator → dist/
@@ -68,9 +74,9 @@ kytos/
 │   │   ├── templates.py  # Jinja2 environment config
 │   │   └── templates/    # base.html, page layouts, component partials (matrix, journey, disclosure, agent_trace)
 │   ├── static/           # CSS (glassmorphism), site.js, vessel3d.js (Three.js WebGL)
-│   └── dist/             # committed or CI-built deploy artifact
+│   └── dist/             # generated deploy artifact; gitignored locally
 │
-├── tools/                # dev + enrichment tooling + Modal runners (~90 Python scripts)
+├── tools/                # dev + enrichment tooling + Modal runners (~179 Python files)
 │   ├── scan_secrets.py   # pre-commit secrets scanner (~120 lines, pattern-based)
 │   ├── render_narrative.py   # OpenAI (prod) or Venice (dev): facts → narrative/report.md
 │   ├── check_narrative.py    # deterministic: digest grounding check → verification/
@@ -85,7 +91,7 @@ kytos/
 │   ├── prep_vcc2025_validation.py  # VCC 2025 validation data preparation
 │   ├── build_audit_context.py      # Build audit context from prediction h5ad
 │   ├── run_enrichment.sh     # one-shot: audit → facts → all enrichers → refresh
-│   ├── modal_*.py            # Modal jobs: build/submit/score runners (~45, one per run-ID)
+│   ├── modal_*.py            # Modal jobs: build/submit/score runners (~94 files)
 │   ├── run_kNNN_*.py         # full-panel builders/submitters (run-ID prefixed)
 │   └── track2/               # Track-2 training scripts (conditional MLP, Nebius bootstrap/stage)
 │
@@ -98,7 +104,7 @@ kytos/
 │
 ├── experiments/          # run outputs — artifacts + meta.json per run
 │   ├── cleveland/        # GQAI run outputs (cNNN-* IDs)
-│   ├── _embargoed/       # gitignored — local-only findings until Oct 22
+│   ├── _embargoed/       # tracked historical receipts; 2026 embargo lifted
 │   └── README.md         # → points at docs/run-protocol.md
 ├── data/                 # corpora manifest/staging; raw/ is gitignored
 ├── chronicle/            # HyperFrames specimen video projects (heavy renders gitignored)
@@ -117,24 +123,25 @@ into `experiments/<run-id>/`.
 
 ## 3. Backend — stack
 
-The "backend" is the thing that computes. During the challenge it is the
-pipeline itself; after the challenge it may become a thin API in front of a
-frozen submission model. **One language, one env manager, one test runner.**
+The "backend" is the thing that computes. In the post-season program it is
+still the pipeline/tooling layer rather than a web service; `src/kytos/serve/`
+remains a deferred placeholder for any future thin API. **One language, one
+env manager, one test runner.**
 
 | Layer | Stack | Phase |
 |---|---|---|
 | Runtime / env | Python 3.12 + `uv` (3.14 lacks torch wheels) | now |
 | Data & arrays | `numpy`, `scipy`, `pandas`, `polars`, `anndata`, `h5py/hdf5plugin` | now |
 | Single-cell | `scanpy`, `scvi-tools` | now |
-| Modeling | `torch` (Layer A + B) | now → Phase 2 |
+| Modeling | `torch` (existing model/eval stack; new training only through program gates) | now |
 | Eval | `cell-eval2`/`vcc2026` pinned @`5e64833` v0.16.0 (contract smoke-tested; real scoring on Modal); legacy `cell-eval` 0.8.2/`pdex` for historical checks | now |
 | Tests | `pytest` | now |
 | Lint/format/secrets | `ruff` + `tools/scan_secrets.py` via pre-commit | now |
-| **API serving** | **FastAPI + uvicorn + pydantic** | **deferred to post-challenge** |
+| **API serving** | **FastAPI + uvicorn + pydantic** | **deferred; no active service** |
 
-**Do not add** to the backend during the challenge: Docker/Kubernetes, message
-queues, a database, an ORM. A `experiments/` directory plus frozen CSVs is the
-durable store.
+**Do not add** to the backend by default: Docker/Kubernetes, message queues, a
+database, or an ORM. A `experiments/` directory plus frozen CSVs is the durable
+store unless a future program gate explicitly changes that contract.
 
 ---
 
@@ -145,12 +152,14 @@ from committed artifacts only; enrichment runs at build time and commits outputs
 
 ### Pages
 
-| Page | Layout |
+| Page | Current role |
 |---|---|
-| Home | Full-bleed 3D vessel fills viewport; headline + lede + CTA float over it with glass scrim; data readout strip; scroll hint |
-| About | VCC stats, substantiation evidence strip, comparison with adjacent projects |
-| Runs | Comparison matrix (cross-experiment scorecard) + card grid — severity dot + fill % badge + headline + metrics |
-| Run detail | Full-bleed 3D vessel hero (min-height 100vh) with title + metric summary + data strip overlay; evidence panels flow in centered 760px column with scroll-reveal; interactive volcano plot |
+| Home | Program state, best official result, active deadlines, and the cross-workstream program board |
+| About | Program context, evidence framing, and comparison with adjacent projects |
+| Runs | Chronological cross-namespace ledger, grouped into explicit workstream chapters with run cards and score visualization |
+| Run detail | Provenance-first experiment receipt: metrics, audit flags, narrative/literature when present, verification, media, and immutable artifact links |
+| Quantum | Cleveland/GQAI hardware-measurement exhibit when c008 artifacts are present |
+| Shorts | HyperFrames/chronicle publication pages when their manifests exist |
 
 ### Stack
 
@@ -174,20 +183,24 @@ hero/share assets per run.
 frontend/
 ├── build.py                # static generator → dist/ (with content-hash cache-busting)
 ├── observatory/
-│   ├── render.py           # HTML rendering — home, about, runs index, run detail
+│   ├── render.py           # HTML rendering — home, about, runs index, run detail, quantum
 │   ├── data.py             # loads facts.json, metrics, narrative, literature, NER
-│   ├── charts.py           # Plotly bar chart (metrics vs ceiling)
+│   ├── charts.py           # Plotly score visualization
 │   ├── meta.py             # <head> tags, SEO, social, import map for Three.js
-│   └── runs.py             # RunSummary dataclass, run discovery
+│   ├── runs.py             # RunSummary, discovery, ordering, final_result integration, workstreams
+│   ├── sharecard.py        # per-run Open Graph card renderer
+│   ├── shorts.py           # HyperFrames/chronicle publication loader/renderer
+│   ├── templates.py        # Jinja2 environment
+│   └── templates/          # base, pages, and component partials
 ├── static/
-│   ├── vessel3d.js         # Three.js κύτος vessel — 3D scene (1162 lines)
-│   ├── site.js             # Plotly, VCC rail, copy buttons, scroll reveal, SVG fallback, home 3-phase flow
-│   ├── style.css           # full design system (4500 lines)
-│   ├── favicon.svg          # κύτος vessel icon
-│   ├── og-image.png         # social share image
-│   ├── site.webmanifest     # PWA manifest
+│   ├── vessel3d.js         # Three.js κύτος vessel — 3D scene
+│   ├── site.js             # Plotly, UI behavior, scroll reveal, SVG fallback
+│   ├── style.css           # responsive design system
+│   ├── favicon.svg         # κύτος vessel icon
+│   ├── og-image.png        # social share image
+│   ├── site.webmanifest    # PWA manifest
 │   └── apple-touch-icon.png
-└── dist/                   # built output (committed or CI-built)
+└── dist/                   # generated output; gitignored, rebuilt by Netlify
 ```
 
 ### Partner technology map (hackathon + ongoing)
@@ -208,18 +221,19 @@ Problem / wedge / adjacent projects: [`competitive-landscape.md`](competitive-la
 
 ### Visual design
 
-Quality bar: full-bleed 3D vessel hero, editorial typography, glassmorphism
-evidence panels — inspired by [cell-architecture-studio](https://github.com/cclank/cell-architecture-studio)
-and [plant-dna](https://github.com/thebuggeddev/plant-dna), with Kytos identity
-(observatory / instrument-panel metaphor, κύτος vessel centerpiece). Spec:
-[`observatory.md §3`](observatory.md#3-experience-design--visual-first).
-
-Layout grammar: `Header · Run strip · Full-bleed vessel hero · Glass evidence column`.
+The current visual system is the implementation in `frontend/static/style.css`
+plus the page summaries above. The Milestone 0 direction — full-bleed vessel
+imagery, editorial typography, and glassmorphism evidence panels inspired by
+[cell-architecture-studio](https://github.com/cclank/cell-architecture-studio)
+and [plant-dna](https://github.com/thebuggeddev/plant-dna) — remains the
+historical design reference rather than a literal current-layout contract.
+Historical spec: [`observatory.md §3`](observatory.md#3-experience-design--visual-first).
 
 ### Frontend rules (hard)
 
-1. Render **only** from `facts.json`, committed CSVs, and committed `visual/`.
-   No live LLM or fal calls in the browser.
+1. Render **only** from committed run artifacts: `facts.json`, `meta.json`,
+   optional `final_result.json`, CSVs/JSON evidence files, and committed
+   `visual/` / verification media. No live LLM or fal calls in the browser.
 2. Pre-render enrichment; static `frontend/dist/` must build with zero API keys.
 3. Every narrative sentence links to its source fact field.
 4. fal / Fabric media are **first-class** — briefing on run detail, hero + share card.

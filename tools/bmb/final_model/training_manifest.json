@@ -22,7 +22,8 @@
   "Per-(dataset, context, gene) masking at evidence-build time: each evaluation context's held-out target rows are dropped from every context-matching source store BEFORE L1 pooling (modal_k204_meta.py exclude_targets; bmb_meta orchestrator). A gene held out in K562 still votes in RPE1/Jurkat/HepG2 contexts \u2014 the allowed transfer path.",
   "Masked-L2 retrain (tools/modal_k205_deset.py --bmb): LOSO L1s rebuilt with ctx masks; k562 ctx additionally dropped its 968 held-out targets' label rows (only ctx with a same-context label store).",
   "Norman combos: self-seeded split for development; operator's seeded 66-combo list to be swapped in pre-submission.",
-  "Neighbor-transfer + self-KD prior added 2026-11-24: neighbor_delta = STRING-score-weighted mean of partners' masked-L1 lfc_hat rows (partners are not excluded, so their same-context rows legally persist); self_kd_med = median self-effect over covered targets of the ctx's masked store. Blend weight BMB_NEIGHBOR_W=0.85 is a fixed prior \u2014 the dev-fitted sweep (w* 0.70-1.00 on held-out truth) was diagnostic only and is NOT the shipped value."
+  "Neighbor-transfer + self-KD prior added 2026-11-24: neighbor_delta = STRING-score-weighted mean of partners' masked-L1 lfc_hat rows (partners are not excluded, so their same-context rows legally persist); self_kd_med = median self-effect over covered targets of the ctx's masked store. Blend weight BMB_NEIGHBOR_W=0.85 is a fixed prior \u2014 the dev-fitted sweep (w* 0.70-1.00 on held-out truth) was diagnostic only and is NOT the shipped value.",
+  "Effect calibration corrected/clarified 2026-12-15: for k562/rpe1/jurkat/hepg2 the shipped alpha is the k206b scalar amplitude in alpha_ctx*lfc_hat*de_prob, fitted on visible non-held-out targets; the de_prob exponent is fixed at 1. The earlier exponent-grid build was dev-only and is not shipped. Where no visible-target fit exists, amplitude defaults to 1.0."
  ],
  "exclusion_lists": {
   "state_test_hepg2.txt": {
@@ -60,5 +61,6 @@
   "predict.py": "7ca8701d1cb6c825b7c7b3d7afeb612d790418c2254491b42461b8c600d0717a",
   "training_manifest.json": "ffcf8e7301621a118ee42b71c0d3829147698bad0344f77068120423316794cd"
  },
- "forbidden_models": "none used \u2014 no STATE ST checkpoints, GEARS, PIE, scGPT-perturbation, xTrimoSCPerturb, or any perturbation-fine-tuned weights; inference is table lookup over our own harvested evidence."
+ "forbidden_models": "none used \u2014 no STATE ST checkpoints, GEARS, PIE, scGPT-perturbation, xTrimoSCPerturb, or any perturbation-fine-tuned weights; inference is table lookup over our own harvested evidence.",
+ "post_snapshot_note": "method.md and predict.py were corrected on 2026-12-15 after the 2026-11-24 packaging snapshot; shipped_files_sha256 and bundle_manifest.json must be regenerated before any future package or submission."
 }

@@ -1,6 +1,6 @@
 # Kytos — Experiment run protocol
 
-Status: **ACTIVE** · Updated **2026-09-20**
+Status: **ACTIVE** · Updated **2026-12-15**
 
 Every experiment run gets a **run ID** and a folder. The run record must make
 three things independently auditable:
@@ -15,8 +15,9 @@ three things independently auditable:
 A blocked run is not a negative model result. A completed run is not
 automatically a valid test of its stated hypothesis.
 
-The **Observatory** (`docs/observatory.md`) renders each run from `facts.json`,
-assembled from the artifacts below.
+The **Observatory** (`docs/observatory.md`) renders each run from `facts.json`
+plus `meta.json` and optional additive `final_result.json`, assembled from the
+artifacts below.
 
 ## Required record for every future experiment
 
@@ -56,6 +57,7 @@ After execution, record:
 experiments/<run-id>/
   meta.json           # machine-readable run record (schema below)
   facts.json          # single render contract for Observatory + enrichment tools
+  final_result.json   # optional post-season official result (do not backfill facts.json)
   config.json         # resolved config actually used (post-defaults)
   codehash            # git commit / content hash of the code snapshot
   reproduce/          # ids + weights hashes + seeds needed to re-run
@@ -128,6 +130,39 @@ experiments/<run-id>/
 Legacy `meta.json` files do not need to be rewritten just to satisfy this
 schema. Add a dated interpretation note in `experiments/README.md` instead of
 silently changing old artifacts.
+
+## Optional `final_result.json` — post-season official result
+
+Use `final_result.json` when an organizer publishes a hidden-test or otherwise
+post-dated result after the run receipt was frozen. This file is additive
+evidence, not permission to rewrite `facts.json` or `meta.json`.
+
+Minimum useful fields:
+
+```json
+{
+  "entry": "organizer entry id",
+  "model": "submitted model name",
+  "status": "published",
+  "mode": "FINAL",
+  "submitted": "ISO timestamp",
+  "retrieved": "date the result was retrieved",
+  "rank": 312,
+  "final_entries": 805,
+  "overall": 0.13801358894962568,
+  "components": {"pds": 0.5999935188870001},
+  "partition": "test",
+  "panel": "benchmark panel id",
+  "note": "short interpretation note"
+}
+```
+
+The Observatory folds these values into its **in-memory** render copy only for
+fields that are missing or null in the frozen artifacts. It does not overwrite
+recorded validation metrics and does not mutate the run files. Rendered pages
+must label such measurements as official final / hidden-test results rather
+than mixing them silently with validation or proxy measurements. The canonical
+example is `experiments/k043-final-sagr-dm/final_result.json`.
 
 ## `facts.json` schema
 
@@ -206,8 +241,11 @@ registry.
 - A three-target diagnostic is not a panel-level result.
 - A count-level diagnostic is not a signature-level result unless the effect
   representation matches the generator contract.
-- A submission requires the active strategy's Gate E: frozen artifact,
-  comparison to k011, declared expected component changes, and approval.
+- A competition submission must satisfy the then-active program gate. For the
+  concluded 2026 season that was Gate E: frozen artifact, comparison to k011,
+  declared expected component changes, and approval. Future campaign gates are
+  defined in [`vcc-2027-program.md`](vcc-2027-program.md) or the relevant
+  benchmark protocol.
 
 ## Historical note — first experiment (Phase 0)
 

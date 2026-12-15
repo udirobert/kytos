@@ -17,9 +17,9 @@ Output: one row per input row, same order —
         panel order = gene_names.csv;
 `de_genes`: {"gene": [...]} — ranked by predicted |log2FC|, may be empty.
 
-Model: control mean + context-masked L1 consensus delta shrunk by the L2
-DE head (`delta` = lfc_hat * de_prob**alpha per slice; falls back to the
-k206b store's `lfc_cal` = alpha * lfc_hat * de_prob when `delta` absent).
+Model: control mean + context-masked L1 consensus delta weighted by the L2
+DE head and scaled by the k206b visible-target amplitude
+(`delta` = alpha_ctx * lfc_hat * de_prob; `de_prob` exponent fixed at 1).
 Norman combos: d_A + d_B + 0.5*mean interaction residual. All tables ship
 in the bundle; no network; CPU-only numpy+pandas(+anndata).
 """
@@ -54,7 +54,7 @@ def _load_ctx(ctx: str) -> dict:
     st = {
         "genes": npz["genes"].astype(str),
         "targets": npz["targets"].astype(str),
-        "lfc_cal": effect,
+        "effect": effect,
         "de_prob": npz["de_prob"],
     }
     st["t_idx"] = {t: i for i, t in enumerate(st["targets"])}
@@ -112,11 +112,11 @@ def _norman_delta(st, tgt):
     parts = _combo_parts(tgt)
     ti = st["t_idx"]
     if parts is None:
-        return np.nan_to_num(st["lfc_cal"][ti[tgt]]) if tgt in ti else None
+        return np.nan_to_num(st["effect"][ti[tgt]]) if tgt in ti else None
     a, b = parts
     if a not in ti or b not in ti:
         return None
-    pred = np.nan_to_num(st["lfc_cal"][ti[a]]) + np.nan_to_num(st["lfc_cal"][ti[b]])
+    pred = np.nan_to_num(st["effect"][ti[a]]) + np.nan_to_num(st["effect"][ti[b]])
     if "int_res" in st:
         rs = [st["int_res"].get(k) for k in (a, b)]
         rs = [r for r in rs if r is not None]
@@ -126,7 +126,7 @@ def _norman_delta(st, tgt):
 
 
 def _ctx_delta(st, ctx: str, tgt: str):
-    """Per-target effect. Base = shipped delta (lfc_hat*de_prob**alpha);
+    """Per-target effect. Base = shipped delta (alpha_ctx*lfc_hat*de_prob);
     blended with the STRING-neighbor delta where partner evidence exists
     (neighbor_n>0) — partners' same-context rows survive the held-out mask.
     The corpus self-KD prior (self_kd_med, median measured self-effect of
@@ -137,7 +137,7 @@ def _ctx_delta(st, ctx: str, tgt: str):
     i = st["t_idx"].get(tgt)
     if i is None:
         return None
-    d = np.nan_to_num(st["lfc_cal"][i]).astype(np.float64)
+    d = np.nan_to_num(st["effect"][i]).astype(np.float64)
     if "neighbor_delta" in st and st["neighbor_n"][i] > 0:
         w = NEIGHBOR_W
         d = w * d + (1 - w) * np.nan_to_num(st["neighbor_delta"][i])

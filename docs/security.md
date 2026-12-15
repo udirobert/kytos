@@ -55,12 +55,14 @@ later add real API access (OpenAI, Anthropic `sk-ant-`, LangChain, Hugging Face
 high-entropy no-allowlist guard. Keep each pattern anchored (`\b`) and
 false-positive-aware; test with a planted pattern before committing.
 
-## When you add real infra (planned: post-challenge)
-- Keep credentials out of the repo indefinitely; inject via env at deploy.
+## Real infrastructure and partner keys
+- Keep credentials out of the repo indefinitely; inject via env wherever the
+  tool actually runs.
 - **Local dev narration:** use Venice (`VENICE_INFERENCE_KEY` in `.env` only)
   so experiment payloads in `facts.json` are not sent to OpenAI while iterating.
-  See [`docs/venice-dev.md`](venice-dev.md). Production uses OpenAI via Netlify
-  env vars.
+  See [`docs/venice-dev.md`](venice-dev.md). Production narrative enrichment
+  uses OpenAI only as a pre-render step; the Netlify static deploy itself does
+  not call partner APIs or need those keys.
 - **Moth Quantum** (`MOTH_API_KEY`, keys start with `moth_`): Cleveland / GQAI
   workstream only — `.env` / Netlify-style inject; scanner pattern in
   `tools/scan_secrets.py`. See [`docs/cleveland/`](cleveland/).
