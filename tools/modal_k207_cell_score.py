@@ -731,6 +731,7 @@ def score(
     rep = {
         "status": "ok" if proc.returncode == 0 else "scorer-failed",
         "context": context,
+        "donor": donor,
         "arm": arm,
         "amp": amp,
         "weighted": weighted,
@@ -1031,8 +1032,8 @@ def main(
                         "reach": mean_row.get("de_wilcoxon_direction_reach_raw"),
                         "jac": mean_row.get("de_wilcoxon_sig_jaccard"),
                         "nmae": mean_row.get("de_wilcoxon_lfc_nmae"),
-                        "mse": mean_row.get("expr_mse_unbiased"),
-                        "n": r.get("n_scored"),
+                        "mse_cap_norm": mean_row.get("expr_mse_unbiased_capped_norm"),
+                        "n": r.get("n_targets"),
                     }
                 ),
                 flush=True,
