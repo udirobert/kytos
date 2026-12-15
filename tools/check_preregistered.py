@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import datetime as dt
 import json
 import re
 import sys
@@ -244,6 +245,28 @@ def run_dirs() -> list[Path]:
     return out
 
 
+def run_date(run_dir: Path) -> str:
+    """Best available creation date for a run receipt.
+
+    Directory mtime is not creation time: it changes when an entry is added or
+    removed, which made q011 look newer than its receipt. Most run receipts carry
+    an explicit ISO `created` date in facts.json; use that first and keep the
+    filesystem timestamp as the fallback for older/looser receipts.
+    """
+    facts = run_dir / "facts.json"
+    if facts.is_file():
+        try:
+            created = json.loads(facts.read_text()).get("created")
+        except (json.JSONDecodeError, OSError):
+            created = None
+        if isinstance(created, str):
+            try:
+                return dt.date.fromisoformat(created[:10]).isoformat()
+            except ValueError:
+                pass
+    return dt.date.fromtimestamp(run_dir.stat().st_mtime).isoformat()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("runs", nargs="*", help="run directory names under experiments/")
@@ -287,9 +310,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"ok   {d.name}")
             continue
         # a run that predates the rule is reported, not rewritten
-        import datetime as dt
-
-        modified = dt.date.fromtimestamp(d.stat().st_mtime).isoformat()
+        modified = run_date(d)
         if modified < args.since:
             stale_failures.append((d.name, reasons, modified))
             print(f"old  {d.name}: {'; '.join(r.split(': ', 1)[-1] for r in reasons)}")

@@ -61,6 +61,7 @@ from check_preregistered import (  # noqa: E402
     check_arms,
     declared_arm_tokens,
     prediction_parity,
+    run_date,
 )
 
 
@@ -124,3 +125,10 @@ def test_missing_outcomes_block_is_advisory_only(tmp_path):
     run = _write(tmp_path, ["P1", "P2"], {"run_id": "k999"})
     reasons = prediction_parity(run, (run / "PREDECLARED.md").read_text())
     assert len(reasons) == 1 and reasons[0].startswith(ADVISORY)
+
+
+def test_run_date_prefers_the_receipt_created_date(tmp_path):
+    run = tmp_path / "q999-touched-directory"
+    run.mkdir()
+    (run / "facts.json").write_text(json.dumps({"created": "2026-11-24"}))
+    assert run_date(run) == "2026-11-24"
