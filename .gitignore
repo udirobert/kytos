@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.egg-info/
 .venv/
+.venv-bmb/
 .venv-science/
 .venv-cleveland/
 .venv-eval2/
@@ -38,6 +39,7 @@ data/cleveland/raw/
 # Agent config (local)
 .kilo/
 .qoder/
+.perch/
 
 # Observatory build output (generated locally; Netlify builds on push)
 frontend/dist/
