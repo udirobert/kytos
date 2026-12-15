@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -32,6 +31,7 @@ import modal
 APP_NAME = "kytos-quantum-setup"
 VOLUME_NAME = "kytos-quantum"
 MOUNT_PATH = "/quantum-vol"
+
 
 # Helper to read .env
 def get_env_credentials() -> dict[str, str]:
@@ -114,12 +114,19 @@ def setup_competition_and_smoke_test() -> dict:
         results["steps"].append({"step": "kaggle_auth", "status": "missing_token"})
 
     # 2. Check/Download competition dataset
-    comp_zip = comp_dir / "google-verifiable-quantum-circuit-compilation.zip"
-    downloaded = False
-    if not (comp_dir / "sample_submission/invsqrt.kmb").exists() and not (comp_dir / "invsqrt.kmb").exists():
+    if (
+        not (comp_dir / "sample_submission/invsqrt.kmb").exists()
+        and not (comp_dir / "invsqrt.kmb").exists()
+    ):
         print("Checking competition files list...")
         res_files = subprocess.run(
-            ["kaggle", "competitions", "files", "-c", "google-verifiable-quantum-circuit-compilation"],
+            [
+                "kaggle",
+                "competitions",
+                "files",
+                "-c",
+                "google-verifiable-quantum-circuit-compilation",
+            ],
             capture_output=True,
             text=True,
         )
@@ -127,31 +134,46 @@ def setup_competition_and_smoke_test() -> dict:
 
         # Try downloading via python KaggleApi or per-file download
         from kaggle.api.kaggle_api_extended import KaggleApi
+
         api = KaggleApi()
         api.authenticate()
 
         # Let's try downloading all competition files
         try:
             print("Attempting api.competition_download_files...")
-            api.competition_download_files("google-verifiable-quantum-circuit-compilation", path=str(comp_dir), force=True, quiet=False)
+            api.competition_download_files(
+                "google-verifiable-quantum-circuit-compilation",
+                path=str(comp_dir),
+                force=True,
+                quiet=False,
+            )
             print("api.competition_download_files succeeded!")
         except Exception as e:
-            print(f"api.competition_download_files failed: {e}. Falling back to parsing CLI file list and downloading individual files...")
-            
+            print(
+                f"api.competition_download_files failed: {e}. "
+                "Falling back to parsing CLI file list and downloading individual files..."
+            )
+
             # Use CLI to list files with pagination
             all_files = []
             page_token = None
-            for page in range(10): # limit to 10 pages
-                cmd = ["kaggle", "competitions", "files", "-c", "google-verifiable-quantum-circuit-compilation"]
+            for page in range(10):  # limit to 10 pages
+                cmd = [
+                    "kaggle",
+                    "competitions",
+                    "files",
+                    "-c",
+                    "google-verifiable-quantum-circuit-compilation",
+                ]
                 if page_token:
                     cmd.extend(["--page-token", page_token])
                 res = subprocess.run(cmd, capture_output=True, text=True)
                 lines = res.stdout.splitlines()
-                next_token = None
+                following_page = None
                 in_table = False
                 for line in lines:
-                    if "Next Page Token =" in line:
-                        next_token = line.split("Next Page Token =")[1].strip()
+                    if line.startswith("Next Page Token"):
+                        following_page = line.partition("=")[2].strip()
                     if line.startswith("---"):
                         in_table = True
                         continue
@@ -159,9 +181,9 @@ def setup_competition_and_smoke_test() -> dict:
                         parts = line.split()
                         if parts:
                             all_files.append(parts[0])
-                if not next_token or next_token == page_token:
+                if not following_page or following_page == page_token:
                     break
-                page_token = next_token
+                page_token = following_page
 
             print(f"Total files listed via CLI: {len(all_files)}")
             for fname in all_files:
@@ -186,13 +208,18 @@ def setup_competition_and_smoke_test() -> dict:
                     capture_output=True,
                     text=True,
                 )
-                print(f"DL {fname} stdout: {res_dl.stdout.strip()} | stderr: {res_dl.stderr.strip()}")
-                
+                print(
+                    f"DL {fname} stdout: {res_dl.stdout.strip()} | stderr: {res_dl.stderr.strip()}"
+                )
+
                 # Kaggle CLI might download <fname>.zip or directly <basename>
                 basename = Path(fname).name
                 cand_zip = out_target.parent / f"{basename}.zip"
                 if cand_zip.exists():
-                    subprocess.run(["unzip", "-o", str(cand_zip), "-d", str(out_target.parent)], capture_output=True)
+                    subprocess.run(
+                        ["unzip", "-o", str(cand_zip), "-d", str(out_target.parent)],
+                        capture_output=True,
+                    )
                     cand_zip.unlink(missing_ok=True)
                 cand_direct = out_target.parent / basename
                 if cand_direct.exists() and cand_direct != out_target:
@@ -207,11 +234,13 @@ def setup_competition_and_smoke_test() -> dict:
     file_inventory = []
     for p in comp_dir.rglob("*"):
         if p.is_file():
-            file_inventory.append({
-                "path": str(p.relative_to(comp_dir)),
-                "size_bytes": p.stat().st_size,
-                "size_mb": round(p.stat().st_size / (1024 * 1024), 2),
-            })
+            file_inventory.append(
+                {
+                    "path": str(p.relative_to(comp_dir)),
+                    "size_bytes": p.stat().st_size,
+                    "size_mb": round(p.stat().st_size / (1024 * 1024), 2),
+                }
+            )
     results["inventory"] = file_inventory
     print(f"Total files in comp_dir: {len(file_inventory)}")
 
@@ -269,11 +298,19 @@ def setup_competition_and_smoke_test() -> dict:
         try:
             print(f"Loading {invsqrt_file}...")
             # kickmix circuit loading
-            c_invsqrt = kickmix.Circuit.from_kmb(str(invsqrt_file)) if hasattr(kickmix.Circuit, "from_kmb") else None
+            c_invsqrt = (
+                kickmix.Circuit.from_kmb(str(invsqrt_file))
+                if hasattr(kickmix.Circuit, "from_kmb")
+                else None
+            )
             if c_invsqrt is None and hasattr(kickmix, "load"):
                 c_invsqrt = kickmix.load(str(invsqrt_file))
             if c_invsqrt is not None:
-                q_count = c_invsqrt.num_qubits if hasattr(c_invsqrt, "num_qubits") else getattr(c_invsqrt, "qubits", None)
+                q_count = (
+                    c_invsqrt.num_qubits
+                    if hasattr(c_invsqrt, "num_qubits")
+                    else getattr(c_invsqrt, "qubits", None)
+                )
                 toffoli_count = getattr(c_invsqrt, "toffoli_count", None)
                 t_count = getattr(c_invsqrt, "t_count", 0)
                 baseline_costs["invsqrt"] = {
@@ -296,7 +333,9 @@ def setup_competition_and_smoke_test() -> dict:
     if invsqrt_verifier and invsqrt_file:
         print(f"Discovered invsqrt verifier at: {invsqrt_verifier}")
         # Run --help to inspect options
-        help_res = subprocess.run(["python3", str(invsqrt_verifier), "--help"], capture_output=True, text=True)
+        help_res = subprocess.run(
+            ["python3", str(invsqrt_verifier), "--help"], capture_output=True, text=True
+        )
         print("invsqrt verifier --help:\n", help_res.stdout[:1000])
 
         smoke_t0 = time.time()

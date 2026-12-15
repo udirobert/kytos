@@ -13,7 +13,6 @@ Run in background on Modal:
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import time
 from pathlib import Path
@@ -75,7 +74,6 @@ def run_search_loop(benchmark: str = "invsqrt", max_iterations: int = 20) -> dic
     invsqrt_verifier = comp_dir / "verifiers/invsqrt/verify_submission_invsqrt.py"
 
     for i in range(1, max_iterations + 1):
-        t_iter = time.time()
         cand_id = f"cand_{benchmark}_{int(time.time())}_{i:03d}"
         cand_file = cands_dir / f"{cand_id}.kmb"
 
@@ -96,7 +94,9 @@ def run_search_loop(benchmark: str = "invsqrt", max_iterations: int = 20) -> dic
         res_gen = subprocess.run(gen_cmd, capture_output=True, text=True)
         if res_gen.returncode != 0 or not cand_file.exists():
             print(f"Candidate generation failed: {res_gen.stderr}")
-            history.append({"iteration": i, "id": cand_id, "status": "gen_failed", "err": res_gen.stderr})
+            history.append(
+                {"iteration": i, "id": cand_id, "status": "gen_failed", "err": res_gen.stderr}
+            )
             continue
 
         # Fast Smoke Test (Gate 1)
@@ -115,29 +115,33 @@ def run_search_loop(benchmark: str = "invsqrt", max_iterations: int = 20) -> dic
                 smoke_passed = False
 
         if not smoke_passed:
-            print(f"Gate 1 [Fast Smoke] REJECTED in {smoke_dt:.2f}s: {smoke_data.get('status', 'FAIL')}")
-            history.append({
-                "iteration": i,
-                "id": cand_id,
-                "gate1_smoke": "REJECTED",
-                "smoke_data": smoke_data,
-                "time_sec": round(smoke_dt, 2),
-            })
+            status = smoke_data.get("status", "FAIL")
+            print(f"Gate 1 [Fast Smoke] REJECTED in {smoke_dt:.2f}s: {status}")
+            history.append(
+                {
+                    "iteration": i,
+                    "id": cand_id,
+                    "gate1_smoke": "REJECTED",
+                    "smoke_data": smoke_data,
+                    "time_sec": round(smoke_dt, 2),
+                }
+            )
             cand_file.unlink(missing_ok=True)
             continue
 
         cand_score = smoke_data.get("score", float("inf"))
-        print(f"Gate 1 [Fast Smoke] PASSED in {smoke_dt:.2f}s! Candidate Score: {cand_score:.2f} (Baseline: {baseline_score:.2f})")
+        print(
+            f"Gate 1 [Fast Smoke] PASSED in {smoke_dt:.2f}s! "
+            f"Candidate Score: {cand_score:.2f} (Baseline: {baseline_score:.2f})"
+        )
 
         # Full Verification (Gate 2) if competitive
         is_improvement = cand_score < current_best_score
         full_data = {}
         if is_improvement:
             print(f"Score improved! Running Gate 2 [Full Verification] on {cand_id}...")
-            t_full = time.time()
             full_cmd = ["python3", str(invsqrt_verifier), str(cand_file)]
             res_full = subprocess.run(full_cmd, capture_output=True, text=True, timeout=1800)
-            full_dt = time.time() - t_full
             try:
                 full_data = json.loads(res_full.stdout)
             except Exception:
@@ -146,28 +150,34 @@ def run_search_loop(benchmark: str = "invsqrt", max_iterations: int = 20) -> dic
             if full_data.get("status") == "PASS":
                 verified_score = full_data.get("score")
                 gain_pct = (baseline_score - verified_score) / baseline_score * 100
-                print(f"★ NEW CHAMPION ★ Score: {verified_score:.2f} ({gain_pct:+.2f}% vs baseline)")
+                print(
+                    f"★ NEW CHAMPION ★ Score: {verified_score:.2f} ({gain_pct:+.2f}% vs baseline)"
+                )
                 current_best_score = verified_score
                 current_champion_path = cand_file
-                history.append({
-                    "iteration": i,
-                    "id": cand_id,
-                    "champion": True,
-                    "score": verified_score,
-                    "gain_pct": round(gain_pct, 4),
-                    "full_verification": full_data,
-                })
+                history.append(
+                    {
+                        "iteration": i,
+                        "id": cand_id,
+                        "champion": True,
+                        "score": verified_score,
+                        "gain_pct": round(gain_pct, 4),
+                        "full_verification": full_data,
+                    }
+                )
             else:
                 print(f"Gate 2 full verification failed: {full_data}")
         else:
             print(f"Score {cand_score:.2f} >= current best {current_best_score:.2f}. Not promoted.")
-            history.append({
-                "iteration": i,
-                "id": cand_id,
-                "champion": False,
-                "score": cand_score,
-                "smoke_data": smoke_data,
-            })
+            history.append(
+                {
+                    "iteration": i,
+                    "id": cand_id,
+                    "champion": False,
+                    "score": cand_score,
+                    "smoke_data": smoke_data,
+                }
+            )
             cand_file.unlink(missing_ok=True)
 
         quantum_vol.commit()

@@ -9,7 +9,6 @@ Runs:
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import time
 from pathlib import Path
@@ -74,8 +73,10 @@ def compute_all_baseline_costs() -> dict:
     # 2. dqi
     dqi_verifier = comp_dir / "verifiers/dqi/verify_submission_dqi.py"
     dqi_file = comp_dir / "sample_submission/dqi.kmb"
-    print(f"Checking dqi verifier options...")
-    help_dqi = subprocess.run(["python3", str(dqi_verifier), "--help"], capture_output=True, text=True)
+    print("Checking dqi verifier options...")
+    help_dqi = subprocess.run(
+        ["python3", str(dqi_verifier), "--help"], capture_output=True, text=True
+    )
     print("dqi --help:\n", help_dqi.stdout)
     results["dqi_help"] = help_dqi.stdout
 
@@ -103,8 +104,10 @@ def compute_all_baseline_costs() -> dict:
     # 3. dfthcsos
     dfthcsos_verifier = comp_dir / "verifiers/dfthcsos/verify.py"
     dfthcsos_dir = comp_dir / "sample_submission/dfthcsos"
-    print(f"Checking dfthcsos verifier options...")
-    help_df = subprocess.run(["python3", str(dfthcsos_verifier), "--help"], capture_output=True, text=True)
+    print("Checking dfthcsos verifier options...")
+    help_df = subprocess.run(
+        ["python3", str(dfthcsos_verifier), "--help"], capture_output=True, text=True
+    )
     print("dfthcsos --help:\n", help_df.stdout)
     results["dfthcsos_help"] = help_df.stdout
 

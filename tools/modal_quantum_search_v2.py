@@ -19,7 +19,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
@@ -85,7 +84,6 @@ def run_search_v2(n_p: int = 10) -> dict:
     cands_dir = Path(MOUNT_PATH) / "candidates"
     cands_dir.mkdir(parents=True, exist_ok=True)
 
-    invsqrt_gen = comp_dir / "verifiers/invsqrt/nr_reference_circuit.py"
     invsqrt_verifier = comp_dir / "verifiers/invsqrt/verify_submission_invsqrt.py"
 
     baseline_file = Path(MOUNT_PATH) / "runs/baseline_costs_reproduced.json"
@@ -121,33 +119,42 @@ prec = nr.Precision(
 n_p = {n_p}
 max_x = 3 * (2**n_p - 2)**2
 error = nr.relative_error(n_p, prec, np.arange(1, max_x + 1))
-print(f'Model err: 2^{{math.log2(error.max()):.3f}} at x={{error.argmax()+1}} (tol 2^-24)', flush=True)
+print(
+    f'Model err: 2^{{math.log2(error.max()):.3f}} at x={{error.argmax()+1}} (tol 2^-24)',
+    flush=True,
+)
 circuit = nr.build_nr_circuit(n_p, prec=prec)
 circuit.to_file('{str(cand_file)}', format='kmb')
 stats = circuit.operation_statistics()
 print(f'Circuit: {{stats.num_toffoli_like}} Toffolis, {{circuit.num_qubits}} qubits', flush=True)
 """
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False) as tf:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False) as tf:
             tf.write(patch_script)
             patch_path = tf.name
 
         t0 = time.time()
-        res_gen = subprocess.run(["python3", patch_path], capture_output=True, text=True, timeout=180)
+        res_gen = subprocess.run(
+            ["python3", patch_path], capture_output=True, text=True, timeout=180
+        )
         os.unlink(patch_path)
 
         if res_gen.returncode != 0 or not cand_file.exists():
             print(f"  Gen FAILED: {res_gen.stderr[:300]}")
-            history.append({"i": i, "prec": prec_label, "status": "GEN_FAILED", "stderr": res_gen.stderr[:300]})
+            history.append(
+                {"i": i, "prec": prec_label, "status": "GEN_FAILED", "stderr": res_gen.stderr[:300]}
+            )
             continue
 
         gen_out = res_gen.stdout.strip()
-        print(f"  Gen OK in {time.time()-t0:.1f}s: {gen_out}")
+        print(f"  Gen OK in {time.time() - t0:.1f}s: {gen_out}")
 
         # Fast smoke test
         t_smoke = time.time()
         res_smoke = subprocess.run(
             ["python3", str(invsqrt_verifier), "--max-x", "65536", str(cand_file)],
-            capture_output=True, text=True, timeout=120,
+            capture_output=True,
+            text=True,
+            timeout=120,
         )
         dt_smoke = time.time() - t_smoke
 
@@ -158,32 +165,50 @@ print(f'Circuit: {{stats.num_toffoli_like}} Toffolis, {{circuit.num_qubits}} qub
             pass
 
         if smoke_data.get("status") != "PASS":
-            print(f"  Smoke FAIL in {dt_smoke:.1f}s: {smoke_data.get('status')} woe={smoke_data.get('worst_error_over_tolerance', '?')}")
-            history.append({"i": i, "prec": prec_label, "status": "SMOKE_FAIL", "smoke": smoke_data})
+            woe = smoke_data.get("worst_error_over_tolerance", "?")
+            print(f"  Smoke FAIL in {dt_smoke:.1f}s: {smoke_data.get('status')} woe={woe}")
+            history.append(
+                {"i": i, "prec": prec_label, "status": "SMOKE_FAIL", "smoke": smoke_data}
+            )
             cand_file.unlink(missing_ok=True)
             continue
 
         smoke_score = smoke_data.get("score", float("inf"))
-        print(f"  Smoke PASS in {dt_smoke:.1f}s: score={smoke_score:.2f} Q={smoke_data.get('num_qubits')} T={smoke_data.get('toffoli_count')}")
-        print(f"  vs baseline: {(baseline_score-smoke_score)/baseline_score*100:+.3f}%")
+        print(
+            f"  Smoke PASS in {dt_smoke:.1f}s: score={smoke_score:.2f} "
+            f"Q={smoke_data.get('num_qubits')} T={smoke_data.get('toffoli_count')}"
+        )
+        print(f"  vs baseline: {(baseline_score - smoke_score) / baseline_score * 100:+.3f}%")
 
         if smoke_score >= current_best_score:
-            print(f"  Not better than current best {current_best_score:.2f}. Skip full verification.")
-            history.append({
-                "i": i, "prec": prec_label, "status": "SMOKE_NO_IMPROVEMENT",
-                "smoke_score": smoke_score, "current_best": current_best_score,
-                "num_qubits": smoke_data.get("num_qubits"),
-                "toffoli_count": smoke_data.get("toffoli_count"),
-            })
+            print(
+                f"  Not better than current best {current_best_score:.2f}. Skip full verification."
+            )
+            history.append(
+                {
+                    "i": i,
+                    "prec": prec_label,
+                    "status": "SMOKE_NO_IMPROVEMENT",
+                    "smoke_score": smoke_score,
+                    "current_best": current_best_score,
+                    "num_qubits": smoke_data.get("num_qubits"),
+                    "toffoli_count": smoke_data.get("toffoli_count"),
+                }
+            )
             cand_file.unlink(missing_ok=True)
             continue
 
         # Full verification
-        print(f"  ★ Smoke score {smoke_score:.2f} < best {current_best_score:.2f}! Running full verification (~18 min)...")
+        print(
+            f"  ★ Smoke score {smoke_score:.2f} < best {current_best_score:.2f}! "
+            "Running full verification (~18 min)..."
+        )
         t_full = time.time()
         res_full = subprocess.run(
             ["python3", str(invsqrt_verifier), str(cand_file)],
-            capture_output=True, text=True, timeout=1800,
+            capture_output=True,
+            text=True,
+            timeout=1800,
         )
         dt_full = time.time() - t_full
 
@@ -196,25 +221,44 @@ print(f'Circuit: {{stats.num_toffoli_like}} Toffolis, {{circuit.num_qubits}} qub
         if full_data.get("status") == "PASS":
             verified_score = full_data["score"]
             gain_pct = (baseline_score - verified_score) / baseline_score * 100
-            print(f"  ★★ NEW CHAMPION ★★ verified score={verified_score:.2f} ({gain_pct:+.3f}% vs baseline)")
-            print(f"     Q={full_data.get('num_qubits')}, T={full_data.get('toffoli_count')}, woe={full_data.get('worst_error_over_tolerance')}")
+            print(
+                f"  ★★ NEW CHAMPION ★★ verified score={verified_score:.2f} "
+                f"({gain_pct:+.3f}% vs baseline)"
+            )
+            print(
+                f"     Q={full_data.get('num_qubits')}, T={full_data.get('toffoli_count')}, "
+                f"woe={full_data.get('worst_error_over_tolerance')}"
+            )
             current_best_score = verified_score
             champion_prec = prec_label
             champion_path = cands_dir / f"CHAMPION_{prec_label}_np{n_p}.kmb"
             cand_file.rename(champion_path)
             champion_path_str = str(champion_path)
-            history.append({
-                "i": i, "prec": prec_label, "status": "CHAMPION",
-                "score": verified_score, "gain_pct": round(gain_pct, 4),
-                "full_data": full_data, "champion_path": str(champion_path),
-            })
+            history.append(
+                {
+                    "i": i,
+                    "prec": prec_label,
+                    "status": "CHAMPION",
+                    "score": verified_score,
+                    "gain_pct": round(gain_pct, 4),
+                    "full_data": full_data,
+                    "champion_path": str(champion_path),
+                }
+            )
         else:
-            print(f"  Full verification FAILED: {full_data.get('status', 'ERROR')} in {dt_full:.1f}s")
+            print(
+                f"  Full verification FAILED: {full_data.get('status', 'ERROR')} in {dt_full:.1f}s"
+            )
             print(f"  woe={full_data.get('worst_error_over_tolerance', '?')}")
-            history.append({
-                "i": i, "prec": prec_label, "status": "FULL_FAIL",
-                "smoke_score": smoke_score, "full_data": full_data,
-            })
+            history.append(
+                {
+                    "i": i,
+                    "prec": prec_label,
+                    "status": "FULL_FAIL",
+                    "smoke_score": smoke_score,
+                    "full_data": full_data,
+                }
+            )
             cand_file.unlink(missing_ok=True)
 
         quantum_vol.commit()
@@ -247,4 +291,4 @@ def main(n_p: int = 10):
     out = Path("experiments/q003-search-v2")
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(res, indent=2))
-    print(f"Saved to experiments/q003-search-v2/summary.json")
+    print("Saved to experiments/q003-search-v2/summary.json")
