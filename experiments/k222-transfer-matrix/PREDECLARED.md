@@ -53,11 +53,16 @@ k224 changed the amplitude record before any matrix compute ran. The operating
 amplitudes named above (`k562 4, rpe1 1, jurkat 4, hepg2 4`) were inherited from
 schema-v1 aggregate readings and are no longer a settled interface choice. The
 implementation constant is also inconsistent with the filed text (`DE_AMP` still
-uses hepg2 `1.0`). Raising the Modal cap alone is therefore **not sufficient**:
-before `donor_build`/`matrix` starts, file a dated amendment selecting the dense
-amplitude/interface from the schema-v2 anchors and update `DE_AMP` to match. No
-prediction above has been scored; editing the interface before compute is a
-transparent pre-run amendment, not a post hoc repair.
+uses hepg2 `1.0`). A same-day implementation audit found a second violation:
+`donor_build` pools every usable store for a donor without enforcing the
+one-`lfc_kind` rule above, so the mixed-kind jurkat donor would not mean what
+this document says it means. Raising the Modal cap alone is therefore **not
+sufficient**: before `donor_build`/`matrix` starts, file a dated amendment
+selecting the dense amplitude/interface from the schema-v2 anchors, update
+`DE_AMP` to match, implement and verify the donor-unit selection rule, and state
+how donor magnitudes are normalized across unlike `lfc_kind`s. No prediction
+above has been scored; editing the interface before compute is a transparent
+pre-run amendment, not a post hoc repair.
 
 ## Status 2026-11-26
 

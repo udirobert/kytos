@@ -49,11 +49,15 @@ the volume (audited via `--stage donors`):
 
 Coverage is therefore not the constraint; **unit heterogeneity is**. k562 and
 hct116 donors are `log1p-sc`, rpe1's is `norm-mean-diff`, hepg2's is
-`log1p-norm-mean`. Mixing kinds inside one donor is refused by the loader (the
-context's majority kind wins), but comparing *across* donors carries a units
-caveat that the write-up must state: `pds` is scale-invariant, `mse`/`nmae`/`fid`
-are not, which is exactly why every matrix cell is run in the same dense
-interface at the same per-target amplitude.
+`log1p-norm-mean`. The design rule is that kinds must not mix inside one donor
+(the context's majority kind should win), but the 2026-12-15 audit found that
+`donor_build` does **not** yet enforce that rule: jurkat's `log1p-sc` and
+`log1p-norm-mean` stores would be pooled together if run as-is. Comparing
+*across* donors carries a second units caveat that the write-up must state:
+`pds` is scale-invariant, `mse`/`nmae`/`fid` are not. Running every matrix cell
+in the same dense interface does not by itself make raw donor magnitudes
+comparable across unlike `lfc_kind`s; the pre-run amendment must state the
+normalization policy.
 
 ## Cost note (why the first attempt failed)
 
