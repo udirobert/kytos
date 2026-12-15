@@ -133,6 +133,20 @@ def test_build_produces_run_page(tmp_path: Path) -> None:
     assert "invalid-zero-clipped-average" in migration_html
     assert "s=2 is the best corrected amplitude reading" in migration_html
 
+    gate_b_html = (dist / "runs" / "k225-sign-head-gate-b" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert "worst reach loss span 0.269" in gate_b_html
+    assert "primary shk300 improves both anchored" in gate_b_html
+    assert 'hyp-status">falsified' in gate_b_html
+    assert 'hyp-status">held' in gate_b_html
+    assert "modal cost" in gate_b_html
+    assert "$0.75685092 credits" in gate_b_html
+    assert "cap $10.00" in gate_b_html
+    assert "Verify public process" in gate_b_html
+    assert "python3 tools/seal_preregistration.py list" in gate_b_html
+    assert "python -m kytos.audit --run experiments/k225-sign-head-gate-b" not in gate_b_html
+
     # Quantum workstream page — c008 QPU tomography showcase.
     quantum = dist / "quantum" / "index.html"
     assert quantum.is_file()

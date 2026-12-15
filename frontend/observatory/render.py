@@ -2197,7 +2197,7 @@ def render_run_detail(
     warn_count = sum(1 for f in flags if f.get("severity") in ("warn", "error"))
     flags_html = _audit_flags_compact(flags, run_id=run.run_id)
     hypotheses = facts.get("hypotheses_preregistered") or []
-    hyp_html = "".join(f"<li>{_h(item)}</li>" for item in hypotheses)
+    hyp_html = _hypothesis_outcomes_html(facts)
 
     volcano_json = _extract_volcano_data(run.path, facts)
 
@@ -3304,7 +3304,15 @@ def _provenance_block(prov: dict, run_id: str, run_dir: Path | None = None) -> s
     # of the cell-eval metrics tree — their reproduce path is the receipt
     # converter, not the audit pipeline.
     receipt = run_dir is not None and (run_dir / "leaderboard_result.json").is_file()
-    if receipt:
+    private_sealed = str(prov.get("code_hash") or "").startswith("private sealed implementation")
+    terminal_title = "Reproduce locally"
+    if private_sealed:
+        terminal_title = "Verify public process"
+        cmd = (
+            "python3 tools/seal_preregistration.py list "
+            "&amp;&amp; python3 tools/check_preregistered.py --all"
+        )
+    elif receipt:
         cmd = f"python3 tools/facts_from_receipt.py --run experiments/{_h(run_id)}"
     else:
         cmd = (
@@ -3318,6 +3326,17 @@ def _provenance_block(prov: dict, run_id: str, run_dir: Path | None = None) -> s
     )
     if prov.get("coverage"):
         rows += f"<dt>coverage</dt><dd>{_h(str(prov['coverage']))}</dd>"
+    cost = prov.get("modal_cost_breakdown_usd_credits") or {}
+    if isinstance(cost, dict) and isinstance(cost.get("total"), (int, float)):
+        total_text = f"{cost['total']:.8f}".rstrip("0").rstrip(".")
+        bits = [f"${total_text} credits"]
+        if isinstance(cost.get("hard_cap"), (int, float)):
+            bits.append(f"cap ${cost['hard_cap']:.2f}")
+        rows += f"<dt>modal cost</dt><dd>{_h(' · '.join(bits))}</dd>"
+        if cost.get("billing_interval_utc"):
+            rows += f"<dt>billing interval</dt><dd>{_h(str(cost['billing_interval_utc']))}</dd>"
+        if cost.get("cost_correction"):
+            rows += f"<dt>cost correction</dt><dd>{_h(str(cost['cost_correction']))}</dd>"
     return f"""
     <footer class="provenance provenance-compact">
       <dl>
@@ -3328,7 +3347,7 @@ def _provenance_block(prov: dict, run_id: str, run_dir: Path | None = None) -> s
           <span class="terminal-dot"></span>
           <span class="terminal-dot"></span>
           <span class="terminal-dot"></span>
-          <span class="terminal-title">Reproduce locally</span>
+          <span class="terminal-title">{terminal_title}</span>
         </div>
         <pre class="terminal-body"><code id="reproduce-cmd">{cmd}</code></pre>
         <button class="copy-btn terminal-copy" type="button" data-copy="#reproduce-cmd"
@@ -3336,6 +3355,33 @@ def _provenance_block(prov: dict, run_id: str, run_dir: Path | None = None) -> s
       </div>
     </footer>
     """
+
+
+def _hypothesis_outcomes_html(facts: dict) -> str:
+    """Render preregistered predictions with their outcomes, not just their IDs."""
+    outcomes = facts.get("prediction_outcomes") or []
+    if outcomes:
+        rows = []
+        for item in outcomes:
+            hid = str(item.get("id") or "?")
+            outcome = str(item.get("outcome") or "pending")
+            slug = re.sub(r"[^a-z0-9-]+", "-", outcome.lower()).strip("-") or "pending"
+            if slug.startswith("half"):
+                slug = "half"
+            prediction = str(item.get("prediction") or "")
+            note = str(item.get("note") or "")
+            note_html = f'<span class="hyp-note">{_h(note)}</span>' if note else ""
+            rows.append(
+                f'<li class="hyp-item hyp-{_h(slug)}">'
+                f'<span class="hyp-id">{_h(hid)}</span>'
+                f'<span class="hyp-status">{_h(outcome)}</span>'
+                f'<span class="hyp-prediction">{_h(prediction)}</span>'
+                f"{note_html}"
+                "</li>"
+            )
+        return "".join(rows)
+    hypotheses = facts.get("hypotheses_preregistered") or []
+    return "".join(f"<li>{_h(item)}</li>" for item in hypotheses)
 
 
 def _audit_flags_compact(flags: list[dict[str, Any]], run_id: str = "") -> str:

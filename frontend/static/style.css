@@ -2107,6 +2107,64 @@ a.switcher-link:hover {
   margin-bottom: 0.4rem;
 }
 
+.hyp-item {
+  margin-bottom: 0.7rem;
+}
+
+.hyp-id,
+.hyp-status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  margin-right: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hyp-id {
+  color: var(--ink);
+  background: var(--bg-elevated);
+}
+
+.hyp-status {
+  color: var(--muted);
+}
+
+.hyp-held .hyp-status {
+  color: var(--success);
+  border-color: var(--success);
+  background: var(--success-dim);
+}
+
+.hyp-falsified .hyp-status {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--error-dim);
+}
+
+.hyp-half .hyp-status,
+.hyp-pending .hyp-status {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+
+.hyp-prediction {
+  display: block;
+  color: var(--ink);
+  margin-top: 0.28rem;
+}
+
+.hyp-note {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.16rem;
+}
+
 /* ════════════════════════════════════════════════════════════════════════
    CHARTS
    ════════════════════════════════════════════════════════════════════════ */
