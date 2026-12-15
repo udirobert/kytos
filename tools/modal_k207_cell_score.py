@@ -129,6 +129,10 @@ DE_ARMS = [
 # placeholder. alpha is a delta-space constant and does not give the count
 # amplitude, so every context needs its own grid.
 DE_AMP = {"k562": 4.0, "rpe1": 1.0, "jurkat": 4.0, "hepg2": 1.0}
+# k222 amendment A1 (2026-12-15): matrix cells use the dense schema-v2 operating
+# point. This is deliberately separate from DE_AMP, which belongs to the older
+# weighted sign/gate experiments and still needs its own fresh refit.
+MATRIX_AMP = {"k562": 2.0, "rpe1": 2.0, "jurkat": 2.0, "hepg2": 2.0}
 # P1 donors come from the L0 evidence layer, not from the pooled L1 stores: the
 # four `bmb-<ctx>` stores differ only in a 1-9 target mask over the SAME 25-source
 # pool (verified 2026-11-26), so they carry no context identity and cannot be
@@ -175,6 +179,10 @@ image = (
     # the effect recipe lives in the library so it can be golden-tested in CI;
     # the runner mounts the same file rather than keeping a second copy
     .add_local_file(str(REPO / "src" / "kytos" / "models" / "effect.py"), "/root/effect.py")
+    .add_local_file(
+        str(REPO / "src" / "kytos" / "models" / "donor_scaling.py"),
+        "/root/donor_scaling.py",
+    )
 )
 
 app = modal.App(APP_NAME, image=image)
@@ -460,10 +468,34 @@ def _l1_arrays(spec: dict) -> dict:
     out = {
         "targets": targets_arr,
         "idx": {t: i for i, t in enumerate(targets_arr)},
+        "genes": z["genes"].astype(str),
         "lfc": lfc,
         "agree": agree,
         "n_sig": n_sig,
         "n_voting": nv,
+    }
+    _STORE_CACHE[key] = out
+    return out
+
+
+def _l1_effect_arrays(spec: dict) -> dict:
+    """Only the target axis, gene axis, and raw pooled effect matrix.
+
+    Donor scaling does not need the vote arrays, and those extra full T×G members
+    are several GB of avoidable decompression in every matrix container.
+    """
+    import numpy as np
+
+    key = str(spec["l1"]) + ":effect-only"
+    hit = _STORE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    z = np.load(spec["l1"] / "stats.npz")
+    out = {
+        "targets": z["targets"].astype(str),
+        "idx": {t: i for i, t in enumerate(z["targets"].astype(str))},
+        "genes": z["genes"].astype(str),
+        "lfc": np.asarray(z["lfc_hat"], dtype=np.float32),
     }
     _STORE_CACHE[key] = out
     return out
@@ -487,6 +519,18 @@ def _l2_arrays(spec: dict) -> dict:
     }
     _STORE_CACHE[key] = out
     return out
+
+
+def _pooled_lfc_reference(target: str, context: str):
+    """Raw pooled L1 effect vector used only as the donor magnitude reference."""
+    import numpy as np
+
+    spec = CTX[context]
+    l1 = _l1_effect_arrays(spec)
+    k = l1["idx"].get(target)
+    if k is None:
+        return None
+    return l1["genes"], np.asarray(l1["lfc"][k], dtype=np.float64)
 
 
 def _effect(
@@ -583,6 +627,7 @@ def score(
     import numpy as np
 
     import dual_moment as dm
+    import donor_scaling
 
     ev = OUT_ROOT / "data" / f"{context}_heldout_cells.h5ad"
     a = ad.read_h5ad(ev)
@@ -604,6 +649,33 @@ def score(
     rng = np.random.default_rng(SEED)
     pred_blocks, real_blocks, pred_labels, real_labels = [], [], [], []
     used = []
+    scale_reports = []
+    scale_failures = []
+
+    def scaling_receipt():
+        if not donor:
+            return None
+        factors = [float(x["factor"]) for x in scale_reports if "factor" in x]
+        overlaps = [int(x["n_overlap"]) for x in scale_reports if "n_overlap" in x]
+        failure_counts = {}
+        for x in scale_failures:
+            key = str(x.get("status", "unknown"))
+            failure_counts[key] = failure_counts.get(key, 0) + 1
+        return {
+            "policy": donor_scaling.SCALE_POLICY,
+            "reference": "target-context pooled L1 raw lfc_hat",
+            "n_scaled": len(scale_reports),
+            "n_failed": len(scale_failures),
+            "failure_counts": failure_counts,
+            "factor_median": None if not factors else float(np.median(factors)),
+            "factor_min": None if not factors else float(np.min(factors)),
+            "factor_max": None if not factors else float(np.max(factors)),
+            "factors": factors,
+            "overlap_median": None if not overlaps else int(np.median(overlaps)),
+            "overlaps": overlaps,
+            "failure_examples": scale_failures[:20],
+        }
+
     for t in targets:
         if arm == "replicate":
             # k214: the measured-replicate ceiling -- split the real cells in two
@@ -626,7 +698,25 @@ def score(
             got = _donor_effect(t, donor)
             if got is not None:
                 d_genes, d_vec = got
-                got = (d_genes, np.asarray(d_vec, dtype=np.float64) * amp)
+                ref = _pooled_lfc_reference(t, context)
+                if ref is None:
+                    scale_failures.append({"target": t, "status": "no-pooled-reference"})
+                    got = None
+                else:
+                    r_genes, r_vec = ref
+                    scaled, meta = donor_scaling.scale_donor_to_reference(
+                        d_genes,
+                        np.asarray(d_vec, dtype=np.float64),
+                        r_genes,
+                        r_vec,
+                    )
+                    meta["target"] = t
+                    if scaled is None:
+                        scale_failures.append(meta)
+                        got = None
+                    else:
+                        scale_reports.append(meta)
+                        got = (d_genes, scaled * amp)
             eff = got
         else:
             eff = _effect(
@@ -681,7 +771,11 @@ def score(
             flush=True,
         )
     if not used:
-        return {"status": "abort", "reason": "no target produced a usable effect"}
+        return {
+            "status": "abort",
+            "reason": "no target produced a usable effect",
+            "donor_scaling": scaling_receipt(),
+        }
 
     def mk(blocks, labels, ctrl_block):
         X_ = np.vstack([ctrl_block.astype(np.float32)] + blocks)
@@ -732,6 +826,7 @@ def score(
         "status": "ok" if proc.returncode == 0 else "scorer-failed",
         "context": context,
         "donor": donor,
+        "donor_scaling": scaling_receipt(),
         "arm": arm,
         "amp": amp,
         "weighted": weighted,
@@ -771,6 +866,8 @@ def donor_build(contexts: str = "", n_targets: int = 150) -> dict:
     import anndata as ad
     import numpy as np
 
+    import donor_scaling
+
     want = [c.strip() for c in contexts.split(",") if c.strip()] or [
         "k562",
         "rpe1",
@@ -790,23 +887,54 @@ def donor_build(contexts: str = "", n_targets: int = 150) -> dict:
     DONOR_ROOT.mkdir(parents=True, exist_ok=True)
     idx = _donor_index()
     rep = {"status": "ok", "union_targets": len(union), "donors": {}}
+    union_set = set(union)
     for ctx, stores in sorted(idx.items()):
-        num = None
-        den = None
-        genes = None
-        per_store = 0
+        store_infos = []
         for e in stores:
             z = np.load(e["dir"] / "stats.npz")
             tg = z["targets"].astype(str)
             cov = z["covered"].astype(bool)
-            rows = [i for i, t in enumerate(tg.tolist()) if t in set(union)]
+            covered = {
+                str(t) for t, ok in zip(tg.tolist(), cov.tolist()) if ok and str(t) in union_set
+            }
+            store_infos.append(
+                {
+                    "kind": str(e["manifest"].get("lfc_kind", "?")),
+                    "coverage": covered,
+                    "payload": e,
+                }
+            )
+        selection = donor_scaling.choose_lfc_kind(store_infos)
+        selected = [store_infos[i]["payload"] for i in selection["selected_indices"]]
+        excluded = [store_infos[i]["payload"] for i in selection["excluded_indices"]]
+        selection_report = {
+            "policy": selection["policy"],
+            "kind": selection["kind"],
+            "n_union_targets": selection["n_union_targets"],
+            "kind_report": selection["kind_report"],
+            "used_datasets": [str(x["manifest"]["_dataset"]) for x in selected],
+            "excluded_datasets": [str(x["manifest"]["_dataset"]) for x in excluded],
+        }
+
+        num = None
+        den = None
+        genes = None
+        per_store = 0
+        for e in selected:
+            z = np.load(e["dir"] / "stats.npz")
+            tg = z["targets"].astype(str)
+            cov = z["covered"].astype(bool)
+            rows = [i for i, t in enumerate(tg.tolist()) if t in union_set]
             rows = [i for i in rows if cov[i]]
             if not rows:
                 continue
+            z_genes = z["genes"].astype(str)
             if genes is None:
-                genes = z["genes"].astype(str)
+                genes = z_genes
                 num = np.zeros((len(union), genes.size), dtype=np.float64)
                 den = np.zeros((len(union), genes.size), dtype=np.float64)
+            elif not np.array_equal(genes, z_genes):
+                raise ValueError(f"gene axis mismatch in donor store {e['dir']}")
             tmap = {t: j for j, t in enumerate(union)}
             lfc_all = np.asarray(z["lfc"], dtype=np.float32)
             se_all = np.asarray(z["se"], dtype=np.float32)
@@ -823,7 +951,7 @@ def donor_build(contexts: str = "", n_targets: int = 150) -> dict:
             per_store += 1
             del lfc_all, se_all
         if genes is None:
-            rep["donors"][ctx] = {"n_stores_used": 0}
+            rep["donors"][ctx] = {"n_stores_used": 0, "kind_selection": selection_report}
             continue
         vec = np.where(den > 0, num / np.maximum(den, 1e-12), np.nan).astype(np.float32)
         covered_targets = [t for j, t in enumerate(union) if np.isfinite(vec[j]).any()]
@@ -834,14 +962,13 @@ def donor_build(contexts: str = "", n_targets: int = 150) -> dict:
             lfc=(
                 np.stack([vec[union.index(t)] for t in covered_targets]) if covered_targets else vec
             ),
-            kinds=np.array(
-                sorted({str(x["manifest"].get("lfc_kind", "?")) for x in stores}), dtype="U"
-            ),
+            kinds=np.array([selection_report["kind"]], dtype="U"),
         )
         rep["donors"][ctx] = {
             "n_stores_used": per_store,
             "n_targets": len(covered_targets),
             "n_genes": int(genes.size),
+            "kind_selection": selection_report,
         }
         print(f"{ctx}: {per_store} stores -> {len(covered_targets)} targets", flush=True)
     vol.commit()
@@ -1007,7 +1134,7 @@ def main(
                         score.spawn(
                             n_targets,
                             "",
-                            DE_AMP[tgt],
+                            MATRIX_AMP[tgt],
                             False,
                             "",
                             tgt,

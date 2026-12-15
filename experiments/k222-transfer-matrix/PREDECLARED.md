@@ -21,6 +21,7 @@ is skipped as leakage: in-context numbers come from the pooled arms already meas
 Interface held fixed across every cell: **dense** (no `de_prob` weighting, since that
 weight is a property of the pooled store, not of the donor) at the target's own swept
 amplitude (k562 4, rpe1 1, jurkat 4, hepg2 4), 150 held-out targets per row.
+**Superseded before compute by Amendment A1 below.**
 
 ## Predictions
 
@@ -41,28 +42,55 @@ arm in any row — which would say transfer is generic and donor choice barely m
 
 ## Read rules
 
-- Anchored means only, per row, against `experiments/anchors/<ctx>-cell-vcc2026.json`.
+- Schema-v2 `policy_mean` values only, per row, against
+  `experiments/anchors/<ctx>-cell-vcc2026.json`.
 - Report `n_scored` per cell: donor coverage differs by context and a row that
   silently scored 60 of 150 targets is not comparable to one that scored all.
 - A cell where the donor covered <50 targets is reported as under-covered, not
   ranked.
 
-## Status amendment 2026-12-15 — do not run as originally parameterized
+## Amendment A1 — normalized matrix, accepted before compute 2026-12-15
 
-k224 changed the amplitude record before any matrix compute ran. The operating
-amplitudes named above (`k562 4, rpe1 1, jurkat 4, hepg2 4`) were inherited from
-schema-v1 aggregate readings and are no longer a settled interface choice. The
-implementation constant is also inconsistent with the filed text (`DE_AMP` still
-uses hepg2 `1.0`). A same-day implementation audit found a second violation:
-`donor_build` pools every usable store for a donor without enforcing the
-one-`lfc_kind` rule above, so the mixed-kind jurkat donor would not mean what
-this document says it means. Raising the Modal cap alone is therefore **not
-sufficient**: before `donor_build`/`matrix` starts, file a dated amendment
-selecting the dense amplitude/interface from the schema-v2 anchors, update
-`DE_AMP` to match, implement and verify the donor-unit selection rule, and state
-how donor magnitudes are normalized across unlike `lfc_kind`s. No prediction
-above has been scored; editing the interface before compute is a transparent
-pre-run amendment, not a post hoc repair.
+This amendment supersedes the original amplitude and donor-unit implementation
+before any matrix arm has run. It is a transparent pre-run amendment, not a post
+hoc repair; P1–P3 remain the filed predictions.
+
+**Interface.** Every matrix cell is dense (no `de_prob` weighting) at amplitude
+**`s = 2.0`** in every target context. This is the best schema-v2 dense policy
+mean in all four contexts (k562 0.2470, rpe1 0.3337, jurkat 0.3352, hepg2
+0.3052). The implementation uses `MATRIX_AMP`, not the older weighted-experiment
+`DE_AMP` constants.
+
+**Donor-unit selection.** A donor may use exactly one `lfc_kind`. For each donor
+the implementation chooses the kind with the largest distinct coverage of the
+held-out target union; ties break by store count, then kind name. Stores of other
+kinds are excluded and named in the `donor_build` receipt. This matters most for
+jurkat, whose small `datlinger17` `log1p-sc` store must not be pooled with the
+much larger `nadig24` normalized-mean store.
+
+**Magnitude normalization.** Raw donor magnitudes are not comparable across
+`lfc_kind`s. Before applying `s`, each donor target vector is rescaled to the
+target-context pooled L1 raw `lfc_hat` vector: the scale factor is
+
+```text
+||pooled_lfc_hat||2 / ||donor_lfc||2
+```
+
+computed only over genes present and finite in both vectors. The factor then
+multiplies the donor vector on its full donor axis. A target fails closed —
+reported as under-covered/zero-norm, not silently rescaled — when fewer than
+1000 shared finite genes are available or either norm is zero/non-finite. The
+matrix therefore measures donor pattern/sign transfer with magnitude calibrated
+to the public pooled reference; it does not claim that raw unlike units are
+comparable. Every scored receipt records the scaling-policy summary and factor
+distribution.
+
+**Why this amendment exists.** k224 withdrew the schema-v1 amplitude readings
+used in the original design. A same-day implementation audit also found that
+`DE_AMP` disagreed with the filed hepg2 amplitude and that `donor_build` did not
+yet enforce the one-kind rule. Those defects are corrected in the implementation
+before compute. The remaining blocker is the Modal workspace spend cap; no k222
+matrix compute has run.
 
 ## Status 2026-11-26
 
@@ -78,6 +106,5 @@ Built and verified before the block:
   from L0, one full-matrix read per store instead of one per target.
 - `--stage matrix` — spawns the off-diagonal cells, skipping `target == donor`.
 
-Unblock: file the 2026-12-15-required amplitude/interface amendment, update the
-implementation constants to match, raise the workspace spend limit (or add
-credits), and only then run `--stage donor_build` followed by `--stage matrix`.
+Unblock: raise the workspace spend limit (or add credits), then run
+`--stage donor_build` followed by `--stage matrix` under Amendment A1.

@@ -74,10 +74,12 @@
 > channel everywhere (~0.70–0.80 of span at the best migrated amplitude arms),
 > so the sign-head rationale stands (`docs/engine-v2-sign-head.md`). Execution
 > has a rehearsal harness that fails closed (`tools/rehearse_submission.py`,
-> k223). The P1 transfer matrix is **built and blocked**: the source axis moved
-> to the L0 corpus because the four `bmb-<ctx>` stores turned out to be one
-> pooled donor (k222's store audit), and the run needs the Modal spend cap
-> raised. k224 receipts: `experiments/k224-anchor-contract-migration/`.
+> k223). The P1 transfer matrix is **amended and spend-blocked**: the source axis
+> moved to the L0 corpus because the four `bmb-<ctx>` stores turned out to be one
+> pooled donor (k222's store audit). Amendment A1 now fixes dense `s=2`, one
+> `lfc_kind` per donor, and pooled-reference magnitude normalization; the run
+> needs the Modal spend cap raised. k224 receipts:
+> `experiments/k224-anchor-contract-migration/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,
@@ -241,8 +243,12 @@
 > decompresses ~1.4 GB per row — `--stage donor_build` now writes a compact
 > `donors/<ctx>.npz` first. Pre-registration and the `donors`/`donor_build`/
 > `matrix` stages are in place but **unrun**: the Modal workspace hit its spend
-> limit on `donor_build`, so no k222 prediction is compiled. Evidence:
-> `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+> limit on `donor_build`, so no k222 prediction is compiled. Amendment A1
+> (2026-12-15, before compute) now supersedes the stale amplitude/interface:
+> dense `s=2` everywhere, one coverage-selected `lfc_kind` per donor, and donor
+> vectors rescaled to the pooled-L1 L2 norm over shared finite genes. It remains
+> spend-blocked, not design-blocked. Evidence:
+> `experiments/k222-transfer-matrix/STORES-AUDIT.md` and `PREDECLARED.md`.
 > **k224 (2026-12-15) — metric-contract audit and anchor migration.** No new
 > compute. The pinned scorer contract was written, all four anchors migrated to
 > schema v2, the k562 golden-arm scorer reference was frozen, and drift tests

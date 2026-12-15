@@ -23,9 +23,10 @@ community scrutiny.
   anchors are schema v2, and the corrected best local amplitude readings are
   k562 `w-2p0` **0.3043**, rpe1 `u-2p0` **0.3337**, jurkat `u-2p0` **0.3352**,
   and hepg2 `u-2p0` **0.3052** — local policy means, not official hidden-bundle
-  scores. The next gate is the P1 transfer matrix closing **2026-12-19**, now
-  blocked on both a pre-run amplitude/interface amendment and the Modal spend
-  cap, then the learned sign-head window through **2027-03-15**:
+  scores. The next gate is the P1 transfer matrix closing **2026-12-19**; its
+  normalized dense-`s=2` amendment is filed and implemented, with the Modal
+  spend cap as the remaining blocker. Then comes the learned sign-head window
+  through **2027-03-15**:
   [`docs/vcc-2027-program.md`](docs/vcc-2027-program.md).
 - **The Observatory is now program-wide.** It orders the public run
   receipts chronologically, separates virtual-cell / quantum-compilation /
