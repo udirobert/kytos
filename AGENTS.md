@@ -78,8 +78,15 @@
 > pooled evidence is not uniformly superior (P1 falsified), k562 is the top
 > panel donor in exactly two rows (P2 held), negative controls sit too close in
 > three rows (P3 falsified), and the main gap is cross-context magnitude /
-> expression calibration rather than absence of directional transfer. k224
-> receipts: `experiments/k224-anchor-contract-migration/`.
+> expression calibration rather than absence of directional transfer. The sign-head
+> cheap gate is also **done** (k217 Gate A, 2026-12-15): measured-sign LOSO AUC
+> 0.7304/0.7577/0.7739/0.7709 in k562/rpe1/jurkat/hepg2, self-gene-excluded AUC
+> 0.7301/0.7575/0.7737/0.7707, P1/P2/P3 all held in 4/4 folds, exact Modal credit
+> cost $0.152346. This authorises considering Gate B but does **not** pre-authorise
+> it: Gate B needs its own predeclared wiring arms, amplitude/interface choice, and
+> cost bound before cell-level scoring. k224 receipts:
+> `experiments/k224-anchor-contract-migration/`; k217 receipts:
+> `experiments/k217-sign-head/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,

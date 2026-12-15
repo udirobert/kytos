@@ -193,9 +193,26 @@ def check_run(run_dir: Path) -> tuple[bool, list[str]]:
             return True, []
     path = run_dir / PREREG_NAME
     if not path.is_file():
-        if is_measurement_only(run_dir):
+        private_dir = PRIVATE / run_dir.name
+        private_path = private_dir / PREREG_NAME
+        try:
+            from seal_preregistration import seals_for
+
+            sealed = bool(seals_for(run_dir.name, seals=SEALS))
+        except (ImportError, OSError, json.JSONDecodeError):
+            sealed = False
+        if sealed:
+            reasons.extend(check_private(private_dir))
+            if reasons:
+                return False, reasons
+            if private_path.is_file():
+                path = private_path
+            else:
+                return True, []
+        elif is_measurement_only(run_dir):
             return True, []
-        return False, [f"{run_dir.name}: no {PREREG_NAME} and not marked measurement_only"]
+        else:
+            return False, [f"{run_dir.name}: no {PREREG_NAME} and not marked measurement_only"]
 
     text = path.read_text()
     starts = [m.start() for m in PREDICTION_RE.finditer(text)]

@@ -1,9 +1,11 @@
 # Engine v2 — the sign head (program P2)
 
-Status: **spec, pre-compute; contract-corrected 2026-12-15**. Owner dimension:
-*signal* (C → A target). Written 2026-11-26, before any head is trained, so that
-its gates cannot be moved after the numbers arrive. The numerical motivation below
-was revised after k224; no head has been trained and no gate has moved.
+Status: **Gate A passed 2026-12-15; Gate B/P2b not yet predeclared**. Owner
+dimension: *signal* (C → A target). Written 2026-11-26, before any head was
+trained, so that its gates could not be moved after the numbers arrived. The
+numerical motivation below was revised after k224. The Gate A result is now
+public in `experiments/k217-sign-head/`; the mechanism remains sealed, and the
+wired downstream gate below is still the decision that counts.
 
 **Disclosure (policy: `docs/publication-policy.md`).** What is public here is the
 *contract*: what the head must predict, why it targets those channels, the
@@ -93,8 +95,12 @@ out of scope for this head.
 ## Evaluation, in two stages with separate gates
 
 **P2a — delta-space gate (cheap, Modal CPU, no cell scoring).**
-LOSO AUC of `s` against measured sign, per fold. Report AUC on all genes, on the
-significant subset, and **excluding the self-gene**.
+LOSO AUC of `s` against measured sign, per fold. Report AUC on the significant
+subset and **excluding the self-gene**. The k217 run-specific filing, sealed
+before compute, refined the broad all-genes diagnostic into a deterministic
+finite-z diagnostic sample because insignificant signs are noisy measurements
+rather than clean binary labels; that clarification is now public in
+`experiments/k217-sign-head/RESULTS.md`.
 
 > Gate A: AUC ≥ 0.65 in ≥3 of 4 LOSO folds **and** AUC ≥ 0.60 excluding the
 > self-gene row in ≥3 folds.
@@ -127,14 +133,16 @@ not only `fid`, or we will repeat k214's mistake of shipping a channel reshuffle
 
 | stage | work | decision |
 |---|---|---|
-| P2a | build features + labels, four LOSO fits, AUC | **Gate A** |
-| P2b | 16 harness arms, wired | **Gate B** |
+| P2a | build features + labels, four LOSO fits, AUC | **Gate A — passed in k217** |
+| P2b | 16 harness arms, wired | **Gate B — not yet predeclared** |
 | P2c | only if both pass: fold into the shipped recipe and re-anchor | ship |
 
-If Gate A fails, P2b is not run and the signal dimension stays at C with a
-written reason. Splitting them is the point: the expensive step is gated by the
-cheap one. (Effort and cost estimates are in the sealed note; they are not
-competitively sensitive and will be published with the results.)
+If Gate A had failed, P2b would not have run and the signal dimension would have
+stayed at C with a written reason. Gate A instead passed, but that only makes
+P2b eligible for a separate predeclared decision; it does not authorise the
+expensive wiring compute by itself. Splitting them is the point: the expensive
+step is gated by the cheap one. (Effort and cost estimates are in the sealed
+note; the actual Gate A cost is published in the k217 receipt.)
 
 ## Why the axis might still be dead, in advance
 

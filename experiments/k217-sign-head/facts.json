@@ -1,0 +1,118 @@
+{
+  "run_id": "k217-sign-head",
+  "created": "2026-12-15",
+  "measurement_only": false,
+  "headline": "sign-head Gate A passes: leave-one-context-out measured-sign AUC is 0.730\u20130.774 in all four contexts and remains 0.730\u20130.774 with the self-gene row excluded",
+  "metric_family": "leave-one-context-out binary sign discrimination on measured L0 signs, primary significant subset |z| > 1.96; deterministic finite-z diagnostic sample secondary",
+  "headline_metrics": {
+    "gate_a_passed": true,
+    "p1_rows_auc_ge_0p65": 4,
+    "p2_rows_self_excluded_auc_ge_0p60": 4,
+    "p2_min_self_excluded_auc": 0.7301314189964497,
+    "p3_rows_combined_within_0p02_or_better": 4,
+    "mean_primary_significant_auc": 0.7582198676560707,
+    "mean_self_excluded_auc": 0.757989676914409,
+    "mean_finite_z_diagnostic_auc": 0.7257600782733042,
+    "total_feature_rows": 6385343,
+    "total_significant_rows": 5573743,
+    "total_target_context_pairs": 4058,
+    "modal_cost_total_usd_credits": 0.15234628,
+    "k562_primary_auc": 0.7303758733710375,
+    "k562_self_excluded_auc": 0.7301314189964497,
+    "k562_diagnostic_auc": 0.700689723709438,
+    "rpe1_primary_auc": 0.7576617801683173,
+    "rpe1_self_excluded_auc": 0.7574611628382789,
+    "rpe1_diagnostic_auc": 0.7339120600462218,
+    "jurkat_primary_auc": 0.7739463111499882,
+    "jurkat_self_excluded_auc": 0.773681245475911,
+    "jurkat_diagnostic_auc": 0.7307348707317753,
+    "hepg2_primary_auc": 0.7708955059349399,
+    "hepg2_self_excluded_auc": 0.7706848803469962,
+    "hepg2_diagnostic_auc": 0.7377036586057817
+  },
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "primary significant-subset LOSO AUC >= 0.65 in at least 3 of 4 folds",
+      "outcome": "held",
+      "note": "4/4 folds pass: 0.7304, 0.7577, 0.7739, 0.7709."
+    },
+    {
+      "id": "P2",
+      "prediction": "self-gene-excluded primary AUC >= 0.60 in at least 3 of 4 folds, with no fold below 0.55",
+      "outcome": "held",
+      "note": "4/4 folds pass and the minimum self-excluded AUC is 0.7301."
+    },
+    {
+      "id": "P3",
+      "prediction": "combined signed score is within 0.02 AUC of the sign-only diagnostic or better in at least 3 of 4 folds",
+      "outcome": "held",
+      "note": "4/4 folds pass; the largest absolute combined-minus-sign-only difference is about 0.00016."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "sealed-mechanism",
+      "severity": "info",
+      "genes": [],
+      "rule": "publish-outcomes-without-unshipped-mechanism",
+      "note": "Numeric predictions were sealed before compute. Feature/model implementation remains private under docs/publication-policy.md; outcomes, evaluation frame, costs, and caveats are public."
+    },
+    {
+      "id": "gate-a-not-downstream",
+      "severity": "warn",
+      "genes": [],
+      "rule": "cheap-gate-does-not-authorize-cell-scoring",
+      "note": "Gate A establishes cross-context sign discrimination only. It does not show anchored fid/reach improvement; P2b/Gate B needs its own predeclaration."
+    },
+    {
+      "id": "diagnostic-not-all-genes",
+      "severity": "info",
+      "genes": [],
+      "rule": "label-noise-explicit",
+      "note": "The finite-z diagnostic sample is not an all-genes AUC. Insignificant signs are noisy; the significant subset is primary."
+    },
+    {
+      "id": "self-only-one-class",
+      "severity": "info",
+      "genes": [],
+      "rule": "do-not-average-undefined-auc",
+      "note": "Every significant self-gene label is downward, so self-only binary AUC is undefined. The decisive self-excluded readout is almost unchanged."
+    },
+    {
+      "id": "failed-startup-cost-included",
+      "severity": "info",
+      "genes": [],
+      "rule": "include-infrastructure-failures-in-cost",
+      "note": "A first Modal invocation failed before scientific compute due to a runner path bug. Its $0.000798 cost is included but it is excluded from evidence."
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted-results-receipt",
+    "seed": "feature diagnostic sampling seed fixed by target index; model random_state 0",
+    "code_hash": "private sealed implementation; public contract docs/engine-v2-sign-head.md; final predeclaration sha256 35aca8cd0382b398bc8abe92621afe08f99cb8b4fea8e54c8258a5a65114e6fd",
+    "predeclaration_sealed_at": "2026-12-15T13:05:22Z",
+    "modal_apps": {
+      "failed_startup_excluded": "ap-dXvM52eKPJqZ84GosOukLj",
+      "prepare": "ap-m8MXBhUqNsZ9zpHZb8WlH1",
+      "features": "ap-eMe4dQqLacKsh1dML1SGTl",
+      "train": "ap-0oL76HK9vg3qrAErDCIZDs"
+    },
+    "modal_cost_breakdown_usd_credits": {
+      "failed_startup_excluded": 0.00079803,
+      "prepare": 0.02017616,
+      "features": 0.05258778,
+      "train": 0.07878431,
+      "total": 0.15234628,
+      "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00"
+    },
+    "public_summary": "experiments/k217-sign-head/remote-results/gate-a-summary.json"
+  },
+  "layer": "signal",
+  "anchors": []
+}

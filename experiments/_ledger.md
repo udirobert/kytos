@@ -6,17 +6,17 @@ rather than optimised. `tools/check_preregistered.py --all` audits the mechanics
 this file records the honest history, including the misses at the start of the
 week that created the rule.
 
-**Run coverage.** 7 of the 10 runs between 2026-11-24 and 2026-11-26 filed a
+**Run coverage.** During the 2026-11-24 → 2026-11-26 reset, 7 of 10 runs filed a
 prediction before launching (70%): two filed nothing (`k207c`, `k207e`), one
-filed after the run had started (`k207d`). Every run from `k208` onward is
-compliant and enforced by the checker in `tests/test_preregistered.py`.
+filed after the run had started (`k207d`). Every run from `k208` onward,
+including sealed-mechanism k217, is compliant and enforced by the checker in
+`tests/test_preregistered.py`.
 
-**Prediction hit rate.** 49 predictions across those runs: **27 held, 20
-falsified, 2 half, 0 pending**. That is a 55% hit rate counting every filed
+**Prediction hit rate.** 52 predictions across those runs: **30 held, 20
+falsified, 2 half, 0 pending**. That is a 58% hit rate counting every filed
 prediction, which is what a program of real hypotheses looks like — the failure
 mode this ledger guards against is not a low hit rate, it is an unstated one, or
-predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15;
-the summary line had not been updated when k218–k222 were appended.)*
+predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15 after k217.)*
 
 | run | filed | predictions | held | falsified | note |
 |---|---|---|---|---|---|
@@ -39,6 +39,7 @@ the summary line had not been updated when k218–k222 were appended.)*
 | k222-transfer-matrix | before | 3 | 1 | 2 | P1/P3 falsified, P2 held exactly at threshold; pooled superiority is context-dependent and negative controls are too close |
 | k223-execution-rehearsal | measurement | — | — | — | `measurement_only`: rehearses the artifact contract and determinism (11/11 checks, ×3 identical) |
 | k224-anchor-contract-migration | measurement | — | — | — | `measurement_only`: migrates existing receipts to schema v2; no new compute or mechanism claim |
+| k217-sign-head Gate A | before, sealed | 3 | 3 | 0 | P1/P2/P3 all held in 4/4 folds; Gate A passed, but downstream Gate B is separately gated |
 
 ## What the record says about us
 

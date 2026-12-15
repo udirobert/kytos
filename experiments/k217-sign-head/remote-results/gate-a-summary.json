@@ -1,0 +1,214 @@
+{
+  "run_id": "k217-sign-head",
+  "stage": "gate-a",
+  "status": "ok",
+  "gate_a_passed": true,
+  "prediction_readout": {
+    "P1_rows_auc_ge_0p65": 4,
+    "P1_held": true,
+    "P2_rows_self_excluded_auc_ge_0p60": 4,
+    "P2_min_self_excluded_auc": 0.7301314189964497,
+    "P2_held": true,
+    "P3_rows_combined_within_0p02_or_better": 4,
+    "P3_held": true
+  },
+  "folds": {
+    "k562": {
+      "primary_significant": {
+        "n": 1275816,
+        "prevalence_up": 0.26713569981878266,
+        "auc_combined": 0.7303758733710375,
+        "auc_sign_only": 0.7305123330634349
+      },
+      "self_excluded": {
+        "n": 1274955,
+        "prevalence_up": 0.26731610135259676,
+        "auc_combined": 0.7301314189964497,
+        "auc_sign_only": 0.7302680140475457
+      },
+      "self_only": {
+        "n": 861,
+        "prevalence_up": 0.0,
+        "auc_combined": null,
+        "auc_sign_only": null
+      },
+      "finite_z_diagnostic_sample": {
+        "n": 1469416,
+        "prevalence_up": 0.2931545593623589,
+        "auc_combined": 0.700689723709438,
+        "auc_sign_only": 0.7008120601756821
+      },
+      "n_train_significant": 4297927,
+      "train_prevalence_up": 0.3262095889483465
+    },
+    "rpe1": {
+      "primary_significant": {
+        "n": 1860245,
+        "prevalence_up": 0.37272402291096063,
+        "auc_combined": 0.7576617801683173,
+        "auc_sign_only": 0.7576993659057591
+      },
+      "self_excluded": {
+        "n": 1859279,
+        "prevalence_up": 0.37291767400158876,
+        "auc_combined": 0.7574611628382789,
+        "auc_sign_only": 0.7574987808435315
+      },
+      "self_only": {
+        "n": 966,
+        "prevalence_up": 0.0,
+        "auc_combined": null,
+        "auc_sign_only": null
+      },
+      "finite_z_diagnostic_sample": {
+        "n": 2072445,
+        "prevalence_up": 0.3892643713102157,
+        "auc_combined": 0.7339120600462218,
+        "auc_sign_only": 0.7339366109411846
+      },
+      "n_train_significant": 3713498,
+      "train_prevalence_up": 0.2826130510909121
+    },
+    "jurkat": {
+      "primary_significant": {
+        "n": 1125461,
+        "prevalence_up": 0.27088633013494023,
+        "auc_combined": 0.7739463111499882,
+        "auc_sign_only": 0.7738198213153501
+      },
+      "self_excluded": {
+        "n": 1124496,
+        "prevalence_up": 0.2711187945532932,
+        "auc_combined": 0.773681245475911,
+        "auc_sign_only": 0.7735546076524937
+      },
+      "self_only": {
+        "n": 965,
+        "prevalence_up": 0.0,
+        "auc_combined": null,
+        "auc_sign_only": null
+      },
+      "finite_z_diagnostic_sample": {
+        "n": 1342261,
+        "prevalence_up": 0.307449892383076,
+        "auc_combined": 0.7307348707317753,
+        "auc_sign_only": 0.7305951146680552
+      },
+      "n_train_significant": 4448282,
+      "train_prevalence_up": 0.3232639027831419
+    },
+    "hepg2": {
+      "primary_significant": {
+        "n": 1312221,
+        "prevalence_up": 0.3077187455466724,
+        "auc_combined": 0.7708955059349399,
+        "auc_sign_only": 0.7707384554088776
+      },
+      "self_excluded": {
+        "n": 1311381,
+        "prevalence_up": 0.3079158535925105,
+        "auc_combined": 0.7706848803469962,
+        "auc_sign_only": 0.7705276833687007
+      },
+      "self_only": {
+        "n": 840,
+        "prevalence_up": 0.0,
+        "auc_combined": null,
+        "auc_sign_only": null
+      },
+      "finite_z_diagnostic_sample": {
+        "n": 1501221,
+        "prevalence_up": 0.33223156350730504,
+        "auc_combined": 0.7377036586057817,
+        "auc_sign_only": 0.7375623457178385
+      },
+      "n_train_significant": 4261522,
+      "train_prevalence_up": 0.31421778416255974
+    }
+  },
+  "feature_extraction": {
+    "hepg2": {
+      "n_targets": 945,
+      "n_rows": 1501221,
+      "n_significant_rows": 1312221,
+      "n_diagnostic_insignificant_rows": 189000,
+      "target_row_median": 1224.0
+    },
+    "jurkat": {
+      "n_targets": 1084,
+      "n_rows": 1342261,
+      "n_significant_rows": 1125461,
+      "n_diagnostic_insignificant_rows": 216800,
+      "target_row_median": 1057.0
+    },
+    "k562": {
+      "n_targets": 968,
+      "n_rows": 1469416,
+      "n_significant_rows": 1275816,
+      "n_diagnostic_insignificant_rows": 193600,
+      "target_row_median": 1213.0
+    },
+    "rpe1": {
+      "n_targets": 1061,
+      "n_rows": 2072445,
+      "n_significant_rows": 1860245,
+      "n_diagnostic_insignificant_rows": 212200,
+      "target_row_median": 1754.0
+    }
+  },
+  "prepare": {
+    "union_targets": 1708,
+    "donors": {
+      "k562": {
+        "status": "ok",
+        "n_targets": 1708,
+        "n_genes": 18533,
+        "kind": "log1p-sc"
+      },
+      "rpe1": {
+        "status": "ok",
+        "n_targets": 1708,
+        "n_genes": 18533,
+        "kind": "norm-mean-diff"
+      },
+      "jurkat": {
+        "status": "ok",
+        "n_targets": 1672,
+        "n_genes": 18533,
+        "kind": "log1p-norm-mean"
+      },
+      "hepg2": {
+        "status": "ok",
+        "n_targets": 1597,
+        "n_genes": 18533,
+        "kind": "log1p-norm-mean"
+      },
+      "hek293t": {
+        "status": "ok",
+        "n_targets": 1635,
+        "n_genes": 18533,
+        "kind": "log1p-sc"
+      },
+      "hct116": {
+        "status": "ok",
+        "n_targets": 1633,
+        "n_genes": 18533,
+        "kind": "log1p-sc"
+      }
+    }
+  },
+  "modal_apps": {
+    "failed_startup_excluded": "ap-dXvM52eKPJqZ84GosOukLj",
+    "prepare": "ap-m8MXBhUqNsZ9zpHZb8WlH1",
+    "features": "ap-eMe4dQqLacKsh1dML1SGTl",
+    "train": "ap-0oL76HK9vg3qrAErDCIZDs"
+  },
+  "modal_cost_usd_credits": {
+    "failed_startup_excluded": 0.00079803,
+    "prepare": 0.02017616,
+    "features": 0.05258778,
+    "train": 0.07878431,
+    "total": 0.15234628,
+    "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00"
+  }
+}

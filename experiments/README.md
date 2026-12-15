@@ -602,17 +602,18 @@ enrichment path.
   is 0.2711 and `u-4p0` 0.2064. The raw receipts are now tracked in
   `remote-results/`.
 
-- `k222-transfer-matrix` — **2026-11-26, no submission, blocked pre-run.** The
-  audit came first: all four `bmb-<ctx>` L1 stores pool the **same 25 L0 sources**
-  (identical store list, same union axis) and differ only by a 1–9 target mask, so
-  the matrix's source axis cannot come from them — k218–k221 measured the pooled
-  consensus on four cell lines. Donors now come from the L0 layer, IV-pooled per
-  manifest context (k562 7 stores, rpe1 1, jurkat 2, hepg2 1, hct116 1, hek293t 1;
-  140–150 of 150 held-out targets covered). `--stage donor_build` writes a compact
-  `donors/<ctx>.npz` because L0 members are full T×G matrices (the naive
-  per-target read decompressed ~1.4 GB for one row and finished nothing in 25
-  minutes). Filed with 3 predictions; **no arm ran** — the Modal workspace hit its
-  spend limit. Evidence: `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+- `k222-transfer-matrix` — **2026-12-15, no submission, normalized transfer
+  matrix completed.** The pre-run audit overturned the planned source axis: all
+  four `bmb-<ctx>` L1 stores pool the same 25 L0 sources, so donors were instead
+  built per manifest context from L0. All 20 off-diagonal cells completed at dense
+  `s=2` with 139–150/150 targets. **P1 falsified** (pooled clears the best panel
+  single donor only in jurkat/hepg2), **P2 held** (k562 is the top panel donor into
+  jurkat/hepg2), and **P3 falsified** (negative controls sit too close in three
+  rows). Directional transfer is real; cross-context magnitude/expression
+  calibration is the exposed engine gap. Exact Modal credit cost $1.252652,
+  including an explicitly excluded accidental 40-target pilot. Receipts:
+  `experiments/k222-transfer-matrix/`; audit:
+  `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
 
 - `k223-execution-rehearsal` — **2026-11-26, no submission**: execution dimension,
   done without compute. `tools/rehearse_submission.py` drives the shipped generator
@@ -636,6 +637,17 @@ enrichment path.
   **0.3052**. The k214/k216 gate ship verdicts are withdrawn. Receipts:
   `experiments/k224-anchor-contract-migration/`; contract:
   `docs/metric-contract.md`.
+
+- `k217-sign-head` — **2026-12-15, no submission, sealed-mechanism Gate A.**
+  The cheap sign-head gate passed in all four leave-one-context-out folds:
+  primary measured-sign AUC **0.7304/0.7577/0.7739/0.7709** in
+  k562/rpe1/jurkat/hepg2, and self-gene-excluded AUC
+  **0.7301/0.7575/0.7737/0.7707**. P1/P2/P3 all held in 4/4 folds; exact Modal
+  credit cost **$0.152346**. This establishes cross-context sign discrimination,
+  not downstream value: Gate B/P2b requires its own predeclaration before any
+  cell-level scoring. Public outcome receipt:
+  `experiments/k217-sign-head/`; implementation details remain sealed under
+  `docs/publication-policy.md`.
 
 ## 2026-09-20 validation reset
 
