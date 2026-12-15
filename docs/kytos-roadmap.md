@@ -240,6 +240,10 @@ US small-business programs like NIH SBIR/STTR are off the table.)
 
 **Opportunistic.**
 
+- **Twist Bioscience Side Quest** — tracked canonically in lemma's funding
+  tracker. Only relevant if an academic/nonprofit lab partner already wants
+  Twist synthetic-DNA products for a perturbation or validation experiment;
+  it is product credits, not compute funding, and not a direct engine-v2 fit.
 - **Commercial services** — the funded virtual-cell startups (Tahoe,
   Xaira, Isomorphic, Isomorphic-adjacent DMTA shops like Rivercell at
   $25M seed) own the *prediction* lane. Nobody owns the

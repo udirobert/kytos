@@ -9,7 +9,7 @@ grade) into a validated spreadsheet. Opened **2026-11-17**, deadline
 **2027-01-15**. Humans or agents; journal publication planned with authorship
 for participants in good standing.
 
-The pipeline lives in **lemma** (`/Users/udingethe/Dev/lemma`, `MECCOG.md`
+The pipeline lives in **lemma** (`/Users/udingethe/Dev/research/lemma`, `MECCOG.md`
 there is the plan of record). Kytos's role is the **domain counterpart**:
 
 - **Biology judgement for directness grading.** The submission's hardest
