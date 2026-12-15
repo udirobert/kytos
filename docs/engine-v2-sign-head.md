@@ -1,7 +1,7 @@
 # Engine v2 — the sign head (program P2)
 
-Status: **Gate A passed 2026-12-15; Gate B/P2b not yet predeclared**. Owner
-dimension: *signal* (C → A target). Written 2026-11-26, before any head was
+Status: **Gate A passed 2026-12-15; Gate B/P2b predeclared as k225, no compute
+run**. Owner dimension: *signal* (C → A target). Written 2026-11-26, before any head was
 trained, so that its gates could not be moved after the numbers arrived. The
 numerical motivation below was revised after k224. The Gate A result is now
 public in `experiments/k217-sign-head/`; the mechanism remains sealed, and the
@@ -125,6 +125,17 @@ story:
 > Kill the axis in writing if `fid` + `reach` gains do not both appear, or if the
 > gain lives only in the self-gene row.
 
+2026-12-15 filing note: the k225 Gate B numeric predeclaration is sealed in
+`experiments/_seals.jsonl` (`run_id: k225-sign-head-gate-b`). It freezes the
+exact top-K/prefix/agreement-stack interpretation, the per-context corrected
+amplitude/interface baselines, target agreement rules, and a hard cost bound;
+the exact wiring remains private under the publication policy. No Gate B
+inference or cell-level scoring has run. One metric-contract clarification is
+now explicit: the pinned scorer excludes the current target gene from DE metrics
+and all panel target genes from `pds`, so a self-gene row cannot directly drive
+the scored Gate B channels. The self-exclusion burden remains decisive at Gate A,
+where the head itself was evaluated.
+
 **Known trap to avoid**: a head can raise raw `fid` while making the total recipe
 worse. Any P2b arm must report every signed channel and the schema-v2 policy mean,
 not only `fid`, or we will repeat k214's mistake of shipping a channel reshuffle.
@@ -134,7 +145,7 @@ not only `fid`, or we will repeat k214's mistake of shipping a channel reshuffle
 | stage | work | decision |
 |---|---|---|
 | P2a | build features + labels, four LOSO fits, AUC | **Gate A — passed in k217** |
-| P2b | 16 harness arms, wired | **Gate B — not yet predeclared** |
+| P2b | 16 harness arms, wired | **Gate B — predeclared/sealed as k225; awaiting approved compute** |
 | P2c | only if both pass: fold into the shipped recipe and re-anchor | ship |
 
 If Gate A had failed, P2b would not have run and the signal dimension would have

@@ -82,9 +82,10 @@
 > cheap gate is also **done** (k217 Gate A, 2026-12-15): measured-sign LOSO AUC
 > 0.7304/0.7577/0.7739/0.7709 in k562/rpe1/jurkat/hepg2, self-gene-excluded AUC
 > 0.7301/0.7575/0.7737/0.7707, P1/P2/P3 all held in 4/4 folds, exact Modal credit
-> cost $0.152346. This authorises considering Gate B but does **not** pre-authorise
-> it: Gate B needs its own predeclared wiring arms, amplitude/interface choice, and
-> cost bound before cell-level scoring. k224 receipts:
+> cost $0.152346. Gate B/P2b was then **predeclared and sealed as k225** on
+> 2026-12-15, freezing the wiring arms, amplitude/interface choice, numeric gate,
+> and a $10 hard cost bound. **No Gate B inference or scoring compute has run**;
+> it still needs explicit compute approval. k224 receipts:
 > `experiments/k224-anchor-contract-migration/`; k217 receipts:
 > `experiments/k217-sign-head/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
