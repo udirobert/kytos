@@ -18,11 +18,14 @@ community scrutiny.
 - **VCC 2026 is complete.** Final entry `kytos-k043-final-sagr-dm` scored
   **+0.13801** on the hidden test panel, rank **312/805**. Winning score:
   0.440. Full component analysis: [`docs/vcc-postmortem.md`](docs/vcc-postmortem.md).
-- **Engine v2 is the active virtual-cell lane.** Four contexts are anchored
-  with pinned cell-eval2 presets; current best anchored means are jurkat
-  0.3382, hepg2 0.3282, k562 0.2909, and rpe1 0.2675. The next gates are the
-  P0/P1 instrument and transfer-matrix work closing **2026-12-19**, then the
-  learned sign-head window through **2027-03-15**:
+- **Engine v2 is the active virtual-cell lane.** The metric contract is pinned
+  in [`docs/metric-contract.md`](docs/metric-contract.md), all four context
+  anchors are schema v2, and the corrected best local amplitude readings are
+  k562 `w-2p0` **0.3043**, rpe1 `u-2p0` **0.3337**, jurkat `u-2p0` **0.3352**,
+  and hepg2 `u-2p0` **0.3052** — local policy means, not official hidden-bundle
+  scores. The next gate is the P1 transfer matrix closing **2026-12-19**, now
+  blocked on both a pre-run amplitude/interface amendment and the Modal spend
+  cap, then the learned sign-head window through **2027-03-15**:
   [`docs/vcc-2027-program.md`](docs/vcc-2027-program.md).
 - **The Observatory is now program-wide.** It orders the public run
   receipts chronologically, separates virtual-cell / quantum-compilation /
@@ -74,8 +77,9 @@ Start here:
 | `k038` | Tight gate constants + per-target row-norm mass restore | submitted; +0.1254, rank 489 — second tie; gate axis closed |
 | `k040` | Sign-agreement-shrunk consensus deltas | submitted; validation score +0.1286 |
 | `k043` | Final hidden-panel entry using the k040 recipe | official final +0.13801, rank 312/805 |
-| `k207c`–`k207e` (within `k207-cell-score`) | Engine-v2 cell-level amplitude sweeps | per-context operating points; amplitude does not transfer universally |
+| `k207c`–`k207e` (within `k207-cell-score`) | Engine-v2 cell-level amplitude sweeps | raw amplitude/interface evidence; aggregate operating-point inference superseded by k224 |
 | `k223` | Submission execution rehearsal | contract passes end-to-end and fails closed on tampering |
+| `k224` | Metric-contract audit and anchor migration | schema-v2 anchors, pinned policy tests, and withdrawal of the k214/k216 ship verdicts |
 | `c008` | Protein contact-graph coupling maps → tomography on IBM `ibm_fez` | hardware receipts; correlation magnitude survives, direction decoheres |
 
 See [`experiments/README.md`](experiments/README.md) for the full registry,

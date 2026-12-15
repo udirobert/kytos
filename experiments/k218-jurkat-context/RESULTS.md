@@ -1,5 +1,8 @@
 # k218 — jurkat: prep, amplitude sweep, anchors
 
+> **Correction (k224, 2026-12-15):** the aggregate amplitude verdict below is schema-v1 and superseded. Recovered raw scorer receipts are now tracked in `remote-results/`; corrected schema-v2 best is **`u-2p0` 0.3352**, not `w-4p0` (**0.3091**). Raw pds/fid observations remain valid.
+
+
 Date 2026-11-26. Predictions filed in `PREDECLARED.md` before any compute.
 
 ## Outcome

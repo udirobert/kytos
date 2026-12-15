@@ -1,0 +1,60 @@
+{
+  "run_id": "k224-anchor-contract-migration",
+  "created": "2026-12-15",
+  "measurement_only": true,
+  "measurement_note": "recomputes existing scorer receipts under the pinned metric contract; no new scorer compute or fitted mechanism",
+  "headline": "the metric-contract audit overturned the anchor aggregation: all four anchors migrated to signed schema v2, s=2 is the best corrected amplitude reading everywhere, and the a90k300 sign gate is withdrawn as a uniform ship",
+  "metric_family": "static audit and migration of pinned cell-eval2 vcc2026 scorer receipts; local context_mean/replicate spans",
+  "headline_metrics": {
+    "k562_best_policy_mean": 0.304291,
+    "k562_best_arm": "w-2p0",
+    "rpe1_best_policy_mean": 0.333651,
+    "rpe1_best_arm": "u-2p0",
+    "jurkat_best_policy_mean": 0.335155,
+    "jurkat_best_arm": "u-2p0",
+    "hepg2_best_policy_mean": 0.305198,
+    "hepg2_best_arm": "u-2p0",
+    "k562_a90k300_policy_mean": -0.04846,
+    "rpe1_a90k300_policy_mean": 0.281953,
+    "jurkat_a90k300_policy_mean": -0.01732
+  },
+  "hypotheses_preregistered": [],
+  "prediction_outcomes": [],
+  "audit_flags": [
+    {
+      "id": "wrong-expression-member",
+      "severity": "info",
+      "note": "schema-v1 anchors recorded diagnostic expr_mse_unbiased rather than scored expr_mse_unbiased_capped_norm",
+      "rule": "wrong-expression-member",
+      "message": "schema-v1 anchors recorded diagnostic expr_mse_unbiased rather than scored expr_mse_unbiased_capped_norm"
+    },
+    {
+      "id": "invalid-zero-clipped-average",
+      "severity": "info",
+      "note": "the vcc2026 real-bundle path leaves pds/fid/reach/jaccard unfloored below zero; k214/k216 aggregate ship verdicts are withdrawn",
+      "rule": "invalid-zero-clipped-average",
+      "message": "the vcc2026 real-bundle path leaves pds/fid/reach/jaccard unfloored below zero; k214/k216 aggregate ship verdicts are withdrawn"
+    },
+    {
+      "id": "lossy-legacy-spans",
+      "severity": "info",
+      "note": "jurkat/hepg2 raw result.json files were recovered from the kytos-vcc volume and negative spans are now preserved",
+      "rule": "lossy-legacy-spans",
+      "message": "jurkat/hepg2 raw result.json files were recovered from the kytos-vcc volume and negative spans are now preserved"
+    },
+    {
+      "id": "count-row-convenience-field",
+      "severity": "info",
+      "note": "k562 random-sweep result.json metrics convenience fields exposed count rather than mean; agg rows were correct and files now use mean",
+      "rule": "count-row-convenience-field",
+      "message": "k562 random-sweep result.json metrics convenience fields exposed count rather than mean; agg rows were correct and files now use mean"
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted",
+    "seed": 0,
+    "code_hash": "docs/metric-contract.md; src/kytos/metric_contract.py; tests/test_metric_contract.py; tests/test_anchor_contract.py; tools/check_anchor_lineage.py; tools/check_golden_arm.py"
+  },
+  "layer": "evaluation",
+  "anchors": "experiments/anchors/"
+}

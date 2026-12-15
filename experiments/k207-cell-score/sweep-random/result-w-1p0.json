@@ -253,16 +253,17 @@
     }
   ],
   "metrics": {
-    "statistic": "count",
-    "de_wilcoxon_direction_fidelity_yield_raw": "150.0",
-    "de_wilcoxon_direction_reach_raw": "150.0",
-    "de_wilcoxon_lfc_nmae": "97.0",
-    "de_wilcoxon_sig_jaccard": "150.0",
-    "expr_distance_unbiased": "150.0",
-    "expr_mse_unbiased": "150.0",
-    "expr_mse_unbiased_capped": "150.0",
-    "expr_mse_unbiased_capped_norm": "NaN",
-    "expr_real_mass_ratio": "150.0",
-    "pds_cosine": "150.0"
-  }
+    "statistic": "mean",
+    "de_wilcoxon_direction_fidelity_yield_raw": "0.11728652914014766",
+    "de_wilcoxon_direction_reach_raw": "0.22071553910189812",
+    "de_wilcoxon_lfc_nmae": "0.9569385804891047",
+    "de_wilcoxon_sig_jaccard": "0.16722248165125117",
+    "expr_distance_unbiased": "0.007112500431741388",
+    "expr_mse_unbiased": "0.005536186769434927",
+    "expr_mse_unbiased_capped": "0.007725014547882941",
+    "expr_mse_unbiased_capped_norm": "1.0861179724373793",
+    "expr_real_mass_ratio": "1.0",
+    "pds_cosine": "0.8638031319910514"
+  },
+  "metrics_note": "2026-12-15 corrected to the mean row of agg_results.csv; the original runner accidentally exposed the count row in this convenience field. agg is unchanged."
 }

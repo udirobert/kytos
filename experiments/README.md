@@ -537,6 +537,10 @@ enrichment path.
   `experiments/anchors/k562-cell-vcc2026.json`; the effect recipe moved to
   `src/kytos/models/effect.py` with a golden digest test.
   Receipts: `experiments/k214-scaled-span/`.
+  **Correction (k224, 2026-12-15): the ship verdict is withdrawn.** The pinned
+  vcc2026 real-bundle path does not clamp the four bounded channels at zero,
+  and the anchor had used the diagnostic expression metric. Recomputed under
+  schema v2, `a90k300` is **−0.0485 vs base +0.2769** on the local policy mean.
 
 - `k215-rpe1-sign-gate` — **2026-11-26, no submission**: the sign gate replicates.
   On rpe1 at `s = 1`, `fid` goes **0.071 → 0.183** (+156%) with `pds` +0.007 and
@@ -545,6 +549,10 @@ enrichment path.
   context-sized** (300 k562, 150 rpe1), tracking each context's
   reference-significant DE count — so the recipe ships with per-context
   amplitude *and* per-context `K`. Receipts: `experiments/k215-rpe1-sign-gate/`.
+  **Correction (k224, 2026-12-15):** the raw replication remains true, but the
+  “ships” inference is withdrawn. Under the corrected contract `a90k300` still
+  improves on its same-amplitude rpe1 base (0.2820 vs 0.2375), yet the best
+  migrated rpe1 amplitude arm is ungated `u-2p0` at **0.3337**.
 
 - `k218-jurkat-context` — **2026-11-26, no submission**: jurkat joins the
   cell-level harness and is the **best context so far**. The refs index genes
@@ -561,6 +569,10 @@ enrichment path.
   four live channels, not six. Anchors:
   `experiments/anchors/jurkat-cell-vcc2026.json`; receipts:
   `experiments/k218-jurkat-context/`.
+  **Correction (k224, 2026-12-15):** those aggregate amplitude numbers were the
+  lossy schema-v1 interpretation. Under schema v2 jurkat’s best amplitude arm is
+  **`u-2p0` at 0.3352**, not `w-4p0` (0.3091); the raw sweep receipts remain
+  valid and are now tracked in `remote-results/`.
 
 - `k219-jurkat-sign-gate` — **2026-11-26, no submission**: **the k212 sign gate loses
   in jurkat** (base 0.3382 vs `a90k300` 0.3074 anchored) even though it lifts `fid`
@@ -571,6 +583,9 @@ enrichment path.
   was falsified by 0.005, P3 held, P2 was only half-testable (the stage defines no
   `k300`-alone arm; the mis-declaration is recorded in `facts.json`). Receipts:
   `experiments/k219-jurkat-sign-gate/`.
+  **Correction (k224, 2026-12-15):** the qualitative loss is stronger under the
+  corrected contract — base **0.3091** versus `a90k300` **−0.0173** — but the
+  exact schema-v1 numbers above are historical and not comparable.
 
 - `k220-hepg2-context` / `k221-hepg2-anchors` — **2026-11-26, no submission**: the
   fourth context. hepg2 anchors at **`s = 4`** (`u-4.0` 0.3282, `w-4.0` 0.3266 — a
@@ -582,6 +597,10 @@ enrichment path.
   Gate-style recipe cut has a real jaccard cost here. Anchors:
   `experiments/anchors/hepg2-cell-vcc2026.json`; receipts:
   `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
+  **Correction (k224, 2026-12-15):** the `s=4` aggregate verdict was schema-v1.
+  Under schema v2 hepg2’s best amplitude arm is **`u-2p0` at 0.3052**; `w-4p0`
+  is 0.2711 and `u-4p0` 0.2064. The raw receipts are now tracked in
+  `remote-results/`.
 
 - `k222-transfer-matrix` — **2026-11-26, no submission, blocked pre-run.** The
   audit came first: all four `bmb-<ctx>` L1 stores pool the **same 25 L0 sources**
@@ -604,6 +623,19 @@ enrichment path.
   output, dropped index), so the gate fails closed. It names what it does *not*
   rehearse: `vcc prep`, scoring, upload, the real panel axis.
   Receipts: `experiments/k223-execution-rehearsal/`.
+
+- `k224-anchor-contract-migration` — **2026-12-15, no submission, measurement-only
+  migration**: the P0 metric-contract audit found two load-bearing scorer
+  misreadings and corrected the anchor substrate without new compute. The scored
+  expression member is `expr_mse_unbiased_capped_norm`, not diagnostic
+  `expr_mse_unbiased`; and the vcc2026 real-bundle path leaves `pds`/`fid`/`reach`/
+  `jaccard` unfloored below zero. All four anchors are now schema v2 with signed
+  spans and policy means; jurkat/hepg2 raw scorer receipts were recovered from
+  the Modal volume and tracked. Corrected best amplitude readings: k562 `w-2p0`
+  **0.3043**, rpe1 `u-2p0` **0.3337**, jurkat `u-2p0` **0.3352**, hepg2 `u-2p0`
+  **0.3052**. The k214/k216 gate ship verdicts are withdrawn. Receipts:
+  `experiments/k224-anchor-contract-migration/`; contract:
+  `docs/metric-contract.md`.
 
 ## 2026-09-20 validation reset
 

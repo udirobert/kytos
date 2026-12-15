@@ -3,7 +3,7 @@
   "created": "2026-11-26",
   "measurement_only": true,
   "measurement_note": "measures rpe1's floor and ceiling; asserts nothing about the engine",
-  "headline": "rpe1 anchored: a90k300 leads at 0.2675 of the reconstructed average, and two k213 verdicts turn out to be k562-specific",
+  "headline": "rpe1 anchored; K=300 remains better within gated rpe1 arms, but the cross-context ship inference was withdrawn by k224",
   "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 rpe1, 150 random targets, span between context_mean floor and split-half replicate",
   "headline_metrics": {
     "floor_pds": 0.47955,
@@ -26,7 +26,7 @@
       "severity": "resolved",
       "genes": [],
       "rule": "rank_only_on_anchored_values",
-      "note": "k215's 'best K is context-sized' came from raw fid; anchored, K=300 wins both contexts (0.2675 vs 0.2593 rpe1, 0.2909 vs 0.2652 k562)."
+      "note": "CORRECTED BY k224: K=300 remains better than K=150 within gated rpe1 arms (0.2820 vs 0.2533 schema-v2 policy mean), but the claim that K=300 wins both contexts or ships is withdrawn."
     },
     {
       "id": "floors-are-context-specific",
@@ -34,6 +34,12 @@
       "genes": [],
       "rule": "no_verdict_without_local_anchors",
       "note": "jaccard floor 0.1467 k562 vs 0.0134 rpe1; mse span -0.515 k562 vs +0.042 rpe1. k213's dead-channel and below-floor verdicts are k562 facts."
+    },
+    {
+      "id": "k224-k300-ship-withdrawn",
+      "rule": "schema-v1-aggregate",
+      "severity": "error",
+      "message": "Schema-v1 aggregate means used the wrong expression member and invalid clipping. K=300 > K=150 survives only within gated rpe1 arms."
     }
   ],
   "provenance": {

@@ -278,7 +278,7 @@ not promise.
 | 1 | ~~Retrieve k043 final score~~ **done 2026-11-24: +0.13801, rank 312/805.** The September token was still in the local keyring; no re-auth or VPS needed | housekeeping |
 | 2 | ~~`docs/engine-v2-design.md`~~ **done** (2026-11-20) — DE-table schema, corpus inventory, LOLO fitting plan | A |
 | 3 | ~~Re-extract Replogle + X-Atlas per-sample LFC/SE stores on Modal~~ **done/superseded by k201–k204** — 28-dataset L0 corpus and L1 consensus store are on `kytos-vcc` | A.1 |
-| 4 | cell-eval2 pinned install + audit harness port — **partly done** (pin and anchored cell-level harness in use; metric-contract/golden-arm hardening remains P0) | D |
+| 4 | cell-eval2 pinned install + audit harness port — **mostly done** (pin, metric contract, schema-v2 anchors, and static golden drift tests landed in k224; executable golden-arm CI remains open) | D |
 | 5 | OP3 task_perturbation_prediction — read the API, scope a baseline submission | C |
 | 6 | MecCog directness-grading pass (deadline Jan 15) | F |
 | 7 | Track CZI EOSS / AI-Meets-Biology RFA cycles for an engine-v2 proposal | funding |

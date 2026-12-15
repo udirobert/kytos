@@ -1,7 +1,7 @@
 {
   "run_id": "k207-cell-score",
   "created": "2026-11-24",
-  "headline": "real cell scores, two contexts, amplitude swept: pds 0.875 (k562, weighted s=4) and 0.892 (rpe1, weighted s=1, bracketed) on 150 random targets each; weighted effect beats dense by +0.06 in both",
+  "headline": "real cell scores, two contexts, amplitude swept: raw pds peaks at 0.875 (k562, weighted s=4) and 0.892 (rpe1, weighted s=1); later k224 correction supersedes the aggregate operating-point inference",
   "metric_family": "held-out cell-level six-metric cell-eval2 vcc2026 preset (pinned 5e648335, CPU pdex) on Replogle22 K562 essential cells \u2014 a real score on held-out perturbations, but not a leaderboard or panel score",
   "headline_metrics": {
     "cell_pds_w4_random150": 0.87517,
@@ -84,6 +84,12 @@
       "genes": [],
       "rule": "expression_cost_source_unidentified",
       "note": "rpe1 mse stays 0.0242-0.0257 across s 0.25-4 (k562 moves 0.0055->0.0239): baseline/dispersion mismatch for that context, not effect amplitude."
+    },
+    {
+      "id": "k224-amplitude-aggregate-superseded",
+      "rule": "metric-contract-v1",
+      "severity": "warn",
+      "message": "Aggregate amplitude conclusions in this receipt predate schema-v2 anchors. Corrected best readings are w-2p0 on k562 and u-2p0 on rpe1; raw pds findings stand."
     }
   ],
   "provenance": {

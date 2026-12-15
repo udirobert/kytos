@@ -1,7 +1,7 @@
 {
   "run_id": "k214-scaled-span",
   "created": "2026-11-26",
-  "headline": "with floor and ceiling anchored, a90k300 ships: fid span 0.678 vs 0.569, reconstructed vcc2026 average 0.2909 vs 0.2796",
+  "headline": "with floor and ceiling anchored, a90k300 initially appeared to ship \u2014 verdict withdrawn by k224 after the metric-contract correction",
   "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 k562 essential, 150 random targets, expressed as span between the measured context_mean floor and a split-half replicate ceiling",
   "headline_metrics": {
     "floor_pds": 0.52582,
@@ -25,15 +25,15 @@
     "the replicate ceiling is not saturated (fid below 0.95) - held at 0.7625",
     "pds ceiling at least 0.95 - falsified at 0.9301",
     "a90k300 is a gain on the span (fid +0.10, pds -0.05) - held at +0.109 / -0.017",
-    "floor-level channels stay within 0.10 of zero - falsified for a90k300, harmless because score_agg_metrics clamps at >= 0"
+    "floor-level channels stay within 0.10 of zero - falsified for a90k300; the original \"harmless\" inference was itself falsified by k224 because the vcc2026 path does not hard-clip those channels at zero"
   ],
   "audit_flags": [
     {
       "id": "clamp-decides-ship",
-      "severity": "info",
+      "severity": "error",
       "genes": [],
       "rule": "aggregation_must_be_read_before_trading_channels",
-      "note": "score_agg_metrics clamps each channel at >= 0, so below-floor channels add nothing and cost nothing. That is what makes the a90k300 trade free."
+      "note": "ORIGINAL INTERPRETATION CORRECTED BY k224: score_agg_metrics is a legacy compatibility path, not the vcc2026 real-bundle path. The four bounded members are unfloored below zero, so the a90k300 trade was not free."
     },
     {
       "id": "replicate-not-a-pure-ceiling",
@@ -41,6 +41,12 @@
       "genes": [],
       "rule": "anchor_thinness",
       "note": "split-half of the same cells shares library-size structure; pds ceiling reads 0.930 where a true independent replicate would be higher."
+    },
+    {
+      "id": "k224-ship-verdict-withdrawn",
+      "rule": "invalid-zero-clipped-aggregate",
+      "severity": "error",
+      "message": "The ship verdict used diagnostic expr_mse_unbiased and a zero clip that the vcc2026 real-bundle path does not apply. Corrected policy means: base 0.2769, a90k300 -0.0485."
     }
   ],
   "provenance": {
@@ -50,5 +56,5 @@
   },
   "layer": "L3",
   "anchors": "experiments/anchors/k562-cell-vcc2026.json",
-  "decision": "ship a90k300 (agree>=0.9, top-300 by agree*|lfc_hat|, mass-preserving) at the calibrated amplitude"
+  "decision": "WITHDRAWN by k224 (2026-12-15): do not ship a90k300 on k562. Corrected schema-v2 policy means: base 0.2769, a90 0.2772, a90k300 -0.0485."
 }

@@ -5,140 +5,259 @@
   "floor_arm": "context_mean (null)",
   "ceiling_arm": "split-half replicate",
   "floor": {
-    "pds_cosine": 0.53821,
+    "pds_cosine": 0.5382102908277404,
     "de_wilcoxon_direction_fidelity_yield_raw": 0.0,
-    "de_wilcoxon_direction_reach_raw": 0.095347,
-    "de_wilcoxon_sig_jaccard": 0.106667,
-    "de_wilcoxon_lfc_nmae": 1.004031,
-    "expr_mse_unbiased": 0.006384
+    "de_wilcoxon_direction_reach_raw": 0.09534739306178051,
+    "de_wilcoxon_sig_jaccard": 0.10666666666666667,
+    "de_wilcoxon_lfc_nmae": 1.0040305380484698,
+    "expr_mse_unbiased_capped_norm": 1.2065599175412576
   },
   "ceiling": {
-    "pds_cosine": 0.929083,
-    "de_wilcoxon_direction_fidelity_yield_raw": 0.730471,
-    "de_wilcoxon_direction_reach_raw": 0.944407,
-    "de_wilcoxon_sig_jaccard": 0.312113,
-    "de_wilcoxon_lfc_nmae": 0.482221,
-    "expr_mse_unbiased": -0.001346
+    "pds_cosine": 0.929082774049217,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.7304711322062961,
+    "de_wilcoxon_direction_reach_raw": 0.9444072106915189,
+    "de_wilcoxon_sig_jaccard": 0.31211301806025354,
+    "de_wilcoxon_lfc_nmae": 0.48222061062407007,
+    "expr_mse_unbiased_capped_norm": -0.021085243991127364
   },
   "lower_is_better": [
     "de_wilcoxon_lfc_nmae",
-    "expr_mse_unbiased"
+    "expr_mse_unbiased_capped_norm"
   ],
   "spans": {
-    "w-4.0": {
+    "w-4p0": {
       "span": {
-        "pds_cosine": 0.9187,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.491,
-        "de_wilcoxon_direction_reach_raw": 0.2818,
-        "de_wilcoxon_sig_jaccard": 0.3375,
-        "de_wilcoxon_lfc_nmae": 0.0,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.9187271062271064,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4909564193075207,
+        "de_wilcoxon_direction_reach_raw": 0.2818227277057226,
+        "de_wilcoxon_sig_jaccard": 0.3375107067901367,
+        "de_wilcoxon_lfc_nmae": -0.17467583299455006,
+        "expr_mse_unbiased_capped_norm": -0.5423661344919253
       },
-      "clipped_mean": 0.3382
+      "signed_span_mean": 0.2186624987573352,
+      "policy_mean": 0.3090568545059894,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-w-4p0.json"
     },
-    "u-2.0": {
+    "u-2p0": {
       "span": {
-        "pds_cosine": 0.8508,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.7255,
-        "de_wilcoxon_direction_reach_raw": 0.2962,
-        "de_wilcoxon_sig_jaccard": 0.0249,
-        "de_wilcoxon_lfc_nmae": 0.1135,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8508470695970695,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7255262487733136,
+        "de_wilcoxon_direction_reach_raw": 0.29616518689603893,
+        "de_wilcoxon_sig_jaccard": 0.024885845130354817,
+        "de_wilcoxon_lfc_nmae": 0.11350565155156143,
+        "expr_mse_unbiased_capped_norm": -0.7072713465684161
       },
-      "clipped_mean": 0.3352
+      "signed_span_mean": 0.21727644256332038,
+      "policy_mean": 0.33515500032472306,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-u-2p0.json"
     },
-    "u-4.0": {
+    "u-4p0": {
       "span": {
-        "pds_cosine": 0.8482,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.8208,
-        "de_wilcoxon_direction_reach_raw": 0.3418,
-        "de_wilcoxon_sig_jaccard": 0.0,
-        "de_wilcoxon_lfc_nmae": 0.0,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8482142857142859,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.8208058816399181,
+        "de_wilcoxon_direction_reach_raw": 0.34177361192165967,
+        "de_wilcoxon_sig_jaccard": -0.1566900157678801,
+        "de_wilcoxon_lfc_nmae": -0.3023524396122827,
+        "expr_mse_unbiased_capped_norm": -2.7696877338663546
       },
-      "clipped_mean": 0.3351
+      "signed_span_mean": -0.20298940166177562,
+      "policy_mean": 0.25862522064928345,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-u-4p0.json"
     },
-    "u-1.0": {
+    "u-1p0": {
       "span": {
-        "pds_cosine": 0.849,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.2825,
-        "de_wilcoxon_direction_reach_raw": 0.2673,
-        "de_wilcoxon_sig_jaccard": 0.1361,
-        "de_wilcoxon_lfc_nmae": 0.1155,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8490155677655679,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.28245307680554216,
+        "de_wilcoxon_direction_reach_raw": 0.2672921518994431,
+        "de_wilcoxon_sig_jaccard": 0.136102333308204,
+        "de_wilcoxon_lfc_nmae": 0.11553804928317171,
+        "expr_mse_unbiased_capped_norm": -0.022085649198628748
       },
-      "clipped_mean": 0.2751
+      "signed_span_mean": 0.27138592164388337,
+      "policy_mean": 0.27506686317698814,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-u-1p0.json"
     },
-    "w-2.0": {
+    "w-2p0": {
       "span": {
-        "pds_cosine": 0.9153,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.2794,
-        "de_wilcoxon_direction_reach_raw": 0.2249,
-        "de_wilcoxon_sig_jaccard": 0.1832,
-        "de_wilcoxon_lfc_nmae": 0.0388,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.9152930402930405,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.2794196605151627,
+        "de_wilcoxon_direction_reach_raw": 0.22490353947377262,
+        "de_wilcoxon_sig_jaccard": 0.18315216016153588,
+        "de_wilcoxon_lfc_nmae": 0.03879237505345721,
+        "expr_mse_unbiased_capped_norm": 0.00017481867464160965
       },
-      "clipped_mean": 0.2736
+      "signed_span_mean": 0.27362259902860175,
+      "policy_mean": 0.27362259902860175,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-w-2p0.json"
     },
-    "w-1.0": {
+    "w-1p0": {
       "span": {
-        "pds_cosine": 0.9087,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.1227,
-        "de_wilcoxon_direction_reach_raw": 0.161,
-        "de_wilcoxon_sig_jaccard": 0.1344,
-        "de_wilcoxon_lfc_nmae": 0.0451,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.9086538461538459,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.12274791055412945,
+        "de_wilcoxon_direction_reach_raw": 0.16101778644136505,
+        "de_wilcoxon_sig_jaccard": 0.13435977024186443,
+        "de_wilcoxon_lfc_nmae": 0.04508871014595441,
+        "expr_mse_unbiased_capped_norm": 0.1508841590185883
       },
-      "clipped_mean": 0.2286
+      "signed_span_mean": 0.25379203042595794,
+      "policy_mean": 0.25379203042595794,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-w-1p0.json"
     },
-    "u-0.5": {
+    "u-0p5": {
       "span": {
-        "pds_cosine": 0.849,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.1015,
-        "de_wilcoxon_direction_reach_raw": 0.1703,
-        "de_wilcoxon_sig_jaccard": 0.0219,
-        "de_wilcoxon_lfc_nmae": 0.0644,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8490155677655679,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.1014881117045855,
+        "de_wilcoxon_direction_reach_raw": 0.1703245308414438,
+        "de_wilcoxon_sig_jaccard": 0.02193009646405171,
+        "de_wilcoxon_lfc_nmae": 0.06440315308533358,
+        "expr_mse_unbiased_capped_norm": 0.14993769993483652
       },
-      "clipped_mean": 0.2012
+      "signed_span_mean": 0.22618319329930317,
+      "policy_mean": 0.22618319329930317,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-u-0p5.json"
     },
-    "w-0.5": {
+    "w-0p5": {
       "span": {
-        "pds_cosine": 0.9108,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.0692,
-        "de_wilcoxon_direction_reach_raw": 0.1118,
-        "de_wilcoxon_sig_jaccard": 0.0819,
-        "de_wilcoxon_lfc_nmae": 0.0219,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.9108287545787547,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.06915594553037491,
+        "de_wilcoxon_direction_reach_raw": 0.11176361070939568,
+        "de_wilcoxon_sig_jaccard": 0.0818672663001747,
+        "de_wilcoxon_lfc_nmae": 0.0219469474353375,
+        "expr_mse_unbiased_capped_norm": 0.07773458732594529
       },
-      "clipped_mean": 0.1993
+      "signed_span_mean": 0.21221618531333045,
+      "policy_mean": 0.21221618531333045,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-w-0p5.json"
     },
-    "w-0.25": {
+    "w-0p25": {
       "span": {
-        "pds_cosine": 0.8858,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.0358,
-        "de_wilcoxon_direction_reach_raw": 0.0818,
-        "de_wilcoxon_sig_jaccard": 0.0301,
-        "de_wilcoxon_lfc_nmae": 0.0183,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8857600732600733,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.035776842671401646,
+        "de_wilcoxon_direction_reach_raw": 0.08178335254013429,
+        "de_wilcoxon_sig_jaccard": 0.030068913238103564,
+        "de_wilcoxon_lfc_nmae": 0.018332448996154164,
+        "expr_mse_unbiased_capped_norm": 0.03953156397929853
       },
-      "clipped_mean": 0.1753
+      "signed_span_mean": 0.1818755324475276,
+      "policy_mean": 0.1818755324475276,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-w-0p25.json"
     },
-    "u-0.25": {
+    "u-0p25": {
       "span": {
-        "pds_cosine": 0.8395,
-        "de_wilcoxon_direction_fidelity_yield_raw": 0.0418,
-        "de_wilcoxon_direction_reach_raw": 0.1138,
-        "de_wilcoxon_sig_jaccard": 0.0104,
-        "de_wilcoxon_lfc_nmae": 0.0265,
-        "expr_mse_unbiased": 0.0
+        "pds_cosine": 0.8395146520146519,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.04184426402749598,
+        "de_wilcoxon_direction_reach_raw": 0.11383344282946324,
+        "de_wilcoxon_sig_jaccard": 0.010383485468635673,
+        "de_wilcoxon_lfc_nmae": 0.026516702811412263,
+        "expr_mse_unbiased_capped_norm": 0.07788290223995356
       },
-      "clipped_mean": 0.172
+      "signed_span_mean": 0.18499590823193546,
+      "policy_mean": 0.18499590823193546,
+      "source_receipt": "experiments/k218-jurkat-context/remote-results/jurkat-sweep-u-0p25.json"
+    },
+    "base": {
+      "span": {
+        "pds_cosine": 0.9187271062271064,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4909564193075207,
+        "de_wilcoxon_direction_reach_raw": 0.2818227277057226,
+        "de_wilcoxon_sig_jaccard": 0.3375107067901367,
+        "de_wilcoxon_lfc_nmae": -0.17467583299455047,
+        "expr_mse_unbiased_capped_norm": -0.5423661344919253
+      },
+      "signed_span_mean": 0.21866249875733512,
+      "policy_mean": 0.30905685450598935,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-base.json"
+    },
+    "a75": {
+      "span": {
+        "pds_cosine": 0.9322344322344321,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.48922526436652036,
+        "de_wilcoxon_direction_reach_raw": 0.27705044677864954,
+        "de_wilcoxon_sig_jaccard": 0.2990316052061001,
+        "de_wilcoxon_lfc_nmae": -0.17345711595548918,
+        "expr_mse_unbiased_capped_norm": -0.25635016204754535
+      },
+      "signed_span_mean": 0.26128907843044463,
+      "policy_mean": 0.3040141054383688,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-a75.json"
+    },
+    "a90": {
+      "span": {
+        "pds_cosine": 0.9270833333333336,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.48151842249031873,
+        "de_wilcoxon_direction_reach_raw": 0.2596156287010152,
+        "de_wilcoxon_sig_jaccard": 0.282712622340479,
+        "de_wilcoxon_lfc_nmae": -0.18220910081363328,
+        "expr_mse_unbiased_capped_norm": -0.23844259450226132
+      },
+      "signed_span_mean": 0.25504638525820866,
+      "policy_mean": 0.2947868176752522,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-a90.json"
+    },
+    "a90k150": {
+      "span": {
+        "pds_cosine": 0.8758012820512822,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6327862855287489,
+        "de_wilcoxon_direction_reach_raw": 0.21870453779529397,
+        "de_wilcoxon_sig_jaccard": -0.2135787502722142,
+        "de_wilcoxon_lfc_nmae": -2.2650018587535787,
+        "expr_mse_unbiased_capped_norm": -1.8746234649810554
+      },
+      "signed_span_mean": -0.43765199477192057,
+      "policy_mean": -0.1252147506084113,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-a90k150.json"
+    },
+    "a90k300": {
+      "span": {
+        "pds_cosine": 0.8771749084249086,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.7026045088835152,
+        "de_wilcoxon_direction_reach_raw": 0.26469191554138966,
+        "de_wilcoxon_sig_jaccard": -0.06181235059754977,
+        "de_wilcoxon_lfc_nmae": -1.8865769647150814,
+        "expr_mse_unbiased_capped_norm": -1.8804470880080537
+      },
+      "signed_span_mean": -0.3307275117451452,
+      "policy_mean": -0.017319663743802945,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-a90k300.json"
+    },
+    "a90n2": {
+      "span": {
+        "pds_cosine": 0.9397893772893774,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4958310738919855,
+        "de_wilcoxon_direction_reach_raw": 0.2619620111784795,
+        "de_wilcoxon_sig_jaccard": 0.29410667187623724,
+        "de_wilcoxon_lfc_nmae": -0.1746947700094483,
+        "expr_mse_unbiased_capped_norm": -0.16837176181754465
+      },
+      "signed_span_mean": 0.2747704337348478,
+      "policy_mean": 0.3028323940377719,
+      "source_receipt": "experiments/k219-jurkat-sign-gate/remote-results/jurkat-sign-a90n2.json"
     }
   },
   "notes": [
     "jurkat's gene axis arrives positional ('0','1',...) with symbols in var['gene_name']; prep promotes the symbol (1 duplicate resolved by make_index_unique) and the axis then meets the store at 8,284/8,882 genes.",
     "nmae and expr_mse are below floor at every amplitude in this context: two of six channels are dead here too (k213 in k562).",
     "amplitude grid 0.25-4 reproduces k562's operating point (s=4 weighted), not rpe1's (s=1): the amplitude axis is context-specific, exactly as k207b/e warned."
-  ]
+  ],
+  "metric_contract": {
+    "contract_doc": "docs/metric-contract.md",
+    "scorer_revision": "5e64833518a6603a0301cbe28185d49c30f4a986",
+    "recorded_expression_metric": "expr_mse_unbiased_capped_norm",
+    "scored_expression_metric": "expr_mse_unbiased_capped_norm",
+    "clipped_mean_is_not_official_score": true,
+    "signed_spans_complete": true,
+    "signed_spans_note": "Spans preserve signed below-floor values and use the scored expression member expr_mse_unbiased_capped_norm. signed_span_mean is diagnostic; policy_mean applies the pinned scaled-member policies (expression clamped [0,1], lfc_nmae floored at -6, the four bounded members unfloored).",
+    "schema_version": 2,
+    "migration_note": "2026-12-15 v2 migration recomputed floor, ceiling, and arm spans at full precision from scorer result.json files recovered from the kytos-vcc Modal volume and now tracked beside their runs. Earlier v1 artifacts used the diagnostic expr_mse_unbiased channel and zero-clipped some below-floor spans; see git history for the historical values.",
+    "floor_source": "experiments/k218-jurkat-context/remote-results/jurkat-null.json",
+    "ceiling_source": "experiments/k218-jurkat-context/remote-results/jurkat-replicate.json"
+  },
+  "span": {
+    "pds_cosine": 0.3908724832214766,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.7304711322062961,
+    "de_wilcoxon_direction_reach_raw": 0.8490598176297384,
+    "de_wilcoxon_sig_jaccard": 0.20544635139358686,
+    "de_wilcoxon_lfc_nmae": 0.5218099274243997,
+    "expr_mse_unbiased_capped_norm": 1.227645161532385
+  }
 }

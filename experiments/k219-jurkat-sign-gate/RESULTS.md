@@ -1,5 +1,8 @@
 # k219 — the sign gate in jurkat: it loses, and the reason is a channel k562 could not show
 
+> **Correction (k224, 2026-12-15):** the qualitative gate loss is confirmed and strengthened, but the exact means below are schema-v1 clipped diagnostics. Corrected policy means: base **0.3091** versus `a90k300` **−0.0173**. Raw scorer receipts are now tracked in `remote-results/`.
+
+
 Date 2026-11-26. Predictions in `PREDECLARED.md`, filed before compute.
 
 ## Outcome

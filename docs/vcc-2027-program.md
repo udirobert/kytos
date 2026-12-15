@@ -3,8 +3,9 @@
 Written **2026-11-26**, after k207–k213; status cross-checked **2026-12-15**.
 Target: every dimension of the post-mortem rubric at **A** by the time the next
 competition window opens, and a 2027 entry that is not limited by anything this
-document can foresee. As of the cross-check, the repository records no newer
-engine-v2 run receipts than 2026-11-26.
+document can foresee. The 2026-12-15 metric-contract audit (k224) is now part
+of the record and supersedes the schema-v1 aggregate readings quoted in the
+2026-11-26 run receipts.
 
 At writing, the 2027 window is assumed to open around mid-2027 with
 finals in Oct–Nov; every phase below is dated against that, and each phase has a
@@ -29,8 +30,10 @@ repeat.
 3. **No constant ships without a receipt showing how it was fitted**, in the
    domain where it is used. The 2026 amplitude bug was a delta-space constant
    shipped into a count-domain generator.
-4. **Every claim is span-relative.** Raw metric values are diagnostics; only
-   `(raw − floor) / (ceiling − floor)` is reported as a result.
+4. **Every claim is span-relative and contract-aware.** Raw metric values are
+   diagnostics; signed `(raw − floor) / (ceiling − floor)` spans are primary,
+   and recipe comparisons use the schema-v2 `policy_mean` rather than a clipped
+   aggregate.
 
 ---
 
@@ -52,8 +55,11 @@ lacks an anchor.
   the measured per-target means.
 - Stored as `anchors.json` per harness, versioned with the scorer revision.
 
-**Verification.** `tests/test_anchors.py`: every run's `facts.json` metric name
-maps to an anchor entry; the table in the observatory shows span values.
+**Verification.** `tests/test_anchor_contract.py`: the four context anchors use
+the scored expression member, preserve signed spans, carry policy means, and tie
+the k562 spans back to the exact scorer receipts. Coverage of arbitrary legacy
+`facts.json` metric names is still partial; the table in the observatory does
+not yet render these schema-v2 spans.
 
 ### 2. Measurement discipline — from A− to A+
 
@@ -62,12 +68,17 @@ reproduces to `1e-12` in CI; the metric definitions we optimise are pinned to th
 scorer revision and asserted.
 
 **How.**
-- Register k562 `w-4` / `base` as the golden arm: a `pytest` that runs a 3-target
-  slice and compares to a stored digest (we already have 16-digit reproduction
-  across containers, so this is cheap).
-- `docs/metric-contract.md`: the exact definition of each of the six, quoted
-  from the pinned `docs/metrics.md`, with the revision hash — and a test that
-  fails if the pinned revision changes without the contract being updated.
+- Register k562 `w-4` / `base` as the golden regression fixture — a reproducibility
+  fixture, not a post-k224 recipe endorsement: **done as a frozen scorer
+  reference** in `experiments/anchors/k562-golden-arm-vcc2026.json`, with
+  `tools/check_golden_arm.py` and `tests/test_golden_arm_contract.py` proving
+  exact reproduction of the tracked receipt and detecting metric/recipe drift.
+  Still missing is the executable CI job that regenerates a small slice through
+  the full cell-generation/scoring path rather than comparing a rerun receipt.
+- `docs/metric-contract.md`: **done 2026-12-15**. It pins the revision,
+  preset, exact member definitions, scaling policies, and anchor migration
+  rules; `tests/test_metric_contract.py` fails if the local pin and contract
+  drift apart.
 - Keep the abort-fast convention: an arm that produces nothing must return
   `status=abort` (k212's two bugs were caught this way, not by noisy numbers).
 
@@ -105,8 +116,9 @@ and the ledger shows a recorded hit rate we are willing to publish.
 per context, on the anchored six, and the in-context → cross-context gap is
 treated as the primary number of the project.
 
-Today: `fid` 0.517 in-context (k562) vs **0.0355 on the 2026 panel**. That gap
-is the competition, and we have never measured it in a controlled way.
+Today: raw `fid` reached 0.517 in one measured in-context k562 arm versus
+**0.0355 on the 2026 panel**. That gap is the competition, and we have never
+measured transfer in a controlled way.
 
 **How.**
 - **A cell-level leave-one-context-out benchmark.** For each context with real
@@ -162,8 +174,9 @@ shaping knobs cannot manufacture direction.
    *Gate:* cross-context AUC ≥ 0.65 **and** a held-out `fid` gain ≥ 0.05.
    *Kill:* AUC ≤ 0.55 → sign confidence is not learnable from our features;
    stop, and spend the quarter on data instead. This is the single highest-value
-   modelling bet on the board: `fid`/`reach` are the only live DE channels and
-   both read head purity.
+   modelling bet on the board: `fid`/`reach` carry consistent unearned directional
+   span and both read head purity. The signature/magnitude channels are real but
+   separate contract-specific problems, not free channels.
 2. **One bulk source (k210)**, priced end to end, adopted only if it moves the
    L1 consensus on covered targets by more than the mean-delta null.
 3. **A second-lineage cell-level source** — the only thing that can raise the
@@ -197,8 +210,8 @@ that spends every available slot on a pre-declared probe.
 
 | phase | window | work | gate |
 |---|---|---|---|
-| **P0 instruments** | 2026-12-01 → 2026-12-19 | k214 scaled span; split-half ceilings; `metric-contract.md` + golden-arm CI; pre-registration enforcement + ledger backfilled; k212 ship decision | every arm table span-normalised; golden arm green in CI |
-| **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); full 4×4 transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context |
+| **P0 instruments** | 2026-12-01 → 2026-12-19 | k214 scaled span; split-half ceilings; `metric-contract.md` + golden-arm CI; pre-registration enforcement + ledger backfilled; k212 ship decision | **mostly landed 2026-12-15 (k224):** all four anchors schema-v2, contract + static golden drift tests green; still open: executable golden-arm regeneration in CI and observatory/facts coverage |
+| **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); full 4×4 transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context. Blocked on both the Modal cap and the required pre-run amplitude/interface amendment after k224 |
 | **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | spec written: **`docs/engine-v2-sign-head.md`** (features, LOSO leakage rules, Gate A delta-space AUC, Gate B wired `fid`+`reach`, kill criteria) | AUC ≥ 0.65 and held-out `fid` +0.05, or the axis is killed in writing |
 | **P3 content** | 2027-01-15 → 2027-06-30 | k210 bulk source; any new cell-level lineage source; consensus rebuild with anchors | each source beats the null on covered targets, measured |
 | **P4 rehearsal** | 2027-07-01 → 2027-08-31 | submission rehearsal ×3, mock panels end to end; runbook rewrite | three clean rehearsals, receipts on disk |
@@ -214,13 +227,13 @@ track reactivates if the operator supplies the token and package.
 
 ## What A would look like, numerically
 
-| dimension | today (2026-11-26) | A target |
+| dimension | today (2026-12-15) | A target |
 |---|---|---|
-| anchors | **A−** — floor **and** ceiling for k562, rpe1, jurkat, hepg2 on six metrics; span-normalised tables; per-context anchors files | every metric, every context, span-normalised (done); refresh automatically on engine change |
-| discipline | **A** — golden-arm digest in the library + test; metric contract pinned to the scorer revision; bit-determinism confirmed three times | golden-arm digest in CI; metric contract pinned to the scorer revision |
+| anchors | **A−** — floor **and** ceiling for k562, rpe1, jurkat, hepg2 on the scored six-member contract; schema-v2 signed span tables; per-arm source receipts | every metric, every context, span-normalised (done); refresh automatically on engine change |
+| discipline | **A−** — metric contract pinned and tested; frozen golden scorer reference exact; bit-determinism confirmed repeatedly; executable end-to-end golden regeneration is still environment-gated rather than CI | golden-arm digest in CI; metric contract pinned to the scorer revision |
 | pre-registration | **A (going forward)** — enforced by `tools/check_preregistered.py` + a test; ledger published with held/falsified counts; run-level `measurement_only` escape | ≥90% filed, hit rate published, mechanically enforced |
 | transfer | **C+** — all four contexts scored cell-level with anchors, but as **independent** contexts; the 4×4 LOSO matrix (P1) has not run | 2–4 context LOSO matrix, refreshed on every engine change |
-| signal | **C+** — the cross-source sign gate is measured in three contexts and is **not** uniform: it wins where `jaccard` is at its floor (k562, rpe1) and loses where that channel is alive (jurkat); the learned sign head is unstarted | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
+| signal | **C** — the cross-source sign gate is context-specific but weaker than believed: positive only in rpe1 after correction, negative in k562/jurkat, and no longer the best rpe1 arm; amplitude/interface conclusions were reopened by k224; the learned sign head is unstarted | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
 | execution | **C** — the artifact contract is rehearsed and fails closed (k223: 11/11 checks, byte-identical ×3, 5 tamper cases rejected); `vcc prep`, scoring and upload are still unrerehearsed | rehearsal ×3, constants gated by count-domain receipts |
 
 ---

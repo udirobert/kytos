@@ -1,5 +1,8 @@
 # k207 / k207b — the first real score, and what the amplitude sweep did to k206
 
+> **Correction (k224, 2026-12-15):** the raw `pds` amplitude-flat findings and bit-determinism stand, but aggregate operating-point language in this receipt predates the metric-contract migration. Under schema-v2 policy means the best corrected amplitude reading is `w-2p0` on k562 and `u-2p0` on rpe1, not the `s=4`/`s=1` story below. Use `experiments/anchors/` and `docs/metric-contract.md` for current comparisons.
+
+
 Run **2026-11-24**. Tool: `tools/modal_k207_cell_score.py`. Pre-declaration:
 [`PREDECLARED.md`](PREDECLARED.md) (written before each stage).
 Raw aggregates: [`agg-shipped-40.csv`](agg-shipped-40.csv),

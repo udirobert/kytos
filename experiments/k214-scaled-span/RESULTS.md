@@ -1,5 +1,8 @@
 # k214 — the scaled span: `a90k300` ships, +0.011 on the reconstructed score
 
+> **Correction (k224, 2026-12-15): the ship verdict below is withdrawn.** It relied on diagnostic `expr_mse_unbiased` and an invalid assumption that every channel clipped at zero. The pinned vcc2026 path leaves pds/fid/reach/jaccard unfloored. Corrected schema-v2 policy means: base **0.2769**, `a90k300` **−0.0485**. The original text is retained as the historical record.
+
+
 Run **2026-11-26**. Two anchors on the same 150 random k562 targets, same pinned
 scorer: the floor (`context_mean`, measured in k213) and the **ceiling**
 (`replicate`: each target's real cells split in half, one half scored as the

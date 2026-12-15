@@ -3347,9 +3347,9 @@ def _audit_flags_compact(flags: list[dict[str, Any]], run_id: str = "") -> str:
     for flag in flags:
         genes_html = _gene_links_html(flag.get("genes") or [])
         severity = flag.get("severity", "info")
-        rule = str(flag.get("rule", ""))
+        rule = str(flag.get("rule") or flag.get("id", ""))
         genes = flag.get("genes") or []
-        msg = flag.get("message", "")
+        msg = flag.get("message") or flag.get("note", "")
         if len(msg) > 120:
             msg = msg[:117] + "…"
 

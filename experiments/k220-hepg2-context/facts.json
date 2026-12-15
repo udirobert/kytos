@@ -2,7 +2,7 @@
   "run_id": "k220-hepg2-context",
   "created": "2026-11-26",
   "measurement_only": false,
-  "headline": "hepg2 anchors at s=4 \u2014 the fourth context, the first where dense ties weighted, and the second where the sign gate would be a net loss",
+  "headline": "hepg2 anchors the fourth context; raw fid findings stand, but k224 corrects the amplitude aggregate to u-2p0 rather than s=4",
   "metric_family": "cell-level cell-eval2 vcc2026 on the hepg2 perturbation ref, 150 random targets, span between context_mean floor and split-half replicate",
   "headline_metrics": {
     "floor_pds": 0.5010290827740491,
@@ -30,7 +30,7 @@
       "id": "P1",
       "prediction": "weighted optimum at s >= 2",
       "outcome": "held",
-      "note": "weighted peaks at s=4 (0.3266). Third of four contexts to want s=4; rpe1 is the only low-amplitude context."
+      "note": "weighted peaks at s=4 (0.3266). Third of four contexts to want s=4; rpe1 is the only low-amplitude context. k224 correction: the raw weighted amplitude observation stands, but the aggregate s=4 optimum inference is superseded."
     },
     {
       "id": "P2",
@@ -51,14 +51,20 @@
       "severity": "warn",
       "genes": [],
       "rule": "select_the_recipe_on_the_context_channel_state",
-      "note": "hepg2's jaccard is live (floor 0.073, ceiling 0.338) as jurkat's is; the k212 top-K cut would cost real span here, as k219 measured on jurkat. k214's uniform ship verdict applies only to contexts whose jaccard sits at its floor."
+      "note": "CORRECTED BY k224: do not cite k214 as a uniform ship verdict. The live/dead-channel framing is incomplete because unfloored negative spans cost score even outside jaccard; use schema-v2 signed spans and policy means."
     },
     {
       "id": "dense-weighted-tie",
       "severity": "info",
       "genes": [],
       "rule": "report_ties_as_ties",
-      "note": "u-4.0 0.3282 vs w-4.0 0.3266 is a 0.0016 difference; w wins pds, reach and jaccard, u wins fid. Not a separated result."
+      "note": "schema-v1 comparison retained for provenance: u-4.0 0.3282 vs w-4.0 0.3266. Under k224 schema v2 these are not the best corrected amplitude arms."
+    },
+    {
+      "id": "k224-hepg2-amplitude-superseded",
+      "rule": "schema-v1-aggregate",
+      "severity": "warn",
+      "message": "Schema-v1 means used the wrong expression member and clipping. Corrected best amplitude arm is u-2p0 at policy mean 0.3052."
     }
   ],
   "provenance": {

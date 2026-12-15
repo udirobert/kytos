@@ -1,8 +1,9 @@
 # Engine v2 — the sign head (program P2)
 
-Status: **spec, pre-compute**. Owner dimension: *signal* (C+ → A target). Written
-2026-11-26, before any head is trained, so that its gates cannot be moved after the
-numbers arrive.
+Status: **spec, pre-compute; contract-corrected 2026-12-15**. Owner dimension:
+*signal* (C → A target). Written 2026-11-26, before any head is trained, so that
+its gates cannot be moved after the numbers arrive. The numerical motivation below
+was revised after k224; no head has been trained and no gate has moved.
 
 **Disclosure (policy: `docs/publication-policy.md`).** What is public here is the
 *contract*: what the head must predict, why it targets those channels, the
@@ -16,19 +17,20 @@ the part we are willing to defend in public before running it.
 
 ## Why this and not something else
 
-Anchored spans across the four measured contexts say where the room is. `pds` is
-0.85–0.95 of its span everywhere (nearly saturated); `nmae` and `mse` sit **below
-their floors** in most contexts (a dead channel cannot pay); `jaccard` is dead in
-k562 and live elsewhere; and:
+Post-k224 schema-v2 spans say where the directional room is. At the best
+corrected amplitude arm in each context, `pds` is already 0.77–0.86 of span,
+while `reach` has only 0.20–0.30 of span. The magnitude/signature channels are
+context-specific and must not be treated as free or dead; they are separate
+problems. The directional gap this head targets is nevertheless consistent:
 
-| context | `fid` earned | `reach` earned | largest unearned channel |
-|---|---|---|---|
-| k562 (gated) | 0.678 | 0.27 | `reach` ~0.73 |
-| rpe1 (gated) | 0.223 | 0.28 | `fid` 0.78 / `reach` 0.72 |
-| jurkat (ungated) | 0.491 | 0.28 | `reach` 0.72 |
-| hepg2 (dense) | 0.838 | 0.26 | `reach` 0.74 |
+| context | best corrected amplitude arm | `fid` span | `reach` span | unearned `reach` |
+|---|---|---:|---:|---:|
+| k562 | `w-2p0` | 0.353 | 0.218 | 0.782 |
+| rpe1 | `u-2p0` | 0.493 | 0.198 | 0.802 |
+| jurkat | `u-2p0` | 0.726 | 0.296 | 0.704 |
+| hepg2 | `u-2p0` | 0.763 | 0.246 | 0.754 |
 
-Both remaining channels are **read from the sign of the ranking head**, not from
+Both direction channels are **read from the sign of the ranking head**, not from
 magnitude (k211 established this from the pinned scorer):
 
 - `fid` = (genes whose predicted-sign DE is correct) ÷ `max(|predicted sig|, N_conf)`.
@@ -56,10 +58,10 @@ Two consumers, deliberately one score:
   depth. The purity floor means a single confident-but-wrong gene near the top is
   expensive, so calibration matters more than recall.
 - **`fid`** takes the top-K by `|s|` with `sign(s)` as the call. The existing
-  agreement gate stays as a *feature*, not a competitor: k212/k219 showed it is
-  worth +0.15…+0.21 `fid` where `jaccard` is dead and a net loss where it is live,
-  because it removes genes rather than reordering them. A ranking head can keep the
-  genes and fix their order.
+  agreement gate stays as a *feature*, not a competitor: after k224 it is positive
+  only in rpe1 over its same-amplitude base and negative in k562/jurkat, because
+  it removes genes rather than reordering them. A ranking head can keep the genes
+  and fix their order.
 
 ## Features, in outline
 
@@ -101,7 +103,11 @@ significant subset, and **excluding the self-gene**.
 
 **P2b — wired downstream gate (the only gate that counts).**
 Wire `s` into the harness as `--stage signhead`, keep everything else identical,
-and run 4 arms × 4 contexts at each context's swept amplitude:
+and run 4 arms × 4 contexts at an amplitude/interface frozen in the P2b
+predeclaration. The current corrected amplitude readings are `w-2p0` for k562 and
+`u-2p0` for rpe1/jurkat/hepg2, but k224 reopened the amplitude/interface axis, so
+the P2b filing must state the choice rather than inherit the withdrawn `s=4`/`s=1`
+story:
 
 1. base (today's shipped interface),
 2. base + top-K by `|s|`,
@@ -109,13 +115,13 @@ and run 4 arms × 4 contexts at each context's swept amplitude:
 4. the best of the two, with the agreement gate stacked.
 
 > Gate B: anchored `fid` **and** `reach` each improve by **≥ 0.05** in **≥ 2 of 4**
-> contexts, with no context losing more than 0.02 of anchored mean.
+> contexts, with no context losing more than 0.02 of schema-v2 policy mean.
 > Kill the axis in writing if `fid` + `reach` gains do not both appear, or if the
 > gain lives only in the self-gene row.
 
-**Known trap to avoid**: the current recipe already wins `fid` where `jaccard` is
-dead. Any P2b arm must report `jaccard` and the anchored mean, not only `fid`, or
-we will repeat k214's mistake of shipping a channel reshuffle.
+**Known trap to avoid**: a head can raise raw `fid` while making the total recipe
+worse. Any P2b arm must report every signed channel and the schema-v2 policy mean,
+not only `fid`, or we will repeat k214's mistake of shipping a channel reshuffle.
 
 ## Staging and gates
 
@@ -125,7 +131,7 @@ we will repeat k214's mistake of shipping a channel reshuffle.
 | P2b | 16 harness arms, wired | **Gate B** |
 | P2c | only if both pass: fold into the shipped recipe and re-anchor | ship |
 
-If Gate A fails, P2b is not run and the signal dimension stays at C+ with a
+If Gate A fails, P2b is not run and the signal dimension stays at C with a
 written reason. Splitting them is the point: the expensive step is gated by the
 cheap one. (Effort and cost estimates are in the sealed note; they are not
 competitively sensitive and will be published with the results.)

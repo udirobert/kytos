@@ -47,6 +47,18 @@ arm in any row — which would say transfer is generic and donor choice barely m
 - A cell where the donor covered <50 targets is reported as under-covered, not
   ranked.
 
+## Status amendment 2026-12-15 — do not run as originally parameterized
+
+k224 changed the amplitude record before any matrix compute ran. The operating
+amplitudes named above (`k562 4, rpe1 1, jurkat 4, hepg2 4`) were inherited from
+schema-v1 aggregate readings and are no longer a settled interface choice. The
+implementation constant is also inconsistent with the filed text (`DE_AMP` still
+uses hepg2 `1.0`). Raising the Modal cap alone is therefore **not sufficient**:
+before `donor_build`/`matrix` starts, file a dated amendment selecting the dense
+amplitude/interface from the schema-v2 anchors and update `DE_AMP` to match. No
+prediction above has been scored; editing the interface before compute is a
+transparent pre-run amendment, not a post hoc repair.
+
 ## Status 2026-11-26
 
 Filed, tooling built, **not run**. The Modal workspace hit its spend limit
@@ -61,5 +73,6 @@ Built and verified before the block:
   from L0, one full-matrix read per store instead of one per target.
 - `--stage matrix` — spawns the off-diagonal cells, skipping `target == donor`.
 
-Unblock: raise the workspace spend limit (or add credits); then run
-`--stage donor_build` followed by `--stage matrix`.
+Unblock: file the 2026-12-15-required amplitude/interface amendment, update the
+implementation constants to match, raise the workspace spend limit (or add
+credits), and only then run `--stage donor_build` followed by `--stage matrix`.

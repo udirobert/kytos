@@ -1,7 +1,7 @@
 {
   "run_id": "k215-rpe1-sign-gate",
   "created": "2026-11-26",
-  "headline": "the sign gate replicates on rpe1 (fid 0.071 to 0.183, all five predictions held) and the best K is context-sized: 150 on rpe1 vs 300 on k562",
+  "headline": "the sign gate replicates in rpe1 on raw fid, but k224 narrows the ship inference: positive versus same-amplitude base, not the best rpe1 arm",
   "metric_family": "cell-level cell-eval2 vcc2026 on Replogle22 rpe1, 150 random held-out STATE targets, raw values (rpe1 anchors pending)",
   "headline_metrics": {
     "base_fid": 0.07144,
@@ -33,14 +33,20 @@
       "severity": "info",
       "genes": [],
       "rule": "constant_must_scale_with_context",
-      "note": "best top-K is 300 on k562 and 150 on rpe1, matching each context's reference-significant DE count; a fixed K is a fitted constant shipped blind."
+      "note": "raw-fid observation only: best top-K appeared to be 300 on k562 and 150 on rpe1. Later anchored comparisons narrowed this claim; it is not a ship decision."
     },
     {
       "id": "k-context-sized-superseded",
       "severity": "resolved",
       "genes": [],
       "rule": "rank_only_on_anchored_values",
-      "note": "the raw-fid claim that best K differs by context (150 rpe1 / 300 k562) is superseded by k216's anchored comparison: K=300 wins both."
+      "note": "CORRECTED BY k224: K=300 remains better than K=150 within gated rpe1 arms, but the stronger claim that K=300 wins/ships both contexts is withdrawn."
+    },
+    {
+      "id": "k224-sign-gate-inference-narrowed",
+      "rule": "schema-v2-policy-mean",
+      "severity": "warn",
+      "message": "Corrected policy means: a90k300 0.2820 vs base 0.2375 at s=1, but ungated u-2p0 is 0.3337. Not a uniform ship."
     }
   ],
   "provenance": {
@@ -49,5 +55,5 @@
     "code_hash": "tools/modal_k207_cell_score.py --stage sign --context rpe1"
   },
   "layer": "L3",
-  "decision": "gate ships for both contexts at per-context amplitude (s=4 k562, s=1 rpe1) with K=300, per k216"
+  "decision": "NARROWED by k224 (2026-12-15): the gate is positive versus its same-amplitude rpe1 base but is not a uniform ship and is not the best corrected rpe1 arm (u-2p0 0.3337)."
 }

@@ -125,6 +125,14 @@ def test_build_produces_run_page(tmp_path: Path) -> None:
     assert "#312/805" in final_html
     assert "Overall score 0.138" in final_html
 
+    migration_html = (dist / "runs" / "k224-anchor-contract-migration" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert "metric-contract audit overturned" in migration_html
+    assert "wrong-expression-member" in migration_html
+    assert "invalid-zero-clipped-average" in migration_html
+    assert "s=2 is the best corrected amplitude reading" in migration_html
+
     # Quantum workstream page — c008 QPU tomography showcase.
     quantum = dist / "quantum" / "index.html"
     assert quantum.is_file()

@@ -2,7 +2,7 @@
   "run_id": "k219-jurkat-sign-gate",
   "created": "2026-11-26",
   "measurement_only": false,
-  "headline": "the k212 sign gate LOSES in jurkat (0.3074 vs base 0.3382) because the top-K cut drops a LIVE jaccard channel below its floor — k214's ship verdict was k562-shaped",
+  "headline": "the k212 sign gate loses in jurkat; k224 strengthens the corrected loss to -0.0173 vs base 0.3091 policy mean",
   "metric_family": "cell-level cell-eval2 vcc2026 on jurkat at s=4 weighted, 150 random targets, span between context_mean floor and split-half replicate",
   "headline_metrics": {
     "base_mean": 0.3382,
@@ -21,7 +21,11 @@
     "base_pds": 0.8973,
     "a90k300_pds": 0.8811
   },
-  "hypotheses_preregistered": ["P1", "P2", "P3"],
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3"
+  ],
   "prediction_outcomes": [
     {
       "id": "P1",
@@ -48,7 +52,7 @@
       "severity": "warn",
       "genes": [],
       "rule": "no_uniform_recipe_across_contexts",
-      "note": "k214's a90k300 ship verdict held because k562's jaccard sits at its floor (dead channel, clamped to 0). jurkat's jaccard is alive (floor 0.107, ceiling 0.312, base 0.338 of span) and the top-300 cut pushes it below the floor. The recipe must be selected per context on the measured state of the jaccard channel."
+      "note": "CORRECTED BY k224: the qualitative context-dependence stands, but the clamp/dead-channel explanation was wrong. Below-floor damage is not free in the vcc2026 path; jurkat corrected policy mean falls 0.3091 to -0.0173 under a90k300."
     },
     {
       "id": "prereg-arm-mismatch",
@@ -56,6 +60,12 @@
       "genes": [],
       "rule": "declare_the_arms_the_stage_actually_defines",
       "note": "PREDECLARED described base/a90/k300/a90k300 but SIGN_ARMS runs base/a75/a90/a90n2/a90k150/a90k300. Read the arm table before writing the design section."
+    },
+    {
+      "id": "k224-jurkat-gate-loss-corrected",
+      "rule": "schema-v1-clipped-mean",
+      "severity": "warn",
+      "message": "The qualitative loss stands, but means 0.3382/0.3074 are schema-v1 clipped diagnostics. Corrected policy means: base 0.3091, a90k300 -0.0173."
     }
   ],
   "provenance": {

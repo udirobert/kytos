@@ -5,148 +5,181 @@
   "floor_arm": "context_mean (null)",
   "ceiling_arm": "split-half replicate",
   "floor": {
-    "pds": 0.5010290827740491,
-    "fid": 0.0,
-    "reach": 0.14028883573898093,
-    "jac": 0.07333333333333333,
-    "nmae": 1.0106352698018555,
-    "mse": 0.016805486047719833
+    "pds_cosine": 0.5010290827740491,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.0,
+    "de_wilcoxon_direction_reach_raw": 0.14028883573898093,
+    "de_wilcoxon_sig_jaccard": 0.07333333333333333,
+    "de_wilcoxon_lfc_nmae": 1.0106352698018555,
+    "expr_mse_unbiased_capped_norm": 1.0652652191749588
   },
   "ceiling": {
-    "pds": 0.8863982102908277,
-    "fid": 0.6947463685005739,
-    "reach": 0.9411467247640674,
-    "jac": 0.33772769040851497,
-    "nmae": 0.5086427031439994,
-    "mse": -0.001522804095372936
+    "pds_cosine": 0.8863982102908277,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.6947463685005739,
+    "de_wilcoxon_direction_reach_raw": 0.9411467247640674,
+    "de_wilcoxon_sig_jaccard": 0.33772769040851497,
+    "de_wilcoxon_lfc_nmae": 0.5086427031439994,
+    "expr_mse_unbiased_capped_norm": -0.0003457138984019368
   },
   "lower_is_better": [
-    "nmae",
-    "mse"
+    "de_wilcoxon_lfc_nmae",
+    "expr_mse_unbiased_capped_norm"
   ],
-  "column_map": {
-    "pds": "pds_cosine",
-    "fid": "de_wilcoxon_direction_fidelity_yield_raw",
-    "reach": "de_wilcoxon_direction_reach_raw",
-    "jac": "de_wilcoxon_sig_jaccard",
-    "nmae": "de_wilcoxon_lfc_nmae",
-    "mse": "expr_mse_unbiased"
-  },
   "spans": {
     "u-4p0": {
       "span": {
-        "pds": 0.8533611981887845,
-        "fid": 0.837903766594221,
-        "reach": 0.25910603284505107,
-        "jac": 0.018892852474311373,
-        "nmae": 0.0,
-        "mse": 0.0
+        "pds_cosine": 0.8533611981887845,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.837903766594221,
+        "de_wilcoxon_direction_reach_raw": 0.25910603284505107,
+        "de_wilcoxon_sig_jaccard": 0.018892852474311373,
+        "de_wilcoxon_lfc_nmae": -0.7306138790054371,
+        "expr_mse_unbiased_capped_norm": -1.728985966106607
       },
-      "clipped_mean": 0.328210641683728
+      "signed_span_mean": -0.08172266583494601,
+      "policy_mean": 0.20644166184948845,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-u-4p0.json"
     },
     "w-4p0": {
       "span": {
-        "pds": 0.9445024962266343,
-        "fid": 0.6782662709820684,
-        "reach": 0.22654144871402018,
-        "jac": 0.11048334879632757,
-        "nmae": 0.0,
-        "mse": 0.0
+        "pds_cosine": 0.9445024962266343,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.6782662709820684,
+        "de_wilcoxon_direction_reach_raw": 0.22654144871402018,
+        "de_wilcoxon_sig_jaccard": 0.11048334879632757,
+        "de_wilcoxon_lfc_nmae": -0.3334512823563598,
+        "expr_mse_unbiased_capped_norm": -0.5668264984587669
       },
-      "clipped_mean": 0.3266322607865084
+      "signed_span_mean": 0.1765859639839873,
+      "policy_mean": 0.2710570470604485,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-w-4p0.json"
     },
     "u-2p0": {
       "span": {
-        "pds": 0.8592824799721356,
-        "fid": 0.762595795673056,
-        "reach": 0.24590875533877996,
-        "jac": 0.024026102488200446,
-        "nmae": 0.0,
-        "mse": 0.0
+        "pds_cosine": 0.8592824799721356,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.762595795673056,
+        "de_wilcoxon_direction_reach_raw": 0.24590875533877996,
+        "de_wilcoxon_sig_jaccard": 0.024026102488200446,
+        "de_wilcoxon_lfc_nmae": -0.06062361749502362,
+        "expr_mse_unbiased_capped_norm": -0.6265469830222672
       },
-      "clipped_mean": 0.31530218891202866
+      "signed_span_mean": 0.2007737554924802,
+      "policy_mean": 0.30519825266285805,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-u-2p0.json"
     },
     "w-2p0": {
       "span": {
-        "pds": 0.9449669104841524,
-        "fid": 0.4743415371617366,
-        "reach": 0.19219992130241265,
-        "jac": 0.12025489975637559,
-        "nmae": 0.0,
-        "mse": 0.0
+        "pds_cosine": 0.9449669104841524,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.4743415371617366,
+        "de_wilcoxon_direction_reach_raw": 0.19219992130241265,
+        "de_wilcoxon_sig_jaccard": 0.12025489975637559,
+        "de_wilcoxon_lfc_nmae": -0.013067062310307126,
+        "expr_mse_unbiased_capped_norm": -0.288450299583645
       },
-      "clipped_mean": 0.2886272114507795
+      "signed_span_mean": 0.23837431780178753,
+      "policy_mean": 0.286449367732395,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-w-2p0.json"
     },
     "u-1p0": {
       "span": {
-        "pds": 0.8590502728433761,
-        "fid": 0.5067082687243503,
-        "reach": 0.2050817162483452,
-        "jac": 0.09112655683957507,
-        "nmae": 0.0560051337894579,
-        "mse": 0.0
+        "pds_cosine": 0.8590502728433761,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.5067082687243503,
+        "de_wilcoxon_direction_reach_raw": 0.2050817162483452,
+        "de_wilcoxon_sig_jaccard": 0.09112655683957507,
+        "de_wilcoxon_lfc_nmae": 0.0560051337894579,
+        "expr_mse_unbiased_capped_norm": -0.2628338119831998
       },
-      "clipped_mean": 0.2863286580741841
+      "signed_span_mean": 0.24252302274365078,
+      "policy_mean": 0.2863286580741841,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-u-1p0.json"
     },
     "w-1p0": {
       "span": {
-        "pds": 0.937420178799489,
-        "fid": 0.2149977785007203,
-        "reach": 0.12707179351547623,
-        "jac": 0.062459029210354934,
-        "nmae": 0.030427898108324455,
-        "mse": 0.0
+        "pds_cosine": 0.937420178799489,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.2149977785007203,
+        "de_wilcoxon_direction_reach_raw": 0.12707179351547623,
+        "de_wilcoxon_sig_jaccard": 0.062459029210354934,
+        "de_wilcoxon_lfc_nmae": 0.030427898108324455,
+        "expr_mse_unbiased_capped_norm": -0.1572021634434534
       },
-      "clipped_mean": 0.22872944635572748
+      "signed_span_mean": 0.2025290857818186,
+      "policy_mean": 0.22872944635572748,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-w-1p0.json"
     },
     "u-0p5": {
       "span": {
-        "pds": 0.8570765122489261,
-        "fid": 0.15429598363775116,
-        "reach": 0.15977535835782922,
-        "jac": 0.0,
-        "nmae": 0.04316982854211687,
-        "mse": 0.0
+        "pds_cosine": 0.8570765122489261,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.15429598363775116,
+        "de_wilcoxon_direction_reach_raw": 0.15977535835782922,
+        "de_wilcoxon_sig_jaccard": -0.03071332261924719,
+        "de_wilcoxon_lfc_nmae": 0.04316982854211687,
+        "expr_mse_unbiased_capped_norm": -0.12606316524237338
       },
-      "clipped_mean": 0.2023862804644372
+      "signed_span_mean": 0.1762568658208338,
+      "policy_mean": 0.19726739336122937,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-u-0p5.json"
     },
     "w-0p5": {
       "span": {
-        "pds": 0.9312666898873797,
-        "fid": 0.06930521997610135,
-        "reach": 0.07462103985288926,
-        "jac": 0.014576880829284369,
-        "nmae": 0.020136910911114282,
-        "mse": 0.0
+        "pds_cosine": 0.9312666898873797,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.06930521997610135,
+        "de_wilcoxon_direction_reach_raw": 0.07462103985288926,
+        "de_wilcoxon_sig_jaccard": 0.014576880829284369,
+        "de_wilcoxon_lfc_nmae": 0.020136910911114282,
+        "expr_mse_unbiased_capped_norm": -0.0641930662385103
       },
-      "clipped_mean": 0.1849844569094615
+      "signed_span_mean": 0.17428561253637645,
+      "policy_mean": 0.1849844569094615,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-w-0p5.json"
     },
     "w-0p25": {
       "span": {
-        "pds": 0.912341808893533,
-        "fid": 0.02697357742042098,
-        "reach": 0.05828700600899985,
-        "jac": 0.02071941356395731,
-        "nmae": 0.008440682709455739,
-        "mse": 0.0
+        "pds_cosine": 0.912341808893533,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.02697357742042098,
+        "de_wilcoxon_direction_reach_raw": 0.05828700600899985,
+        "de_wilcoxon_sig_jaccard": 0.02071941356395731,
+        "de_wilcoxon_lfc_nmae": 0.008440682709455739,
+        "expr_mse_unbiased_capped_norm": -0.0015378387595742283
       },
-      "clipped_mean": 0.1711270814327278
+      "signed_span_mean": 0.1708707749727988,
+      "policy_mean": 0.1711270814327278,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-w-0p25.json"
     },
     "u-0p25": {
       "span": {
-        "pds": 0.8570765122489264,
-        "fid": 0.04447328311603059,
-        "reach": 0.07831127395978148,
-        "jac": 0.022930654470685798,
-        "nmae": 0.02090810067476457,
-        "mse": 0.0
+        "pds_cosine": 0.8570765122489264,
+        "de_wilcoxon_direction_fidelity_yield_raw": 0.04447328311603059,
+        "de_wilcoxon_direction_reach_raw": 0.07831127395978148,
+        "de_wilcoxon_sig_jaccard": 0.022930654470685798,
+        "de_wilcoxon_lfc_nmae": 0.02090810067476457,
+        "expr_mse_unbiased_capped_norm": -0.060958237497709344
       },
-      "clipped_mean": 0.17061663741169816
+      "signed_span_mean": 0.16045693116207993,
+      "policy_mean": 0.17061663741169816,
+      "source_receipt": "experiments/k220-hepg2-context/remote-results/hepg2-sweep-u-0p25.json"
     }
   },
   "notes": [
     "hepg2's var axis is already symbol-keyed, so prep needed no promotion; the file meets the store at 9,024/9,624 genes.",
     "nmae and expr_mse are below floor at every arm except the lowest amplitudes: four live channels again.",
     "jaccard is live here (floor 0.073, ceiling 0.338) unlike k562, so any recipe that cuts DE genes has a real cost in this context too."
-  ]
+  ],
+  "metric_contract": {
+    "contract_doc": "docs/metric-contract.md",
+    "scorer_revision": "5e64833518a6603a0301cbe28185d49c30f4a986",
+    "recorded_expression_metric": "expr_mse_unbiased_capped_norm",
+    "scored_expression_metric": "expr_mse_unbiased_capped_norm",
+    "clipped_mean_is_not_official_score": true,
+    "signed_spans_complete": true,
+    "signed_spans_note": "Spans preserve signed below-floor values and use the scored expression member expr_mse_unbiased_capped_norm. signed_span_mean is diagnostic; policy_mean applies the pinned scaled-member policies (expression clamped [0,1], lfc_nmae floored at -6, the four bounded members unfloored).",
+    "schema_version": 2,
+    "migration_note": "2026-12-15 v2 migration recomputed floor, ceiling, and arm spans at full precision from scorer result.json files recovered from the kytos-vcc Modal volume and now tracked beside their runs. Earlier v1 artifacts used the diagnostic expr_mse_unbiased channel and zero-clipped some below-floor spans; see git history for the historical values.",
+    "floor_source": "experiments/k221-hepg2-anchors/remote-results/hepg2-null.json",
+    "ceiling_source": "experiments/k221-hepg2-anchors/remote-results/hepg2-replicate.json"
+  },
+  "span": {
+    "pds_cosine": 0.38536912751677854,
+    "de_wilcoxon_direction_fidelity_yield_raw": 0.6947463685005739,
+    "de_wilcoxon_direction_reach_raw": 0.8008578890250864,
+    "de_wilcoxon_sig_jaccard": 0.26439435707518166,
+    "de_wilcoxon_lfc_nmae": 0.5019925666578561,
+    "expr_mse_unbiased_capped_norm": 1.0656109330733607
+  }
 }

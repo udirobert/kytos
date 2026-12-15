@@ -54,23 +54,30 @@
 > evidence `alpha` as a `de_prob` exponent; it is the k206b scalar amplitude.
 > The tool is corrected but not rerun — do not quote its 2026-11-25 delta-arm
 > table or transfer-ratio conclusions. See `docs/biomodelbench.md`.
-> **Current state (2026-11-26, engine v2).** All four contexts are anchored on the
-> pinned cell-eval2 `vcc2026` preset — k562/rpe1/jurkat/hepg2 each have a floor
-> (`context_mean`), a ceiling (split-half replicate) and a span table under
-> `experiments/anchors/`. Best anchored means: jurkat 0.3382, hepg2 0.3282,
-> k562 0.2909, rpe1 0.2675. Three things are established and should be quoted as
-> such: (a) **`s = 4` weighted is the operating amplitude in 3 of 4 contexts**
-> (rpe1 is the `s = 1` outlier and must be detected, never assumed), (b) **`pds`
-> does not move with amplitude** (eight independent readings), (c) **no single
-> recipe is right for every context** — the k212 sign gate wins where `jaccard`
-> sits at its floor (k562, rpe1) and loses where that channel is live (jurkat),
-> so the recipe must be selected on the measured channel state. `reach` is the
-> largest unearned channel everywhere (~0.72 of span), which is what the specced
-> sign head targets (`docs/engine-v2-sign-head.md`). Execution has a rehearsal
-> harness that fails closed (`tools/rehearse_submission.py`, k223). The P1
-> transfer matrix is **built and blocked**: the source axis moved to the L0
-> corpus because the four `bmb-<ctx>` stores turned out to be one pooled donor
-> (k222's store audit), and the run needs the Modal spend cap raised.
+> **Current state (2026-12-15, engine v2, post-k224).** All four contexts are
+> anchored on the pinned cell-eval2 `vcc2026` preset under schema-v2 anchors:
+> scored expression member `expr_mse_unbiased_capped_norm`, signed spans, and
+> per-arm `policy_mean`. The contract is **`docs/metric-contract.md`**; do not
+> quote the older schema-v1 means (jurkat 0.3382 / hepg2 0.3282 / k562 0.2909 /
+> rpe1 0.2675) or the `s=4` vs `s=1` operating-point story. Corrected best
+> amplitude readings (local anchored policy means, not official hidden-bundle
+> scores) are **k562 `w-2p0` 0.3043, rpe1 `u-2p0` 0.3337, jurkat `u-2p0` 0.3352,
+> hepg2 `u-2p0` 0.3052**. Three corrections are now load-bearing: (a) the four
+> bounded DE/PDS channels are **unfloored below zero** in the real scoring path,
+> so below-floor performance is a cost, not free; (b) the k212 `a90k300` sign
+> gate is **withdrawn as a uniform ship** — positive only in rpe1 over its
+> same-amplitude base, negative in k562/jurkat, and not the best rpe1 arm; and
+> (c) amplitude/interface choice must be re-read under the corrected contract
+> before k207f refits anything into shipped stores. `pds` remaining
+> amplitude-flat is still the replicated raw-metric finding, but it no longer
+> determines the operating point by itself. `reach` remains a large unearned
+> channel everywhere (~0.70–0.80 of span at the best migrated amplitude arms),
+> so the sign-head rationale stands (`docs/engine-v2-sign-head.md`). Execution
+> has a rehearsal harness that fails closed (`tools/rehearse_submission.py`,
+> k223). The P1 transfer matrix is **built and blocked**: the source axis moved
+> to the L0 corpus because the four `bmb-<ctx>` stores turned out to be one
+> pooled donor (k222's store audit), and the run needs the Modal spend cap
+> raised. k224 receipts: `experiments/k224-anchor-contract-migration/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,
@@ -114,6 +121,9 @@
 > flat until `s = 8`) — that context's expression cost is a baseline/dispersion
 > mismatch, its own run. Receipts
 > `experiments/k207-cell-score/sweep-random-rpe1-low/`.
+> **Correction (k224):** the raw amplitude/`pds` observations in k207c–e stand,
+> but the `s=4`/`s=1` aggregate operating-point inference is superseded. Use the
+> schema-v2 amplitude table before quoting or refitting amplitude.
 > **k208 (2026-11-26) closed the Norman `r ≈ 0.93` question — and it was the
 > wrong question.** Leave-partner-out (no training combo shares a partner with
 > any test combo; 5 seeds) gives additive **0.9396**, the same as the current
@@ -159,94 +169,64 @@
 > floor-level channels to buy +0.083 `fid`, so it is a gain, not a trade —
 > pending k214's scaled-span arithmetic, which is what decides shipping.
 > Receipts `experiments/k213-cell-anchors/`.
-> **k214 (2026-11-26) closed the anchors and shipped a recipe.** Ceiling measured
-> as a split-half replicate on the same 150 targets: `fid` **0.7625**, `reach`
-> 0.9452, `pds` 0.9301 (so `pds` is 0.86 of span, `fid` 0.68). Spans:
-> `a90k300` **`fid` 0.678 vs base 0.569**, `pds` 0.847 vs 0.864. The decision
-> turns on an aggregation detail read from the pinned spec: **`score_agg_metrics`
-> clamps every channel at ≥ 0**, so below-floor channels contribute exactly zero
-> rather than a penalty — which makes `a90k300`'s jaccard/nmae/mse losses free
-> and nets it **+0.0113** on the reconstructed six-member average
-> (**0.2909 vs 0.2796**; null 0.0, replicate 1.0). **`a90k300` is the DE recipe**
-> (unanimity `agree ≥ 0.9` + top-300 by `agree·|lfc_hat|` + mass-preserving
-> rescale) — pending the rpe1 replication in k215, since k207e showed amplitude
-> does not transfer and the gate has not been shown to either. `k213`'s "dead
-> channel" wording should be read as **no-op** channel. Anchors are now a tracked
-> artefact (`experiments/anchors/k562-cell-vcc2026.json`) and the effect recipe
-> lives in `src/kytos/models/effect.py` with a golden digest test
-> (`tests/test_effect.py`, 11 tests) so a numeric regression fails in CI.
-> Receipts `experiments/k214-scaled-span/`.
-> **k215 (2026-11-26) replicated the gate on rpe1 — 5/5 predictions held, the
-> first clean sweep.** `fid` **0.071 → 0.183** (+156%) at `s = 1`, with `pds`
-> *up* 0.007 and `reach` up 0.027; `a90` alone again moves `fid` by 0.0003, so
-> the cut carries the gain in both contexts. New finding: **`K` is
-> context-sized** — the best cut is 300 on k562 but **150 on rpe1**, tracking
-> each context's reference-significant DE count, which is exactly what the
-> `fid` yield definition predicts. So the shipped recipe is
-> `agree ≥ 0.9` + top-`K` + mass-preserving rescale with **per-context
-> amplitude and per-context `K`**; a fixed `K` is a fitted constant shipped
-> blind (k217 fits it). Receipts `experiments/k215-rpe1-sign-gate/`.
+> **Correction (k224):** the floor measurements stand, but the “gain, not a
+> trade” inference does not — it depended on the same invalid aggregation as
+> k214. Read k213 as floor evidence only, not as a ship argument.
+> **k214 (2026-11-26) closed the anchors; its ship verdict is withdrawn.** The
+> ceiling measurement itself stands: split-half replicate on the same 150 k562
+> targets gives `fid` **0.7625**, `reach` 0.9452, `pds` 0.9301. The original
+> aggregation did not: it used diagnostic `expr_mse_unbiased` rather than the
+> scored capped-normalized member and assumed every scaled channel clipped at
+> zero. k224 recomputed the arm under schema v2: base policy mean **0.2769**,
+> `a90k300` **−0.0485**, `a90` **0.2772**. The gate therefore does **not** ship
+> on k562. The recipe implementation and golden digest test remain useful, but
+> the k214 ship sentence is historical and withdrawn. Receipts
+> `experiments/k214-scaled-span/`; correction
+> `experiments/k224-anchor-contract-migration/`.
+> **k215 (2026-11-26) replicated the gate on rpe1 — 5/5 predictions held, but
+> not as a ship decision.** Raw `fid` goes **0.071 → 0.183** (+156%) at `s = 1`,
+> with `pds` up 0.007 and `reach` up 0.027. Under the k224 corrected contract,
+> `a90k300` still beats its same-amplitude base (**0.2820 vs 0.2375**), but the
+> ungated amplitude arm `u-2p0` is better (**0.3337**). So rpe1 is the one
+> positive sign-gate measurement, not evidence for a uniform shipped recipe.
+> Receipts `experiments/k215-rpe1-sign-gate/`.
 > Pre-registration is now enforced by `tools/check_preregistered.py` +
 > `tests/test_preregistered.py` (a run from 2026-11-26 on must file ≥2 numeric
 > falsifiable predictions or be marked `measurement_only`), with the honest
 > record in `experiments/_ledger.md`: 7/10 runs filed before launch, 32
 > predictions, 15 held / 15 falsified.
-> **k216 (2026-11-26) anchored rpe1 and corrected two of this week's own
-> conclusions.** rpe1 floor/ceiling: `pds` 0.480/0.926, `fid` 0.00003/0.821,
-> `reach` 0.091/0.985, `jaccard` **0.0134**/0.365, `nmae` 0.976/0.493, `mse`
-> 0.0260/−0.0011. Self-corrections, both recorded in place:
-> (1) **`K` is not context-sized** — k215's raw-`fid` reading (150 better on
-> rpe1) reverses when anchored: `a90k300` **0.2675 > a90k150 0.2593** on rpe1,
-> and 0.2909 > 0.2652 on k562, so **`K = 300` ships for both**;
-> (2) **floors are context-specific** — `jaccard` sits at chance on k562 (floor
-> 0.147) but is live on rpe1 (**0.211 of span**, floor 0.013), and `mse` is
-> below floor on k562 (−0.515) yet above it on rpe1 (+0.042). k213's
-> "dead channel / below floor" verdicts are **k562 facts, not metric
-> properties**. Headroom now: `pds` is 0.85–0.94 of span (nearly saturated),
-> **`fid` is the only large addressable gap in both contexts** (0.678 k562 /
-> 0.223 rpe1), which is exactly what a sign-correctness head targets. Anchors
-> are tracked per context in `experiments/anchors/<ctx>-cell-vcc2026.json`.
-> Receipts `experiments/k216-rpe1-anchors/`.
-> **k218 (2026-11-26) put jurkat in the cell-level harness — the best context
-> yet.** Prep needed a real fix: the perturbation refs index genes
-> **positionally** (`"0"`, `"1"`, …) with the symbol in `var['gene_name']`, so
-> the first prep wrote an axis overlapping the store in **0 of 8,882 genes** and
-> all ten arms aborted silently; prep now promotes `gene_name` (one duplicate
-> resolved) and `--stage diag` reports `gene_axis_overlap`, which is 8,284.
-> Amplitude grid 0.25–4 gives **`s=4` weighted, 0.3382 anchored** — k562's
-> operating point, not rpe1's — above k562 (0.2909) and rpe1 (0.2675). Two of
-> three predictions falsified: the pds peak is at the grid edge, and jurkat's
-> **ungated `fid` already reaches 0.5996 unweighted / 0.3586 weighted**, far
-> above k562's 0.434 base, so its signal is much more sign-accurate and the
-> k212 gate has less to remove here (k219 tests that). `nmae` and `mse` are
-> below floor at every amplitude again — a four-live-channel mean per context,
-> so do not compare means across contexts naively. Anchors:
-> `experiments/anchors/jurkat-cell-vcc2026.json`; receipts
-> `experiments/k218-jurkat-context/`.
-> **k219 (2026-11-26) killed the uniform recipe.** On jurkat the k212 sign gate
-> does what it promises on `fid` (0.359 → 0.513, +43%) and still **loses**:
-> anchored mean **0.3382 (base) vs 0.3074 (`a90k300`)**. The mechanism is new and
-> general — jurkat's `jaccard` channel is **alive** (0.176 raw, 0.338 of span) and
-> the top-300 cut drives it **below its floor**, where the ≥0 clamp makes it worth
-> nothing. k562's jaccard sits *at* its floor, which is why k214's identical cut
-> was free there. **k214's ship verdict is context-shaped: the gate is worth
-> shipping where the DE-signature channel carries no skill, and a net loss where
-> it does.** One prediction falsified by 0.005 (recorded as falsified), one held,
-> one half-testable because `SIGN_ARMS` has no `k300`-alone arm — the
-> mis-declaration is in `facts.json`, not repaired. Receipts
-> `experiments/k219-jurkat-sign-gate/`.
-> **k220/k221 (2026-11-26) completed the four-context matrix.** hepg2 anchors at
-> **`s = 4`** (`u-4.0` 0.3282, `w-4.0` 0.3266 — a 0.0016 tie), so **three of four
-> contexts want `s = 4`** (rpe1 is the `s = 1` outlier and must be detected, not
-> assumed); `pds` spans 0.0126/0.0023, the eighth reading that amplitude does not
-> move direction. Ungated `w-4.0` `fid` is **0.4712** (0.678 of span) and dense
-> 0.5821 (0.838), falsifying the "gate compensates for a weak baseline" framing:
-> hepg2 and jurkat are sign-accurate, k562 is not. hepg2's jaccard is live too
-> (floor 0.073 → ceiling 0.338), so a Gate-style cut costs real span there.
-> Best anchored per context: k562 0.2909 (gated), rpe1 0.2675 (gated), jurkat
-> 0.3382 (ungated), hepg2 0.3282 (dense/tied). Anchors
-> `experiments/anchors/{k562,rpe1,jurkat,hepg2}-cell-vcc2026.json`; receipts
-> `experiments/k220-hepg2-context/`, `experiments/k221-hepg2-anchors/`.
+> **k216 (2026-11-26) anchored rpe1; its `K` ship inference is withdrawn.**
+> rpe1 floor/ceiling: `pds` 0.480/0.926, `fid` 0.00003/0.821, `reach`
+> 0.091/0.985, `jaccard` 0.0134/0.365. `K=300` remains better than `K=150`
+> within the gated rpe1 arms after k224 (**0.2820 vs 0.2533**), but the claim
+> that `K=300` ships for both contexts is false: the gated k562 arms lose under
+> the corrected contract. The durable lesson is that floors are context-specific
+> and anchors must preserve signed spans. Receipts
+> `experiments/k216-rpe1-anchors/`.
+> **k218 (2026-11-26) put jurkat in the cell-level harness; aggregate amplitude
+> corrected by k224.** The gene-axis lesson stands: the perturbation refs index
+> genes positionally with symbols in `var['gene_name']`, and the first prep had
+> zero overlap until the symbol was promoted. Raw `fid` remains high
+> (**0.5996 unweighted / 0.3586 weighted** at `s=4`). The schema-v1 aggregate
+> verdict (`s=4`, 0.3382) is superseded: under schema v2 the best jurkat
+> amplitude arm is **`u-2p0` at 0.3352** versus `w-4p0` 0.3091. Raw scorer
+> receipts are now tracked in `experiments/k218-jurkat-context/remote-results/`.
+> **k219 (2026-11-26) killed the uniform recipe; k224 strengthened the loss.**
+> On jurkat the k212 sign gate raises raw `fid` (0.359 → 0.513) but the corrected
+> policy mean falls **0.3091 → −0.0173** for `a90k300`. The older clipped means
+> (0.3382 → 0.3074) were schema-v1 diagnostics. The mechanism remains that the
+> cut damages live signature/magnitude channels; the erroneous part was the
+> belief that below-floor damage was free. Receipts
+> `experiments/k219-jurkat-sign-gate/`; raw scorer receipts now tracked in its
+> `remote-results/`.
+> **k220/k221 (2026-11-26) completed the four-context matrix; aggregate amplitude
+> corrected by k224.** The raw sign-accuracy finding stands: ungated `w-4p0`
+> `fid` is **0.4712** and dense `u-4p0` is 0.5821, so hepg2 is more like jurkat
+> than k562. The schema-v1 `s=4` operating-point verdict is withdrawn. Under
+> schema v2 the best hepg2 amplitude arm is **`u-2p0` at 0.3052**; `w-4p0` is
+> 0.2711 and `u-4p0` 0.2064. Raw scorer receipts are now tracked in
+> `experiments/k220-hepg2-context/remote-results/` and
+> `experiments/k221-hepg2-anchors/remote-results/`.
 > **k222 (2026-11-26) — store audit: the four `bmb-<ctx>` L1 stores are one
 > pooled donor.** All four pool the same 25 L0 sources (identical store list,
 > same 18,853 × 18,533 union axis) and differ only by a **1–9 target mask**, so
@@ -263,6 +243,14 @@
 > `matrix` stages are in place but **unrun**: the Modal workspace hit its spend
 > limit on `donor_build`, so no k222 prediction is compiled. Evidence:
 > `experiments/k222-transfer-matrix/STORES-AUDIT.md`.
+> **k224 (2026-12-15) — metric-contract audit and anchor migration.** No new
+> compute. The pinned scorer contract was written, all four anchors migrated to
+> schema v2, the k562 golden-arm scorer reference was frozen, and drift tests
+> were added. Corrected best amplitude readings: k562 `w-2p0` **0.3043**, rpe1
+> `u-2p0` **0.3337**, jurkat `u-2p0` **0.3352**, hepg2 `u-2p0` **0.3052**. The
+> k214/k216 ship verdicts are withdrawn; use `policy_mean` and
+> `docs/metric-contract.md`, never the schema-v1 clipped means. Receipts
+> `experiments/k224-anchor-contract-migration/`.
 > **Publication policy (2026-11-26) — `docs/publication-policy.md`.** The repo
 > stays public, but the *design of a new mechanism before it runs* does not:
 > that goes in the gitignored `experiments/_private/` and carries a **seal** —
@@ -288,13 +276,14 @@
 > panel axis. Receipts `experiments/k223-execution-rehearsal/`.
 > **The sign head is now specced before any training**:
 > `docs/engine-v2-sign-head.md`. Its target is chosen from measurement, not
-> taste — `reach` has ~0.72 of span unearned in **every** context (0.26–0.28
-> earned) while `pds` is 0.85–0.95 and `nmae`/`mse` sit below their floors, and
-> both live channels read the *sign of the ranking head*. Two gates, cheap then
+> taste — at the best migrated amplitude arms `reach` still has ~0.70–0.80 of
+> span unearned in **every** context while `pds` is ~0.77–0.86 of span; the
+> magnitude/expression channels are context-specific rather than uniformly dead.
+> Both direction channels read the *sign of the ranking head*. Two gates, cheap then
 > expensive: Gate A delta-space LOSO AUC ≥0.65 in ≥3 folds **and** ≥0.60 with the
 > self-gene excluded (kill if the head only learns the mechanical self effect);
 > Gate B wired `fid` **and** `reach` both +0.05 in ≥2 of 4 contexts, with
-> `jaccard` and the anchored mean reported so k214's channel-reshuffle mistake
+> `jaccard` and the schema-v2 policy mean reported so k214's channel-reshuffle mistake
 > cannot repeat. Also mechanised the k219 failure: `tools/check_preregistered.py`
 > now verifies (a) every `**Pn` has an outcome — or an explicit `pending` entry —
 > so predictions cannot silently vanish, and (b) every arm token of the `a*`

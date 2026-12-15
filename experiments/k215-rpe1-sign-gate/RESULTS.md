@@ -1,5 +1,8 @@
 # k215 — the sign gate replicates in a second context, and K is context-sized
 
+> **Correction (k224, 2026-12-15):** the raw replication remains valid, but the “ships” inference does not. Corrected policy means: `a90k300` **0.2820** versus same-amplitude base **0.2375**; however ungated `u-2p0` is better at **0.3337**. The original text is retained as the historical record.
+
+
 Run **2026-11-26**. `--stage sign --context rpe1 --n-targets 150`, amplitude
 `s = 1` (rpe1's calibrated point from k207e). Pre-declaration:
 [`PREDECLARED.md`](PREDECLARED.md) — **all five predictions held**, the first

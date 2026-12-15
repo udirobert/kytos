@@ -1,5 +1,8 @@
 # k220 / k221 — hepg2: amplitude sweep and anchors (the fourth context)
 
+> **Correction (k224, 2026-12-15):** the `s=4` aggregate verdict below is schema-v1 and withdrawn. Corrected schema-v2 best is **`u-2p0` 0.3052**; `w-4p0` is 0.2711 and `u-4p0` 0.2064. Raw scorer receipts are now tracked in `remote-results/` and in `../k221-hepg2-anchors/remote-results/`.
+
+
 Date 2026-11-26. Predictions in `k220-hepg2-context/PREDECLARED.md`; the anchor arms
 are declared `measurement_only` in `k221-hepg2-anchors/facts.json`.
 

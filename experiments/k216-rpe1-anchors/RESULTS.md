@@ -1,5 +1,8 @@
 # k216 — rpe1's anchors, and two generalisations that do not survive them
 
+> **Correction (k224, 2026-12-15):** the aggregate means below used schema-v1 expression/clamp semantics. `K=300` remains better than `K=150` within gated rpe1 arms (**0.2820 vs 0.2533**), but “`K=300` ships for both” is withdrawn. Current spans are in `experiments/anchors/rpe1-cell-vcc2026.json`.
+
+
 Measurement run (2026-11-26, no hypotheses; `measurement_only`). Same 150 random
 rpe1 targets as k207d/k215, same pinned scorer. Receipts:
 [`result-null.json`](result-null.json), [`result-replicate.json`](result-replicate.json);

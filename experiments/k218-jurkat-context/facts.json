@@ -2,7 +2,7 @@
   "run_id": "k218-jurkat-context",
   "created": "2026-11-26",
   "measurement_only": false,
-  "headline": "jurkat enters the cell-level harness at s=4 weighted (0.3382 anchored) — the best context yet — and two of three predictions were falsified, including 'the amplitude cannot be inherited'",
+  "headline": "jurkat enters the cell-level harness; raw prep and fid findings stand, but k224 corrects the amplitude aggregate to u-2p0 rather than w-4p0",
   "metric_family": "cell-level cell-eval2 vcc2026 on the perturbation-labelled jurkat ref, 150 random targets, span between context_mean floor and split-half replicate",
   "headline_metrics": {
     "floor_pds": 0.53821,
@@ -24,13 +24,17 @@
     "k562_mean_a90k300": 0.2909,
     "rpe1_mean_a90k300": 0.2675
   },
-  "hypotheses_preregistered": ["P1", "P2", "P3"],
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3"
+  ],
   "prediction_outcomes": [
     {
       "id": "P1",
       "prediction": "jurkat's pds optimum is interior (0.5 <= s <= 2)",
       "outcome": "falsified",
-      "note": "weighted pds rises monotonically 0.8844 -> 0.8973 and peaks at the grid edge s=4; unweighted peaks at 2.0 but its range is 0.004, i.e. noise."
+      "note": "weighted pds rises monotonically 0.8844 -> 0.8973 and peaks at the grid edge s=4; unweighted peaks at 2.0 but its range is 0.004, i.e. noise. k224 correction: raw pds behavior stands, but the amplitude aggregate used for the original optimum inference is superseded."
     },
     {
       "id": "P2",
@@ -58,7 +62,13 @@
       "severity": "warn",
       "genes": [],
       "rule": "rank_on_span_per_context",
-      "note": "nmae and expr_mse sit below floor at every jurkat amplitude, so the anchored mean is really an average over four live channels. Same shape as k213 in k562; still context-specific."
+      "note": "schema-v1 interpretation retained for provenance. Under k224 schema v2 the expression channel is expr_mse_unbiased_capped_norm and signed spans must be read per arm; do not aggregate channels as uniformly dead or free."
+    },
+    {
+      "id": "k224-jurkat-amplitude-superseded",
+      "rule": "schema-v1-aggregate",
+      "severity": "warn",
+      "message": "Schema-v1 mean_w4 was clipped and used the diagnostic expression member. Corrected best amplitude arm is u-2p0 at policy mean 0.3352."
     }
   ],
   "provenance": {
