@@ -71,12 +71,15 @@ included in cost and excluded from evidence.
 | failed startup, excluded | `ap-dXvM52eKPJqZ84GosOukLj` | $0.000798 |
 | prepare | `ap-m8MXBhUqNsZ9zpHZb8WlH1` | $0.020176 |
 | features | `ap-eMe4dQqLacKsh1dML1SGTl` | $0.052588 |
-| train/evaluate | `ap-0oL76HK9vg3qrAErDCIZDs` | $0.078784 |
-| **total** | | **$0.152346** |
+| train/evaluate | `ap-0oL76HK9vg3qrAErDCIZDs` | $0.080055 |
+| **total** | | **$0.153617** |
 
 Costs are exact app-attributed Modal billing-report values for the completed
 2026-12-15 13:00–14:00 UTC hourly interval. The approved spend ceiling was $15;
-actual usage was far below it.
+actual usage was far below it. **Cost correction, 2026-12-15:** the first receipt
+read the train row before that hourly billing interval had fully settled and
+undercounted it by $0.001271; the finalized train and total costs are shown here
+and in `remote-results/modal-cost-report.json`. Scientific outcomes are unchanged.
 
 ## Interpretation
 

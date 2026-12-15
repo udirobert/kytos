@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "context": "k562",
+  "n_panel_targets": 150,
+  "n_targets": 150,
+  "n_skipped_no_base_mass": 0,
+  "base_interface": {
+    "weighted": true,
+    "amp": 2.0,
+    "name": "w-2p0"
+  },
+  "path": "/kytos-vol/k225-sign-head-gate-b/effects/k562.npz",
+  "sha256": "c12cbf6e8af6d5a369fcae1176fc3e86a06a7383097e44e0856dc95ce9490179",
+  "prefix_len_median": 300.0,
+  "prefix_len_min": 12,
+  "prefix_len_max": 300
+}

@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "context": "hepg2",
+  "n_panel_targets": 150,
+  "n_targets": 150,
+  "n_skipped_no_base_mass": 0,
+  "base_interface": {
+    "weighted": false,
+    "amp": 2.0,
+    "name": "u-2p0"
+  },
+  "path": "/kytos-vol/k225-sign-head-gate-b/effects/hepg2.npz",
+  "sha256": "6a147f052f4cc412f71ef675f0ed8d149301f7aaee536e11386eeddc9b9188b2",
+  "prefix_len_median": 300.0,
+  "prefix_len_min": 14,
+  "prefix_len_max": 300
+}

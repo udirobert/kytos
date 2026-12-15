@@ -643,11 +643,22 @@ enrichment path.
   primary measured-sign AUC **0.7304/0.7577/0.7739/0.7709** in
   k562/rpe1/jurkat/hepg2, and self-gene-excluded AUC
   **0.7301/0.7575/0.7737/0.7707**. P1/P2/P3 all held in 4/4 folds; exact Modal
-  credit cost **$0.152346**. This establishes cross-context sign discrimination,
+  credit cost **$0.153617**. This establishes cross-context sign discrimination,
   not downstream value: Gate B/P2b requires its own predeclaration before any
   cell-level scoring. Public outcome receipt:
   `experiments/k217-sign-head/`; implementation details remain sealed under
   `docs/publication-policy.md`.
+
+- `k225-sign-head-gate-b` — **2026-12-15, no submission, sealed-mechanism Gate B.**
+  The decisive wired downstream gate **failed in all four contexts**. The frozen
+  primary arm raised `fid` span in k562/rpe1 (**+0.1394/+0.1771**) but lowered
+  `reach` span everywhere (**−0.2129…−0.2687**) and lost **0.3590–0.5399** policy
+  mean everywhere; P1 and P2 were falsified in **0/4** contexts. P3/P4 diagnostics
+  held but cannot rescue the primary. Exact Modal credit cost **$0.756851** against
+  a predeclared $10 hard cap. **The fixed sign-wiring axis is killed**; future use
+  of the Gate A signal requires a new calibration/interface predeclaration.
+  Public outcome receipt: `experiments/k225-sign-head-gate-b/`; implementation
+  details remain sealed under `docs/publication-policy.md`.
 
 ## 2026-09-20 validation reset
 

@@ -1,11 +1,13 @@
 # Engine v2 — the sign head (program P2)
 
-Status: **Gate A passed 2026-12-15; Gate B/P2b predeclared as k225, no compute
-run**. Owner dimension: *signal* (C → A target). Written 2026-11-26, before any head was
-trained, so that its gates could not be moved after the numbers arrived. The
+Status: **Gate A passed 2026-12-15; Gate B/P2b failed decisively in k225 the
+same day**. Owner dimension: *signal* (C+ at best, not shippable). Written
+2026-11-26, before any head was trained, so that its gates could not be moved
+after the numbers arrived. The
 numerical motivation below was revised after k224. The Gate A result is now
-public in `experiments/k217-sign-head/`; the mechanism remains sealed, and the
-wired downstream gate below is still the decision that counts.
+public in `experiments/k217-sign-head/`; the mechanism remains sealed. The wired
+downstream gate below was still the decision that counted, and it failed: see
+`experiments/k225-sign-head-gate-b/RESULTS.md`.
 
 **Disclosure (policy: `docs/publication-policy.md`).** What is public here is the
 *contract*: what the head must predict, why it targets those channels, the
@@ -125,16 +127,21 @@ story:
 > Kill the axis in writing if `fid` + `reach` gains do not both appear, or if the
 > gain lives only in the self-gene row.
 
-2026-12-15 filing note: the k225 Gate B numeric predeclaration is sealed in
-`experiments/_seals.jsonl` (`run_id: k225-sign-head-gate-b`). It freezes the
-exact top-K/prefix/agreement-stack interpretation, the per-context corrected
-amplitude/interface baselines, target agreement rules, and a hard cost bound;
-the exact wiring remains private under the publication policy. No Gate B
-inference or cell-level scoring has run. One metric-contract clarification is
-now explicit: the pinned scorer excludes the current target gene from DE metrics
-and all panel target genes from `pds`, so a self-gene row cannot directly drive
-the scored Gate B channels. The self-exclusion burden remains decisive at Gate A,
-where the head itself was evaluated.
+2026-12-15 outcome note: the k225 Gate B numeric predeclaration was sealed in
+`experiments/_seals.jsonl` (`run_id: k225-sign-head-gate-b`) before inference or
+scoring. It froze the exact top-K/prefix/agreement-stack interpretation, the
+per-context corrected amplitude/interface baselines, target agreement rules, and
+a hard cost bound; the exact wiring remains private under the publication policy.
+**Gate B then failed decisively:** P1 and P2 were falsified in 0/4 contexts. The
+primary arm raised `fid` span in k562/rpe1 but lowered `reach` span by 0.21–0.27
+in every context and lost 0.36–0.54 policy mean everywhere. The k225 fixed sign
+wiring is therefore killed; any future use of the Gate A sign information is a
+new calibration/interface hypothesis requiring its own predeclaration. One
+metric-contract clarification remains important: the pinned scorer excludes the
+current target gene from DE metrics and all panel target genes from `pds`, so a
+self-gene row cannot directly drive the scored Gate B channels. The
+self-exclusion burden remains decisive at Gate A, where the head itself was
+evaluated.
 
 **Known trap to avoid**: a head can raise raw `fid` while making the total recipe
 worse. Any P2b arm must report every signed channel and the schema-v2 policy mean,
@@ -145,15 +152,17 @@ not only `fid`, or we will repeat k214's mistake of shipping a channel reshuffle
 | stage | work | decision |
 |---|---|---|
 | P2a | build features + labels, four LOSO fits, AUC | **Gate A — passed in k217** |
-| P2b | 16 harness arms, wired | **Gate B — predeclared/sealed as k225; awaiting approved compute** |
+| P2b | 16 harness arms, wired | **Gate B — failed in k225; fixed wiring killed** |
 | P2c | only if both pass: fold into the shipped recipe and re-anchor | ship |
 
 If Gate A had failed, P2b would not have run and the signal dimension would have
 stayed at C with a written reason. Gate A instead passed, but that only makes
 P2b eligible for a separate predeclared decision; it does not authorise the
 expensive wiring compute by itself. Splitting them is the point: the expensive
-step is gated by the cheap one. (Effort and cost estimates are in the sealed
-note; the actual Gate A cost is published in the k217 receipt.)
+step is gated by the cheap one. Gate B has now failed, so P2c is closed unless
+and until a new predeclared calibration/interface hypothesis earns its own cheap
+gate. (Effort and cost estimates are in the sealed note; the actual Gate A cost
+is published in the k217 receipt.)
 
 ## Why the axis might still be dead, in advance
 

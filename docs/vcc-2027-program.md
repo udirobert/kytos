@@ -214,7 +214,7 @@ that spends every available slot on a pre-declared probe.
 |---|---|---|---|
 | **P0 instruments** | 2026-12-01 → 2026-12-19 | k214 scaled span; split-half ceilings; `metric-contract.md` + golden-arm CI; pre-registration enforcement + ledger backfilled; k212 ship decision | **mostly landed 2026-12-15 (k224):** all four anchors schema-v2, contract + static golden drift tests green; still open: executable golden-arm regeneration in CI and observatory/facts coverage |
 | **P1 transfer benchmark** | **2026-11-27 → 2026-12-19** (moved ahead — the data is verified on the volume) | 4-context cell-level LOSO harness (k562, rpe1, jurkat, hepg2); multi-donor transfer matrix with anchors | transfer matrix published; in-context vs cross-context gap stated per context. **Done 2026-12-15:** k222 P1/P3 falsified, P2 held; magnitude/expression calibration exposed as the gap |
-| **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | spec and cheap gate: **`docs/engine-v2-sign-head.md`**, k217 Gate A | **Gate A passed early on 2026-12-15:** LOSO sign AUC 0.730–0.774 in 4/4 folds, self-excluded 0.730–0.774. Gate B/P2b is predeclared and sealed as k225 but no compute has run; it must improve wired `fid`+`reach`, or the axis is killed in writing |
+| **P2 sign head** | 2026-12-20 → 2027-03-15 (pulled forward to follow P1) | spec and cheap gate: **`docs/engine-v2-sign-head.md`**, k217 Gate A; wired downstream gate k225 | **Gate A passed early on 2026-12-15, but Gate B failed the same day:** LOSO sign AUC 0.730–0.774 in 4/4 folds, yet the frozen wired arm improved `fid`+`reach` together in 0/4 contexts and avoided a >0.02 policy-mean loss in 0/4 contexts. The fixed sign-wiring axis is killed; future use requires a new calibration/interface predeclaration |
 | **P3 content** | 2027-01-15 → 2027-06-30 | k210 bulk source; any new cell-level lineage source; consensus rebuild with anchors | each source beats the null on covered targets, measured |
 | **P4 rehearsal** | 2027-07-01 → 2027-08-31 | submission rehearsal ×3, mock panels end to end; runbook rewrite | three clean rehearsals, receipts on disk |
 | **P5 window** | 2027-09-01 → close | pre-declared probes at the daily cadence; final entry chosen on anchored span, not vibes | last submission is the best anchored arm |
@@ -235,7 +235,7 @@ track reactivates if the operator supplies the token and package.
 | discipline | **A−** — metric contract pinned and tested; frozen golden scorer reference exact; bit-determinism confirmed repeatedly; executable end-to-end golden regeneration is still environment-gated rather than CI | golden-arm digest in CI; metric contract pinned to the scorer revision |
 | pre-registration | **A (going forward)** — enforced by `tools/check_preregistered.py` + a test; ledger published with held/falsified counts; run-level `measurement_only` escape | ≥90% filed, hit rate published, mechanically enforced |
 | transfer | **B−** — the normalized 4×4 off-diagonal matrix has run once with anchors (k222): directional transfer is real, pooled superiority is context-dependent, and magnitude/expression calibration is the exposed gap | 2–4 context LOSO matrix, refreshed on every engine change |
-| signal | **C+** — the learned sign head passes cheap Gate A with cross-context AUC 0.730–0.774 in all four folds and is not driven by the self row, but no anchored downstream `fid`/`reach` gain has been shown; amplitude/interface conclusions remain reopened by k224 | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
+| signal | **C+** — the learned sign head passes cheap Gate A with cross-context AUC 0.730–0.774 in all four folds and is not driven by the self row, but k225 shows the frozen wired interface destroys `reach` and policy mean; there is still no shippable downstream sign mechanism, and amplitude/interface conclusions remain reopened by k224 | sign head with cross-context AUC ≥0.65 and a held-out `fid` gain; ≥1 audited new source |
 | execution | **C** — the artifact contract is rehearsed and fails closed (k223: 11/11 checks, byte-identical ×3, 5 tamper cases rejected); `vcc prep`, scoring and upload are still unrerehearsed | rehearsal ×3, constants gated by count-domain receipts |
 
 ---
@@ -248,7 +248,10 @@ track reactivates if the operator supplies the token and package.
 - **The transfer benchmark may be impossible** (no second-lineage cell-level
   data). The P1 kill criterion exists to surface that in January, not in
   September.
-- **The sign head may fail.** Then the honest conclusion is that direction is
-  not recoverable from public evidence at our scale, and the 2027 bet becomes a
-  data-acquisition program, not a modelling one. That is a decision we want in
-  April, not November.
+- **The sign head may fail.** k225 has now failed the first wired interface:
+  direction was detectable at Gate A but the hard downstream wiring destroyed
+  `reach` and the total recipe. Unless a new predeclared calibration/interface
+  hypothesis passes cheaply before expensive scoring, the honest conclusion is
+  that direction is not recoverable from public evidence at our scale, and the
+  2027 bet becomes a data-acquisition program, not a modelling one. k225 has
+  surfaced that decision early rather than leaving it until April.

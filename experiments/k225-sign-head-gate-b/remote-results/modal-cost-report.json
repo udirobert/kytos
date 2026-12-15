@@ -1,0 +1,33 @@
+{
+  "source": "modal workspace billing report, hourly resolution, completed 2026-12-15 17:00-18:00 UTC interval",
+  "workspace": "thepapajams",
+  "total_usd_credits": 0.75685092,
+  "hard_cap_usd_credits": 10.0,
+  "cost_stop_triggered": false,
+  "rows": [
+    {
+      "object_id": "ap-fs1yVl3sMV1ZqscLthtg28",
+      "stage": "effects",
+      "interval_start": "2026-12-15T17:00:00Z",
+      "cost_usd_credits": 0.09334678
+    },
+    {
+      "object_id": "ap-daGtVD2DNaD1Rzd6hqp7nO",
+      "stage": "score-base",
+      "interval_start": "2026-12-15T17:00:00Z",
+      "cost_usd_credits": 0.14696993
+    },
+    {
+      "object_id": "ap-ByDmYlpKLRCxYSTm0wxIFg",
+      "stage": "score-sign",
+      "interval_start": "2026-12-15T17:00:00Z",
+      "cost_usd_credits": 0.51635796
+    },
+    {
+      "object_id": "ap-aEj6vuwarJ5oUjsOfwgCrZ",
+      "stage": "analyze",
+      "interval_start": "2026-12-15T17:00:00Z",
+      "cost_usd_credits": 0.00017625
+    }
+  ]
+}

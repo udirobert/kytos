@@ -1,0 +1,191 @@
+{
+  "run_id": "k225-sign-head-gate-b",
+  "created": "2026-12-15",
+  "measurement_only": false,
+  "headline": "sign-head Gate B fails decisively: the frozen fixed wiring improves fid+reach together in 0/4 contexts and avoids a >0.02 policy-mean loss in 0/4 contexts; reach falls 0.2129-0.2687 of span everywhere",
+  "metric_family": "pinned cell-eval2 vcc2026 cell-level scoring, schema-v2 anchored spans and six-member policy mean on 150 held-out STATE targets per context",
+  "headline_metrics": {
+    "worst_reach_loss_span": 0.2686926375689452,
+    "worst_policy_loss": 0.5398805649761679,
+    "gate_b_passed": false,
+    "p1_rows_both_fid_reach_ge_0p05": 0,
+    "p2_rows_policy_loss_le_0p02": 0,
+    "p3_rows_dynamic_prefix_reach_delta_ge_fixed": 3,
+    "p4_rows_stacked_policy_gain_le_0p02": 4,
+    "scored_arms": 16,
+    "valid_contexts": [
+      "k562",
+      "rpe1",
+      "jurkat",
+      "hepg2"
+    ],
+    "min_targets_per_arm": 150,
+    "modal_cost_total_usd_credits": 0.75685092,
+    "k562_fid_delta": 0.13940553786251303,
+    "k562_reach_delta": -0.21287397495529875,
+    "k562_policy_delta": -0.44775818987225413,
+    "rpe1_fid_delta": 0.17710901686867342,
+    "rpe1_reach_delta": -0.2580016000467203,
+    "rpe1_policy_delta": -0.35899426915601546,
+    "jurkat_fid_delta": -0.04226453216934756,
+    "jurkat_reach_delta": -0.2686926375689452,
+    "jurkat_policy_delta": -0.5398805649761679,
+    "hepg2_fid_delta": -0.021373299346820307,
+    "hepg2_reach_delta": -0.25798173605322083,
+    "hepg2_policy_delta": -0.3736791672313696,
+    "min_reach_delta": -0.2686926375689452,
+    "max_reach_delta": -0.21287397495529875,
+    "min_policy_delta": -0.5398805649761679,
+    "max_policy_delta": -0.35899426915601546
+  },
+  "primary_comparison": {
+    "k562": {
+      "base_fid_span": 0.35272627454111205,
+      "primary_fid_span": 0.4921318124036251,
+      "fid_delta": 0.13940553786251303,
+      "base_reach_span": 0.21842720427253456,
+      "primary_reach_span": 0.005553229317235827,
+      "reach_delta": -0.21287397495529875,
+      "base_policy_mean": 0.3042896482204074,
+      "primary_policy_mean": -0.14346854165184675,
+      "policy_delta": -0.44775818987225413
+    },
+    "rpe1": {
+      "base_fid_span": 0.4934461726381574,
+      "primary_fid_span": 0.6705551895068308,
+      "fid_delta": 0.17710901686867342,
+      "base_reach_span": 0.1979697985149239,
+      "primary_reach_span": -0.06003180153179638,
+      "reach_delta": -0.2580016000467203,
+      "base_policy_mean": 0.3336509613467458,
+      "primary_policy_mean": -0.025343307809269633,
+      "policy_delta": -0.35899426915601546
+    },
+    "jurkat": {
+      "base_fid_span": 0.7255262487733136,
+      "primary_fid_span": 0.6832617166039661,
+      "fid_delta": -0.04226453216934756,
+      "base_reach_span": 0.29616518689603893,
+      "primary_reach_span": 0.027472549327093778,
+      "reach_delta": -0.2686926375689452,
+      "base_policy_mean": 0.335155000324723,
+      "primary_policy_mean": -0.20472556465144484,
+      "policy_delta": -0.5398805649761679
+    },
+    "hepg2": {
+      "base_fid_span": 0.762595795673056,
+      "primary_fid_span": 0.7412224963262357,
+      "fid_delta": -0.021373299346820307,
+      "base_reach_span": 0.24590875533877996,
+      "primary_reach_span": -0.012072980714440858,
+      "reach_delta": -0.25798173605322083,
+      "base_policy_mean": 0.3051982526628582,
+      "primary_policy_mean": -0.06848091456851141,
+      "policy_delta": -0.3736791672313696
+    }
+  },
+  "hypotheses_preregistered": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "prediction_outcomes": [
+    {
+      "id": "P1",
+      "prediction": "primary shk300 improves both anchored fid span and anchored reach span by at least 0.05 in at least 2 of 4 contexts",
+      "outcome": "falsified",
+      "note": "0/4 contexts meet both thresholds. fid improves by +0.1394/+0.1771 in k562/rpe1 but declines in jurkat/hepg2; reach declines in all four contexts by 0.2129-0.2687."
+    },
+    {
+      "id": "P2",
+      "prediction": "primary shk300 policy mean never falls more than 0.02 below matched base in any context",
+      "outcome": "falsified",
+      "note": "0/4 contexts pass; policy-mean losses are 0.3590-0.5399."
+    },
+    {
+      "id": "P3",
+      "prediction": "dynamic-prefix diagnostic reach delta is at least the fixed-breadth primary reach delta in at least 3 of 4 contexts",
+      "outcome": "held",
+      "note": "3/4 contexts pass, but both compared reach deltas are large negative values. Diagnostic only; cannot rescue P1/P2."
+    },
+    {
+      "id": "P4",
+      "prediction": "stacked hard-agreement gate does not improve policy mean by more than 0.02 over the unstacked primary in at least 3 of 4 contexts",
+      "outcome": "held",
+      "note": "4/4 contexts pass; the stacked and unstacked arms are aggregate near-duplicates. Diagnostic only; cannot rescue P1/P2."
+    }
+  ],
+  "audit_flags": [
+    {
+      "id": "sealed-mechanism",
+      "severity": "info",
+      "genes": [],
+      "rule": "publish-outcomes-without-unshipped-mechanism",
+      "note": "Numeric predictions and exact wiring were sealed before compute. Feature/model/wiring implementation remains private under docs/publication-policy.md; outcomes, evaluation frame, costs, and caveats are public."
+    },
+    {
+      "id": "gate-b-failed",
+      "severity": "error",
+      "genes": [],
+      "rule": "kill-or-narrow-failed-axis-in-writing",
+      "note": "The k225 fixed sign-wiring axis is killed. Gate A sign discrimination remains real, but this downstream interface is falsified; future use requires a new predeclared calibration/interface hypothesis."
+    },
+    {
+      "id": "diagnostics-cannot-rescue",
+      "severity": "warn",
+      "genes": [],
+      "rule": "primary-arm-decides-gate",
+      "note": "P3/P4 technically held but are diagnostics only under the predeclaration and cannot rescue the falsified primary arm."
+    },
+    {
+      "id": "effect-inspection-posthoc",
+      "severity": "info",
+      "genes": [],
+      "rule": "separate-posthoc-mechanism-from-predeclared-outcome",
+      "note": "Aggregate cache inspection suggests mass-preserving sparse wiring concentrates effects into a narrow head and amplifies surviving effects by roughly an order of magnitude while broadly overwriting base signs. This is post hoc interpretation, not a rescue or new claim."
+    },
+    {
+      "id": "logs-paths-redacted",
+      "severity": "info",
+      "genes": [],
+      "rule": "redact-local-machine-paths",
+      "note": "Copied Modal logs redact local repository paths and normalize trailing whitespace; app IDs, package pins, stage status, and scorer outputs are unchanged."
+    }
+  ],
+  "provenance": {
+    "commit": "uncommitted-results-receipt",
+    "seed": "panels seeded per context by the schema-v2 anchor contract; arm order fixed by predeclaration",
+    "code_hash": "private sealed implementation; public contract docs/engine-v2-sign-head.md; final predeclaration sha256 b67f2f71d68b87bdae35f3df305ad9eb43fed41502d7e4150c2337b1a18384a4",
+    "predeclaration_sealed_at": "2026-12-15T14:48:50Z",
+    "scorer": {
+      "repository": "ArcInstitute/cell-eval2",
+      "commit": "5e64833518a6603a0301cbe28185d49c30f4a986",
+      "preset": "vcc2026",
+      "pdex": "0.3.0"
+    },
+    "modal_apps": {
+      "effects": "ap-fs1yVl3sMV1ZqscLthtg28",
+      "score_base": "ap-daGtVD2DNaD1Rzd6hqp7nO",
+      "score_sign": "ap-ByDmYlpKLRCxYSTm0wxIFg",
+      "analyze": "ap-aEj6vuwarJ5oUjsOfwgCrZ"
+    },
+    "modal_cost_breakdown_usd_credits": {
+      "effects": 0.09334678,
+      "score_base": 0.14696993,
+      "score_sign": 0.51635796,
+      "analyze": 0.00017625,
+      "total": 0.75685092,
+      "billing_interval_utc": "2026-12-15 17:00:00+00:00/2026-12-15 18:00:00+00:00",
+      "hard_cap": 10.0
+    },
+    "public_summary": "experiments/k225-sign-head-gate-b/remote-results/gate-b.json"
+  },
+  "layer": "signal",
+  "anchors": [
+    "experiments/anchors/k562-cell-vcc2026.json",
+    "experiments/anchors/rpe1-cell-vcc2026.json",
+    "experiments/anchors/jurkat-cell-vcc2026.json",
+    "experiments/anchors/hepg2-cell-vcc2026.json"
+  ]
+}

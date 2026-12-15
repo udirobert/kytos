@@ -16,7 +16,7 @@
     "total_feature_rows": 6385343,
     "total_significant_rows": 5573743,
     "total_target_context_pairs": 4058,
-    "modal_cost_total_usd_credits": 0.15234628,
+    "modal_cost_total_usd_credits": 0.15361731,
     "k562_primary_auc": 0.7303758733710375,
     "k562_self_excluded_auc": 0.7301314189964497,
     "k562_diagnostic_auc": 0.700689723709438,
@@ -90,6 +90,13 @@
       "genes": [],
       "rule": "include-infrastructure-failures-in-cost",
       "note": "A first Modal invocation failed before scientific compute due to a runner path bug. Its $0.000798 cost is included but it is excluded from evidence."
+    },
+    {
+      "id": "cost-report-corrected",
+      "severity": "info",
+      "genes": [],
+      "rule": "correct-costs-when-billing-settles",
+      "note": "The finalized hourly Modal billing report attributes $0.08005534 to the train app and $0.15361731 total. The initial receipt undercounted cost by $0.00127103; scientific outcomes are unchanged."
     }
   ],
   "provenance": {
@@ -107,9 +114,10 @@
       "failed_startup_excluded": 0.00079803,
       "prepare": 0.02017616,
       "features": 0.05258778,
-      "train": 0.07878431,
-      "total": 0.15234628,
-      "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00"
+      "train": 0.08005534,
+      "total": 0.15361731,
+      "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00",
+      "cost_correction": "initial receipt used provisional train $0.07878431 / total $0.15234628 before the hourly billing interval settled; finalized values are shown"
     },
     "public_summary": "experiments/k217-sign-head/remote-results/gate-a-summary.json"
   },

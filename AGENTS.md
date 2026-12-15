@@ -79,15 +79,17 @@
 > panel donor in exactly two rows (P2 held), negative controls sit too close in
 > three rows (P3 falsified), and the main gap is cross-context magnitude /
 > expression calibration rather than absence of directional transfer. The sign-head
-> cheap gate is also **done** (k217 Gate A, 2026-12-15): measured-sign LOSO AUC
+> cheap gate is **done** (k217 Gate A, 2026-12-15): measured-sign LOSO AUC
 > 0.7304/0.7577/0.7739/0.7709 in k562/rpe1/jurkat/hepg2, self-gene-excluded AUC
-> 0.7301/0.7575/0.7737/0.7707, P1/P2/P3 all held in 4/4 folds, exact Modal credit
-> cost $0.152346. Gate B/P2b was then **predeclared and sealed as k225** on
-> 2026-12-15, freezing the wiring arms, amplitude/interface choice, numeric gate,
-> and a $10 hard cost bound. **No Gate B inference or scoring compute has run**;
-> it still needs explicit compute approval. k224 receipts:
-> `experiments/k224-anchor-contract-migration/`; k217 receipts:
-> `experiments/k217-sign-head/`.
+> 0.7301/0.7575/0.7737/0.7707, P1/P2/P3 all held in 4/4 folds. But the decisive
+> wired downstream gate is also **done and failed** (k225 Gate B, 2026-12-15):
+> the frozen fixed sign-wiring improved `fid`+`reach` together in 0/4 contexts and
+> avoided a >0.02 policy-mean loss in 0/4 contexts; `reach` fell 0.2129–0.2687
+> of span everywhere and policy mean fell 0.3590–0.5399 everywhere. P1/P2 were falsified 0/4; P3/P4
+> diagnostics held but cannot rescue the primary. **The fixed sign-wiring axis is
+> killed; any future use requires a new calibration/interface predeclaration.**
+> k224 receipts: `experiments/k224-anchor-contract-migration/`; k217 receipts:
+> `experiments/k217-sign-head/`; k225 receipts: `experiments/k225-sign-head-gate-b/`.
 > **k207/k207b (2026-11-24) produced the first non-proxy numbers**: cell-eval2
 > `vcc2026` preset (pinned, CPU `pdex`) on 40 held-out k562 STATE targets with
 > real essential-screen cells — pds 0.689 shipped / 0.735 dense, mse 0.005/0.022,

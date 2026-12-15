@@ -207,8 +207,15 @@
     "failed_startup_excluded": 0.00079803,
     "prepare": 0.02017616,
     "features": 0.05258778,
-    "train": 0.07878431,
-    "total": 0.15234628,
-    "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00"
+    "train": 0.08005534,
+    "total": 0.15361731,
+    "billing_interval_utc": "2026-12-15 13:00:00+00:00/2026-12-15 14:00:00+00:00",
+    "cost_correction": {
+      "initial_train": 0.07878431,
+      "initial_total": 0.15234628,
+      "corrected_train": 0.08005534,
+      "corrected_total": 0.15361731,
+      "note": "corrected from the finalized Modal hourly billing report after the receipt was first assembled"
+    }
   }
 }

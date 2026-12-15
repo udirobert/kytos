@@ -1,0 +1,57 @@
+{
+  "source": "aggregate diagnostics computed from volume-side k225 effect caches; arrays are not committed",
+  "primary_arm": "shk300",
+  "interpretation": "mass preservation concentrates the original effect mass into the narrow surviving head; the base/primary ratio is an amplification diagnostic, not a separate arm",
+  "contexts": {
+    "k562": {
+      "nonzero_median": 300.0,
+      "signflip_frac_median": 0.6467,
+      "signflip_mass_median": 0.814,
+      "base_mass_share_selected_median": 0.1253,
+      "abs_ratio_to_base_median": 7.6099,
+      "abs_ratio_to_base_p90_target_median": 8.1206,
+      "abs_s_mean_median": 0.2643,
+      "abs_s_p90_median": 0.5347
+    },
+    "rpe1": {
+      "nonzero_median": 300.0,
+      "signflip_frac_median": 0.745,
+      "signflip_mass_median": 0.7532,
+      "base_mass_share_selected_median": 0.0765,
+      "abs_ratio_to_base_median": 12.4446,
+      "abs_ratio_to_base_p90_target_median": 14.0918,
+      "abs_s_mean_median": 0.2327,
+      "abs_s_p90_median": 0.5176
+    },
+    "jurkat": {
+      "nonzero_median": 300.0,
+      "signflip_frac_median": 0.5983,
+      "signflip_mass_median": 0.6235,
+      "base_mass_share_selected_median": 0.0745,
+      "abs_ratio_to_base_median": 12.9952,
+      "abs_ratio_to_base_p90_target_median": 14.6906,
+      "abs_s_mean_median": 0.246,
+      "abs_s_p90_median": 0.5049
+    },
+    "hepg2": {
+      "nonzero_median": 300.0,
+      "signflip_frac_median": 0.3517,
+      "signflip_mass_median": 0.4823,
+      "base_mass_share_selected_median": 0.0747,
+      "abs_ratio_to_base_median": 13.0016,
+      "abs_ratio_to_base_p90_target_median": 14.1554,
+      "abs_s_mean_median": 0.2457,
+      "abs_s_p90_median": 0.5393
+    }
+  },
+  "field_notes": {
+    "nonzero_median": "median count of nonzero primary-arm entries on the volume-side store gene axis, before scorer gene-axis alignment and zero suppression; not directly comparable to scorer nonzero medians",
+    "signflip_frac_median": "median fraction of selected finite genes whose primary-arm sign differs from the base effect sign",
+    "signflip_mass_median": "median fraction of selected primary-arm absolute mass carried by genes whose sign differs from base",
+    "base_mass_share_selected_median": "median share of original base absolute mass located on genes selected by the primary arm before mass renormalization",
+    "abs_ratio_to_base_median": "median across targets of the per-target median |primary/base| ratio over selected genes with finite nonzero base",
+    "abs_ratio_to_base_p90_target_median": "median across targets of the per-target 90th percentile |primary/base| ratio over selected genes with finite nonzero base",
+    "abs_s_mean_median": "median across targets of mean absolute combined sign score on selected genes",
+    "abs_s_p90_median": "median across targets of the 90th percentile absolute combined sign score on selected genes"
+  }
+}

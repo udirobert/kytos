@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "contexts": {
+    "k562": {
+      "status": "ok",
+      "context": "k562",
+      "n_panel_targets": 150,
+      "n_targets": 150,
+      "n_skipped_no_base_mass": 0,
+      "base_interface": {
+        "weighted": true,
+        "amp": 2.0,
+        "name": "w-2p0"
+      },
+      "path": "/kytos-vol/k225-sign-head-gate-b/effects/k562.npz",
+      "sha256": "c12cbf6e8af6d5a369fcae1176fc3e86a06a7383097e44e0856dc95ce9490179",
+      "prefix_len_median": 300.0,
+      "prefix_len_min": 12,
+      "prefix_len_max": 300
+    },
+    "rpe1": {
+      "status": "ok",
+      "context": "rpe1",
+      "n_panel_targets": 150,
+      "n_targets": 150,
+      "n_skipped_no_base_mass": 0,
+      "base_interface": {
+        "weighted": false,
+        "amp": 2.0,
+        "name": "u-2p0"
+      },
+      "path": "/kytos-vol/k225-sign-head-gate-b/effects/rpe1.npz",
+      "sha256": "47d27541d5d89119092b13502bef0cfc51ecb3f6e88eeda8fe47e62085d902ca",
+      "prefix_len_median": 218.5,
+      "prefix_len_min": 4,
+      "prefix_len_max": 300
+    },
+    "jurkat": {
+      "status": "ok",
+      "context": "jurkat",
+      "n_panel_targets": 150,
+      "n_targets": 150,
+      "n_skipped_no_base_mass": 0,
+      "base_interface": {
+        "weighted": false,
+        "amp": 2.0,
+        "name": "u-2p0"
+      },
+      "path": "/kytos-vol/k225-sign-head-gate-b/effects/jurkat.npz",
+      "sha256": "2894f5f5b345333f533255c5817e190a4bd124f73881f3ac9586168ec46ab2a4",
+      "prefix_len_median": 241.0,
+      "prefix_len_min": 12,
+      "prefix_len_max": 300
+    },
+    "hepg2": {
+      "status": "ok",
+      "context": "hepg2",
+      "n_panel_targets": 150,
+      "n_targets": 150,
+      "n_skipped_no_base_mass": 0,
+      "base_interface": {
+        "weighted": false,
+        "amp": 2.0,
+        "name": "u-2p0"
+      },
+      "path": "/kytos-vol/k225-sign-head-gate-b/effects/hepg2.npz",
+      "sha256": "6a147f052f4cc412f71ef675f0ed8d149301f7aaee536e11386eeddc9b9188b2",
+      "prefix_len_median": 300.0,
+      "prefix_len_min": 14,
+      "prefix_len_max": 300
+    }
+  },
+  "n_contexts": 4,
+  "min_targets": 150,
+  "max_targets": 150
+}

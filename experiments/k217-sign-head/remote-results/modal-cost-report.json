@@ -1,7 +1,7 @@
 {
-  "source": "modal workspace billing report, hourly resolution, completed 2026-12-15 13:00-14:00 UTC interval",
+  "source": "modal workspace billing report, hourly resolution, completed 2026-12-15 13:00-14:00 UTC interval; reconciled after the interval closed",
   "workspace": "thepapajams",
-  "total_usd_credits": 0.15234628,
+  "total_usd_credits": 0.15361731,
   "rows": [
     {
       "object_id": "ap-dXvM52eKPJqZ84GosOukLj",
@@ -25,7 +25,16 @@
       "object_id": "ap-0oL76HK9vg3qrAErDCIZDs",
       "stage": "train",
       "interval_start": "2026-12-15T13:00:00Z",
-      "cost_usd_credits": 0.07878431
+      "cost_usd_credits": 0.08005534
     }
-  ]
+  ],
+  "cost_correction": {
+    "corrected_at": "2026-12-15",
+    "reason": "the initial receipt read the train app row before the hourly billing interval had fully settled",
+    "initial_train_usd_credits": 0.07878431,
+    "final_train_usd_credits": 0.08005534,
+    "initial_total_usd_credits": 0.15234628,
+    "final_total_usd_credits": 0.15361731,
+    "delta_usd_credits": 0.00127103
+  }
 }

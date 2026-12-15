@@ -9,14 +9,14 @@ week that created the rule.
 **Run coverage.** During the 2026-11-24 → 2026-11-26 reset, 7 of 10 runs filed a
 prediction before launching (70%): two filed nothing (`k207c`, `k207e`), one
 filed after the run had started (`k207d`). Every run from `k208` onward,
-including sealed-mechanism k217, is compliant and enforced by the checker in
+including sealed-mechanism k217/k225, is compliant and enforced by the checker in
 `tests/test_preregistered.py`.
 
-**Prediction hit rate.** 52 predictions across those runs: **30 held, 20
-falsified, 2 half, 0 pending**. That is a 58% hit rate counting every filed
+**Prediction hit rate.** 56 predictions across those runs: **32 held, 22
+falsified, 2 half, 0 pending**. That is a 57% hit rate counting every filed
 prediction, which is what a program of real hypotheses looks like — the failure
 mode this ledger guards against is not a low hit rate, it is an unstated one, or
-predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15 after k217.)*
+predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15 after k225.)*
 
 | run | filed | predictions | held | falsified | note |
 |---|---|---|---|---|---|
@@ -40,13 +40,15 @@ predictions quietly rewritten after the result. *(Totals recomputed 2026-12-15 a
 | k223-execution-rehearsal | measurement | — | — | — | `measurement_only`: rehearses the artifact contract and determinism (11/11 checks, ×3 identical) |
 | k224-anchor-contract-migration | measurement | — | — | — | `measurement_only`: migrates existing receipts to schema v2; no new compute or mechanism claim |
 | k217-sign-head Gate A | before, sealed | 3 | 3 | 0 | P1/P2/P3 all held in 4/4 folds; Gate A passed, but downstream Gate B is separately gated |
+| k225-sign-head-gate-b | before, sealed | 4 | 2 | 2 | P1/P2 falsified in 0/4 contexts and Gate B failed; P3/P4 diagnostics held but cannot rescue the primary fixed wiring |
 
 ## What the record says about us
 
 - **The falsifications are the useful ones.** Every mechanism we discarded this
   week — hard DE zeroing, the EB shrinker, sparsification, γ sharpening, the
-  α→amplitude inference, the Norman interaction, the jaccard axis — was killed
-  by a prediction that failed, not by an opinion.
+  α→amplitude inference, the Norman interaction, the jaccard axis, and now the
+  first fixed sign-head wiring — was killed by a prediction that failed, not by
+  an opinion.
 - **The two runs with no predictions produced the least usable evidence.**
   `k207c` and `k207e` still yielded results, but nothing in them can be scored
   against an expectation, which is exactly the gap the rule closes.
